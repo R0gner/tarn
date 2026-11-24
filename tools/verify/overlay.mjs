@@ -1304,16 +1304,19 @@ export const SCENARIOS = [
     },
     assert: async (io) => {
       const left = [];
-      await io.press('dialog.tn-sheet[open] button[type=submit]'); await sleep(120);
+      // the error and the focus come up at once: wait for them (at most the old 120 ms), then read the state
+      await io.press('dialog.tn-sheet[open] button[type=submit]');
+      await io.until(`!!document.querySelector('dialog.tn-sheet[open] .tn-form .tn-field-error:not([hidden])') && !!document.activeElement?.matches('.tn-form input[type=text]')`, 120);
       const e = await io.eval(`({ err: document.querySelectorAll('dialog.tn-sheet[open] .tn-form .tn-field-error:not([hidden])').length, focus: document.activeElement?.matches('.tn-form input[type=text]'), subs: window.__subs, invalid: document.querySelector('dialog.tn-sheet[open] .tn-form input[type=text]')?.getAttribute('aria-invalid') })`);
       if (e.subs !== 0) left.push('an invalid form is submitted');
       if (e.err < 1 || e.invalid !== 'true') left.push('no error on the empty required field');
       if (!e.focus) left.push('focus does not go to the first invalid field');
       await io.eval(`(() => { const i = document.querySelector('dialog.tn-sheet[open] .tn-form input[type=text]'); i.value = '1.0.0'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
-      await io.press('dialog.tn-sheet[open] button[type=submit]'); await sleep(60);
+      await io.press('dialog.tn-sheet[open] button[type=submit]'); await io.until('!!window.__f.busy', 60);
       // the second tap: a running button no longer takes pointer events, so the repeated click is sent to the element itself (a double tap on a slow device)
       await io.eval(`document.querySelector('dialog.tn-sheet[open] button[type=submit]').click()`); await sleep(30);
-      await io.eval(`window.__f.requestSubmit()`); await sleep(100);
+      await io.eval(`window.__f.requestSubmit()`);
+      await io.until(`document.querySelector('dialog.tn-sheet[open] button[type=submit]')?.textContent.trim() === 'Running …' && document.querySelectorAll('dialog.tn-sheet[open] .tn-form .is-disabled').length > 0`, 100);
       const run = await io.eval(`({ label: document.querySelector('dialog.tn-sheet[open] button[type=submit]').textContent.trim(), busy: window.__f.busy, locked: document.querySelectorAll('dialog.tn-sheet[open] .tn-form .is-disabled').length })`);
       if (run.label !== 'Running …') left.push(`button says “${run.label}” while running`);
       if (run.locked < 1) left.push('fields are not locked while running');
