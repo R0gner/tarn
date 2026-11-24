@@ -79,11 +79,18 @@ export const SCENARIOS = [
     assert: async (io) => {
       const left = [];
       const tp = (type, px, py) => io.page.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y: py, id: 0 }] });
-      const drag = async (x, y, dx, dy, { hold = false } = {}) => {
+      const drag = async (x, y, dx, dy, { hold = false, lab = 'Runs' } = {}) => {
         await tp('touchStart', x, y); await sleep(30);
         for (let i = 1; i <= 10; i++) { await tp('touchMove', x + (dx * i) / 10, y + (dy * i) / 10); await sleep(16); }
-        if (!hold) { await tp('touchEnd', x + dx, y + dy); await sleep(350); }
+        if (!hold) { await tp('touchEnd', x + dx, y + dy); await rest(lab); }
       };
+      // after a release: the panes have come to rest on the expected part (label), no neighbour is left and nothing is animating; the state
+      // is the same on two polls in a row (a script-driven glide changes it every frame). At most the old pause, so a faulty swipe fails as before
+      const rest = (label, max = 350) => io.until(`(() => { const s = document.querySelector('.g-swipe'); if (!s) return true;
+        const tr = s.querySelector('.tn-segpane-track'), on = s.querySelector('.tn-seg-btn[aria-checked="true"]'), m = s.querySelector('.tn-seg-marker');
+        const k = [on && on.textContent.trim(), tr ? tr.style.transform : '', !!s.querySelector('.tn-segpane-next'), m ? m.getBoundingClientRect().left : 0, scrollY].join('|');
+        const c = window.__rest || (window.__rest = { k: '', n: 0 }); c.n = c.k === k ? c.n + 1 : 0; c.k = k;
+        return c.n >= 2 && c.k.startsWith(${JSON.stringify(label)} + '|') && s.getAnimations({ subtree: true }).length === 0; })()`, max);
       const st = () => io.eval(`(() => { const s = document.querySelector('.g-swipe'); const on = s.querySelector('.tn-seg-btn[aria-checked="true"]');
         const tr = s.querySelector('.tn-segpane-track'), m = s.querySelector('.tn-seg-marker');
         return { on: on && on.textContent.trim(), track: tr.style.transform, next: !!s.querySelector('.tn-segpane-next'), marker: !!m && m.checkVisibility(),
@@ -104,26 +111,26 @@ export const SCENARIOS = [
       if (!s.next) left.push('while the finger pulls, no neighbour is drawn beside the content');
       if (!(s.dx < -pull / 2)) left.push(`the content does not follow the finger (offset ${s.dx} px for a ${pull} px pull)`);
       if (!s.marker) left.push('the marker does not glide while the finger pulls');
-      await tp('touchEnd', p.x - pull, p.y); await sleep(350);
+      await tp('touchEnd', p.x - pull, p.y); await rest('Photos');
       s = await st();
       if (!/^Photos/.test(s.on || '')) return [...left, `a swipe to the left on Runs shows ${s.on} instead of Photos`];
       if (s.next || s.track) left.push(`after the swipe the panes do not rest (neighbour ${s.next}, transform “${s.track}”)`);
       if (!s.strip) left.push('Photos does not show its content after the swipe');
       // a swipe that starts in the image strip (it scrolls sideways itself) belongs to the strip
       p = await point('.g-swipe .tn-imgstrip', 0.8);
-      await drag(p.x, p.y, -150, 0);
+      await drag(p.x, p.y, -150, 0, { lab: 'Photos' });
       s = await st();
       if (!/^Photos/.test(s.on || '')) left.push(`a swipe in the image strip switched to ${s.on}`);
       if (!((await io.eval(`document.querySelector('.g-swipe .tn-imgstrip').scrollLeft`)) > 0)) left.push('a swipe in the image strip does not scroll the strip');
       // … also at its end, where the strip has nothing left to scroll
       await io.eval(`(() => { const e = document.querySelector('.g-swipe .tn-imgstrip'); e.scrollLeft = e.scrollWidth; return null; })()`); await sleep(60);
       p = await point('.g-swipe .tn-imgstrip', 0.8);
-      await drag(p.x, p.y, -150, 0);
+      await drag(p.x, p.y, -150, 0, { lab: 'Photos' });
       s = await st();
       if (!/^Photos/.test(s.on || '')) return [...left, `a swipe in the image strip at its end switched to ${s.on}`];
       // back to the right from below the strip
       p = await point('.g-swipe .tn-segpane-body > .tn-card', 0.3);
-      await drag(p.x, p.y, 160, 0);
+      await drag(p.x, p.y, 160, 0, { lab: 'Runs' });
       s = await st();
       if (!/^Runs/.test(s.on || '')) left.push(`a swipe to the right on Photos shows ${s.on} instead of Runs`);
       // the first part: a rubber band (moves a little), no wrap to the last part
@@ -131,7 +138,7 @@ export const SCENARIOS = [
       await drag(p.x, p.y, 200, 0, { hold: true });
       s = await st();
       if (!(s.dx > 0 && s.dx < 60)) left.push(`at the first part the content moves ${s.dx} px for a 200 px pull (rubber band expected)`);
-      await tp('touchEnd', p.x + 200, p.y); await sleep(350);
+      await tp('touchEnd', p.x + 200, p.y); await rest('Runs');
       s = await st();
       if (!/^Runs/.test(s.on || '')) left.push(`a swipe to the right on the first part shows ${s.on}`);
       // vertical drag: the page scrolls, nothing switches (room below: the gallery may end soon after the demo)
@@ -139,7 +146,7 @@ export const SCENARIOS = [
       await io.eval(`(() => { document.querySelector('.g-swipe').scrollIntoView({ block: 'start', behavior: 'instant' }); return null; })()`);
       const y0 = await io.eval('scrollY');
       p = await point('.g-swipe .tn-segpane-body', 0.5);
-      await drag(p.x, p.y + 40, 40, -160);
+      await drag(p.x, p.y + 40, 40, -160, { lab: 'Runs' });
       s = await st();
       if (!/^Runs/.test(s.on || '')) left.push(`a mostly vertical drag switched to ${s.on}`);
       if (!((await io.eval('scrollY')) > y0)) left.push('a mostly vertical drag on the content does not scroll the page');
@@ -151,7 +158,7 @@ export const SCENARIOS = [
         await drag(p.x, p.y, -pull, 0, { hold: true });
         s = await st();
         if (s.track || s.next) left.push(`with reduced motion the content moves with the finger (transform “${s.track}”)`);
-        await tp('touchEnd', p.x - pull, p.y); await sleep(120);
+        await tp('touchEnd', p.x - pull, p.y); await io.until(`document.querySelector('.g-swipe .tn-seg-btn[aria-checked="true"]')?.textContent.trim().startsWith('Photos')`, 120);
         s = await st();
         if (!/^Photos/.test(s.on || '')) left.push(`with reduced motion a swipe to the left shows ${s.on} instead of Photos`);
       } finally {
