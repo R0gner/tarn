@@ -74,3 +74,10 @@ test('category colours: any two hues at least 0.075 apart in OKLab (light and da
     }
   }
 });
+
+test('tag progress (0.21): the surface stays the 15 % tint (so the text contrast above holds) and the bar is the full hue along the lower edge', () => {
+  const m = /\.tn-tag-progress \{([^}]*)\}/.exec(css('core.css'));
+  assert.ok(m, '.tn-tag-progress in core.css');
+  assert.match(m[1], /linear-gradient\(var\(--tc\), var\(--tc\)\) left bottom \/ calc\(var\(--tn-p, 0\) \* 100%\)/, 'the bar: the full hue, p of the width');
+  assert.match(m[1], /,\s*color-mix\(in oklch, var\(--tc\) 15%, transparent\);\s*$/, 'the last layer is the 15 % surface of every tag');
+});

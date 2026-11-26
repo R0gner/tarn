@@ -84,6 +84,18 @@ export function matchFilters(row, f, get = (r, k) => r[k], { now = Date.now(), t
   });
 }
 
+/**
+ * Does the chosen set of an options filter equal `values` exactly (any order)? The state of a checkbox that stands for a set of values
+ * (filter `checks`, 0.21): “Only active” is ticked exactly while Seeding and Downloading, nothing else, are chosen.
+ * @param {unknown} selected the filter's value (string[] or empty)
+ * @param {unknown[]} values
+ * @returns {boolean}
+ */
+export function presetOn(selected, values) {
+  if (!Array.isArray(selected) || !selected.length || !values?.length) return false;
+  return selected.length === values.length && values.every((v) => selected.includes(v));
+}
+
 /** Clean up what a control produced: empty range → undefined (remove the key). */
 export function cleanValue(v) { return kindOf(v) ? v : undefined; }
 

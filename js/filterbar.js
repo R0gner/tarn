@@ -3,7 +3,10 @@
 // Filters by data type (the type decides the control in the sheet and the chip text):
 //   options  values as pills (several at once unless `single`); more than `pills` (default 8): the first ones plus “Show all n” (0.20),
 //            `combo: true` a combobox with search instead
-//   bool     a checkbox (“Only …”, 0.20); `tri: true` the segment “All · Yes · No”
+//   bool     a checkbox (“Only …”, 0.20); `tri: true` the segment “All · Yes · No”; `into: 'key'` draws it inside the group of another filter, without a
+//            heading of its own (0.21: “Cross-seed only” inside Tracker)
+//   checks   on an options filter: `checks: [{ label, values }]` a checkbox that stands for exactly these values of the group (0.21: “Only active” =
+//            Seeding + Downloading): ticked = those values chosen, any other choice = unticked; it has no state of its own, the chips show the values
 //   range    a slider with two thumbs when `min` and `max` (or `steps`) are known (0.20), otherwise from/to number fields with a unit
 //   time     presets (1 h … 30 d) plus an own period (dates)
 // The sheet is shared with tableHead() (js/tablehead.js): filterSheet(defs, state, emit).
@@ -15,11 +18,11 @@ import { segmented } from './controls.js';
 import { openSheet } from './sheet.js';
 import { numberField, combobox, dateRange, checkbox, rangeSlider } from './inputs.js';
 import { t } from './i18n.js';
-import { kindOf, chipsOf, withoutChip, matchFilters, cleanValue } from './filters-data.js';
+import { kindOf, chipsOf, withoutChip, matchFilters, cleanValue, presetOn } from './filters-data.js';
 
 /** @typedef {import('./filters-data.js').FilterState} FilterState */
 /** @typedef {{ value: any, label: string, count?: number }} FilterOption */
-/** @typedef {{ key: string, label?: string, type?: 'options' | 'bool' | 'range' | 'time', options?: FilterOption[], single?: boolean, pills?: number, combo?: boolean, labels?: { yes?: string, no?: string }, check?: string, tri?: boolean, unit?: string, min?: number, max?: number, step?: number, steps?: number[], format?: (n: number) => string, presets?: string[], custom?: boolean }} FilterDef One filter; the type decides the control in the sheet and the chip text. options: `pills` = how many show before “Show all” (default 8), `combo` = a combobox instead. bool: `check` = the checkbox text (default labels.yes or “Yes”), `tri` = All/Yes/No segment. range: `min`+`max` or `steps` = slider, otherwise number fields. */
+/** @typedef {{ key: string, label?: string, type?: 'options' | 'bool' | 'range' | 'time', options?: FilterOption[], single?: boolean, pills?: number, combo?: boolean, labels?: { yes?: string, no?: string }, check?: string, tri?: boolean, into?: string, checks?: { label: string, values: any[] }[], unit?: string, min?: number, max?: number, step?: number, steps?: number[], format?: (n: number) => string, presets?: string[], custom?: boolean }} FilterDef One filter; the type decides the control in the sheet and the chip text. options: `pills` = how many show before “Show all” (default 8), `combo` = a combobox instead. bool: `check` = the checkbox text (default labels.yes or “Yes”), `tri` = All/Yes/No segment, `into` = the key of a group that shows this checkbox inside it (no heading of its own). options: `checks` = checkboxes in the group that stand for exact sets of its values. range: `min`+`max` or `steps` = slider, otherwise number fields. */
 /** @typedef {{ filters: FilterDef[], placeholder?: string, value?: Partial<FilterState>, onChange?: (state: FilterState) => void, count?: (state: FilterState) => string | null | undefined, inline?: boolean }} FilterBarOptions inline: stays where it is on every width; without it the first filter bar of a view's content is its main one (phone: search and filter as icons in the toolbar, wider: fixed under the toolbar). */
 /** @typedef {HTMLElement & { state: FilterState, set: (s: Partial<FilterState>) => void, refresh: () => void }} FilterBarElement */
 
@@ -54,11 +57,16 @@ export function filterSheet(defs, state, emit) {
     else if (def.type === 'range') body = (def.steps?.length || (Number.isFinite(def.min) && Number.isFinite(def.max))) ? sliderControl(def, sync) : rangeControl(def, sync);
     else if (def.type === 'time') body = timeControl(def, sync);
     else body = def.combo && (def.options || []).length > (def.pills ?? PILLS_MAX) ? comboControl(def, sync) : pillsControl(def, sync);
-    const clear = h('button', { class: 'tn-fgroup-clear', type: 'button', hidden: true, onclick: () => { delete state.f[def.key]; emit(); } }, t('filter.clear'));
+    /* checkboxes inside this group (0.21): other bool filters placed `into` it and presets of its own values */
+    const inside = defs.filter((d) => d.into === def.key && d.type === 'bool');
+    const extras = [...(def.checks || []).map((c) => presetControl(def, c, sync)), ...inside.map((d) => checkControl(d, sync))];
+    if (extras.length) body = h('div', { class: 'tn-fgroup-stack' }, body, ...extras);
+    const keys = [def.key, ...inside.map((d) => d.key)];
+    const clear = h('button', { class: 'tn-fgroup-clear', type: 'button', hidden: true, onclick: () => { keys.forEach((k) => delete state.f[k]); emit(); } }, t('filter.clear'));
     const titleId = nextId('fgroup');
     const el = h('div', { class: 'tn-fgroup', role: 'group', 'aria-labelledby': titleId, 'data-type': def.type },
       h('div', { class: 'tn-fgroup-head' }, h('div', { class: 'tn-fgroup-title', id: titleId }, def.label || def.key), clear), body);
-    const run = () => { clear.hidden = !kindOf(state.f[def.key]); sync.forEach((f) => f()); };
+    const run = () => { clear.hidden = !keys.some((k) => kindOf(state.f[k])); sync.forEach((f) => f()); };
     return { el, run };
   }
   /* Pills; above \`pills\` (default 8) the first ones and “Show all n”, folded again with “Show fewer”. A chosen value always stays visible. */
@@ -100,6 +108,12 @@ export function filterSheet(defs, state, emit) {
   function checkControl(def, sync) {
     const box = checkbox({ label: def.check ?? def.labels?.yes ?? t('filter.yes'), onChange: (on) => { if (on) state.f[def.key] = true; else delete state.f[def.key]; emit(); } });
     sync.push(() => box.setValue(state.f[def.key] === true));
+    return box;
+  }
+  /* a checkbox for an exact set of values of an options group: ticking chooses exactly those values, unticking removes the choice */
+  function presetControl(def, preset, sync) {
+    const box = checkbox({ label: preset.label, onChange: (on) => { setValue(def.key, on ? preset.values.slice() : []); emit(); } });
+    sync.push(() => box.setValue(presetOn(state.f[def.key], preset.values)));
     return box;
   }
   function boolControl(def, sync) {
@@ -163,7 +177,7 @@ export function filterSheet(defs, state, emit) {
     return h('div', { class: 'tn-fgroup-time' }, h('div', { class: 'tn-pills' }, pills, customPill), rangeBox);
   }
   function open() {
-    const groups = defs.map(groupOf);
+    const groups = defs.filter((d) => !(d.into && defs.some((x) => x.key === d.into && x !== d))).map(groupOf);
     syncers = groups.map((g) => g.run);
     syncers.forEach((f) => f());
     sheet = openSheet({

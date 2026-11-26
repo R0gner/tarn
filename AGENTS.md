@@ -137,7 +137,7 @@ settings entry; do not add more toolbar buttons (verify rule `toolbar-title`).
 | You want … | use |
 |---|---|
 | a key figure with a goal | `statTile({ label, value, unit, sub, status, onClick })`, trend as `sub: sparkline({ values })`; any number in a row: `tiles(a, b, c, d, e)` (rows close by themselves), `tiles({ className }, …)` |
-| a category in its colour (a tracker, a host) | `tag(name, { color: categoryColor(i) })`; the board fixes the order, the chart series of that category takes the same `color` |
+| a category in its colour (a tracker, a host) | `tag(name, { color: categoryColor(i) })`; the board fixes the order, the chart series of that category takes the same `color`; several chips of one thing `tags(tag(…), badge(…))`, in a list row as columns `mobile: 'tags'` (a line of chips, no “·”) |
 | the view's main list on a phone edge to edge | `card({ flush: true, bleed: true }, table(…))` (page level only) |
 | a list of things | `card({ flush: true }, list(items, (x) => metricRow({ … })))`; a reason that must be read in full (problem rows): `metricRow({ wrapSub: true })` |
 | a quiet note under a list or card ("+13 frequent runs hidden") | `card({ flush: true, footer: t('…') }, list(…))`, under a section `section(title, { footer })` – one short sentence, never a second heading |

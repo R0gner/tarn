@@ -3,6 +3,31 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.21.0
+
+The row of a thing in a phone list reads at a glance (Heimkino board, torrent list, FUN-151 round 4): measurements first, then coloured chips side by side
+instead of one grey line with “·” between six facts; the filter sheet mixes chips and checkboxes in one group.
+
+### Added
+- **Chips line in list mode: table column `mobile: 'tags'`**: a column whose cell is a chip (`tag()`, `badge()`, several in a `tags()`) stands in a line of its
+  own between the measurements and the sub line – side by side, wrapping, **no separator**; a row without a chip has no line; a wide table keeps normal cells.
+  Before this the only place for chips was the sub line, which joins its parts with “·”.
+- **`tags(...chips)`** (core): chips of one thing side by side, small gap, wraps. **`tag(text, { progress })`**: a bar along the chip's lower edge (the
+  full hue up to the share over a faint track) – a download's “↓ 51 %” is its own bar; the surface stays the 15 % tint, so the text contrast of
+  `tests/palette.test.mjs` still holds (a stronger fill under the text broke it: 4.07:1 in light blue at 32 %, tried and replaced by the bar).
+  Gallery: Primitives (`tag()`) and Table and filter (“Chips line”). Test: `tests/palette.test.mjs` “tag progress”.
+- **Filter sheet: chips and checkboxes in one group**: `{ type: 'bool', into: 'tracker', check: '…' }` draws the checkbox inside the group of another filter (no
+  heading of its own, its “Clear” clears both); an `options` filter takes `checks: [{ label, values }]` – a checkbox that stands for exactly those values
+  (“Only active” = Seeding + Downloading): ticking chooses them, choosing anything else unticks it, so box and chips never disagree; it has no state of its
+  own. Pure part `presetOn` (`tests/filters.test.mjs`). Gallery: “Chips line” head. verify scenario `filter-sheet` is unchanged; the new box is
+  checked in `table-head`.
+- **`table` column `sortList: false`**: not offered in the phone's sort sheet / sort bar (for what a phone filters rather than sorts: state, area, source);
+  a wide table's header still sorts by it. With `hidden` the sheet offers exactly the sensible keys. **`short: ''`** on a metric: a measurement without a
+  label (“S 12 / L 3”). **`table({ statusWide: false })`**: the status dot only in list mode (a wide table with a state column of its own spent 28 px on it).
+
+### Changed
+- Gallery table demo: a list with chips (area in its colour, source, hold as a warning chip, progress chip), a hidden sort key and the new filter checks.
+
 ## 0.20.0
 
 The head of a table in one line (Heimkino board, torrent list on a phone, FUN-151 round 3): count, sort, search and filter above the rows instead of a

@@ -351,6 +351,8 @@ th.is-sorted { color: var(--tn-text); }
 .tn-table .tn-td-status { width: var(--tn-sz-28); padding-right: 0; }
 .tn-table .tn-td-go { width: var(--tn-sz-28); padding-left: 0; color: var(--tn-text-3); }
 .tn-table .tn-td-m { display: none; }
+.tn-table-wrap.tn-status-list:not(.is-list) .tn-td-status { display: none; }   /* statusWide: false: the dot only in list mode */
+.tn-table .tn-td-tags { display: none; }
 .tn-table-click tbody tr { cursor: pointer; touch-action: manipulation; }
 @media (hover: hover) { .tn-table-click tbody tr:hover td { background: var(--tn-hover); } }
 .tn-table-click tbody tr.is-down td { background: var(--tn-press); }
@@ -384,6 +386,11 @@ th.is-sorted { color: var(--tn-text); }
 .tn-table-wrap.is-list .tn-table td[data-m="value"] { display: block; grid-area: value; text-align: right; white-space: nowrap; }
 .tn-table-wrap.is-list .tn-table td.tn-td-m { display: block; grid-area: sub; font-size: var(--tn-fs-label); color: var(--tn-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tn-table-wrap.is-list .tn-table td.tn-td-m:empty { display: none; }
+/* chips of the tags columns (0.21): side by side, wrapping, no separator between them; the line only exists when a row has a chip */
+.tn-table-wrap.is-list .tn-table td.tn-td-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tn-sp-3) var(--tn-s1); grid-area: tags; min-width: 0; padding-top: var(--tn-s1); }
+.tn-table-wrap.is-list .tn-table td.tn-td-tags:empty { display: none; }
+.tn-table-wrap.is-list.has-tags .tn-table tbody tr { grid-template-areas: "st title value go" "st tags tags go" "st sub sub go"; }
+.tn-table-wrap.is-list.has-tags.has-action .tn-table tbody tr { grid-template-areas: "st title value act go" "st tags tags act go" "st sub sub act go"; }
 /* a labelled value in the sub line (listLabel: true) stays in the line (0.19.0: its flex box started a new line in the one-line sub) */
 .tn-table-wrap.is-list .tn-table td.tn-td-m > .tn-lv { display: inline-flex; flex-wrap: nowrap; }
 .tn-table-wrap.is-list .tn-table td.tn-td-go { display: grid; place-items: center; grid-area: go; width: auto; }
@@ -402,6 +409,8 @@ th.is-sorted { color: var(--tn-text); }
 /* a table whose rows lead into another view keeps the link symbol on the phone too (the chevron may go, the jump must stay visible) */
 .tn-table-wrap.is-list.has-metrics.is-go-view .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "st title act go" ". met met met" ". sub sub sub"; }
 .tn-table-wrap.is-list.has-metrics.is-go-view .tn-table td.tn-td-go { display: grid; }
+.tn-table-wrap.is-list.has-metrics.has-tags .tn-table tbody tr { grid-template-areas: "st title act" ". met met" ". tags tags" ". sub sub"; }
+.tn-table-wrap.is-list.has-metrics.has-tags.is-go-view .tn-table tbody tr { grid-template-areas: "st title act go" ". met met met" ". tags tags tags" ". sub sub sub"; }
 /* one template for the whole list (table.js sets --tn-met-tracks from the widest label + value of every measurement): the same measurement at the
    same x in every row; more measurements than fit wrap to a second line of the same grid; a value longer than its cell moves below its label (never cut) */
 .tn-table-wrap.is-list .tn-table td.tn-td-metrics { display: grid; grid-area: met; grid-template-columns: var(--tn-met-tracks, repeat(3, minmax(0, 1fr))); gap: var(--tn-sp-2) var(--tn-s3); align-items: first baseline; }
@@ -410,6 +419,7 @@ th.is-sorted { color: var(--tn-text); }
    still too wide, it wraps at its spaces. table.js keeps every track at least as wide as the longest unbreakable piece of any of its values. */
 .tn-lv { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--tn-s1); min-width: 0; }
 .tn-lv-k { font-size: var(--tn-fs-label); color: var(--tn-text-3); flex: none; white-space: nowrap; }
+.tn-lv:not(.tn-lv-empty) > .tn-lv-k:empty { display: none; }   /* a measurement without a label (column short: ''); the empty placeholder of an optional one keeps its boxes */
 .tn-lv-v { font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: break-word; }
 /* measuring (table.js fitMetrics, one pass each): max-content of every value, then its min-content (longest unbreakable piece) */
 .tn-met-measure .tn-lv { flex-wrap: nowrap; }
@@ -524,7 +534,9 @@ th.is-sorted { color: var(--tn-text); }
 /* 0.20: the sheet is denser (smaller gaps, a quiet group title); “Show all n” folds long option lists */
 .tn-pill-more { color: var(--tn-info-text); border-style: dashed; }
 .tn-fgroup .tn-pills { gap: var(--tn-s1); }
-.tn-fgroup[data-type="bool"] .tn-tick { min-height: var(--tn-hit); }
+.tn-fgroup[data-type="bool"] .tn-tick, .tn-fgroup-stack .tn-tick { min-height: var(--tn-hit); }
+/* a group of chips with checkboxes below (filter `checks`, bool `into`, 0.21) */
+.tn-fgroup-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s1); min-width: 0; }
 
 /* ============ Range slider (inputs.js rangeSlider): two thumbs on one track ============ */
 .tn-rslider { --tn-rs-thumb: var(--tn-sz-22); display: grid; gap: var(--tn-sp-2); min-width: 0; }

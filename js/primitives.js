@@ -16,7 +16,7 @@ export { CATEGORY_COLORS, categoryColor } from './category-data.js';
 /** @typedef {{ label?: string, title?: string }} StatusDotOptions */
 /** @typedef {{ tone?: Tone, count?: boolean }} BadgeOptions */
 /** @typedef {import('./category-data.js').CategoryColor} CategoryColor */
-/** @typedef {{ color?: CategoryColor | string, label?: string }} TagOptions color: a category colour name (unknown names fall back to the neutral tag); label: the full name for assistive technology when the text is an abbreviation ('CZ' for 'CZTeam'). */
+/** @typedef {{ color?: CategoryColor | string, label?: string, progress?: number | null }} TagOptions color: a category colour name (unknown names fall back to the neutral tag); label: the full name for assistive technology when the text is an abbreviation ('CZ' for 'CZTeam'); progress: 0..1 fills the chip from the left in a stronger tint (a download's “51 %” is its own bar). */
 /** @typedef {'detail' | 'view'} Go Where a tap leads: 'detail' = the detail opens in the view you are in (chevron), 'view' = into another view (link symbol). A later 'page' (a level deeper) gets its own symbol. */
 /** @typedef {{ variant?: 'default' | 'primary' | 'ghost' | 'danger', icon?: string, iconAfter?: string, go?: 'view', onClick?: (e: MouseEvent) => void, disabled?: boolean, type?: 'button' | 'submit' | 'reset', title?: string, small?: boolean, className?: string }} ButtonOptions */
 /** @typedef {{ label: string, hint?: string, onClick?: (e: MouseEvent) => void, disabled?: boolean, pressed?: boolean | null, className?: string, onToggle?: (pressed: boolean, e: MouseEvent) => (void | boolean | Promise<unknown>), iconPressed?: string }} IconButtonOptions onToggle makes it a toggle that flips its own state (aria-pressed) and icon (iconPressed while pressed) on a click; returning false or a promise that rejects (or resolves to false) puts it back; inside a table row it does not open the row. */
@@ -53,10 +53,23 @@ export function badge(text, { tone = 'neutral', count = false } = {}) {
  * @param {TagOptions} [o]
  * @returns {HTMLElement}
  */
-export function tag(text, { color, label } = {}) {
+export function tag(text, { color, label, progress } = {}) {
   const c = color && /** @type {readonly string[]} */ (CATEGORY_COLORS).includes(color) ? color : null;
   const short = label && label !== text;
-  return h('span', { class: cls('tn-tag', c && `tn-tag-${c}`) }, short ? [h('span', { 'aria-hidden': 'true' }, text), h('span', { class: 'tn-sr' }, label)] : text);
+  const p = typeof progress === 'number' && Number.isFinite(progress) ? Math.max(0, Math.min(1, progress)) : null;
+  return h('span', { class: cls('tn-tag', c && `tn-tag-${c}`, p != null && 'tn-tag-progress'), style: p != null ? { '--tn-p': String(p) } : null },
+    short ? [h('span', { 'aria-hidden': 'true' }, text), h('span', { class: 'tn-sr' }, label)] : text);
+}
+
+/**
+ * Chips side by side (0.21): the tags and badges of one thing – a row of chips that wraps, with a small gap and no separator between them.
+ * tags(tag('Library', { color: 'teal' }), tag('CZTeam', { color: 'blue' }), badge('H&R open', { tone: 'warn' })). A table column with `mobile: 'tags'`
+ * draws this line below the measurements by itself.
+ * @param {...Child} chips
+ * @returns {HTMLElement}
+ */
+export function tags(...chips) {
+  return h('span', { class: 'tn-tags' }, chips);
 }
 
 /** The symbol per Go: the chevron stays in the view, the arrow leads into another one (not `external`: that is a website outside the board). */

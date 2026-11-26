@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setLocale, setTimeZone } from '../js/i18n.js';
-import { matchFilters, chipsOf, withoutChip, kindOf, presetMs, timeBounds, toMs } from '../js/filters-data.js';
+import { matchFilters, chipsOf, withoutChip, kindOf, presetMs, timeBounds, toMs, presetOn } from '../js/filters-data.js';
 
 setTimeZone('Europe/Berlin');
 const NOW = Date.UTC(2026, 10, 10, 12, 0);                // 10 Nov 2026, 13:00 in Berlin
@@ -105,4 +105,15 @@ test('performance: 1,000 rows with four filters well below the 50 ms budget (pla
   const ms = performance.now() - t0;
   assert.ok(n > 0 && n < 1000);
   assert.ok(ms < 50, `${ms.toFixed(1)} ms`);
+});
+
+test('presetOn: a checkbox that stands for a set of values is ticked only while exactly that set is chosen (any order)', () => {
+  const active = ['seeding', 'downloading'];
+  assert.equal(presetOn(['seeding', 'downloading'], active), true);
+  assert.equal(presetOn(['downloading', 'seeding'], active), true);
+  assert.equal(presetOn(['seeding'], active), false);                        // only one of them
+  assert.equal(presetOn(['seeding', 'downloading', 'stopped'], active), false);   // one more
+  assert.equal(presetOn(['seeding', 'stopped'], active), false);
+  assert.equal(presetOn([], active), false); assert.equal(presetOn(undefined, active), false); assert.equal(presetOn(true, active), false);
+  assert.equal(presetOn(['seeding'], []), false);
 });

@@ -88,6 +88,16 @@
   font-size: var(--tn-fs-xs); font-weight: var(--tn-fw-label); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   background: color-mix(in oklch, var(--tc) 15%, transparent); color: var(--tc-text);
 }
+/* tag({ progress }): a bar along the chip's lower edge (p of the width in the full hue over a faint track) – the chip is its own bar; the surface stays
+   the 15 % tint, so the text contrast of tests/palette.test.mjs still holds */
+.tn-tag-progress {
+  background:
+    linear-gradient(var(--tc), var(--tc)) left bottom / calc(var(--tn-p, 0) * 100%) var(--tn-sp-3) no-repeat,
+    linear-gradient(color-mix(in oklch, var(--tc) 35%, transparent), color-mix(in oklch, var(--tc) 35%, transparent)) left bottom / 100% var(--tn-sp-3) no-repeat,
+    color-mix(in oklch, var(--tc) 15%, transparent);
+}
+/* tags(): chips of one thing side by side */
+.tn-tags { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--tn-sp-3) var(--tn-s1); min-width: 0; }
 .tn-tag-blue { --tc: var(--tn-blue); --tc-text: var(--tn-blue-text); }
 .tn-tag-orange { --tc: var(--tn-orange); --tc-text: var(--tn-orange-text); }
 .tn-tag-purple { --tc: var(--tn-purple); --tc-text: var(--tn-purple-text); }

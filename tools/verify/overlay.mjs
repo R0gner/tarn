@@ -1360,6 +1360,37 @@ export const SCENARIOS = [
       if (await io.count('dialog.tn-sheet[open]:not([data-kind]), .tn-inspector:not([hidden])')) left.push('a tap on the backdrop opens the row behind it');
       return left;
     } },
+  { id: 'filter-checks', page: 'gallery', hash: 'table', overlay: 'dialog.tn-sheet[open]', focus: false, when: (sz) => sz.w < 600,
+    // 0.21 (FUN-151 round 4): a checkbox that stands for a set of values of one group (“Only active” = Sending + Loading) shows the same state as the chips – ticking
+    // chooses exactly those values, choosing another one unticks it, ticking again brings back exactly the set; a yes/no filter placed `into` a group has no
+    // heading of its own and sits inside that group
+    open: async (io) => {
+      await io.until(`!!document.querySelector('.g-chips .tn-table-wrap.is-list')`, 3000);
+      await io.eval(`document.querySelector('.g-chips').scrollIntoView({ block: 'start', behavior: 'instant' })`);
+      await io.settle();
+      await io.press('.g-chips .tn-thead-filterbtn'); await sleep(300);
+    },
+    assert: async (io) => {
+      const left = [];
+      const chips = () => io.eval(`[...document.querySelectorAll('.g-chips .tn-thead-chips .tn-chip:not(.tn-chip-clear)')].map((c) => c.textContent.trim()).join('|')`);
+      const on = (label) => io.eval(`(() => { const t = [...document.querySelectorAll('dialog.tn-sheet[open] .tn-tick')].find((x) => x.textContent.includes(${JSON.stringify(label)})); return t ? t.querySelector('input')?.checked : null; })()`);
+      if ((await on('Only active')) !== false) left.push('“Only active” is not there, or ticked before anything is chosen');
+      await io.press('dialog.tn-sheet[open] .tn-tick', 'Only active'); await sleep(120);
+      const c1 = await chips();
+      if (!/Sending/.test(c1) || !/Loading/.test(c1) || /Idle|Stopped/.test(c1)) left.push(`ticking “Only active” does not choose exactly Sending and Loading (chips: ${c1})`);
+      if ((await on('Only active')) !== true) left.push('“Only active” does not stay ticked');
+      await io.press('dialog.tn-sheet[open] .tn-pill', 'Idle'); await sleep(120);
+      if ((await on('Only active')) !== false) left.push('choosing another value does not untick “Only active”');
+      await io.press('dialog.tn-sheet[open] .tn-tick', 'Only active'); await sleep(120);
+      const c2 = await chips();
+      if (!/Sending/.test(c2) || !/Loading/.test(c2) || /Idle/.test(c2)) left.push(`ticking again does not bring back exactly the set (chips: ${c2})`);
+      await io.press('dialog.tn-sheet[open] .tn-tick', 'Only with a hold'); await sleep(120);
+      const own = await io.eval(`(() => { const t = [...document.querySelectorAll('dialog.tn-sheet[open] .tn-tick')].find((x) => x.textContent.includes('Only with a hold')); const g = t?.closest('.tn-fgroup'); return { group: g?.querySelector('.tn-fgroup-title')?.textContent, own: [...document.querySelectorAll('dialog.tn-sheet[open] .tn-fgroup-title')].some((x) => x.textContent === 'Hold'), checked: t?.querySelector('input')?.checked }; })()`);
+      if (own.group !== 'Source') left.push(`“Only with a hold” is not inside the Source group (group: ${own.group})`);
+      if (own.own) left.push('the yes/no filter placed into a group still has a heading of its own');
+      if (!own.checked || !/Hold/.test(await chips())) left.push('ticking “Only with a hold” gives no chip');
+      return left;
+    } },
   { id: 'filter-sheet', page: 'gallery', hash: 'table', overlay: 'dialog.tn-sheet[open]', focus: true,
     // filter sheet with all types: choosing keeps the focus on the pressed control (no re-render), a chip appears, a combobox in the sheet is on top
     // (the host filter asks for it with combo: true since 0.20; without it a long option list folds behind “Show all n”)

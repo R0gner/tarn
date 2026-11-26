@@ -3,7 +3,7 @@
 // Doubles as a self-test of the app shell. The gallery text is English; kit texts follow the language (en, de).
 import {
   h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, card, section, statTile,
-  metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, CATEGORY_COLORS, categoryColor,
+  metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
   cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
 import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes } from './gallery2.js';
@@ -90,11 +90,16 @@ function viewButtons() {
         state('counter bad', badge('3', { count: true, tone: 'bad' })))),
     demo('tag()', `tag('SpeedApp', { color: categoryColor(i) })      // a category (tracker, host, project) in its colour – never a status
 tag('CZ', { color: 'blue', label: 'CZTeam' })     // abbreviation: label is the full name for screen readers
+tag('48 %', { color: 'blue', progress: 0.48 })    // the chip is its own bar: filled from the left to the share (0.21)
+tags(tag('Library', { color: 'teal' }), badge('Hold', { tone: 'warn' }))   // chips of one thing side by side, no separator (0.21)
 // stable colours: the board fixes the order (e.g. its sorted ids) → categoryColor(index); CATEGORY_COLORS lists all twelve`,
       stage(
         CATEGORY_COLORS.slice(0, 6).map((c, i) => state(c, tag(['CZTeam', 'SeedCore', 'SpeedApp.io', 'nas-a', 'nas-b', 'media-1'][i], { color: c }))),
         state('abbreviation', tag('CZ', { color: 'blue', label: 'CZTeam' })),
         state('neutral (no colour)', tag('unknown')),
+        state('progress 48 %', tag('48 %', { color: 'blue', progress: 0.48 })),
+        state('progress 100 %', tag('100 %', { color: 'green', progress: 1 })),
+        state('tags()', tags(tag('Library', { color: 'teal' }), tag('Fund', { color: 'magenta' }), badge('Hold until 28.11.', { tone: 'warn' }))),
         state('long name', h('div', { class: 'g-narrow-s' }, tag('a-really-long-tracker-name-that-does-not-fit.example.org', { color: 'teal' }))))),
   ];
 }
@@ -372,7 +377,71 @@ const head = tableHead({ table: tbl, placeholder: 'Search jobs', filters: [
 ], count: (s) => '12 of 20 jobs', info: () => '3 failing · 1 running',
   onChange: (s) => { tbl.update({ rows: filter(s), resort: true }); head.refresh(); } })
 card({ flush: true, bleed: true }, head, tbl)   // the head sits in the card, straight above its table`),
+    section('Chips line: mobile: \'tags\', filter checks', { className: 'g-chips' }, chipsDemo()),
+    code(`// chips below the measurements (phone list): every column with mobile: 'tags' and a value, side by side, no separator, wrapping
+table({ status: (r) => r.status, columns: [
+  { key: 'name', label: 'Name', mobile: 'title' },
+  { key: 'up', label: '↑ Rate', align: 'right', mobile: 'metric', render: (r) => rate(r.up) },
+  { key: 'ratio', label: 'Ratio', align: 'right', mobile: 'metric' },
+  { key: 'swarm', label: 'Seeders / leechers', short: '', align: 'right', mobile: 'metric', sortList: false },   // short: '' = no label, the value says it: “S 12 / L 3”
+  { key: 'area', label: 'Area', mobile: 'tags', sortList: false, render: (r) => tag(r.area, { color: AREA_COLOR[r.area] }) },
+  { key: 'hold', label: 'Hold', mobile: 'tags', sortList: false, render: (r) => r.hold && badge('Hold ' + r.hold, { tone: 'warn' }) },
+  { key: 'progress', label: 'Progress', mobile: 'tags', render: (r) => r.progress < 1 && tag(fmtPct(r.progress, 0), { color: 'blue', progress: r.progress }) },
+] })
+// the sort sheet leaves out what the phone filters instead (sortList: false); a hidden column is a sort key only (sort sheet, no cell)
+// the filter sheet: a checkbox for a set of one group's values, and a checkbox inside another group
+filters: [
+  { key: 'state', label: 'State', options, checks: [{ label: 'Only active', values: ['Sending', 'Loading'] }] },   // ticked exactly while those two are chosen
+  { key: 'source', label: 'Source', options },
+  { key: 'hold', type: 'bool', into: 'source', check: 'Only with a hold' },                                      // no heading of its own
+]`),
   ];
+}
+
+/* the chips line (0.21): measurements, then chips side by side below them – the area in its colour, the source, a hold as a warning chip, the progress as a filled chip */
+const AREAS = { library: ['Library', 'teal'], fund: ['Fund', 'magenta'] };
+const FILES = [
+  { id: 'f-1', name: 'Mountain.Documentary.2026.2160p.WEB-DL.mkv', area: 'library', site: 'beta.example', status: 'ok', state: 'Sending', up: 1.9e6, ratio: 0.53, seeds: 12, leech: 3, progress: 1, cross: true },
+  { id: 'f-2', name: 'City.Lights.Restored.1080p.BluRay.x264.mkv', area: 'fund', site: 'alpha.example', status: 'info', state: 'Loading', up: 23e3, down: 4.2e6, ratio: 0.01, seeds: 4, leech: 9, progress: 0.48 },
+  { id: 'f-3', name: 'Ocean.Series.S01.1080p.WEB.mkv', area: 'fund', site: 'gamma.example', status: 'ok', state: 'Idle', up: 0, ratio: 1.22, seeds: 31, leech: 0, progress: 1, hold: 'until 28.11.' },
+  { id: 'f-4', name: 'Archive.Concert.1994.FLAC', area: 'library', site: 'alpha.example', status: 'off', state: 'Stopped', up: 0, ratio: 0, seeds: 0, leech: 0, progress: 1 },
+  { id: 'f-5', name: 'Night.Train.2025.1080p.WEB-DL.x264.mkv', area: 'library', site: 'beta.example', status: 'ok', state: 'Sending', up: 410e3, ratio: 2.4, seeds: 112, leech: 13, progress: 1, hold: 'until 30.11.', cross: true },
+];
+function fileColumns() {
+  const rate = (v) => (v > 0 ? `${fmtBytes(v)}/s` : '–');
+  return [
+    { key: 'state', label: 'State', get: (r) => r.state, render: (r) => h('span', { class: `tn-t-${r.status}` }, r.state), mobile: 'hide', sortList: false },
+    { key: 'name', label: 'Name', mobile: 'title' },
+    { key: 'area', label: 'Area', sortList: false, render: (r) => tag(AREAS[r.area][0], { color: AREAS[r.area][1] }), mobile: 'tags' },
+    { key: 'site', label: 'Source', sortList: false, render: (r) => tag(r.site, { color: categoryColor(SITES.indexOf(r.site)) }), mobile: 'tags' },
+    { key: 'hold', label: 'Hold', sortList: false, get: (r) => r.hold ?? '', render: (r) => (r.hold ? badge(`Hold ${r.hold}`, { tone: 'warn' }) : null), mobile: 'tags' },
+    { key: 'cross', label: 'Cross-seed', sortList: false, get: (r) => (r.cross ? 1 : 0), render: (r) => (r.cross ? tag('Cross-seed', { color: 'cyan' }) : null), mobile: 'tags' },
+    { key: 'progress', label: 'Progress', get: (r) => r.progress, render: (r) => (r.progress < 1 ? tag(fmtPct(r.progress, 0), { color: 'blue', progress: r.progress }) : null), mobile: 'tags' },
+    { key: 'up', label: '↑ Rate', align: 'right', mobile: 'metric', get: (r) => r.up, render: (r) => (r.up > 0 ? h('span', { class: 'tn-t-ok' }, rate(r.up)) : '–') },
+    { key: 'ratio', label: 'Ratio', align: 'right', mobile: 'metric', get: (r) => r.ratio, render: (r) => fmtNum(r.ratio, 2, 2) },
+    { key: 'seeds', label: 'Seeders / leechers', short: '', align: 'right', mobile: 'metric', sortList: false, render: (r) => `S ${r.seeds} / L ${r.leech}` },
+    { key: 'leech', label: 'Leechers', align: 'right', hidden: true, get: (r) => r.leech },
+  ];
+}
+function chipsDemo() {
+  const st = { q: '', f: {} };
+  const rows = () => FILES.filter((r) => matchQuery(r.name, st.q) && matchFilters(r, st.f, (r2, k) => (k === 'hold' ? !!r2.hold : r2[k])));
+  const tbl = table({
+    columns: fileColumns(), rows: rows(), status: (r) => r.status, rowKey: (r) => r.id, onRow: (r) => toast(r.name),
+    sort: { key: 'up', dir: 'desc' }, sortBar: false, caption: 'Files with chips',
+  });
+  const head = tableHead({
+    table: tbl, placeholder: 'Search files',
+    filters: [
+      { key: 'state', label: 'State', options: ['Sending', 'Loading', 'Idle', 'Stopped'].map((v) => ({ value: v, label: v })), checks: [{ label: 'Only active', values: ['Sending', 'Loading'] }] },
+      { key: 'site', label: 'Source', options: SITES.map((v) => ({ value: v, label: v })) },
+      { key: 'hold', label: 'Hold', type: 'bool', into: 'site', check: 'Only with a hold' },
+    ],
+    count: () => `${rows().length} files`,
+    onChange: (s) => { st.q = s.q; st.f = s.f; tbl.update({ rows: rows(), resort: true }); head.refresh(); },
+  });
+  return h("div", {}, card({ flush: true, bleed: true }, head, tbl),
+    h('div', {}));
 }
 
 /* tableHead() on the jobs: a list on the phone, a table on wider screens (the column headers sort there and stick under the head) */

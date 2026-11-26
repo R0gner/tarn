@@ -28,7 +28,8 @@ There is no `innerHTML` anywhere; text is set as text.
 |---|---|
 | `statusDot(status, { label, title })` | traffic-light dot; with `label` the text sits next to it |
 | `badge(text, { tone = 'neutral', count })` | `tone`: a status, `'neutral'` or `'accent'`; `count: true` for a counter |
-| `tag(text, { color, label })` | a category in its colour (a tracker, a host): `color` one of `CATEGORY_COLORS` (without: neutral), `label` the full name for screen readers when `text` is short (`tag('CZ', { color: 'blue', label: 'CZTeam' })`). Colour tells categories apart, it never means a status – that is `badge({ tone })`. A stable colour per category: `categoryColor(i)` over an order the board fixes (0.19) |
+| `tag(text, { color, label, progress })` | a category in its colour (a tracker, a host): `color` one of `CATEGORY_COLORS` (without: neutral), `label` the full name for screen readers when `text` is short (`tag('CZ', { color: 'blue', label: 'CZTeam' })`). Colour tells categories apart, it never means a status – that is `badge({ tone })`. A stable colour per category: `categoryColor(i)` over an order the board fixes (0.19). `progress: 0..1` (0.21): a bar along the chip's lower edge, the full hue up to the share – a download's “↓ 51 %” is its own bar (the surface stays the 15 % tint, so the text keeps its contrast) |
+| `tags(...chips)` | chips of one thing side by side (0.21): wraps, small gap, no separator – `tags(tag('Library', { color: 'teal' }), tag('CZTeam', { color: 'blue' }), badge('H&R open', { tone: 'warn' }))`; a table column with `mobile: 'tags'` draws this line below the measurements itself |
 | `button(label, o)` | `variant` `'default' \| 'primary' \| 'ghost' \| 'danger'`, `icon`, `iconAfter`, `onClick`, `disabled`, `type`, `title` (the name and hint of an icon-only button), `small`, `className` |
 | `iconButton(name, { label, hint, onClick, disabled, pressed, className, onToggle, iconPressed })` | `label` is required (aria-label and hint); `pressed` makes it a toggle button. `onToggle(pressed, e)` makes it a toggle that flips its own `aria-pressed` on a click and shows `iconPressed` while pressed (watch: `iconButton('eye-off', { label: t('…watch'), iconPressed: 'eye', pressed, onToggle })`); the label stays the same, the state is `aria-pressed`. When saving fails, `onToggle` returns `false` or a promise that rejects (or resolves to `false`): the button goes back to its old state; while the promise runs it is `aria-busy` and ignores further clicks. On touch every icon button has a target of at least 44 px, also when it is drawn smaller (in a table row 28 px); inside a `table({ onRow })` row it does not open the row |
 | `segmented({ options, value, onChange, label, small, pane?, swipe? })` | 2–5 options `{ value, label?, icon?, title?, count?, tone? }`; `count` shows a counter behind the label, coloured by `tone` as in the sidebar; an icon-only option needs `title`. `el.setValue(v)` (no `onChange`), `el.value`. With `pane: (value) => content` it returns the control with the content of the chosen option below it ([Swipe between parts](#swipe-between-parts)); `swipe: true` adds the touch gesture |
@@ -79,7 +80,7 @@ actions (`toolbarRow`, `menu`).
 ```js
 table({
   columns: [{ key, label, get?, render?, align?: 'right', width?, mono?, wrap?, sortable?: true,
-             mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?, listLabel?, optional?, firstDir?, hidden? }],
+             mobile?: 'title' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide', short?, listLabel?, optional?, firstDir?, hidden?, sortList? }],
   rows, rowKey?, onRow?, status?: (row) => Status, sort?: { key, dir }, onSort?, selected?: key,
   empty?: 'text', caption?, pageSize?: 50, sortBar?: true, order?: 'sort' | 'keep',
 })  // → element with .update({ rows, selected, resort? }), .getSort(), .setSort(s), .sortColumns(), .isList()
@@ -121,6 +122,16 @@ table({
   direction (aria-label “Ascending”/“Descending”) and flips it with one tap. It appears when at least two columns are sortable.
 - `firstDir` (0.20): the direction a first tap on a column sorts in. Default: numbers (right-aligned) descending, text ascending; a date column that is
   not right-aligned (“Added”) gives `firstDir: 'desc'` so the newest come first.
+- **Chips line** (`mobile: 'tags'`, 0.21): a column whose cell is a chip (`tag()`, `badge()`, or several in a `tags()`) stands in list mode in a line of its own
+  between the measurements and the sub line: every tags column with a value, side by side and wrapping, **no separator** (the sub line joins with “·”,
+  which reads as a blob of text when it carries five things). A column without a value adds nothing; a row without any chip has no line. In a wide table the
+  cells stay normal cells. Colour the chips by what they tell: a category in its colour (`tag`), a warning as `badge({ tone: 'warn' })`, a progress as
+  `tag(text, { progress })`. The row of the Heimkino torrent list: dot (state) + name, three measurements, then area (Library / Fund in their own colours),
+  tracker, “H&R open”, “Cross-seed” and the progress of a download as chips. `short: ''` on a metric: a measurement **without a label** whose value says
+  what it is (“S 12 / L 3”); the grid keeps its place.
+- `sortList: false` (0.21): the column is not offered in the phone's sort list (a `tableHead`'s sort sheet and the table's own sort bar) – for what a phone
+  filters rather than sorts (a state, an area, a source); a wide table's header still sorts by it. Together with `hidden: true` the sheet can offer exactly
+  the keys that make sense (name, rates, ratio, size, “Seeders”, “Leechers”, added).
 - `hidden: true` (0.20): a sort key without a column of its own – no header, no cell, but it is offered for sorting (the list's sort and a `tableHead`'s
   sort sheet; the head's sort button stays visible in table mode while the table is sorted by it). For a stable default order (“added”) whose date
   would only take the name's room in a wide table.

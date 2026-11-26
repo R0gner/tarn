@@ -73,6 +73,10 @@ const fb = filterBar({
 rows.filter((row) => matchFilters(row, state.f, (row, key) => ({ failing: row.fails > 0, duration: row.sec / 60, last: row.lastAt })[key] ?? row[key]));
 ```
 
+- **Checkboxes inside a group** (0.21): a yes/no filter needs only its box and its text, not a heading of its own. `{ type: 'bool', into: 'tracker', check: '…' }` draws the
+  checkbox inside the group of the filter with that key (its “Clear” clears both). An `options` filter can carry `checks: [{ label, values }]`: a checkbox
+  that stands for exactly those values of the group – ticking chooses them (the chips show them), choosing anything else unticks it, so box and chips never
+  disagree (“Only active” = *Seeding* + *Downloading*). The box has no state of its own: no key in `f`, no chip of its own. Pure part: `presetOn` in `js/filters-data.js`.
 - The state is `{ q, f }`: the search text and a map from filter key to value. `matchFilters(row, f, get?, { now?, timeZone? })` applies every type (the type
   follows from the value); `get(row, key)` reads a value that is not simply `row[key]`. A row without a number or a time does not match a range or time
   filter. `matchQuery(text, query)` does the search words.

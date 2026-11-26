@@ -101,3 +101,10 @@ test('keepOrder: shown rows keep their place while values overtake each other; g
   assert.equal(ids(keepOrder(['a', 'b'], rows('a', 'b', 'z'), k)), 'abz');                   // after the last shown row: at the end
   assert.equal(keepOrder(['a'], [], k).length, 0);
 });
+test('tags role: a tags column is a place of its own; sortList: false keeps a column out of the phone sort list, a wide header still sorts', () => {
+  assert.deepEqual(listPlaces([{ mobile: 'title' }, { mobile: 'tags' }, { mobile: 'tags' }, { align: 'right', mobile: 'metric' }]), ['title', 'tags', 'tags', 'metric']);
+  assert.deepEqual(listPlaces([{}, { mobile: 'tags' }, { align: 'right' }]), ['title', 'tags', 'value']);   // tags does not take the value place
+  const cols = [{ key: 'name', label: 'Name' }, { key: 'src', label: 'Source', sortList: false }, { key: 'rate', label: 'Rate', align: 'right' }, { key: 'hid', label: 'Added', hidden: true }];
+  assert.deepEqual(sortChoices(cols, null).map((c) => c.key), ['name', 'rate', 'hid']);
+  assert.equal(cols[1].sortable, undefined);   // not turned off for the header: a wide table still sorts by it
+});

@@ -3,6 +3,7 @@
 // Automatically a two-line list (class .is-list) when the container is narrower than 600 px or the columns
 // no longer fit (measured, without horizontal scrolling and without widening the page):
 //   Dot   | Title            Value | ›
+//         | Tags (tags columns, side by side, no separator – 0.21)
 //         | Subtitle (sub columns joined with ·)
 import './locales/shell.js';   // shell texts
 import { h, cls } from './dom.js';
@@ -17,8 +18,8 @@ import { t } from './i18n.js';
 /** @typedef {import('./dom.js').Child} Child */
 /** @typedef {import('./primitives.js').Status} Status */
 /** @typedef {{ key: string, dir: 'asc' | 'desc' }} SortState */
-/** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?: string, listLabel?: boolean, optional?: boolean, firstDir?: 'asc' | 'desc', hidden?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `metric` = a labelled measurement in the row's measurement grid (fixed order), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`); `listLabel` = show the label in list mode (default: only for metric); `optional` = a metric only some rows have (progress while loading): an empty value leaves its place in the grid empty, without label and “–”; `firstDir` = the direction a first tap sorts in (default: right-aligned descending, otherwise ascending); `hidden` = only a sort key (offered by a tableHead's sort sheet), no header, no cell. */
-/** @typedef {{ columns: TableColumn[], rows?: any[], rowKey?: (row: any) => string | number | null | undefined, onRow?: (row: any) => void, go?: import('./primitives.js').Go, onSort?: (sort: SortState) => void, status?: (row: any) => Status | undefined, sort?: SortState | null, selected?: string | number | null, empty?: string, caption?: string, pageSize?: number, sortBar?: boolean, order?: 'sort' | 'keep' }} TableOptions sortBar: false = no sort bar above the list (a tableHead() carries the sort). order: 'keep' = a live update keeps the rows where they are (no jumping while values overtake each other); a sort change, update({ resort: true }) and new rows still follow the sort. */
+/** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide', short?: string, listLabel?: boolean, optional?: boolean, firstDir?: 'asc' | 'desc', hidden?: boolean, sortList?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `metric` = a labelled measurement in the row's measurement grid (fixed order), `tags` = a chip (`tag()`, `badge()`) in the row's chip line: every tags column with a value, side by side and wrapping, no separator (0.21), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`; `''` = a measurement without a label, its value says what it is); `listLabel` = show the label in list mode (default: only for metric); `optional` = a metric only some rows have (progress while loading): an empty value leaves its place in the grid empty, without label and “–”; `firstDir` = the direction a first tap sorts in (default: right-aligned descending, otherwise ascending); `hidden` = only a sort key (offered by a tableHead's sort sheet), no header, no cell; `sortList: false` = not offered in the phone's sort sheet / sort bar (a wide table's header still sorts by it; for what the phone filters rather than sorts). */
+/** @typedef {{ columns: TableColumn[], rows?: any[], rowKey?: (row: any) => string | number | null | undefined, onRow?: (row: any) => void, go?: import('./primitives.js').Go, onSort?: (sort: SortState) => void, status?: (row: any) => Status | undefined, sort?: SortState | null, selected?: string | number | null, empty?: string, caption?: string, pageSize?: number, sortBar?: boolean, order?: 'sort' | 'keep', statusWide?: boolean }} TableOptions statusWide: false = the status dot stands only in list mode (a wide table has a state column of its own, the dot column would cost 28 px and say the same twice; 0.21). sortBar: false = no sort bar above the list (a tableHead() carries the sort). order: 'keep' = a live update keeps the rows where they are (no jumping while values overtake each other); a sort change, update({ resort: true }) and new rows still follow the sort. */
 /** @typedef {{ key: string, label: Child, short?: string, align?: 'right', firstDir?: 'asc' | 'desc', hidden?: boolean }} SortColumn */
 /** @typedef {HTMLElement & { update: (o?: { rows?: any[], selected?: string | number | null, resort?: boolean }) => void, getSort: () => SortState | null, setSort: (s: SortState | null) => void, sortColumns: () => SortColumn[], isList: () => boolean }} TableElement The element fires `tn-table-sort` (detail: the sort) when the sort changes and `tn-table-mode` (detail: { list }) when it turns into a list or back. */
 
@@ -45,6 +46,7 @@ export function table(opts) {
   /* hidden (0.20): a sort key without a column of its own (e.g. “added” for a stable default order); it sorts, but draws no header and no cell */
   const cols = all.filter((c) => !c.hidden);
   const metrics = cols.filter((c) => c.mobile === 'metric');
+  const tagCols = cols.filter((c) => c.mobile === 'tags');
   const hasAction = cols.some((c) => c.mobile === 'action');
   /** @param {TableColumn} c */
   const listName = (c) => c.short ?? c.label;
@@ -69,7 +71,7 @@ export function table(opts) {
   let order = null;
   let resort = true;
 
-  const wrap = h('div', { class: cls('tn-table-wrap', opts.onRow && 'tn-table-click', opts.onRow && opts.go === 'view' && 'is-go-view', metrics.length && 'has-metrics', hasAction && 'has-action') });
+  const wrap = h('div', { class: cls('tn-table-wrap', opts.onRow && 'tn-table-click', opts.onRow && opts.go === 'view' && 'is-go-view', opts.status && opts.statusWide === false && 'tn-status-list', metrics.length && 'has-metrics', tagCols.length && 'has-tags', hasAction && 'has-action') });
   const LIST_BELOW = 600; // container width (px) below which the list always appears
   let list = false, natural = 0;
   /** @param {boolean} on */
@@ -188,6 +190,7 @@ export function table(opts) {
     const st = opts.status?.(r);
     const subs = cols.filter((c) => c.mobile === 'sub').map((c) => [c, cell(c, r)]).filter(([, x]) => x != null && x !== '')
       .map(([c, x]) => (listLabelled(c, 'sub') ? labelled(c, r, x) : x));
+    const tagCells = tagCols.map((c) => cell(c, r)).filter((x) => x != null && x !== '');
     const onRow = opts.onRow;
     const tr = h('tr', {
       class: cls(k != null && k === selected && 'is-selected'),
@@ -203,6 +206,7 @@ export function table(opts) {
       }, c.mobile === 'value' && listLabelled(c, 'value') ? [h('span', { class: 'tn-lv-k tn-list-only' }, listName(c), ' '), content] : content);
     }),
     metrics.length ? h('td', { class: 'tn-td-metrics', 'data-m': 'metrics', 'aria-hidden': 'true' }, metrics.map((c) => metricCell(c, r))) : null,
+    tagCols.length ? h('td', { class: 'tn-td-tags', 'data-m': 'tagline', 'aria-hidden': 'true' }, tagCells) : null,
     h('td', { class: 'tn-td-m', 'data-m': 'subline', 'aria-hidden': 'true' }, subs.flatMap((x, i) => (i ? [h('span', { class: 'tn-sep-dot' }, ' · '), x] : [x]))),
     opts.onRow && h('td', { class: 'tn-td-go', 'aria-hidden': 'true' }, icon(GO_ICONS[opts.go === 'view' ? 'view' : 'detail'])));
     return tr;
@@ -243,7 +247,7 @@ export function table(opts) {
       button(t('table.more'), { variant: 'ghost', small: true, onClick: () => drawMore() }));
     wrap.replaceChildren(...[sortBar()].filter((x) => x != null), h('table', { class: 'tn-table' },
       opts.caption && h('caption', { class: 'tn-sr' }, opts.caption),
-      h('thead', null, h('tr', null, opts.status && h('th', { class: 'tn-td-status', 'aria-label': 'Status' }), cols.map(headCell), metrics.length ? h('th', { class: 'tn-td-metrics' }) : null, h('th', { class: 'tn-td-m' }), opts.onRow && h('th', { class: 'tn-td-go' }))),
+      h('thead', null, h('tr', null, opts.status && h('th', { class: 'tn-td-status', 'aria-label': 'Status' }), cols.map(headCell), metrics.length ? h('th', { class: 'tn-td-metrics' }) : null, tagCols.length ? h('th', { class: 'tn-td-tags' }) : null, h('th', { class: 'tn-td-m' }), opts.onRow && h('th', { class: 'tn-td-go' }))),
       tbody), more);
     drawMore();
     watchMore();

@@ -1,7 +1,7 @@
 // @ts-check
 // tarn · table: pure parts of the list mode (places of the columns, labels, sort choices). No DOM; unit tests tests/table.test.mjs.
 
-/** @typedef {'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide'} ListPlace */
+/** @typedef {'title' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide'} ListPlace */
 
 /**
  * Place of every column in list mode. Explicit `mobile` wins. Without it: the first column is the title; if no column is a `metric`,
@@ -30,13 +30,14 @@ export function listLabelled(c, place) {
 }
 
 /**
- * The sort choices offered in list mode (where the header is hidden): every sortable column with a label, in column order.
- * @param {{ key: string, label?: any, short?: string, sortable?: boolean }[]} cols
+ * The sort choices offered in list mode (where the header is hidden): every sortable column with a label, in column order. A column with
+ * `sortList: false` is left out (0.21: a column the phone filters instead of sorts, e.g. a status or a source; a wide table's header still sorts by it).
+ * @param {{ key: string, label?: any, short?: string, sortable?: boolean, sortList?: boolean }[]} cols
  * @param {{ key: string, dir: 'asc' | 'desc' } | null | undefined} sort
  * @returns {{ key: string, label: any, checked: boolean }[]}
  */
 export function sortChoices(cols, sort) {
-  return cols.filter((c) => c.sortable !== false && c.label != null && c.label !== '')
+  return cols.filter((c) => c.sortable !== false && c.sortList !== false && c.label != null && c.label !== '')
     .map((c) => ({ key: c.key, label: c.label, checked: sort?.key === c.key }));
 }
 

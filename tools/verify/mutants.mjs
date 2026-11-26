@@ -549,6 +549,12 @@ export const MUTANTS = [
     patch: [{ file: 'js/tablehead.js', from: "className: 'tn-thead-searchbtn', onClick: () => openSearch() }", to: "className: 'tn-thead-searchbtn', onClick: () => {} }" }],
   },
   {
+    // 0.21: the “Only active” box that does not follow the chips (stays unticked while exactly Sending + Loading are chosen)
+    id: 'filter-check-no-mirror',
+    check: 'overlay', scenarios: ['filter-checks'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/filterbar.js', from: "sync.push(() => box.setValue(presetOn(state.f[def.key], preset.values)));", to: "sync.push(() => box.setValue(false));" }],
+  },
+  {
     // 0.20: a tap on the current column in the sort sheet that keeps the direction (the old menu: the same column only stayed checked)
     id: 'thead-sort-no-flip',
     check: 'overlay', scenarios: ['table-head'], sizes: ['phone'], expect: ['overlay-behaviour'],

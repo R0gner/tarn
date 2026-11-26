@@ -1,5 +1,5 @@
 # gallery #/buttons · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x1236
+div.tn-app @0,0 1424x1320
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 192x44
       div.tn-brand @16,12 108x24
@@ -70,7 +70,7 @@ div.tn-app @0,0 1424x1236
         svg.tn-icon @16,668 16x16
         span.tn-ellipsis "Buy a switch" @40,668 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x1236
+  div.tn-main @208,0 1216x1320
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -85,7 +85,7 @@ div.tn-app @0,0 1424x1236
         svg.tn-icon @1360,12 16x16
       button.tn-iconbtn.tn-hide-phone "Appearance: System (switch)" @1384,8 28x28
         svg.tn-icon @1392,12 16x16
-    main.tn-content @208,44 1216x1192
+    main.tn-content @208,44 1216x1276
       section.tn-card @224,60 1184x364
         header.tn-card-head @224,60 1184x40
           div.tn-card-heading @236,72 1160x20
@@ -161,11 +161,11 @@ div.tn-app @0,0 1424x1236
           span.tn-badge.tn-badge-pending "Pending" @508,884 56x20
           span.tn-badge.tn-badge-neutral.tn-badge-count "94" @576,884 28x20
           span.tn-badge.tn-badge-bad.tn-badge-count "3" @628,884 24x20
-      section.tn-card @224,1016 1184x184
+      section.tn-card @224,1016 1184x268
         header.tn-card-head @224,1020 1184x40
           div.tn-card-heading @236,1028 1160x20
             h3.tn-card-title "tag()" @236,1028 1160x20
-        div.tn-card-body @224,1060 1184x144
+        div.tn-card-body @224,1060 1184x228
           span.tn-tag.tn-tag-blue "CZTeam" @236,1072 56x20
           span.tn-tag.tn-tag-orange "SeedCore" @304,1072 64x20
           span.tn-tag.tn-tag-purple "SpeedApp.io" @380,1072 80x20
@@ -175,4 +175,10 @@ div.tn-app @0,0 1424x1236
           span.tn-tag.tn-tag-blue @648,1072 28x20
             span.tn-sr "CZTeam" @652,1080 0x0
           span.tn-tag "unknown" @724,1072 60x20
-          span.tn-tag.tn-tag-teal "a-really-long-tracker-name-that-does-not-fit.example.org" @832,1072 300x20
+          span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @832,1072 40x20
+          span.tn-tag.tn-tag-green.tn-tag-progress "100 %" @920,1072 44x20
+          span.tn-tags @1012,1072 196x20
+            span.tn-tag.tn-tag-teal "Library" @1012,1072 48x20
+            span.tn-tag.tn-tag-magenta "Fund" @1068,1072 40x20
+            span.tn-badge.tn-badge-warn "Hold until 28.11." @1108,1072 100x20
+          span.tn-tag.tn-tag-teal "a-really-long-tracker-name-that-does-not-fit.example.org" @236,1124 300x20

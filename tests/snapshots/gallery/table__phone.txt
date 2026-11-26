@@ -1,5 +1,5 @@
 # gallery #/table · phone 390×844 · dunkel
-div.tn-app @0,0 392x5076
+div.tn-app @0,0 392x6256
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -70,7 +70,7 @@ div.tn-app @0,0 392x5076
         svg.tn-icon @-268,888 16x16
         span.tn-ellipsis "Buy a switch" @-244,888 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x5076
+  div.tn-main @0,0 392x6256
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
@@ -81,7 +81,7 @@ div.tn-app @0,0 392x5076
         svg.tn-icon @312,16 16x16
       button.tn-iconbtn.tn-settings-btn "Settings" @344,4 40x40
         svg.tn-icon @356,16 16x16
-    main.tn-content @0,48 392x5028
+    main.tn-content @0,48 392x6208
       div.tn-filterbar.is-main @12,184 368x16
         div.tn-filter-row2 @12,184 368x16
           div.tn-filter-info "12 of 12" @328,184 48x16
@@ -714,3 +714,106 @@ div.tn-app @0,0 392x5076
                   span.tn-sep-dot "·" @284,4612 8x16
                 td.tn-td-go @348,4604 16x16
                   svg.tn-icon @348,4604 16x16
+      section.tn-section @12,5080 368x488
+        header.tn-section-head @12,5080 368x24
+          h2.tn-section-title "Chips line: mobile: 'tags', filter checks" @16,5084 364x16
+        section.tn-card.tn-card-flush.tn-card-bleed @0,5112 392x456
+          div.tn-card-body @0,5112 392x452
+            div.tn-thead.is-sticky [group] "List head: search, sort, filter" @0,5112 392x44
+              div.tn-thead-row @0,5112 392x44
+                div.tn-thead-text @12,5128 208x20
+                  div.tn-thead-count.tn-num "5 files" @12,5128 208x20
+                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by ↑ Rate, Descending – change" @224,5116 72x36
+                  span.tn-thead-sorttext "↑ Rate" @232,5128 40x16
+                  span.tn-thead-sortdir @276,5128 16x16
+                    svg.tn-icon @276,5128 16x16
+                button.tn-iconbtn.tn-thead-searchbtn "Search files" @304,5116 40x40
+                  svg.tn-icon @316,5128 16x16
+                button.tn-iconbtn.tn-thead-filterbtn "Filter" @348,5116 40x40
+                  svg.tn-icon @360,5128 16x16
+            div.tn-table-wrap.tn-table-click.is-list @0,5160 392x408
+              table.tn-table @0,5160 392x408
+                caption.tn-sr "Files with chips" @0,5160 0x0
+                td.tn-td-status @12,5172 8x8
+                  span.tn-dot.tn-s-ok [img] "OK" @12,5172 8x8
+                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @32,5168 348x20
+                td.tn-td-metrics @32,5188 348x20
+                  span.tn-lv @32,5188 136x20
+                    span.tn-lv-k "↑ Rate" @32,5188 40x16
+                    span.tn-lv-v @76,5188 64x20
+                      span.tn-t-ok "1.81 MB/s" @76,5188 64x16
+                  span.tn-lv @180,5188 80x20
+                    span.tn-lv-k "Ratio" @180,5188 28x16
+                    span.tn-lv-v "0.53" @216,5188 28x20
+                  span.tn-lv @276,5188 104x20
+                    span.tn-lv-v "S 12 / L 3" @276,5188 60x20
+                td.tn-td-tags @32,5208 348x24
+                  span.tn-tag.tn-tag-teal "Library" @32,5212 48x20
+                  span.tn-tag.tn-tag-orange "beta.example" @84,5212 84x20
+                  span.tn-tag.tn-tag-cyan "Cross-seed" @172,5212 76x20
+                td.tn-td-status @12,5256 8x8
+                  span.tn-dot.tn-s-ok [img] "OK" @12,5256 8x8
+                td.tn-td-title "Night.Train.2025.1080p.WEB-DL.x264.mkv" @32,5248 348x20
+                td.tn-td-metrics @32,5268 348x20
+                  span.tn-lv @32,5268 136x20
+                    span.tn-lv-k "↑ Rate" @32,5272 40x16
+                    span.tn-lv-v @76,5268 56x20
+                      span.tn-t-ok "400 KB/s" @76,5268 56x16
+                  span.tn-lv @180,5268 80x20
+                    span.tn-lv-k "Ratio" @180,5272 28x16
+                    span.tn-lv-v "2.40" @216,5268 28x20
+                  span.tn-lv @276,5268 104x20
+                    span.tn-lv-v "S 112 / L 13" @276,5268 76x20
+                td.tn-td-tags @32,5288 348x24
+                  span.tn-tag.tn-tag-teal "Library" @32,5292 48x20
+                  span.tn-tag.tn-tag-orange "beta.example" @84,5292 84x20
+                  span.tn-badge.tn-badge-warn "Hold until 30.11." @172,5292 100x20
+                  span.tn-tag.tn-tag-cyan "Cross-seed" @276,5292 76x20
+                td.tn-td-status @12,5336 8x8
+                  span.tn-dot.tn-s-info [img] "Note" @12,5336 8x8
+                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @32,5332 348x20
+                td.tn-td-metrics @32,5352 348x20
+                  span.tn-lv @32,5352 136x20
+                    span.tn-lv-k "↑ Rate" @32,5352 40x16
+                    span.tn-lv-v @76,5352 60x20
+                      span.tn-t-ok "22.5 KB/s" @76,5352 60x16
+                  span.tn-lv @180,5352 80x20
+                    span.tn-lv-k "Ratio" @180,5352 28x16
+                    span.tn-lv-v "0.01" @216,5352 28x20
+                  span.tn-lv @276,5352 104x20
+                    span.tn-lv-v "S 4 / L 9" @276,5352 52x20
+                td.tn-td-tags @32,5372 348x24
+                  span.tn-tag.tn-tag-magenta "Fund" @32,5376 40x20
+                  span.tn-tag.tn-tag-blue "alpha.example" @76,5376 88x20
+                  span.tn-tag.tn-tag-blue.tn-tag-progress "48%" @168,5376 36x20
+                td.tn-td-status @12,5420 8x8
+                  span.tn-dot.tn-s-ok [img] "OK" @12,5420 8x8
+                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @32,5412 348x20
+                td.tn-td-metrics @32,5432 348x20
+                  span.tn-lv @32,5432 136x20
+                    span.tn-lv-k "↑ Rate" @32,5436 40x16
+                    span.tn-lv-v "–" @76,5432 8x20
+                  span.tn-lv @180,5432 80x20
+                    span.tn-lv-k "Ratio" @180,5436 28x16
+                    span.tn-lv-v "1.22" @216,5432 28x20
+                  span.tn-lv @276,5432 104x20
+                    span.tn-lv-v "S 31 / L 0" @276,5432 60x20
+                td.tn-td-tags @32,5452 348x24
+                  span.tn-tag.tn-tag-magenta "Fund" @32,5456 40x20
+                  span.tn-tag.tn-tag-purple "gamma.example" @76,5456 100x20
+                  span.tn-badge.tn-badge-warn "Hold until 28.11." @176,5456 100x20
+                td.tn-td-status @12,5500 8x8
+                  span.tn-dot.tn-s-off [img] "Off" @12,5500 8x8
+                td.tn-td-title "Archive.Concert.1994.FLAC" @32,5496 348x20
+                td.tn-td-metrics @32,5516 348x20
+                  span.tn-lv @32,5516 136x20
+                    span.tn-lv-k "↑ Rate" @32,5516 40x16
+                    span.tn-lv-v "–" @76,5516 8x20
+                  span.tn-lv @180,5516 80x20
+                    span.tn-lv-k "Ratio" @180,5516 28x16
+                    span.tn-lv-v "0.00" @216,5516 28x20
+                  span.tn-lv @276,5516 104x20
+                    span.tn-lv-v "S 0 / L 0" @276,5516 52x20
+                td.tn-td-tags @32,5536 348x24
+                  span.tn-tag.tn-tag-teal "Library" @32,5540 48x20
+                  span.tn-tag.tn-tag-blue "alpha.example" @84,5540 88x20
