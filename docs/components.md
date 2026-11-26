@@ -28,6 +28,7 @@ There is no `innerHTML` anywhere; text is set as text.
 |---|---|
 | `statusDot(status, { label, title })` | traffic-light dot; with `label` the text sits next to it |
 | `badge(text, { tone = 'neutral', count })` | `tone`: a status, `'neutral'` or `'accent'`; `count: true` for a counter |
+| `tag(text, { color, label })` | a category in its colour (a tracker, a host): `color` one of `CATEGORY_COLORS` (without: neutral), `label` the full name for screen readers when `text` is short (`tag('CZ', { color: 'blue', label: 'CZTeam' })`). Colour tells categories apart, it never means a status – that is `badge({ tone })`. A stable colour per category: `categoryColor(i)` over an order the board fixes (0.19) |
 | `button(label, o)` | `variant` `'default' \| 'primary' \| 'ghost' \| 'danger'`, `icon`, `iconAfter`, `onClick`, `disabled`, `type`, `title` (the name and hint of an icon-only button), `small`, `className` |
 | `iconButton(name, { label, hint, onClick, disabled, pressed, className, onToggle, iconPressed })` | `label` is required (aria-label and hint); `pressed` makes it a toggle button. `onToggle(pressed, e)` makes it a toggle that flips its own `aria-pressed` on a click and shows `iconPressed` while pressed (watch: `iconButton('eye-off', { label: t('…watch'), iconPressed: 'eye', pressed, onToggle })`); the label stays the same, the state is `aria-pressed`. When saving fails, `onToggle` returns `false` or a promise that rejects (or resolves to `false`): the button goes back to its old state; while the promise runs it is `aria-busy` and ignores further clicks. On touch every icon button has a target of at least 44 px, also when it is drawn smaller (in a table row 28 px); inside a `table({ onRow })` row it does not open the row |
 | `segmented({ options, value, onChange, label, small, pane?, swipe? })` | 2–5 options `{ value, label?, icon?, title?, count?, tone? }`; `count` shows a counter behind the label, coloured by `tone` as in the sidebar; an icon-only option needs `title`. `el.setValue(v)` (no `onChange`), `el.value`. With `pane: (value) => content` it returns the control with the content of the chosen option below it ([Swipe between parts](#swipe-between-parts)); `swipe: true` adds the touch gesture |
@@ -45,7 +46,7 @@ There is no `innerHTML` anywhere; text is set as text.
 | `cols(...kids)` | columns side by side when there is room, stacked otherwise. `cols({ min: 280 }, a, b, c)` sets the minimum column width |
 | `stack(...kids)` | vertical stack with the default spacing |
 | `toolbarRow(...kids)` | button group inside a card or detail |
-| `card({ title, sub, actions, flush, footer, info, className }, ...kids)` | the container; `flush: true` removes the padding for lists and tables; `footer` is one quiet line under the content (“+13 frequent runs hidden”); `info` see below |
+| `card({ title, sub, actions, flush, bleed, footer, info, className }, ...kids)` | the container; `flush: true` removes the padding for lists and tables; `bleed: true` (0.19): the view's main list reaches the screen edges on a phone (< 600 px: no page padding, border and radius beside the rows; the rows keep `--tn-page-x` as inner padding, so their text lines up with the content above) – only at page level, never in a sheet or another card; `footer` is one quiet line under the content (“+13 frequent runs hidden”); `info` see below |
 | `section(title, { count, actions, footer, info, className, fold }, ...kids)` | a titled group without a box, optional counter; `fold: 'id'` (folded) or `{ id, open: true }` makes the title row a button that folds the content, the state survives redraws by id (0.12.0) |
 
 **`info`: an explanation behind a small “i”.** For a display that cannot be read without a key (what a colour, an edge or an axis means): a string or node
@@ -78,7 +79,7 @@ actions (`toolbarRow`, `menu`).
 ```js
 table({
   columns: [{ key, label, get?, render?, align?: 'right', width?, mono?, wrap?, sortable?: true,
-             mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?, listLabel? }],
+             mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?, listLabel?, optional? }],
   rows, rowKey?, onRow?, status?: (row) => Status, sort?: { key, dir }, onSort?, selected?: key,
   empty?: 'text', caption?, pageSize?: 50,
 })  // → element with .update({ rows, selected })
@@ -98,7 +99,8 @@ table({
   top right beside the title. Such a list has no chevron (the row is the button; the chevron took the title's room). On a desktop it is a normal table.
 - **The measurement line** (two to six metrics) is one grid with **one column template for the whole list**, so the same measurement stands at the
   same x in every row. The rule, measured once the rows are drawn (again on a width change and when more rows load): each measurement needs its
-  label plus the value width that 80 % of the rows reach (`METRIC_FIT_SHARE`); as many measurements stand side by side as fit, each track as wide as
+  label plus the value width that 80 % of the real values reach (`METRIC_FIT_SHARE`; a “–” does not count, 0.19 – in a torrent list 95 of 104 rows have no
+  rate, and the dash made every real rate move below its label; label + dash still fit on one line); as many measurements stand side by side as fit, each track as wide as
   the widest measurement in it, at most six; then the lines are balanced (five where four fit → 3 + 2). More measurements wrap to a second line
   of the same grid, aligned like the first. Spare room is shared in proportion to the needs. **A measurement is never cut** (a cut number is a
   wrong number: “1…” reads as 1): a value that does not fit beside its label in this row moves below the label, in its own cell at the same x
@@ -107,6 +109,10 @@ table({
   outlier's full width, so one outlier does not push the whole list to one measurement per line. It never takes two cells, since that would move
   every later measurement in that row. verify rule `metric-cut` (label or value wider than its box). Pure parts: `metricNeed`, `metricLayout`,
   `metricTemplate` in `js/table-data.js`.
+- `optional: true` (0.19) on a metric that only some rows have (the progress of a download while the others are complete): an empty value (`null`/`''`)
+  leaves its place in the grid empty instead of label + “–”; the other measurements keep their x. Use it for “not applicable”, never for “unknown” (that stays “–”).
+- In list mode a cell that is not there takes no room (0.19): without `status`, value, chevron or action the title and the measurements start at the row's
+  edge (an empty grid column no longer keeps its 12 px gap).
 - `listLabel: true` puts the column label in front of a value or sub-line value in list mode where the number alone does not say what it is
   (“Size 45 GB”); default: only metrics carry their label.
 - A control inside a row (a button, a link, a field) does not open the row: neither its click nor Enter/Space on it.

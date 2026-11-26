@@ -10,14 +10,14 @@ import { icon } from './icons.js';
 import { statusDot, button, iconButton, GO_ICONS } from './primitives.js';
 import { empty } from './components.js';
 import { menu } from './widgets.js';
-import { listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, metricLayout, metricTemplate, metricNeed } from './table-data.js';
+import { listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, metricLayout, metricTemplate, metricNeed, isBlankValue } from './table-data.js';
 import { sortRows } from './format.js';
 import { t } from './i18n.js';
 
 /** @typedef {import('./dom.js').Child} Child */
 /** @typedef {import('./primitives.js').Status} Status */
 /** @typedef {{ key: string, dir: 'asc' | 'desc' }} SortState */
-/** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?: string, listLabel?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `metric` = a labelled measurement in the row's measurement grid (fixed order), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`); `listLabel` = show the label in list mode (default: only for metric). */
+/** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?: string, listLabel?: boolean, optional?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `metric` = a labelled measurement in the row's measurement grid (fixed order), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`); `listLabel` = show the label in list mode (default: only for metric); `optional` = a metric only some rows have (progress while loading): an empty value leaves its place in the grid empty, without label and “–”. */
 /** @typedef {{ columns: TableColumn[], rows?: any[], rowKey?: (row: any) => string | number | null | undefined, onRow?: (row: any) => void, go?: import('./primitives.js').Go, onSort?: (sort: SortState) => void, status?: (row: any) => Status | undefined, sort?: SortState | null, selected?: string | number | null, empty?: string, caption?: string, pageSize?: number }} TableOptions */
 /** @typedef {HTMLElement & { update: (o?: { rows?: any[], selected?: string | number | null }) => void }} TableElement */
 
@@ -88,6 +88,7 @@ export function table(opts) {
     const labels = metrics.map(() => 0);
     const values = metrics.map(() => /** @type {number[]} */ ([]));
     const pieces = metrics.map(() => 0);
+    const blanks = metrics.map(() => 0);
     let inner = 0;
     /** @param {(i: number, k: HTMLElement | undefined, v: HTMLElement | undefined, lv: HTMLElement) => void} fn */
     const each = (fn) => {
@@ -99,13 +100,14 @@ export function table(opts) {
     wrap.classList.add('tn-met-measure');
     each((i, k, v, lv) => {
       labels[i] = Math.max(labels[i], k?.scrollWidth || 0);
-      values[i].push(v?.scrollWidth || 0);
+      if (isBlankValue(v?.textContent)) blanks[i] = Math.max(blanks[i], v?.scrollWidth || 0);   // “–”: not the width of a real value
+      else values[i].push(v?.scrollWidth || 0);
       inner ||= parseFloat(getComputedStyle(lv).columnGap) || 0;
     });
     wrap.classList.replace('tn-met-measure', 'tn-met-measure-min');
     each((i, _k, v) => { pieces[i] = Math.max(pieces[i], v?.offsetWidth || 0); });
     wrap.classList.remove('tn-met-measure-min');
-    const needs = metrics.map((_, i) => metricNeed(labels[i], values[i], inner, pieces[i]));
+    const needs = metrics.map((_, i) => metricNeed(labels[i], values[i], inner, pieces[i], blanks[i]));
     const { cols: n, tracks } = metricLayout(needs, cells[0].clientWidth, parseFloat(getComputedStyle(cells[0]).columnGap) || 0);
     const tpl = metricTemplate(tracks);
     if (wrap.style.getPropertyValue('--tn-met-tracks') !== tpl) wrap.style.setProperty('--tn-met-tracks', tpl);
@@ -156,6 +158,13 @@ export function table(opts) {
   function labelled(c, r, content) {
     return h('span', { class: 'tn-lv' }, h('span', { class: 'tn-lv-k' }, listName(c)), h('span', { class: 'tn-lv-v' }, content ?? '–'));
   }
+  /** A measurement in list mode; an optional one without a value keeps its place in the grid but stays empty (no label, no “–”).
+   * @param {TableColumn} c @param {any} r */
+  function metricCell(c, r) {
+    const x = cell(c, r);
+    if (c.optional && (x == null || x === '')) return h('span', { class: 'tn-lv tn-lv-empty' }, h('span', { class: 'tn-lv-k' }), h('span', { class: 'tn-lv-v' }));
+    return labelled(c, r, x);
+  }
   /** @param {any} r */
   function bodyRow(r) {
     const k = key(r);
@@ -176,7 +185,7 @@ export function table(opts) {
         class: cls(c.align === 'right' && 'tn-right', c.mono && 'tn-mono', c.wrap && 'tn-wrap', c.mobile === 'title' && 'tn-td-title'), 'data-m': c.mobile,
       }, c.mobile === 'value' && listLabelled(c, 'value') ? [h('span', { class: 'tn-lv-k tn-list-only' }, listName(c), ' '), content] : content);
     }),
-    metrics.length ? h('td', { class: 'tn-td-metrics', 'data-m': 'metrics', 'aria-hidden': 'true' }, metrics.map((c) => labelled(c, r, cell(c, r)))) : null,
+    metrics.length ? h('td', { class: 'tn-td-metrics', 'data-m': 'metrics', 'aria-hidden': 'true' }, metrics.map((c) => metricCell(c, r))) : null,
     h('td', { class: 'tn-td-m', 'data-m': 'subline', 'aria-hidden': 'true' }, subs.flatMap((x, i) => (i ? [h('span', { class: 'tn-sep-dot' }, ' · '), x] : [x]))),
     opts.onRow && h('td', { class: 'tn-td-go', 'aria-hidden': 'true' }, icon(GO_ICONS[opts.go === 'view' ? 'view' : 'detail'])));
     return tr;

@@ -4,11 +4,11 @@ import { h, s } from '../dom.js';
 
 /** @typedef {import('../dom.js').Child} Child */
 /** @typedef {{ el: HTMLElement, plot: HTMLElement, tip: HTMLElement, redraw: () => void }} ChartFrame */
-/** @typedef {{ label: string, color?: string }} LegendEntry */
+/** @typedef {{ label: string, color?: string, dashed?: boolean }} LegendEntry */
 
-/** Allowed color names (tokens): accents and status. Series without a color get PALETTE[i]. */
+/** Allowed color names (tokens): accents, the category colours (0.19) and status. Series without a color get PALETTE[i]. */
 export const PALETTE = ['blue', 'green', 'orange', 'purple', 'pink', 'graphite'];
-export const COLORS = new Set([...PALETTE, 'ok', 'warn', 'bad', 'unknown', 'pending', 'info']);
+export const COLORS = new Set([...PALETTE, 'red', 'teal', 'yellow', 'cyan', 'lime', 'brown', 'magenta', 'ok', 'warn', 'bad', 'unknown', 'pending', 'info']);
 /**
  * @param {string | undefined} c
  * @param {number} [i]
@@ -77,7 +77,7 @@ export function tipRow(color, name, value, i) {
  */
 export function legend(series) {
   if (!series || series.length < 2) return null;
-  return h('div', { class: 'tn-legend' }, series.map((r, i) => h('span', { class: 'tn-legend-item' }, h('span', { class: `tn-tip-sw ${colorClass(r.color, i)}` }), r.label)));
+  return h('div', { class: 'tn-legend' }, series.map((r, i) => h('span', { class: 'tn-legend-item' }, h('span', { class: `tn-tip-sw ${colorClass(r.color, i)}${r.dashed ? ' is-dashed' : ''}` }), r.label)));
 }
 
 /**

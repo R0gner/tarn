@@ -11,7 +11,7 @@ import { hideTooltip } from './controls.js';
 import { fitTiles } from './tiles-data.js';
 
 /** @import { Status, Go } from './primitives.js' */
-/** @typedef {{ title?: Child, sub?: Child, actions?: Child, flush?: boolean, footer?: Child, info?: Child, className?: string }} CardOptions footer: a quiet line under the content ("+13 frequent runs hidden"); info: an optional explanation behind a small "i" next to the title (closed by default, at most INFO_MAX characters). */
+/** @typedef {{ title?: Child, sub?: Child, actions?: Child, flush?: boolean, bleed?: boolean, footer?: Child, info?: Child, className?: string }} CardOptions bleed: on a phone the card reaches the screen edges (a page-level list); footer: a quiet line under the content ("+13 frequent runs hidden"); info: an optional explanation behind a small "i" next to the title (closed by default, at most INFO_MAX characters). */
 /** @typedef {{ count?: number | string | null, actions?: Child, footer?: Child, info?: Child, className?: string, fold?: string | { id: string, open?: boolean } }} SectionOptions footer: a quiet line under the content; info: an optional explanation behind a small "i" next to the title; fold: the title becomes a button that folds the content (id: stable name, the state survives redraws while the page lives; open: start open, default folded). */
 /** @typedef {{ label?: Child, value?: Child, unit?: Child, sub?: Child, status?: Status, onClick?: (e: MouseEvent) => void, go?: Go, className?: string }} StatTileOptions go: 'view' – the tile stands for a view and opens it (link symbol instead of the chevron). */
 /** @typedef {{ title?: Child, sub?: Child, value?: Child, valueSub?: Child, status?: Status, onClick?: (e: MouseEvent) => void, go?: Go, chevron?: boolean, mono?: boolean, label?: string, selected?: boolean, key?: string | number, wrapSub?: boolean, wrapTitle?: boolean, className?: string }} MetricRowOptions wrapSub: the sub line wraps instead of ending in "…" (a problem row's reason must be readable in full); wrapTitle: the title takes up to two lines. go: 'view' – the row leads into another view (link symbol instead of the chevron); default 'detail' with onClick. */
@@ -83,17 +83,19 @@ export function infoButton(text) {
  * Card – the only container with a hairline border. card({ title, sub, actions, flush, footer, info }, ...content)
  * footer: a quiet footer line (one short sentence, e.g. "+13 frequent runs hidden"; a link or button inside is fine) under the content, inside the card.
  * info: an optional explanation behind a small "i" next to the title (infoButton()).
+ * bleed: a card at page level (the view's main list) reaches the screen edges on a phone (< 600 px): no side border, no radius, its rows keep
+ * the page edge (--tn-page-x) as their inner padding, so their text lines up with the content above. Never inside a sheet or another card.
  * @param {CardOptions | undefined} o
  * @param {...Child} kids
  * @returns {HTMLElement}
  */
-export function card({ title, sub, actions, flush, footer, info, className } = {}, ...kids) {
+export function card({ title, sub, actions, flush, bleed, footer, info, className } = {}, ...kids) {
   const head = title || actions || info ? h('header', { class: 'tn-card-head' },
     h('div', { class: 'tn-card-heading' },
       info ? h('div', { class: 'tn-card-titlerow' }, title && h('h3', { class: 'tn-card-title' }, title), infoButton(info)) : title && h('h3', { class: 'tn-card-title' }, title),
       sub && h('div', { class: 'tn-card-sub' }, sub)),
     actions && h('div', { class: 'tn-card-actions' }, actions)) : null;
-  return h('section', { class: cls('tn-card', flush && 'tn-card-flush', className) }, head, h('div', { class: 'tn-card-body' }, kids), footer ? h('footer', { class: 'tn-foot' }, footer) : null);
+  return h('section', { class: cls('tn-card', flush && 'tn-card-flush', bleed && 'tn-card-bleed', className) }, head, h('div', { class: 'tn-card-body' }, kids), footer ? h('footer', { class: 'tn-foot' }, footer) : null);
 }
 
 /**

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { metricLayout, metricTemplate, metricNeed, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow } from '../js/table-data.js';
+import { metricLayout, metricTemplate, metricNeed, isBlankValue, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow } from '../js/table-data.js';
 
 test('list places: defaults of 0.10 stay (title, last right-aligned value, rest sub)', () => {
   assert.deepEqual(listPlaces([{}, {}, { align: 'right' }, { align: 'right' }]), ['title', 'sub', 'sub', 'value']);
@@ -61,4 +61,20 @@ test('measurement need: label + the value 80 % of the rows reach; an outlier mov
   assert.equal(metricNeed(30, [], 4), 30);
   assert.equal(metricNeed(30, [10, 10, 10, 10, 90], 4, 60), 60);          // never narrower than the longest unbreakable piece (a number is never broken)
   assert.equal(metricNeed(55, [14, 14, 14, 14, 32], 4, 32), 55 + 4 + 14);  // the outlier itself does not widen the track, it moves below its label
+});
+
+test('metric need (0.19): placeholders do not pull the width down, but label + dash always fit', () => {
+  // 95 of 104 rows show “–” (no rate): before, the 80 % value was the dash and every real rate moved below its label
+  const real = [60, 62, 58, 64, 61];
+  assert.equal(metricNeed(30, real, 4, 0, 8), Math.ceil(30 + 4 + 62));
+  // only dashes: label + gap + dash
+  assert.equal(metricNeed(30, [], 4, 0, 8), 42);
+  // no dashes: as before
+  assert.equal(metricNeed(30, real, 4), metricNeed(30, real, 4, 0, 0));
+  assert.equal(metricNeed(30, [], 4), 30);
+  assert.equal(isBlankValue('–'), true);
+  assert.equal(isBlankValue(' '), true);
+  assert.equal(isBlankValue(null), true);
+  assert.equal(isBlankValue('0 B'), false);
+  assert.equal(isBlankValue('1,2 MB/s'), false);
 });

@@ -1,5 +1,5 @@
 # gallery-comfortable #/foundations · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x1664
+div.tn-app @0,0 1424x1932
   aside.tn-sidebar @0,0 280x900
     div.tn-sidebar-head @12,0 240x56
       div.tn-brand @24,16 136x24
@@ -70,7 +70,7 @@ div.tn-app @0,0 1424x1664
         svg.tn-icon @24,1072 20x20
         span.tn-ellipsis "Buy a switch" @56,1068 104x24
   div.tn-scrim @0,0 1424x900
-  div.tn-main @280,0 1144x1664
+  div.tn-main @280,0 1144x1932
     header.tn-toolbar @280,0 1144x56
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @292,4 48x48
         svg.tn-icon @308,16 20x20
@@ -85,7 +85,7 @@ div.tn-app @0,0 1424x1664
         svg.tn-icon @1320,16 20x20
       button.tn-iconbtn.tn-hide-phone "Appearance: System (switch)" @1360,4 48x48
         svg.tn-icon @1376,16 20x20
-    main.tn-content @280,56 1144x1608
+    main.tn-content @280,56 1144x1876
       section.tn-section @300,172 1104x164
         header.tn-section-head @300,172 1104x24
           h2.tn-section-title "Status" @304,176 1100x20
@@ -101,75 +101,93 @@ div.tn-app @0,0 1424x1664
           h2.tn-section-title "Accents" @304,556 1100x20
         section.tn-card @300,592 1104x112
           div.tn-card-body @300,592 1104x108
-      section.tn-section @300,728 1104x148
+      section.tn-section @300,728 1104x244
         header.tn-section-head @300,728 1104x24
-          h2.tn-section-title "Surfaces and text" @304,728 1100x20
-        section.tn-card @300,764 1104x112
-          div.tn-card-body @300,764 1104x108
-      section.tn-section @300,896 1104x340
-        header.tn-section-head @300,896 1104x24
-          h2.tn-section-title "Typography" @304,900 1100x20
-        section.tn-card @300,932 1104x304
-          div.tn-card-body @300,932 1104x300
-            span.tn-stat-value.tn-num "12,345.6" @452,948 120x36
-            span.tn-sheet-title "Title in the detail" @452,996 160x28
-            span.tn-stat-label "Label, subtitle" @452,1112 100x20
-            span.tn-section-title "Section" @452,1144 936x20
-            span.tn-mono "rsync exit 12 · 02:30:00" @452,1196 216x20
-      section.tn-section @300,1260 1104x364
-        header.tn-section-head @300,1260 1104x24
-          h2.tn-section-title "Icons" @304,1260 1100x20
-            span.tn-section-count "51" @352,1260 20x20
-        section.tn-card @300,1296 1104x328
-          div.tn-card-body @300,1296 1104x324
-            svg.tn-icon @324,1328 20x20
-            svg.tn-icon @432,1328 20x20
-            svg.tn-icon @540,1328 20x20
-            svg.tn-icon @648,1328 20x20
-            svg.tn-icon @752,1328 20x20
-            svg.tn-icon @860,1328 20x20
-            svg.tn-icon @968,1328 20x20
-            svg.tn-icon @1076,1328 20x20
-            svg.tn-icon @1184,1328 20x20
-            svg.tn-icon @1292,1328 20x20
-            svg.tn-icon @324,1384 20x20
-            svg.tn-icon @432,1384 20x20
-            svg.tn-icon @540,1384 20x20
-            svg.tn-icon @648,1384 20x20
-            svg.tn-icon @752,1384 20x20
-            svg.tn-icon @860,1384 20x20
-            svg.tn-icon @968,1384 20x20
-            svg.tn-icon @1076,1384 20x20
-            svg.tn-icon @1184,1384 20x20
-            svg.tn-icon @1292,1384 20x20
-            svg.tn-icon @324,1440 20x20
-            svg.tn-icon @432,1440 20x20
-            svg.tn-icon @540,1440 20x20
-            svg.tn-icon @648,1440 20x20
-            svg.tn-icon @752,1440 20x20
-            svg.tn-icon @860,1440 20x20
-            svg.tn-icon @968,1440 20x20
-            svg.tn-icon @1076,1440 20x20
-            svg.tn-icon @1184,1440 20x20
-            svg.tn-icon @1292,1440 20x20
-            svg.tn-icon @324,1484 20x20
-            svg.tn-icon @432,1484 20x20
-            svg.tn-icon @540,1484 20x20
-            svg.tn-icon @648,1484 20x20
-            svg.tn-icon @752,1484 20x20
-            svg.tn-icon @860,1484 20x20
-            svg.tn-icon @968,1484 20x20
-            svg.tn-icon @1076,1484 20x20
-            svg.tn-icon @1184,1484 20x20
-            svg.tn-icon @1292,1484 20x20
-            svg.tn-icon @324,1532 20x20
-            svg.tn-icon @432,1532 20x20
-            svg.tn-icon @540,1532 20x20
-            svg.tn-icon @648,1532 20x20
-            svg.tn-icon @752,1532 20x20
-            svg.tn-icon @860,1532 20x20
-            svg.tn-icon @968,1532 20x20
-            svg.tn-icon @1076,1532 20x20
-            svg.tn-icon @1184,1532 20x20
-            svg.tn-icon @1292,1532 20x20
-            svg.tn-icon @324,1580 20x20
+          h2.tn-section-title "Category colours" @304,728 1100x20
+            span.tn-section-count "12" @432,728 20x20
+        section.tn-card @300,764 1104x208
+          div.tn-card-body @300,764 1104x208
+            span.tn-tag.tn-tag-blue "blue" @336,812 44x24
+            span.tn-tag.tn-tag-orange "orange" @468,812 60x24
+            span.tn-tag.tn-tag-purple "purple" @608,812 56x24
+            span.tn-tag.tn-tag-green "green" @744,812 52x24
+            span.tn-tag.tn-tag-red "red" @876,812 36x24
+            span.tn-tag.tn-tag-teal "teal" @1012,812 40x24
+            span.tn-tag.tn-tag-pink "pink" @1148,812 44x24
+            span.tn-tag.tn-tag-yellow "yellow" @1284,812 56x24
+            span.tn-tag.tn-tag-cyan "cyan" @336,904 48x24
+            span.tn-tag.tn-tag-lime "lime" @472,904 44x24
+            span.tn-tag.tn-tag-brown "brown" @612,904 56x24
+            span.tn-tag.tn-tag-magenta "magenta" @744,904 72x24
+      section.tn-section @300,996 1104x148
+        header.tn-section-head @300,996 1104x24
+          h2.tn-section-title "Surfaces and text" @304,996 1100x20
+        section.tn-card @300,1032 1104x112
+          div.tn-card-body @300,1032 1104x108
+      section.tn-section @300,1168 1104x340
+        header.tn-section-head @300,1168 1104x24
+          h2.tn-section-title "Typography" @304,1168 1100x20
+        section.tn-card @300,1204 1104x304
+          div.tn-card-body @300,1204 1104x300
+            span.tn-stat-value.tn-num "12,345.6" @452,1220 120x36
+            span.tn-sheet-title "Title in the detail" @452,1268 160x28
+            span.tn-stat-label "Label, subtitle" @452,1380 100x20
+            span.tn-section-title "Section" @452,1416 936x20
+            span.tn-mono "rsync exit 12 · 02:30:00" @452,1468 216x20
+      section.tn-section @300,1528 1104x364
+        header.tn-section-head @300,1528 1104x24
+          h2.tn-section-title "Icons" @304,1532 1100x20
+            span.tn-section-count "51" @352,1532 20x20
+        section.tn-card @300,1564 1104x328
+          div.tn-card-body @300,1568 1104x324
+            svg.tn-icon @324,1596 20x20
+            svg.tn-icon @432,1596 20x20
+            svg.tn-icon @540,1596 20x20
+            svg.tn-icon @648,1596 20x20
+            svg.tn-icon @752,1596 20x20
+            svg.tn-icon @860,1596 20x20
+            svg.tn-icon @968,1596 20x20
+            svg.tn-icon @1076,1596 20x20
+            svg.tn-icon @1184,1596 20x20
+            svg.tn-icon @1292,1596 20x20
+            svg.tn-icon @324,1652 20x20
+            svg.tn-icon @432,1652 20x20
+            svg.tn-icon @540,1652 20x20
+            svg.tn-icon @648,1652 20x20
+            svg.tn-icon @752,1652 20x20
+            svg.tn-icon @860,1652 20x20
+            svg.tn-icon @968,1652 20x20
+            svg.tn-icon @1076,1652 20x20
+            svg.tn-icon @1184,1652 20x20
+            svg.tn-icon @1292,1652 20x20
+            svg.tn-icon @324,1708 20x20
+            svg.tn-icon @432,1708 20x20
+            svg.tn-icon @540,1708 20x20
+            svg.tn-icon @648,1708 20x20
+            svg.tn-icon @752,1708 20x20
+            svg.tn-icon @860,1708 20x20
+            svg.tn-icon @968,1708 20x20
+            svg.tn-icon @1076,1708 20x20
+            svg.tn-icon @1184,1708 20x20
+            svg.tn-icon @1292,1708 20x20
+            svg.tn-icon @324,1756 20x20
+            svg.tn-icon @432,1756 20x20
+            svg.tn-icon @540,1756 20x20
+            svg.tn-icon @648,1756 20x20
+            svg.tn-icon @752,1756 20x20
+            svg.tn-icon @860,1756 20x20
+            svg.tn-icon @968,1756 20x20
+            svg.tn-icon @1076,1756 20x20
+            svg.tn-icon @1184,1756 20x20
+            svg.tn-icon @1292,1756 20x20
+            svg.tn-icon @324,1800 20x20
+            svg.tn-icon @432,1800 20x20
+            svg.tn-icon @540,1800 20x20
+            svg.tn-icon @648,1800 20x20
+            svg.tn-icon @752,1800 20x20
+            svg.tn-icon @860,1800 20x20
+            svg.tn-icon @968,1800 20x20
+            svg.tn-icon @1076,1800 20x20
+            svg.tn-icon @1184,1800 20x20
+            svg.tn-icon @1292,1800 20x20
+            svg.tn-icon @324,1848 20x20

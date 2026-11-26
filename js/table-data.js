@@ -118,9 +118,15 @@ export const METRIC_FIT_SHARE = 0.8;
  * @param {number[]} values px of the value in every drawn row (one line)
  * @param {number} inner gap between label and value (px)
  * @param {number} [piece] px of the longest unbreakable piece of any value (min-content)
+ * @param {number} [blank] px of the widest placeholder (“–”, 0.19): placeholders do not count among `values` – in a list where most rows have no
+ *   rate a dash is not the width a real rate needs (the real ones moved below their label) – but label + dash always fit on one line
  */
-export function metricNeed(label, values, inner, piece = 0) {
-  if (!values.length) return Math.ceil(Math.max(label, piece));
+export function metricNeed(label, values, inner, piece = 0, blank = 0) {
+  const least = blank > 0 ? label + inner + blank : 0;
+  if (!values.length) return Math.ceil(Math.max(label, piece, least));
   const v = [...values].sort((a, b) => a - b);
-  return Math.ceil(Math.max(label + inner + v[Math.min(v.length - 1, Math.floor(METRIC_FIT_SHARE * (v.length - 1)))], piece));
+  return Math.ceil(Math.max(label + inner + v[Math.min(v.length - 1, Math.floor(METRIC_FIT_SHARE * (v.length - 1)))], piece, least));
 }
+
+/** A value that stands for “no value” in a measurement cell (empty or a dash): it does not count for the width of real values (0.19). */
+export const isBlankValue = (/** @type {string | null | undefined} */ text) => { const x = (text || '').trim(); return !x || x === '–' || x === '-'; };

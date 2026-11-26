@@ -3,7 +3,7 @@
 // Doubles as a self-test of the app shell. The gallery text is English; kit texts follow the language (en, de).
 import {
   h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, card, section, statTile,
-  metricRow, mediaRow, list, growList, table, filterBar, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow,
+  metricRow, mediaRow, list, growList, table, filterBar, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, CATEGORY_COLORS, categoryColor,
   cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
 import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes } from './gallery2.js';
@@ -45,6 +45,9 @@ function viewBasics() {
       [['ok-text', '--tn-ok-text'], ['warn-text', '--tn-warn-text'], ['bad-text', '--tn-bad-text'], ['info-text', '--tn-info-text'], ['primary', '--tn-primary']].map(([n, v]) => sw(n, v))))),
     section('Accents', {}, card({}, h('div', { class: 'g-swatches' },
       ['blue', 'purple', 'pink', 'orange', 'green', 'graphite'].map((k) => sw(k, `--tn-${k}`))))),
+    section('Category colours', { count: CATEGORY_COLORS.length }, card({}, h('div', { class: 'g-swatches' },
+      CATEGORY_COLORS.map((k, i) => h('div', { class: 'g-swatch' }, h('div', { class: 'g-swatch-c', style: { '--g-c': `var(--tn-${k})` } }),
+        h('span', null, `${i} · `, tag(k, { color: categoryColor(i) })), h('code', null, `--tn-${k}`)))))),
     section('Surfaces and text', {}, card({}, h('div', { class: 'g-swatches' },
       [['Background', '--tn-bg'], ['Card', '--tn-card'], ['Zebra', '--tn-card-2'], ['Popover', '--tn-popover'], ['Hairline', '--tn-border'], ['Text', '--tn-text'], ['Text 2', '--tn-text-2'], ['Text 3', '--tn-text-3']].map(([n, v]) => sw(n, v))))),
     section('Typography', {}, card({}, h('div', { class: 'g-type' },
@@ -85,6 +88,14 @@ function viewButtons() {
         ['neutral', 'ok', 'warn', 'bad', 'info', 'pending'].map((tone) => state(tone, badge(tone === 'neutral' ? 'Backup' : STATUS_TEXT[tone], { tone }))),
         state('counter', badge('94', { count: true })),
         state('counter bad', badge('3', { count: true, tone: 'bad' })))),
+    demo('tag()', `tag('SpeedApp', { color: categoryColor(i) })      // a category (tracker, host, project) in its colour – never a status
+tag('CZ', { color: 'blue', label: 'CZTeam' })     // abbreviation: label is the full name for screen readers
+// stable colours: the board fixes the order (e.g. its sorted ids) → categoryColor(index); CATEGORY_COLORS lists all twelve`,
+      stage(
+        CATEGORY_COLORS.slice(0, 6).map((c, i) => state(c, tag(['CZTeam', 'SeedCore', 'SpeedApp.io', 'nas-a', 'nas-b', 'media-1'][i], { color: c }))),
+        state('abbreviation', tag('CZ', { color: 'blue', label: 'CZTeam' })),
+        state('neutral (no colour)', tag('unknown')),
+        state('long name', h('div', { class: 'g-narrow-s' }, tag('a-really-long-tracker-name-that-does-not-fit.example.org', { color: 'teal' }))))),
   ];
 }
 
@@ -247,6 +258,25 @@ export function serviceColumns(onWatch) {
   ];
 }
 
+// transfers (invented): a page-level list with a category tag per row and a measurement only loading rows have (optional)
+const SITES = ['alpha.example', 'beta.example', 'gamma.example'];
+const TRANSFERS = [
+  { id: 'tr-1', name: 'Mountain.Documentary.2026.2160p.WEB-DL.mkv', site: 'beta.example', state: 'Sending', status: 'ok', rate: 1.9e6, sent: 33.5e9, progress: 1 },
+  { id: 'tr-2', name: 'City.Lights.Restored.1080p.BluRay.x264.mkv', site: 'alpha.example', state: 'Loading', status: 'info', rate: 23e3, sent: 1.6e9, progress: 0.48 },
+  { id: 'tr-3', name: 'Ocean.Series.S01.1080p.WEB.mkv', site: 'gamma.example', state: 'Idle', status: 'ok', rate: 0, sent: 8.3e9, progress: 1 },
+  { id: 'tr-4', name: 'Archive.Concert.1994.FLAC', site: 'alpha.example', state: 'Stopped', status: 'off', rate: 0, sent: 0, progress: 1 },
+];
+function transferColumns() {
+  return [
+    { key: 'state', label: 'State', get: (r) => r.state, render: (r) => statusDot(r.status, { label: r.state }), mobile: 'sub' },
+    { key: 'name', label: 'Name', mobile: 'title' },
+    { key: 'site', label: 'Source', render: (r) => tag(r.site, { color: categoryColor(SITES.indexOf(r.site)) }), mobile: 'sub' },
+    { key: 'rate', label: 'Rate', align: 'right', mobile: 'metric', render: (r) => (r.rate ? `${fmtBytes(r.rate)}/s` : '–') },
+    { key: 'sent', label: 'Sent', align: 'right', mobile: 'metric', render: (r) => fmtBytes(r.sent) },
+    { key: 'progress', label: 'Progress', align: 'right', mobile: 'metric', optional: true, render: (r) => (r.progress < 1 ? fmtPct(r.progress, 0) : null) },
+  ];
+}
+
 // the same services with five measurements and the labels of a German board (the first real user): the grid wraps to a second, aligned line
 const LABELS5 = {
   en: { procs: 'Processes', up: 'Running since', restarts: 'Restarts' },
@@ -319,6 +349,15 @@ table({ columns: [
   { key: 'watched', label: 'Watch', sortable: false, mobile: 'action',
     render: (r) => iconButton('eye-off', { label: t('…'), iconPressed: 'eye', pressed: r.watched, onToggle: (on) => save(r, on) }) },  // save rejects → back
 ], rows, status: (r) => r.status, onRow: (r) => app.open(r.id) })`),
+    section('Page-level list: card({ bleed: true }), optional measurement', { className: 'g-bleed' }, card({ flush: true, bleed: true }, table({
+      columns: transferColumns(), rows: TRANSFERS, rowKey: (r) => r.id, onRow: (r) => toast(r.name), sort: { key: 'rate', dir: 'desc' }, caption: 'Transfers',
+    }))),
+    code(`// the view's main list on a phone: edge to edge (no page padding, border and row padding side by side), the rows keep the page edge
+card({ flush: true, bleed: true }, table({ columns, rows, onRow }))
+// a measurement only some rows have (progress while loading): optional: true leaves its place empty instead of “–”
+{ key: 'progress', label: 'Progress', align: 'right', mobile: 'metric', optional: true, render: (r) => (r.progress < 1 ? fmtPct(r.progress, 0) : null) }
+// the category in its colour in the sub line
+{ key: 'site', label: 'Source', render: (r) => tag(r.site, { color: categoryColor(SITES.indexOf(r.site)) }) }`),
     h('div', { class: 'g-grid2' },
       section('Empty', {}, card({ flush: true }, table({ columns: jobColumns(), rows: [], empty: 'No jobs in this selection' }))),
       section('Narrow container (list mode)', {}, h('div', { class: 'g-narrow' }, card({ flush: true }, table({ columns: jobColumns(), rows: jobs.slice(0, 4), status: (j) => j.status, onRow: (j) => ctx.app.open(j.id), rowKey: (j) => j.id }))))),

@@ -3,6 +3,32 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.19.0
+
+First real board user beyond the kit (Heimkino board, torrent list, FUN-151): phone lists edge to edge, category colours, a forecast in the line chart.
+
+### Added
+- **Category colours** (`CATEGORY_COLORS`, `categoryColor(i)`, `tag(text, { color, label })`): twelve hues a board gives its own categories (trackers,
+  hosts, projects) – the five accents plus `--tn-red`, `-teal`, `-yellow`, `-cyan`, `-lime`, `-brown`, `-magenta`, each with a `--tn-<name>-text`
+  token for text on its 15 % surface. Order most distinct first; the board fixes the assignment (an order of its own, never a hash, never a status).
+  `tests/palette.test.mjs` measures them: fill ≥ 3:1 against the card, tag text ≥ 4.5:1 on its surface, any two hues ≥ 0.075 apart in OKLab, light and
+  dark. Chart series take the same names (`.tn-c-red` …), so a tracker's line and its tag match. Gallery: “Category colours” (Foundations), `tag()`
+  (Buttons and status). Before this a board had six accents for charts only and painted categories grey (the board kept its own hex colours).
+- **`card({ bleed: true })`**: the view's main list reaches the screen edges on a phone (< 600 px): no page padding, card border and row padding side
+  by side (Max: “outer margin, then card, then inner margin”), the rows keep the page edge as their inner padding (plus a notch's safe area). New
+  token `--tn-page-x` (16 px, phone 12 px) for the page's side padding; the shell's content uses it (same values as before).
+- **`table` column `optional: true`**: a metric only some rows have (progress while loading) leaves its place empty instead of label + “–”.
+- **`lineChart` forecast and goal**: series `dashed: true` (a projection: dashed, never filled, dashed legend swatch, no data-card row where it has no
+  value) and `refs: [{ y, label } | { x, label }]` (a goal level always inside the y axis; a moment such as now). Gallery: “Forecast and reference lines”.
+
+### Changed
+- **List mode: a cell that is not there takes no room.** The list rows' grid kept a 12 px column gap for an empty status, value, action or chevron
+  column; the gap now belongs to the cell that is there (margin), so a list without a status dot starts its title at the row's edge (phone: +12 px for
+  the title and the measurements per missing cell). Rows with all cells look as before.
+- **Measurement width ignores placeholders.** `metricNeed` took the value width 80 % of the rows reach; in a list where most rows show “–” (95 of
+  104 torrents without a rate) that was the dash, and every real rate moved below its label (two lines per row on the phone). Dashes and empty values
+  no longer count among the values (`isBlankValue`); label + dash still fit on one line. found by: board (FUN-151 phone screenshot)
+
 ## 0.18.0
 
 ### Changed

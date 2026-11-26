@@ -245,6 +245,21 @@ export function demoSchedule() {
   };
 }
 
+// a download (invented): measured every 15 min since the start, the forecast with the average rate up to the expected end, the size as the goal
+function forecastDemo() {
+  const start = nowH() - 17 * HOUR, now = nowH(), size = 140e9, step = HOUR / 4, r = rng(5);
+  const x = [];
+  const loaded = [];
+  let v = 0;
+  for (let t = start; t <= now; t += step) { x.push(t); loaded.push(v); v += (0.6 + r() * 0.8) * 1.1e6 * (step / 1000); }
+  const avg = loaded.at(-1) / (now - start), end = start + size / avg;
+  x.push(end);
+  loaded.push(null);
+  return lineChart({ x, height: 170, area: true, label: 'Download with forecast', yFormat: fmtBytes,
+    series: [{ label: 'Loaded', values: loaded, color: 'blue' }, { label: 'Forecast', values: x.map((t) => Math.min(size, avg * (t - start))), color: 'blue', dashed: true }],
+    refs: [{ y: size, label: `Size ${fmtBytes(size)}` }, { x: now, label: 'now' }] });
+}
+
 export function viewCharts() {
   const { x, cpu, io } = demoSeries(48, 11);
   const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -253,6 +268,11 @@ export function viewCharts() {
     h('p', { class: 'g-intro' }, 'SVG without libraries, width follows the container (ResizeObserver). Tabular numbers, quiet axes. Scrub lines: move the mouse or swipe sideways. Colours only as token names (blue, green, …, ok/warn/bad).'),
     demo('lineChart()', `lineChart({ x: times, series: [{ label: 'CPU', values, color: 'blue' }, { label: 'I/O', values: io, color: 'orange' }],\n  height: 180, yFormat: (v) => fmtNum(v, 0) + ' %' })   // scrubbing with tooltip`,
       lineChart({ x, series: [{ label: 'CPU nas-a', values: cpu, color: 'blue' }, { label: 'I/O wait', values: io, color: 'orange' }], yFormat: (v) => `${fmtNum(v, 0)} %`, label: 'CPU and I/O over the last 48 hours' })),
+    demo('Forecast and reference lines', `lineChart({ x: [...measured, end], series: [
+  { label: 'Loaded', values: [...loaded, null], area: true },
+  { label: 'Forecast', values: x.map((t) => avg * (t - start)), dashed: true },   // a projection: dashed, never filled, no tooltip row before it starts
+], refs: [{ y: size, label: 'Size 140 GB' }, { x: now, label: 'now' }], yFormat: fmtBytes })`,
+      forecastDemo()),
     h('div', { class: 'g-grid2' },
       demo('Stacked area', `lineChart({ x, series, stacked: true, yFormat: fmtBytes })`,
         lineChart({ x: x.slice(-24), stacked: true, height: 150, series: [{ label: 'Photos', values: cpu.slice(-24).map((v) => v * 1e9), color: 'blue' }, { label: 'Documents', values: io.slice(-24).map((v) => v * 6e8), color: 'purple' }], yFormat: fmtBytes })),

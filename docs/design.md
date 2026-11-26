@@ -26,6 +26,8 @@ follows `prefers-color-scheme`; manual: `<html data-theme="light|dark">`).
 | Surfaces | `--tn-bg`, `--tn-bg-sunken`, `--tn-card`, `--tn-card-2` (zebra, input fields), `--tn-popover`, `--tn-border`, `--tn-sep`, `--tn-hover`, `--tn-press`, `--tn-selected`, `--tn-indicator`, `--tn-scrim`, `--tn-skeleton`; over photos `--tn-media-veil`, `--tn-media-veil-hover`, `--tn-text-on-media` (a fixed dark veil; the image viewer itself uses its own background since 0.9.0) |
 | Text | `--tn-text`, `--tn-text-2`, `--tn-text-3`, `--tn-text-3-tint` (on tinted surfaces), `--tn-placeholder`, `--tn-text-on-accent` |
 | Accents (chart and tile colours) | `--tn-blue`, `--tn-purple`, `--tn-pink`, `--tn-orange`, `--tn-green`, `--tn-graphite`; `--tn-accent` (blue) |
+| Category colours (0.19) | twelve hues in the order of `CATEGORY_COLORS`: `blue orange purple green red teal pink yellow cyan lime brown magenta` – the five accents plus `--tn-red`, `--tn-teal`, `--tn-yellow`, `--tn-cyan`, `--tn-lime`, `--tn-brown`, `--tn-magenta`; each also as text `--tn-<name>-text` (≥ 4.5:1 on its 15 % surface) |
+| Page edge (0.19) | `--tn-page-x`: the side padding of the page (16 px, phone 12 px); the shell's content uses it, a page without the shell should too (`card({ bleed })` relies on it) |
 | Status | `--tn-ok`, `--tn-warn`, `--tn-bad`, `--tn-unknown`, `--tn-pending`, `--tn-info`; as text `--tn-*-text` (darker in light for ≥ 4.5:1); as surface `--tn-*-bg` |
 | Buttons, focus | `--tn-primary` (primary button background, ≥ 5:1 with white text), `--tn-focus`, `--tn-ring` |
 | Type | `--tn-font` (Inter), `--tn-mono` (IBM Plex Mono), `--tn-fs-xs/section/label/body/lg/stat/input`, `--tn-lh`, `--tn-fw-label` (500), `--tn-fw-strong` (600), `--tn-ls-tight` |
@@ -36,7 +38,13 @@ follows `prefers-color-scheme`; manual: `<html data-theme="light|dark">`).
 | Sizes | `--tn-row-h`, `--tn-hit`, `--tn-toolbar-h`, `--tn-input-h`, `--tn-icon`, `--tn-dot`, `--tn-sidebar-w`, `--tn-inspector-w`, control heights (`--tn-btn-sm-h`, `--tn-seg-h`, `--tn-pill-h`, …); fixed component dimensions as `--tn-sz-<px>` (and `em`, `ch`, `vw` forms) |
 | Motion | `--tn-t-open` 150 ms, `--tn-t-close` 120 ms, `--tn-t-lead` −16 ms, pressed flash after a tap `--tn-t-tap` 140 ms (colour only, kept under reduced motion), loops `--tn-t-loop-pulse`, `-indet`, `-spin` |
 
-Chart colours are token names: `blue green orange purple pink graphite` or a status, never a colour value. Literals for colours, sizes, radii and
+**Category colours** tell the categories of one board apart (its trackers, hosts, projects): `tag(name, { color })` in rows and details, the same name as
+`color` of the chart series that stands for that category. The board fixes the assignment (`categoryColor(i)` over an order of its own, e.g. its sorted ids,
+or a fixed map) so a category keeps its colour on every view; never derive it from a status. Measured in `tests/palette.test.mjs`: every fill ≥ 3:1 against
+the card, every text ≥ 4.5:1 on its surface, any two hues ≥ 0.075 apart in OKLab, in light and dark. Neighbours in the order differ most; past twelve
+categories the colours repeat – then the name carries the difference alone.
+
+Chart colours are token names: `blue green orange purple pink graphite`, a category colour or a status, never a colour value. Literals for colours, sizes, radii and
 durations live only in `tokens.css`; a missing size is added there as a named token, not written into a component.
 
 ### Breakpoints

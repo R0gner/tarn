@@ -13,7 +13,7 @@ their values in a data card on hover or touch.
 | the last runs, ok or failed | `heatRow({ items })` |
 | a schedule, overlapping runs | `timeline({ start, end, rows })` |
 
-**Colours:** a series colour is a token name: `blue green orange purple pink graphite` or a status (`ok warn bad unknown pending info`). Without `color`
+**Colours:** a series colour is a token name: `blue green orange purple pink graphite`, a category colour (`red teal yellow cyan lime brown magenta` besides the first five; [design](design.md)) or a status (`ok warn bad unknown pending info`). A series that stands for a category (a tracker) wears that category's colour, the same as its `tag()`. Without `color`
 the series take the palette in that order. Status colours only where the series means that status. Values may contain `null`/`undefined`; a line breaks
 there.
 
@@ -22,13 +22,20 @@ there.
 ```js
 lineChart({
   x: [ms, …],                                   // epoch milliseconds (time: true, default) or plain numbers
-  series: [{ label, values: [y | null, …], color?, area? }],
+  series: [{ label, values: [y | null, …], color?, area?, dashed? }],
   height = 180, area = false, stacked = false, zeroBased = area || stacked,
   yFormat = fmtNum, xFormat?, time = true, yTicks = 4, yMin?, yMax?,
   label?,                                       // accessible name
   empty = 'No data',
+  refs?: [{ y, label? } | { x, label? }],      // reference lines (0.19)
 })
 ```
+
+**Forecast and goal (0.19).** A series with `dashed: true` is a projection (a forecast, a plan): dashed, never filled, a dashed legend swatch, and the
+data card leaves it out where it has no value (before the forecast starts). `refs` draws quiet dashed reference lines: `{ y, label }` a level across the
+plot (the goal – it always lies inside the y axis), `{ x, label }` a moment from top to bottom (now, a deadline; outside the x range it is left out). A
+download: x = the measured points plus the expected end; `Loaded` with `null` at the end, `Forecast` = average rate × time since the start (dashed),
+`refs: [{ y: size, label: 'Size …' }, { x: now, label: 'now' }]`.
 
 `values` align with `x`. Axes use the active locale and time zone. Moving the mouse or swiping horizontally scrubs: a line and a data card show all series
 at that point. `stacked` stacks the series; `area` fills below the line.

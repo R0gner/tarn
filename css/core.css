@@ -79,6 +79,28 @@
 .tn-badge-info, .tn-badge-accent { background: var(--tn-info-bg); color: var(--tn-info-text); }
 .tn-badge-pending { background: var(--tn-pending-bg); color: var(--tn-pending-text); }
 
+/* Category tag (tag()): a short name in its category colour – tells categories apart, never a status. Surface 15 % of the hue, text the
+   hue's -text token (≥ 4.5:1 on that surface, tests/palette.test.mjs). */
+.tn-tag {
+  --tc: var(--tn-graphite); --tc-text: var(--tn-text-2);
+  display: inline-flex; align-items: center; min-width: 0; max-width: 100%;
+  height: var(--tn-badge-h); padding: 0 var(--tn-sp-6); border-radius: var(--tn-r-sm);
+  font-size: var(--tn-fs-xs); font-weight: var(--tn-fw-label); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: color-mix(in oklch, var(--tc) 15%, transparent); color: var(--tc-text);
+}
+.tn-tag-blue { --tc: var(--tn-blue); --tc-text: var(--tn-blue-text); }
+.tn-tag-orange { --tc: var(--tn-orange); --tc-text: var(--tn-orange-text); }
+.tn-tag-purple { --tc: var(--tn-purple); --tc-text: var(--tn-purple-text); }
+.tn-tag-green { --tc: var(--tn-green); --tc-text: var(--tn-green-text); }
+.tn-tag-red { --tc: var(--tn-red); --tc-text: var(--tn-red-text); }
+.tn-tag-teal { --tc: var(--tn-teal); --tc-text: var(--tn-teal-text); }
+.tn-tag-pink { --tc: var(--tn-pink); --tc-text: var(--tn-pink-text); }
+.tn-tag-yellow { --tc: var(--tn-yellow); --tc-text: var(--tn-yellow-text); }
+.tn-tag-cyan { --tc: var(--tn-cyan); --tc-text: var(--tn-cyan-text); }
+.tn-tag-lime { --tc: var(--tn-lime); --tc-text: var(--tn-lime-text); }
+.tn-tag-brown { --tc: var(--tn-brown); --tc-text: var(--tn-brown-text); }
+.tn-tag-magenta { --tc: var(--tn-magenta); --tc-text: var(--tn-magenta-text); }
+
 /* ============ Pills (date range presets; the shell filter bar uses them too) ============ */
 .tn-pills { display: flex; flex-wrap: wrap; gap: var(--tn-sp-6); }
 .tn-pill {

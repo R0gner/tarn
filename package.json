@@ -1,6 +1,6 @@
 {
   "name": "@r0gner/tarn",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "description": "Tarn: a small design system for dense, calm operations interfaces. Plain ES modules and CSS, no build step. Core (primitives, inputs) and ops shell.",
   "license": "MIT",
@@ -88,6 +88,7 @@
     "js/actions-data.js",
     "js/boards-data.js",
     "js/boards.js",
+    "js/category-data.js",
     "js/charts/bar.js",
     "js/charts/base.js",
     "js/charts/index.js",

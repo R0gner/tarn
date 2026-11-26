@@ -172,7 +172,11 @@
     const r = el.getBoundingClientRect(), pr = p.getBoundingClientRect();
     if (!r.width && !r.height) continue;
     const right = r.right - pr.right, left = pr.left - r.left, bottom = r.bottom - pr.bottom;
-    const hx = !clips(ps.overflowX) && Math.max(right, left) > o.tol;
+    /* card({ bleed }) (0.19) reaches the screen edge on a phone on purpose: it may stick out sideways by the page edge (--tn-page-x) and no
+       further, only below 600 px viewport width and never beyond the viewport (mutants bleed-too-far, bleed-desktop) */
+    const edge = el.classList.contains('tn-card-bleed') && innerWidth < 600 ? (parseFloat(s.getPropertyValue('--tn-page-x')) || 0) : 0;
+    const bleedOk = edge > 0 && Math.max(right, left) <= edge + o.tol && r.left >= -o.tol && r.right <= de.clientWidth + o.tol;
+    const hx = !clips(ps.overflowX) && Math.max(right, left) > o.tol && !bleedOk;
     // vertical only for block children (inline boxes may extend beyond the line height)
     const hy = !clips(ps.overflowY) && bottom > o.tol && s.display !== 'inline';
     if (hx || hy) {

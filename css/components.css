@@ -113,7 +113,7 @@
 .tn-banners:empty { display: none; }
 .tn-banners { display: grid; gap: var(--tn-s2); padding: var(--tn-s3) var(--tn-s4) 0; }
 .tn-content {
-  padding: var(--tn-s4);
+  padding: var(--tn-s4) var(--tn-page-x);
   padding-bottom: max(var(--tn-s8), env(safe-area-inset-bottom));
   display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s5); align-content: start;
 }
@@ -176,7 +176,7 @@
   .tn-range-long { display: none; }
   .tn-range-short { display: inline; }
   .tn-toolbar .tn-settings-btn { display: inline-grid; }
-  .tn-content { padding: var(--tn-s3); gap: var(--tn-s4); }
+  .tn-content { padding: var(--tn-s3) var(--tn-page-x); gap: var(--tn-s4); }
   .tn-banners { padding: var(--tn-s2) var(--tn-s3) 0; }
   .tn-toolbar { padding-left: max(var(--tn-s1), env(safe-area-inset-left)); padding-right: max(var(--tn-s2), env(safe-area-inset-right)); }
   .tn-toolbar > .tn-tsearch-btn { display: inline-grid; }   /* the filter icon sits in the open field's row (.tn-tsearch) */
@@ -205,6 +205,15 @@
 .tn-card-body { padding: var(--tn-s3); }
 .tn-card-flush > .tn-card-body { padding: 0; }
 .tn-card-flush > .tn-card-body > :first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+/* bleed (0.19): a page-level card reaches the screen edges on a phone – one edge instead of page padding + border + row padding. Its rows keep the
+   page edge as their inner padding (text lines up with the content above), plus the safe area of a notch in landscape. */
+@media (max-width: 599px) {
+  .tn-card-bleed { margin-inline: calc(-1 * var(--tn-page-x)); border-inline: 0; border-radius: 0; }
+  .tn-card-bleed .tn-table thead th:first-child, .tn-card-bleed .tn-table thead th:last-child { border-radius: 0; }
+  .tn-card-bleed :is(.tn-card-head, .tn-foot, .tn-table-more, .tn-table-wrap.is-list .tn-table-sortbar, .tn-table-wrap.is-list .tn-table tbody tr) {
+    padding-left: max(var(--tn-page-x), env(safe-area-inset-left)); padding-right: max(var(--tn-page-x), env(safe-area-inset-right));
+  }
+}
 
 .tn-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s2); min-width: 0; }
 .tn-section-head { display: flex; align-items: center; gap: var(--tn-s2); min-height: var(--tn-sz-24); padding: 0 var(--tn-sp-2); }
@@ -352,9 +361,13 @@ th.is-sorted { color: var(--tn-text); }
 .tn-table-wrap.is-list .tn-table tbody tr {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto;
   grid-template-areas: "st title value go" "st sub sub go";
-  align-items: center; column-gap: var(--tn-s3);
+  align-items: center; column-gap: 0;
   min-height: var(--tn-row-h); padding: var(--tn-sp-6) var(--tn-s3);
 }
+/* the gap belongs to the cell that is there (0.19): a list without status dot, value or chevron gives its title the whole width – an empty grid
+   column with a column gap wasted 12 px per missing cell on a phone */
+.tn-table-wrap.is-list .tn-table td[data-m="status"] { margin-right: var(--tn-s3); }
+.tn-table-wrap.is-list .tn-table :is(td[data-m="value"], td.tn-td-go, td[data-m="action"]) { margin-left: var(--tn-s3); }
 .tn-table-wrap.is-list .tn-table tbody tr + tr { border-top: 1px solid var(--tn-sep); }
 .tn-table-wrap.is-list .tn-table tbody tr:nth-child(even) td { background: none; }
 .tn-table-wrap.is-list .tn-table td { display: none; height: auto; padding: 0; background: none !important; }

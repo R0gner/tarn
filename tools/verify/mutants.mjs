@@ -19,6 +19,18 @@ export const MUTANTS = [
     css: '.tn-table-wrap.is-list .tn-table td.tn-td-metrics { grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: max-content; }',
   },
   {
+    // 0.19 card({ bleed }): the phone list may reach the screen edge by the page edge (--tn-page-x), not further
+    id: 'bleed-too-far',
+    page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['overflow'],
+    css: '.tn-card-bleed { margin-inline: calc(-2 * var(--tn-page-x)) !important; }',
+  },
+  {
+    // 0.19 card({ bleed }): only on a phone – a desktop card that bleeds sticks out of its section
+    id: 'bleed-desktop',
+    page: 'gallery', views: ['table'], sizes: ['desktop'], expect: ['overflow'],
+    css: '.tn-card-bleed { margin-inline: calc(-1 * var(--tn-page-x)); }',
+  },
+  {
     // TN-26 follow-up 2: the measurement value cut with “…” again (round 9 F1: “Prozesse 1…” for 1,287, “Running since 1 min …”)
     id: 'metric-value-ellipsis',
     page: 'gallery', views: ['table'], sizes: ['phone', 'phone-s'], expect: ['metric-cut'],

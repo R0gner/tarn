@@ -84,6 +84,9 @@
 .tn-c-purple { --c: var(--tn-purple); } .tn-c-pink { --c: var(--tn-pink); } .tn-c-graphite { --c: var(--tn-graphite); }
 .tn-c-ok { --c: var(--tn-ok); } .tn-c-warn { --c: var(--tn-warn); } .tn-c-bad { --c: var(--tn-bad); }
 .tn-c-unknown { --c: var(--tn-unknown); } .tn-c-pending { --c: var(--tn-pending); } .tn-c-info { --c: var(--tn-info); }
+/* the seven further category colours (0.19; CATEGORY_COLORS): a series that stands for a category wears that category's colour */
+.tn-c-red { --c: var(--tn-red); } .tn-c-teal { --c: var(--tn-teal); } .tn-c-yellow { --c: var(--tn-yellow); } .tn-c-cyan { --c: var(--tn-cyan); }
+.tn-c-lime { --c: var(--tn-lime); } .tn-c-brown { --c: var(--tn-brown); } .tn-c-magenta { --c: var(--tn-magenta); }
 
 .tn-chart { position: relative; min-width: 0; }
 .tn-chart-plot { position: relative; min-width: 0; touch-action: pan-y; }
@@ -93,6 +96,11 @@
 .tn-axis-label { fill: var(--tn-text-2); font-size: var(--tn-fs-label); }
 .tn-line { fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .tn-area { fill: var(--c); opacity: .14; stroke: none; }
+/* a projection (forecast, plan): the same colour, dashed; reference lines (a goal level, now) as a quiet dashed hairline with a small label */
+.tn-line.is-dashed { stroke-dasharray: 5 4; stroke-width: 1.4; }
+.tn-tip-sw.is-dashed { height: var(--tn-sz-2); background: repeating-linear-gradient(90deg, var(--c) 0 var(--tn-sz-2), transparent var(--tn-sz-2) var(--tn-s1)); }
+.tn-ref { stroke: var(--tn-text-3); stroke-width: 1; stroke-dasharray: 3 3; shape-rendering: crispEdges; }
+.tn-ref-label { fill: var(--tn-text-2); font-size: var(--tn-fs-xs); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--tn-card); stroke-width: 3; stroke-linejoin: round; }
 .tn-dot-pt { fill: var(--c); stroke: var(--tn-card); stroke-width: 1.5; }
 .tn-bar { fill: var(--c); }
 .tn-bar-hl { fill: var(--tn-hover); }

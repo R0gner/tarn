@@ -7,14 +7,16 @@ import { linear, extent, niceDomain, ticks, timeAxis, nearestIndex, linePath, ar
 import { t } from '../i18n.js';
 import { chartFrame, colorClass, svg, legend, showTip, hideTip, tipRow, scrub } from './base.js';
 
-/** @typedef {{ label: string, values: Array<number | null | undefined>, color?: string, area?: boolean }} LineSeries values align with x; null breaks the line. */
-/** @typedef {{ x: number[], series: LineSeries[], height?: number, area?: boolean, stacked?: boolean, zeroBased?: boolean, yFormat?: (v: number) => string, xFormat?: (v: number) => string, time?: boolean, yTicks?: number, yMin?: number, yMax?: number, label?: string, empty?: string }} LineChartOptions x in epoch ms when time is true. */
+/** @typedef {{ label: string, values: Array<number | null | undefined>, color?: string, area?: boolean, dashed?: boolean }} LineSeries values align with x; null breaks the line. dashed: a projection or target (a forecast, a plan) – drawn dashed, never filled, its legend swatch dashed. */
+/** @typedef {{ x?: number, y?: number, label?: string }} LineRef A reference line: y = a level across the plot (a goal, a limit), x = a moment from top to bottom (now, a deadline). The label sits at its end. */
+/** @typedef {{ x: number[], series: LineSeries[], height?: number, area?: boolean, stacked?: boolean, zeroBased?: boolean, yFormat?: (v: number) => string, xFormat?: (v: number) => string, time?: boolean, yTicks?: number, yMin?: number, yMax?: number, label?: string, empty?: string, refs?: LineRef[] }} LineChartOptions x in epoch ms when time is true. refs: reference lines (a y level is always inside the y axis; an x moment outside the x range is left out). */
 
 /**
  * lineChart({
  *   x: [ms…] (time) or [number…], series: [{ label, values: [y|null…], color?, area? }],
  *   height = 180, area = false, stacked = false, zeroBased = area || stacked,
- *   yFormat = fmtNum, xFormat?, time = true, yTicks = 4, label?, empty = 'No data'
+ *   yFormat = fmtNum, xFormat?, time = true, yTicks = 4, label?, empty = 'No data',
+ *   refs?: [{ y, label? } | { x, label? }]   // a goal level, the moment “now”; a series with dashed: true is a forecast
  * }) → element
  * Scrubbing: moving the mouse or swiping horizontally shows a line + tooltip with all values.
  * @param {LineChartOptions} o
@@ -31,7 +33,8 @@ export function lineChart(o) {
   const frame = chartFrame({ className: 'tn-chart-line', label: o.label, height, draw });
   function draw(W) {
     if (!hasData) return h('div', { class: 'tn-chart-empty' }, o.empty || t('chart.noData'));
-    const yVals = stacked ? stacks.flat().map((p) => p[1]) : series.flatMap((r) => r.values);
+    const refs = (o.refs || []).filter((r) => r && (Number.isFinite(r.x) || Number.isFinite(r.y)));
+    const yVals = (stacked ? stacks.flat().map((p) => p[1]) : series.flatMap((r) => r.values)).concat(refs.map((r) => r.y));
     let dom = extent(yVals);
     if (o.yMin != null) dom[0] = o.yMin;
     if (o.yMax != null) dom[1] = o.yMax;
@@ -67,9 +70,25 @@ export function lineChart(o) {
         const lower = x.map((t, k) => [xs(t), ys(stacks[i][k][0])]);
         const top = pts.filter((p) => p[1] != null);
         if (top.length) g.push(s('path', { class: `tn-area ${cc}`, d: `M${top.map((p) => p.join(',')).join('L')}L${lower.reverse().map((p) => p.join(',')).join('L')}Z` }));
-      } else if (r.area ?? area) g.push(s('path', { class: `tn-area ${cc}`, d: areaPath(pts, ys(Math.max(dom[0], 0))) }));
-      g.push(s('path', { class: `tn-line ${cc}`, d: linePath(pts) }));
+      } else if (!r.dashed && (r.area ?? area)) g.push(s('path', { class: `tn-area ${cc}`, d: areaPath(pts, ys(Math.max(dom[0], 0))) }));
+      g.push(s('path', { class: `tn-line ${cc}${r.dashed ? ' is-dashed' : ''}`, d: linePath(pts) }));
     });
+    // Reference lines over the series (a goal level, the moment now): hairline, dashed, label at the end inside the plot
+    for (const r of refs) {
+      if (Number.isFinite(r.y)) {
+        const y = Math.round(ys(/** @type {number} */ (r.y))) + 0.5;
+        g.push(s('line', { class: 'tn-ref', x1: padL, x2: W - padR, y1: y, y2: y }));
+        // at the start of the line: a goal sits above the series there (a forecast ends at it on the right)
+        if (r.label) g.push(s('text', { class: 'tn-ref-label', x: padL + 4, y: y - 4, 'text-anchor': 'start' }, r.label));
+      } else if (Number.isFinite(r.x) && /** @type {number} */ (r.x) >= x0 && /** @type {number} */ (r.x) <= x1) {
+        const px = Math.round(xs(/** @type {number} */ (r.x))) + 0.5;
+        g.push(s('line', { class: 'tn-ref', x1: px, x2: px, y1: padT, y2: height - padB }));
+        if (r.label) {
+          const end = px > (padL + W - padR) / 2;
+          g.push(s('text', { class: 'tn-ref-label', x: end ? px - 4 : px + 4, y: padT + 9, 'text-anchor': end ? 'end' : 'start' }, r.label));
+        }
+      }
+    }
     // Scrub layer
     const cursor = s('line', { class: 'tn-cursor', y1: padT, y2: height - padB, x1: 0, x2: 0, visibility: 'hidden' });
     const dots = s('g');
@@ -86,7 +105,8 @@ export function lineChart(o) {
           if (v == null) return null;
           return s('circle', { class: `tn-dot-pt ${colorClass(r.color, i)}`, cx, cy: ys(stacked ? stacks[i][k][1] : v), r: 3 });
         }).filter((/** @type {SVGElement | null} */ c) => c != null));
-        const rows = series.map((r, i) => tipRow(r.color, r.label || '', r.values[k] == null ? '–' : yFmt(r.values[k]), i));
+        // a projection has no value before it starts (a forecast before now): it is left out there instead of showing “–”
+        const rows = series.map((r, i) => (r.dashed && r.values[k] == null ? null : tipRow(r.color, r.label || '', r.values[k] == null ? '–' : yFmt(r.values[k]), i))).filter(Boolean);
         showTip(frame, cx, padT + 4, [h('div', { class: 'tn-tip-head' }, xFmt(x[k])), ...rows]);
       },
       onEnd() { cursor.setAttribute('visibility', 'hidden'); dots.replaceChildren(); hideTip(frame); },
