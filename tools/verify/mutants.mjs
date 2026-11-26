@@ -542,10 +542,11 @@ export const MUTANTS = [
     patch: [{ file: 'js/table.js', from: "onClick: () => setSort(flipSort(s)),", to: "onClick: () => setSort(s)," }],
   },
   {
-    // 0.20 (FUN-151): the head's search icon that opens the field without the focus (on a phone the keyboard stays closed, a second tap is needed)
-    id: 'thead-search-no-focus',
+    // 0.20 (FUN-151): the head's search icon that does nothing (no field, no focus, typing filters nothing). Leaving out only the focus call is
+    // not visible in headless Chrome: the click of the tap lands on the search field's label that has just appeared under the finger and focuses it
+    id: 'thead-search-dead',
     check: 'overlay', scenarios: ['table-head'], sizes: ['phone'], expect: ['overlay-behaviour'],
-    patch: [{ file: 'js/tablehead.js', from: "    setSearching(true);\n    input.focus({ preventScroll: true });", to: "    setSearching(true);" }],
+    patch: [{ file: 'js/tablehead.js', from: "className: 'tn-thead-searchbtn', onClick: () => openSearch() }", to: "className: 'tn-thead-searchbtn', onClick: () => {} }" }],
   },
   {
     // 0.20: a tap on the current column in the sort sheet that keeps the direction (the old menu: the same column only stayed checked)

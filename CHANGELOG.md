@@ -26,7 +26,7 @@ title, tiles, a search bar and a filter bar; sheets hold the page behind them al
   `isList()`, events `tn-table-sort` and `tn-table-mode`.
 - **verify scenario `table-head`** (gallery, phone): search icon → focus in the field, typing filters, Escape clears and closes; the sort sheet sorts and
   turns the direction; a finger dragging on its backdrop does not scroll the page, a tap on the backdrop closes it without opening the row behind.
-  Mutants `thead-search-no-focus` and `thead-sort-no-flip` prove that it goes red.
+  Mutants `thead-search-dead` and `thead-sort-no-flip` prove that it goes red.
 - **Slider thumbs have a 44 px touch target** around the drawn 26 px thumb (found by: verify touch/gallery inputs/–).
 
 ### Changed
