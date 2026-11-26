@@ -21,6 +21,7 @@ export default {
   "input.moreResults": {"one": "{count} autre résultat – affinez la recherche", "other": "{count} autres résultats – affinez la recherche"},
   "range.from": "Du",
   "range.to": "Au",
+  "range.all": "Tout",
   "range.today": "Aujourd’hui",
   "range.7d": "7 jours",
   "range.30d": "30 jours",

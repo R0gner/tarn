@@ -58,7 +58,10 @@ code, kbd, pre, samp { font-family: var(--tn-mono); font-size: var(--tn-fs-label
 /* Always reserve the scrollbar gutter: otherwise locking the background (sheet/panel) shifts the layout and the whole page
    is laid out again (desktop: panel at 4× CPU 104 → 56 ms to the frame). */
 html { scrollbar-gutter: stable; }
-html.tn-locked, html.tn-locked body { overflow: hidden; overscroll-behavior: none; }
+/* only the root is locked (0.20): overflow: hidden on body as well made body a scroll container of its own, and every sticky element (a table head)
+   lost its place and jumped to where it stands unscrolled while a sheet was open */
+html.tn-locked { overflow: hidden; overscroll-behavior: none; }
+html.tn-locked body { overscroll-behavior: none; }
 
 /* helper classes */
 .tn-sr { position: absolute; width: var(--tn-sz-1); height: var(--tn-sz-1); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

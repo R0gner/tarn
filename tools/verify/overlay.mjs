@@ -1314,8 +1314,55 @@ export const SCENARIOS = [
       if (!(await io.count('dialog.tn-sheet[open]'))) left.push('the sheet closed with the confirm dialog');
       return left;
     } },
+  { id: 'table-head', page: 'gallery', hash: 'table', overlay: '.g-thead .tn-thead', focus: false, when: (sz) => sz.w < 600,
+    // 0.20 (FUN-151): the head of a list in one line. Search: the icon turns the line into a field with the focus in it, typing filters the rows at
+    // once, Escape clears and closes. Sort: one button opens a sheet with the columns; a tap on another column sorts by it (and closes), a tap on
+    // the current one turns the direction. While the sheet is open a finger dragging on the backdrop does not scroll the page, and a tap on the
+    // backdrop closes the sheet without opening the row behind it.
+    open: async (io) => {
+      await io.until(`!!document.querySelector('.g-thead .tn-table-wrap.is-list')`, 3000);
+      await io.eval(`document.querySelector('.g-thead').scrollIntoView({ block: 'start', behavior: 'instant' })`);
+      await io.settle();
+    },
+    assert: async (io) => {
+      const left = [];
+      const keys = () => io.eval(`[...document.querySelectorAll('.g-thead tbody tr[data-key]')].map((r) => r.dataset.key).join(',')`);
+      const all = await keys();
+      await io.press('.g-thead .tn-thead-searchbtn'); await sleep(80);
+      const f = await io.eval(`({ focus: !!document.activeElement?.matches('.g-thead .tn-thead-q input') })`);
+      if (!f.focus) left.push('the search icon does not put the focus into the search field');
+      await io.typeText('backup'); await sleep(120);
+      const found = await keys();
+      if (found === all || !found) left.push('typing does not filter the rows at once');
+      await io.key('Escape'); await sleep(80);
+      const back = await io.eval(`({ q: document.querySelector('.g-thead .tn-thead-q input').value, open: !document.querySelector('.g-thead .tn-thead-q').hidden })`);
+      if (back.q || back.open) left.push('Escape does not clear and close the search');
+      if ((await keys()) !== all) left.push('closing the search does not bring all rows back');
+      const sortText = () => io.eval(`document.querySelector('.g-thead .tn-thead-sort').textContent.trim()`);
+      const s0 = await sortText();
+      await io.press('.g-thead .tn-thead-sort'); await sleep(250);
+      if (!(await io.count('dialog.tn-sheet[open] .tn-sortopt'))) { left.push('the sort button opens no sheet with the columns'); return left; }
+      const y0 = await io.eval('window.scrollY');
+      const spot = await io.eval(`(() => { const r = document.querySelector('dialog.tn-sheet[open]').getBoundingClientRect(); return { x: Math.round(innerWidth / 2), y: Math.max(24, Math.round(r.top / 2)) }; })()`);
+      await io.swipeY(spot.x, spot.y + 60, -140); await sleep(250);
+      if (Math.abs((await io.eval('window.scrollY')) - y0) > 1) left.push('dragging on the backdrop of the sort sheet scrolls the page behind it');
+      await io.press('dialog.tn-sheet[open] .tn-sortopt', 'Name'); await sleep(300);
+      if (await io.count('dialog.tn-sheet[open]')) left.push('choosing a column does not close the sort sheet');
+      const s1 = await sortText();
+      if (s1 === s0 || !/Name/.test(s1)) left.push(`the sort button does not show the chosen column (${s0} → ${s1})`);
+      const k1 = await keys();
+      await io.press('.g-thead .tn-thead-sort'); await sleep(250);
+      await io.press('dialog.tn-sheet[open] .tn-sortopt.is-on'); await sleep(300);
+      if ((await keys()) === k1) left.push('a tap on the current column does not turn the direction');
+      await io.press('.g-thead .tn-thead-sort'); await sleep(250);
+      await io.tapAt(spot.x, spot.y); await sleep(400);
+      if (await io.count('dialog.tn-sheet[open][data-kind="sort"]')) left.push('a tap on the backdrop does not close the sort sheet');
+      if (await io.count('dialog.tn-sheet[open]:not([data-kind]), .tn-inspector:not([hidden])')) left.push('a tap on the backdrop opens the row behind it');
+      return left;
+    } },
   { id: 'filter-sheet', page: 'gallery', hash: 'table', overlay: 'dialog.tn-sheet[open]', focus: true,
     // filter sheet with all types: choosing keeps the focus on the pressed control (no re-render), a chip appears, a combobox in the sheet is on top
+    // (the host filter asks for it with combo: true since 0.20; without it a long option list folds behind “Show all n”)
     open: async (io) => { if (io.size.w < 600) { await io.press('.tn-tsearch-btn'); await io.press('.tn-tfilter-btn'); } else await io.press('.tn-btn', 'Filter'); },
     assert: async (io) => {
       const left = [];
@@ -1326,7 +1373,8 @@ export const SCENARIOS = [
       if (!st.pill) left.push('focus is lost after choosing a pill');
       if (st.on !== 'true') left.push('pill is not marked as pressed');
       if (!/Backup/.test(st.chips)) left.push('no chip for the choice');
-      await io.press('dialog.tn-sheet[open] .tn-seg-btn', 'Yes'); await sleep(80);
+      // 0.20: a yes/no filter is a checkbox (the segment All · Yes · No only with tri: true)
+      await io.press('dialog.tn-sheet[open] .tn-fgroup[data-type="bool"] .tn-tick'); await sleep(80);
       await io.press('dialog.tn-sheet[open] .tn-combo-btn'); await sleep(80);
       const pop = await io.eval(`(() => { const p = document.querySelector('.tn-combo-pop'); if (!p) return 'missing'; const r = p.getBoundingClientRect(); const e = document.elementFromPoint(r.left + r.width / 2, r.top + 40); return p.contains(e) ? 'top' : 'under ' + e?.className; })()`);
       if (pop !== 'top') left.push(`host combobox in the filter sheet: ${pop}`);
@@ -1406,6 +1454,12 @@ export function makeIO(page, size) {
   const mouse = (type, p) => page.send('Input.dispatchMouseEvent', { type, x: p.x, y: p.y, button: type === 'mouseMoved' ? 'none' : 'left', clickCount: type === 'mouseMoved' ? 0 : 1, pointerType: 'mouse' });
   const IO = {
     mobile: size.mobile, page, size,
+    async swipeY(x, y, dy) { // vertical drag with the finger (a scroll attempt)
+      await touch('touchStart', { x, y }); await sleep(30);
+      for (let i = 1; i <= 8; i++) { await touch('touchMove', { x, y: y + (dy * i) / 8 }); await sleep(16); }
+      await touch('touchEnd', { x, y: y + dy });
+    },
+    typeText: (text) => page.send('Input.insertText', { text }),
     async swipe(x, y, dx) { // horizontal swipe with the finger
       await touch('touchStart', { x, y }); await sleep(30);
       for (let i = 1; i <= 8; i++) { await touch('touchMove', { x: x + (dx * i) / 8, y }); await sleep(16); }

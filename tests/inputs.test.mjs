@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setLocale } from '../js/i18n.js';
-import { parseNumber, roundTo, validateValue, validationText, filterOptions, isoDay, addDays, rangeFromPreset, presetOf, dayStart, imeComposing, toggleKept } from '../js/inputs-data.js';
+import { parseNumber, roundTo, validateValue, validationText, filterOptions, isoDay, addDays, rangeFromPreset, presetOf, dayStart, imeComposing, toggleKept, sliderStops, stopIndex, rangeOfStops, grabThumb, SLIDER_STOPS_MAX } from '../js/inputs-data.js';
 
 test('parseNumber: decimal comma and point, empty, junk', () => {
   assert.equal(parseNumber('1,5'), 1.5);
@@ -89,4 +89,30 @@ test('toggle: false or a failed save puts the button back, anything else keeps t
   assert.equal(await toggleKept(Promise.resolve()), true);
   assert.equal(await toggleKept(Promise.resolve(false)), false);
   assert.equal(await toggleKept(Promise.reject(new Error('save failed'))), false);
+});
+
+test('sliderStops: steps sorted and unique, min..max in step, at most SLIDER_STOPS_MAX stops, always two', () => {
+  assert.deepEqual(sliderStops({ steps: [10, 0, 5, 5, 100] }), [0, 5, 10, 100]);
+  assert.deepEqual(sliderStops({ min: 0, max: 10, step: 5 }), [0, 5, 10]);
+  assert.deepEqual(sliderStops({ min: 0, max: 1, step: 0.25 }), [0, 0.25, 0.5, 0.75, 1]);
+  assert.deepEqual(sliderStops({ min: 0, max: 7, step: 5 }), [0, 5, 7]);                       // the end is always a stop
+  assert.ok(sliderStops({ min: 0, max: 100000, step: 1 }).length <= SLIDER_STOPS_MAX + 1);
+  assert.equal(sliderStops({ steps: [3] }).length, 2);
+});
+test('stopIndex, rangeOfStops: nearest stop; a thumb at its end means no limit', () => {
+  const s = [0, 1, 2, 5, 10, 20, 50];
+  assert.equal(stopIndex(s, 4, 0), 3);
+  assert.equal(stopIndex(s, null, 6), 6);
+  assert.equal(stopIndex(s, 999, 0), 6);
+  assert.deepEqual(rangeOfStops(s, 0, 6), {});
+  assert.deepEqual(rangeOfStops(s, 2, 6), { min: 2 });
+  assert.deepEqual(rangeOfStops(s, 0, 4), { max: 10 });
+  assert.deepEqual(rangeOfStops(s, 3, 5), { min: 5, max: 20 });
+});
+test('grabThumb: outside the range the nearer end, inside the nearer thumb, both on one stop: the drag decides', () => {
+  assert.equal(grabThumb(0, 2, 5), 'lo');
+  assert.equal(grabThumb(7, 2, 5), 'hi');
+  assert.equal(grabThumb(3, 2, 5), 'lo');
+  assert.equal(grabThumb(4, 2, 5), 'hi');
+  assert.equal(grabThumb(3, 3, 3), null);
 });

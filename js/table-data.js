@@ -41,13 +41,21 @@ export function sortChoices(cols, sort) {
 }
 
 /**
- * The next sort after choosing column `key`: the same column flips the direction, another starts descending for numbers (right-aligned), ascending otherwise.
+ * The direction a column starts in: `firstDir` wins; otherwise descending for numbers (right-aligned), ascending for text.
+ * @param {{ align?: string, firstDir?: 'asc' | 'desc' }} c
+ * @returns {'asc' | 'desc'}
+ */
+export function firstDir(c) {
+  return c.firstDir ?? (c.align === 'right' ? 'desc' : 'asc');
+}
+/**
+ * The next sort after choosing column `key`: the same column flips the direction, another starts in its first direction (firstDir).
  * @param {{ key: string, dir: 'asc' | 'desc' } | null | undefined} sort
- * @param {{ key: string, align?: 'right' }} c
+ * @param {{ key: string, align?: string, firstDir?: 'asc' | 'desc' }} c
  * @returns {{ key: string, dir: 'asc' | 'desc' }}
  */
 export function nextSort(sort, c) {
-  return sort && sort.key === c.key ? { key: c.key, dir: sort.dir === 'asc' ? 'desc' : 'asc' } : { key: c.key, dir: c.align === 'right' ? 'desc' : 'asc' };
+  return sort && sort.key === c.key ? { key: c.key, dir: sort.dir === 'asc' ? 'desc' : 'asc' } : { key: c.key, dir: firstDir(c) };
 }
 /**
  * The phone's sort menu picks a column only (round 11): the current one keeps its direction, another starts in its default direction
@@ -56,7 +64,34 @@ export function nextSort(sort, c) {
  * @returns {{ key: string, dir: 'asc' | 'desc' }}
  */
 export function pickSort(sort, c) {
-  return sort && sort.key === c.key ? sort : { key: c.key, dir: c.align === 'right' ? 'desc' : 'asc' };
+  return sort && sort.key === c.key ? sort : { key: c.key, dir: firstDir(c) };
+}
+
+/**
+ * Live order (table({ order: 'keep' })): rows that were already shown keep their place, so a live update does not make rows jump while their values
+ * overtake each other. `sorted` is the new set of rows in sort order; `prev` the keys in the order shown so far. Rows that are gone drop out; a new row
+ * goes in front of the next already shown row that follows it in `sorted` (at the end if there is none). Without `prev` the order is `sorted`.
+ * @template T
+ * @param {(string | number | null | undefined)[] | null | undefined} prev
+ * @param {T[]} sorted
+ * @param {(row: T) => string | number | null | undefined} keyOf
+ * @returns {T[]}
+ */
+export function keepOrder(prev, sorted, keyOf) {
+  if (!prev || !prev.length) return sorted.slice();
+  const place = new Map(prev.map((k, i) => [k, i]));
+  const old = sorted.filter((r) => place.has(keyOf(r))).sort((a, b) => /** @type {number} */ (place.get(keyOf(a))) - /** @type {number} */ (place.get(keyOf(b))));
+  if (old.length === sorted.length) return old;
+  /** @type {Map<T, T[]>} new rows waiting in front of an old row */
+  const before = new Map();
+  /** @type {T[]} */ const tail = [];
+  /** @type {T[]} */ let waiting = [];
+  for (const r of sorted) {
+    if (place.has(keyOf(r))) { if (waiting.length) { before.set(r, waiting); waiting = []; } }
+    else waiting.push(r);
+  }
+  tail.push(...waiting);
+  return [...old.flatMap((r) => [...(before.get(r) || []), r]), ...tail];
 }
 /** @param {{ key: string, dir: 'asc' | 'desc' }} sort @returns {{ key: string, dir: 'asc' | 'desc' }} */
 export function flipSort(sort) {

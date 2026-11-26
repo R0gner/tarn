@@ -36,6 +36,7 @@ checkbox({ label: t('job.dry'), help: t('job.dryHelp'), checked: true });   togg
 | `checkbox`, `toggle` | `checked`, `indeterminate`, `label`, `help`, `onChange(checked)` |
 | `dateField` | `value` (`'YYYY-MM-DD'`, with `time: true` a local date-time), `min`, `max`, `onChange` |
 | `dateRange` | `from`, `to`, `presets` (default `today`, `7d`, `30d`, `month`), `min`, `max`, `onChange({ from, to })` |
+| `rangeSlider` | `min`, `max`, `step` or `steps` (stops for skewed data, e.g. sizes 0, 1, 2, 5, 10, 20, 50 GB), `value: { min?, max? }`, `unit`, `format`, `onInput(v)` (while dragging), `onChange(v)` (on release); a thumb at its end = no limit on that side (0.20) |
 
 - **`field(opts, control)`** adds label, help and error text, `aria-describedby`, `aria-invalid` and **validation**:
   `rules: { required, min, max, minLength, maxLength, pattern, number, validate }`. It runs when a value is committed and re-runs while an error is shown.
@@ -54,9 +55,9 @@ checkbox({ label: t('job.dry'), help: t('job.dryHelp'), checked: true });   togg
 
 | `type` | Control | State value | Chip |
 |---|---|---|---|
-| `options` (default) | pills; above `pills` values (default 8) a combobox | `string[]` | `Status: Error` |
-| `bool` | segment *All · Yes · No* (`labels: { yes, no }`) | `true` / `false` | `Failed: Yes` |
-| `range` | from/to number fields with `unit`, `min`, `max`, `step`, `format` | `{ min?, max? }` | `Duration ≥ 10 min`, `10–20 min` |
+| `options` (default) | pills, several at once (`single: true`: one); above `pills` values (default 8) the first ones and *Show all n* (0.20); `combo: true`: a combobox with search instead | `string[]` | `Status: Error` |
+| `bool` | a checkbox (0.20), its text `check` (default `labels.yes` or *Yes*): ticked = only rows with *yes*, unticked = all; `tri: true`: the segment *All · Yes · No* | `true` / `false` | `Failed: Yes` |
+| `range` | with `min` and `max` (or `steps`) a slider with two thumbs (0.20; the rows follow while dragging), otherwise from/to number fields; `unit`, `step`, `format` | `{ min?, max? }` | `Duration ≥ 10 min`, `10–20 min` |
 | `time` | presets (default `1h 24h 7d`; `6h` and `30d` are available through `presets`) plus an own period (`custom: false` removes it) | `{ preset }` or `{ from?, to? }` (days) | `Last run: last 24 hours` |
 
 ```js
@@ -75,6 +76,8 @@ rows.filter((row) => matchFilters(row, state.f, (row, key) => ({ failing: row.fa
 - The state is `{ q, f }`: the search text and a map from filter key to value. `matchFilters(row, f, get?, { now?, timeZone? })` applies every type (the type
   follows from the value); `get(row, key)` reads a value that is not simply `row[key]`. A row without a number or a time does not match a range or time
   filter. `matchQuery(text, query)` does the search words.
+- A table with its own head uses `tableHead({ table, filters, … })` instead of `filterBar` (one line with count, sort, search and filter; the same sheet,
+  see [components](components.md#table-head)).
 - `filterBar({ count })` is a function `(state) => string` for a result counter next to the bar. The element has `state`, `set(partial)` and `refresh()`.
 - The filter sheet has one calm group per filter with its own *Clear*. Its controls are built once and only synchronised afterwards, so the focus stays
   where the user is. When a view is redrawn for new data the filter bar is built again from the board's state (`filterBar({ value: state })`): the shell

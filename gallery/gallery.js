@@ -3,7 +3,7 @@
 // Doubles as a self-test of the app shell. The gallery text is English; kit texts follow the language (en, de).
 import {
   h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, card, section, statTile,
-  metricRow, mediaRow, list, growList, table, filterBar, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, CATEGORY_COLORS, categoryColor,
+  metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, CATEGORY_COLORS, categoryColor,
   cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
 import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes } from './gallery2.js';
@@ -311,7 +311,7 @@ function viewTable(ctx) {
     filters: [
       { key: 'status', label: 'Status', options: ['bad', 'warn', 'pending', 'unknown', 'ok', 'off'].map((k) => ({ value: k, label: STATUS_TEXT[k], count: count('status', k) })) },
       { key: 'kind', label: 'Type', options: [...new Set(jobs.map((j) => j.kind))].map((k) => ({ value: k, label: k, count: count('kind', k) })) },
-      { key: 'host', label: 'Host', pills: 6, options: [...new Set(jobs.map((j) => j.host))].sort().map((k) => ({ value: k, label: k, count: count('host', k) })) },
+      { key: 'host', label: 'Host', pills: 6, combo: true, options: [...new Set(jobs.map((j) => j.host))].sort().map((k) => ({ value: k, label: k, count: count('host', k) })) },
       { key: 'failing', label: 'Failed in 7 days', type: 'bool' },
       { key: 'duration', label: 'Duration', type: 'range', unit: 'min', min: 0 },
       { key: 'last', label: 'Last run', type: 'time', presets: ['1h', '24h', '7d'] },
@@ -326,9 +326,9 @@ function viewTable(ctx) {
     code(`table({ columns: [{ key, label, get?, render?, align: 'right', mono?, mobile: 'title'|'value'|'sub'|'hide' }],
   rows, status: (r) => r.status, rowKey: (r) => r.id, onRow: (r) => app.open(r.id), sort: { key, dir } })
 filterBar({ placeholder, onChange, count: (state) => '5 of 12', filters: [
-  { key: 'status', label: 'Status', options: [{ value, label, count }] },            // type 'options' (default): pills, from 9 values a combobox
-  { key: 'failing', label: 'Failed', type: 'bool' },                                 // All · Yes · No
-  { key: 'duration', label: 'Duration', type: 'range', unit: 'min' },               // from/to → chip 'Duration ≥ 10 min'
+  { key: 'status', label: 'Status', options: [{ value, label, count }] },            // type 'options' (default): pills, from 9 values the first 8 + “Show all” (combo: true: a combobox)
+  { key: 'failing', label: 'Failed', type: 'bool' },                                 // a checkbox “Yes” (check: 'Only failing'; tri: true = All · Yes · No)
+  { key: 'duration', label: 'Duration', type: 'range', unit: 'min' },               // from/to → chip 'Duration ≥ 10 min'; with min and max (or steps) a slider
   { key: 'last', label: 'Last run', type: 'time', presets: ['1h', '24h', '7d'] },   // presets + own period
 ] })
 rows.filter((row) => matchFilters(row, state.f, (row, key) => row[key], { now }))   // every type
@@ -362,7 +362,42 @@ card({ flush: true, bleed: true }, table({ columns, rows, onRow }))
     h('div', { class: 'g-grid2' },
       section('Empty', {}, card({ flush: true }, table({ columns: jobColumns(), rows: [], empty: 'No jobs in this selection' }))),
       section('Narrow container (list mode)', {}, h('div', { class: 'g-narrow' }, card({ flush: true }, table({ columns: jobColumns(), rows: jobs.slice(0, 4), status: (j) => j.status, onRow: (j) => ctx.app.open(j.id), rowKey: (j) => j.id }))))),
+    section('Table head: tableHead()', { className: 'g-thead' }, theadDemo(ctx, base)),
+    code(`// the head of a table in one line: rows and what they add up to, sort (list mode), search icon, filter icon; sticky while the list scrolls
+const tbl = table({ columns, rows, rowKey, onRow, sort: { key: 'last', dir: 'desc' }, sortBar: false, order: 'keep' })   // 'keep': live updates do not reorder
+const head = tableHead({ table: tbl, placeholder: 'Search jobs', filters: [
+  { key: 'status', label: 'Status', options },                                       // pills, more than 8: the first ones + “Show all n”
+  { key: 'failing', label: 'Failures', type: 'bool', check: 'Only failing' },       // a checkbox
+  { key: 'duration', label: 'Duration', type: 'range', unit: 'min', steps: [0, 1, 2, 5, 10, 30, 60, 120] },   // two thumbs
+], count: (s) => '12 of 20 jobs', info: () => '3 failing · 1 running',
+  onChange: (s) => { tbl.update({ rows: filter(s), resort: true }); head.refresh(); } })
+card({ flush: true, bleed: true }, head, tbl)   // the head sits in the card, straight above its table`),
   ];
+}
+
+/* tableHead() on the jobs: a list on the phone, a table on wider screens (the column headers sort there and stick under the head) */
+function theadDemo(ctx, jobs) {
+  const st = { q: '', f: {} };
+  const rowValue = (j, k) => ({ failing: j.fails7 > 0, duration: j.durationSec == null ? null : j.durationSec / 60 })[k] ?? j[k];
+  const rows = () => jobs.filter((j) => matchQuery(`${j.name} ${j.host} ${j.kind}`, st.q) && matchFilters(j, st.f, rowValue));
+  const count = (k, v) => jobs.filter((j) => j[k] === v).length;
+  const tbl = table({
+    columns: jobColumns(), rows: rows(), status: (j) => j.status, rowKey: (j) => j.id, onRow: (j) => ctx.app.open(j.id),
+    sort: { key: 'last', dir: 'desc' }, sortBar: false, order: 'keep', empty: 'No matches', caption: 'Jobs with a table head',
+  });
+  const head = tableHead({
+    table: tbl, placeholder: 'Search jobs',
+    filters: [
+      { key: 'status', label: 'Status', options: ['bad', 'warn', 'pending', 'unknown', 'ok', 'off'].map((k) => ({ value: k, label: STATUS_TEXT[k], count: count('status', k) })) },
+      { key: 'host', label: 'Host', pills: 5, options: [...new Set(jobs.map((j) => j.host))].sort().map((k) => ({ value: k, label: k, count: count('host', k) })) },
+      { key: 'failing', label: 'Failures', type: 'bool', check: 'Only jobs that failed in 7 days' },
+      { key: 'duration', label: 'Duration', type: 'range', unit: 'min', steps: [0, 1, 2, 5, 10, 15, 30, 60, 120] },
+    ],
+    count: () => { const n = rows().length; return n === jobs.length ? `${n} jobs` : `${n} of ${jobs.length} jobs`; },
+    info: () => { const r = rows(); return `${r.filter((j) => j.status === 'bad').length} failing · ${fmtBytes(r.reduce((a, j) => a + (j.bytes || 0), 0))}`; },
+    onChange: (s) => { st.q = s.q; st.f = s.f; tbl.update({ rows: rows(), resort: true }); head.refresh(); },
+  });
+  return card({ flush: true }, head, tbl);
 }
 function jobDetail(id, ctx) {
   const j = jobsOf(ctx).find((x) => x.id === id);

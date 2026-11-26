@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  swipeAxis, paneOffset, paneRelease, paneProgress, markerAt, scrollsSideways, AXIS_SLOP, AXIS_RATIO, PANE_SHARE, PANE_MIN, PANE_SPEED,
+  swipeAxis, paneOffset, paneRelease, paneProgress, markerAt, scrollsSideways, edgeBlocked, AXIS_SLOP, AXIS_RATIO, PANE_SHARE, PANE_MIN, PANE_SPEED,
 } from '../js/swipe-data.js';
 
 test('swipeAxis: undecided inside the slop, sideways only when clearly flatter, vertical wins otherwise', () => {
@@ -61,4 +61,13 @@ test('scrollsSideways: only an element that can scroll and is wider than its box
   assert.equal(scrollsSideways({ overflowX: 'auto', scrollWidth: 390, clientWidth: 390 }), false);   // fits: the swipe is free
   assert.equal(scrollsSideways({ overflowX: 'hidden', scrollWidth: 800, clientWidth: 390 }), false);
   assert.equal(scrollsSideways({ overflowX: 'visible', scrollWidth: 800, clientWidth: 390 }), false);
+});
+
+test('edgeBlocked (scroll lock): a box that cannot scroll, or stands at the end the finger pushes towards, hands nothing on – the move is cancelled', () => {
+  assert.equal(edgeBlocked(0, 300, 300, 10), true);          // nothing to scroll
+  assert.equal(edgeBlocked(0, 800, 300, 10), true);          // at the top, finger down
+  assert.equal(edgeBlocked(0, 800, 300, -10), false);        // at the top, finger up: scrolls
+  assert.equal(edgeBlocked(500, 800, 300, -10), true);       // at the bottom, finger up
+  assert.equal(edgeBlocked(250, 800, 300, 10), false);       // in between
+  assert.equal(edgeBlocked(250, 800, 300, 0), false);
 });

@@ -17,7 +17,8 @@ import { icon } from './icons.js';
 import { t, getTimeZone } from './i18n.js';
 import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
 import { hideTooltip } from './controls.js';
-import { parseNumber, roundTo, validateValue, validationText, filterOptions, rangeFromPreset, presetOf, imeComposing } from './inputs-data.js';
+import { fmtNum } from './format.js';
+import { parseNumber, roundTo, validateValue, validationText, filterOptions, rangeFromPreset, presetOf, imeComposing, sliderStops, stopIndex, rangeOfStops, grabThumb } from './inputs-data.js';
 
 /**
  * @typedef {HTMLElement & {
@@ -37,6 +38,7 @@ import { parseNumber, roundTo, validateValue, validationText, filterOptions, ran
 /** @typedef {ControlBase & { options?: Option[], value?: any, placeholder?: string, onChange?: (value: any) => void }} SelectOptions */
 /** @typedef {{ checked?: boolean, indeterminate?: boolean, label?: string, help?: string, disabled?: boolean, name?: string, onChange?: (checked: boolean) => void, className?: string }} TickOptions checkbox() and toggle(). */
 /** @typedef {ControlBase & { value?: string | null, min?: string, max?: string, time?: boolean, onChange?: (value: string | null) => void }} DateFieldOptions */
+/** @typedef {ControlBase & { min?: number, max?: number, step?: number, steps?: number[], value?: { min?: number, max?: number } | null, format?: (n: number) => string, unit?: string, onInput?: (v: { min?: number, max?: number }) => void, onChange?: (v: { min?: number, max?: number }) => void }} RangeSliderOptions rangeSlider(): stops from min/max/step or the list `steps` (for skewed data, e.g. 0, 1, 2, 5, 10, 20, 50 GB). onInput while dragging, onChange when the thumb is let go (keys: both). */
 /** @typedef {{ from: string | null, to: string | null }} DayRange Calendar days 'YYYY-MM-DD' (or null for open). */
 /** @typedef {{ from?: string | null, to?: string | null, presets?: string[], min?: string, max?: string, onChange?: (range: DayRange) => void, now?: () => number, className?: string }} DateRangeOptions */
 /** @typedef {ControlBase & { options?: Option[], value?: any, multiple?: boolean, placeholder?: string, searchPlaceholder?: string, search?: boolean, onChange?: (value: any) => void }} ComboboxOptions */
@@ -205,6 +207,103 @@ export const checkbox = (o = {}) => tick('check', o);
  * @param {TickOptions} [o]
  */
 export const toggle = (o = {}) => tick('toggle', o);
+
+/* ============================== rangeSlider ============================== */
+/**
+ * Range with two thumbs (from – to) on one track, for a filter on a number. rangeSlider({ min, max, step?, steps?, value?: { min?, max? }, format?(n), unit?,
+ * label, onInput(v), onChange(v) }) → getValue() { min?, max? } – a thumb at its end means “no limit” on that side, so the full track is {} (everything).
+ * The text above the track reads the range (“All”, “≥ 10 GB”, “≤ 50 GB”, “10–50 GB”). Pointer: a press moves the nearer thumb there and drags it; on
+ * touch the track lets vertical panning through (the sheet still scrolls). Keys on a thumb: arrows one stop, Page keys a tenth, Home/End the ends.
+ * @param {RangeSliderOptions} [o]
+ * @returns {Control}
+ */
+export function rangeSlider({ min, max, step = 1, steps, value, format, unit, label, disabled, onInput, onChange, className } = {}) {
+  const stops = sliderStops({ min, max, step, steps });
+  const n = stops.length;
+  let lo = stopIndex(stops, value?.min, 0);
+  let hi = stopIndex(stops, value?.max, n - 1);
+  if (lo > hi) [lo, hi] = [hi, lo];
+  const fmt = (/** @type {number} */ v) => `${format ? format(v) : fmtNum(v, 2)}${unit ? ` ${unit}` : ''}`;
+  const text = h('div', { class: 'tn-rs-value tn-num', 'aria-hidden': 'true' });
+  const thumb = (/** @type {'lo' | 'hi'} */ which) => h('span', {
+    class: `tn-rs-thumb is-${which}`, role: 'slider', tabindex: '0', 'aria-orientation': 'horizontal',
+    'aria-label': `${label ? `${label}: ` : ''}${t(which === 'lo' ? 'range.from' : 'range.to')}`,
+    onkeydown: (/** @type {KeyboardEvent} */ e) => keyOn(which, e),
+  });
+  const ta = thumb('lo'), tb = thumb('hi');
+  const fill = h('span', { class: 'tn-rs-fill' });
+  const track = h('div', { class: 'tn-rs-track' }, h('div', { class: 'tn-rs-in' }, h('span', { class: 'tn-rs-rail' }), fill, ta, tb));
+  const ends = h('div', { class: 'tn-rs-ends tn-num', 'aria-hidden': 'true' }, h('span', null, fmt(stops[0])), h('span', null, fmt(stops[n - 1])));
+  const root = h('div', { class: cls('tn-rslider', className), role: 'group', 'aria-label': label || null }, text, track, ends);
+  const pct = (/** @type {number} */ i) => `${(i / (n - 1)) * 100}%`;
+  const cur = () => rangeOfStops(stops, lo, hi);
+  function paint() {
+    root.style.setProperty('--tn-rs-lo', pct(lo));
+    root.style.setProperty('--tn-rs-hi', pct(hi));
+    const v = cur();
+    text.textContent = v.min != null && v.max != null ? `${format ? format(v.min) : fmtNum(v.min, 2)}–${fmt(v.max)}`
+      : v.min != null ? `≥ ${fmt(v.min)}` : v.max != null ? `≤ ${fmt(v.max)}` : t('range.all');
+    for (const [el, i] of /** @type {[HTMLElement, number][]} */ ([[ta, lo], [tb, hi]])) {
+      el.setAttribute('aria-valuemin', String(stops[0]));
+      el.setAttribute('aria-valuemax', String(stops[n - 1]));
+      el.setAttribute('aria-valuenow', String(stops[i]));
+      el.setAttribute('aria-valuetext', fmt(stops[i]));
+    }
+    ta.classList.toggle('is-top', lo === n - 1);   // both at the right end: the left thumb lies on top, otherwise it could not be pulled back
+  }
+  /** @param {number} a @param {number} b @param {boolean} commit */
+  function set(a, b, commit) {
+    a = Math.max(0, Math.min(a, n - 1)); b = Math.max(0, Math.min(b, n - 1));
+    const moved = a !== lo || b !== hi;
+    lo = a; hi = b;
+    if (moved) { paint(); onInput?.(cur()); fire(root, 'input'); }
+    if (commit && (moved || dirty)) { dirty = false; onChange?.(cur()); fire(root, 'change'); } else if (moved) dirty = true;
+  }
+  let dirty = false;
+  const at = (/** @type {number} */ x) => {
+    const r = /** @type {HTMLElement} */ (track.firstElementChild).getBoundingClientRect();
+    return Math.round(Math.max(0, Math.min(1, (x - r.left) / Math.max(1, r.width))) * (n - 1));
+  };
+  /** @type {'lo' | 'hi' | null} */ let drag = null;
+  let pressed = false;
+  const move = (/** @type {number} */ i, /** @type {boolean} */ commit) => {
+    if (!drag) { if (i === lo) { if (commit) set(lo, hi, true); return; } drag = i < lo ? 'lo' : 'hi'; }
+    if (drag === 'lo') set(Math.min(i, hi), hi, commit); else set(lo, Math.max(i, lo), commit);
+  };
+  track.addEventListener('pointerdown', (e) => {
+    if (e.button > 0 || root.classList.contains('is-disabled')) return;
+    const i = at(e.clientX);
+    drag = grabThumb(i, lo, hi);
+    pressed = true;
+    try { track.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+    (drag === 'hi' ? tb : ta).focus({ preventScroll: true });
+    move(i, false);
+  });
+  track.addEventListener('pointermove', (e) => { if (pressed) move(at(e.clientX), false); });
+  const end = (/** @type {PointerEvent} */ e) => { if (!pressed) return; pressed = false; if (e.type === 'pointerup') move(at(e.clientX), true); else set(lo, hi, true); drag = null; };
+  track.addEventListener('pointerup', end);
+  track.addEventListener('pointercancel', end);
+  /** @param {'lo' | 'hi'} which @param {KeyboardEvent} e */
+  function keyOn(which, e) {
+    if (root.classList.contains('is-disabled')) return;
+    const big = Math.max(1, Math.round((n - 1) / 10));
+    const d = /** @type {Record<string, number>} */ ({ ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -big, PageUp: big })[e.key];
+    const from = which === 'lo' ? lo : hi;
+    const to = d != null ? from + d : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : null;
+    if (to == null) return;
+    e.preventDefault();
+    if (which === 'lo') set(Math.min(to, hi), hi, true); else set(lo, Math.max(to, lo), true);
+  }
+  const ctl = /** @type {Control} */ (/** @type {unknown} */ (root));
+  ctl.focusEl = ta;
+  ctl.getValue = cur;
+  ctl.setValue = (/** @type {{ min?: number, max?: number } | null} */ v) => { lo = stopIndex(stops, v?.min, 0); hi = stopIndex(stops, v?.max, n - 1); if (lo > hi) [lo, hi] = [hi, lo]; paint(); };
+  ctl.setInvalid = (on) => root.classList.toggle('is-invalid', !!on);
+  ctl.setDisabled = (on) => { root.classList.toggle('is-disabled', !!on); for (const x of [ta, tb]) x.setAttribute('tabindex', on ? '-1' : '0'); };
+  ctl.setDisabled(!!disabled);
+  paint();
+  return ctl;
+}
 
 /* ============================== date ============================== */
 /**

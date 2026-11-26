@@ -8,6 +8,7 @@ import './locales/shell.js';   // shell texts
 import { h, mount, tokenMs } from './dom.js';
 import { icon } from './icons.js';
 import { t } from './i18n.js';
+import { edgeBlocked } from './swipe-data.js';
 
 /** @typedef {import('./dom.js').Child} Child */
 /** @typedef {{ title?: string, sub?: string, body?: Child, footer?: Child | null, kind?: string, back?: boolean, onClose?: (reason: 'x' | 'esc' | 'scrim' | 'swipe' | 'api' | 'back') => void }} SheetOptions kind goes to data-kind (styling hook). back: false = the sheet takes no history entry (the shell's detail sheet lives in the URL). */
@@ -40,8 +41,35 @@ export function lockScroll(on) { lock(on); }
  * @param {boolean} on
  */
 function lock(on) {
+  const was = locks > 0;
   locks = Math.max(0, locks + (on ? 1 : -1));
   document.documentElement.classList.toggle('tn-locked', locks > 0);
+  if (was === locks > 0) return;
+  // overflow: hidden alone does not hold the page on iOS, and inside an iframe a blocked scroll goes on to the parent page: while a layer is open a
+  // one-finger move is cancelled unless it scrolls a box that can still scroll that way (the sheet's content, a list in a popover)
+  const opts = /** @type {AddEventListenerOptions} */ ({ capture: true, passive: false });
+  if (locks > 0) { document.addEventListener('touchstart', touchFrom, { capture: true, passive: true }); document.addEventListener('touchmove', holdPage, opts); }
+  else { document.removeEventListener('touchstart', touchFrom, true); document.removeEventListener('touchmove', holdPage, opts); }
+}
+let tx = 0, ty = 0;
+/** @param {TouchEvent} e */
+function touchFrom(e) { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }
+/** @param {TouchEvent} e */
+function holdPage(e) {
+  if (!e.cancelable || e.touches.length !== 1) return;   // two fingers: zoom stays the browser's
+  const x = e.touches[0].clientX, y = e.touches[0].clientY;
+  const dx = x - tx, dy = y - ty;
+  tx = x; ty = y;
+  if (!dx && !dy) return;
+  const sideways = Math.abs(dx) > Math.abs(dy);
+  for (let el = /** @type {Element | null} */ (e.target instanceof Element ? e.target : null); el && el !== document.documentElement && el !== document.body; el = el.parentElement) {
+    const st = getComputedStyle(el);
+    const ov = sideways ? st.overflowX : st.overflowY;
+    if (ov !== 'auto' && ov !== 'scroll') continue;
+    const blocked = sideways ? edgeBlocked(el.scrollLeft, el.scrollWidth, el.clientWidth, dx) : edgeBlocked(el.scrollTop, el.scrollHeight, el.clientHeight, dy);
+    if (!blocked) return;   // this box scrolls itself; its overscroll-behavior keeps the rest
+  }
+  e.preventDefault();
 }
 
 /**

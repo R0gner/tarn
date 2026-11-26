@@ -92,3 +92,21 @@ export function markerAt(a, b, p) {
 export function scrollsSideways({ overflowX, scrollWidth, clientWidth }) {
   return (overflowX === 'auto' || overflowX === 'scroll') && scrollWidth > clientWidth + 1;
 }
+
+/**
+ * Scroll lock (an open sheet, dialog or drawer): may a finger moving by `d` px along one axis scroll a box whose scroll position is `pos`, content size
+ * `size` and visible size `view`? No when there is nothing to scroll or the box already stands at that end – then the move would hand the scroll on
+ * to the page behind (iOS ignores overflow: hidden on the page; an iframe hands it to its parent page), so js/sheet.js cancels it.
+ * d > 0: the finger moves down/right (the content towards its start).
+ * @param {number} pos
+ * @param {number} size
+ * @param {number} view
+ * @param {number} d
+ * @returns {boolean} true = blocked
+ */
+export function edgeBlocked(pos, size, view, d) {
+  if (size <= view + 1) return true;
+  if (d > 0) return pos <= 0;
+  if (d < 0) return pos + view >= size - 1;
+  return false;
+}

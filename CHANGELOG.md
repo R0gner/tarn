@@ -3,6 +3,48 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.20.0
+
+The head of a table in one line (Heimkino board, torrent list on a phone, FUN-151 round 3): count, sort, search and filter above the rows instead of a
+title, tiles, a search bar and a filter bar; sheets hold the page behind them also on iOS and inside an iframe.
+
+### Added
+- **`tableHead({ table, filters, count, info, onChange })`**: one line above its table – what the rows are and add up to (`count`, a quieter second line
+  `info`), the sort as one button (column + arrow), a search icon and a filter icon with the number of active filters; active filters as chips below. It
+  sticks on top while the list scrolls (the table's column headers stick under it). Search: the icon turns the line into a field with the focus in it
+  (the keyboard opens), the rows filter while typing, ✕/Escape clear and close. Sort: a sheet with every sortable column, a tap sorts by it (first
+  direction, then the sheet closes), a tap on the current one turns the direction; on a wide screen the column headers sort and the button hides. Filter:
+  the filter sheet of `filterBar` (shared as `filterSheet()`). Gallery: “Table head” (Table and filter). Before this a phone list had a title, tiles, a search
+  bar, a filter button, a count line and a sort bar with a column menu and a direction button above its first row (Max: “the head eats half the screen”).
+- **`rangeSlider({ min, max, step | steps, value, unit, format })`** (core): a range with two thumbs on one track; `steps` for skewed data (sizes); a thumb at
+  its end means no limit on that side. Keys on the thumbs (arrows, Page, Home/End), touch lets vertical panning through. Gallery: Inputs. Pure parts
+  `sliderStops`, `stopIndex`, `rangeOfStops`, `grabThumb` (tests/inputs.test.mjs).
+- **`table({ order: 'keep' })`**: a live update keeps the rows where they are (a list sorted by a rate no longer jumps every few seconds); new rows go to
+  their sorted place, a sort change and `update({ rows, resort: true })` sort again. Pure part `keepOrder` (tests/table.test.mjs).
+- **`table`**: column `firstDir` (the direction of a first tap; a date column `'desc'`), column `hidden` (a sort key without a column: no header, no
+  cell; in the Heimkino torrent table a date column took 110 px from the names and made the rows 28 % taller), `sortBar: false`, methods `getSort()`, `setSort()`, `sortColumns()`,
+  `isList()`, events `tn-table-sort` and `tn-table-mode`.
+- **verify scenario `table-head`** (gallery, phone): search icon → focus in the field, typing filters, Escape clears and closes; the sort sheet sorts and
+  turns the direction; a finger dragging on its backdrop does not scroll the page, a tap on the backdrop closes it without opening the row behind.
+  Mutants `thead-search-no-focus` and `thead-sort-no-flip` prove that it goes red.
+- **Slider thumbs have a 44 px touch target** around the drawn 26 px thumb (found by: verify touch/gallery inputs/–).
+
+### Changed
+- **Filter sheet by data type, denser**: `bool` is a checkbox (`check`: its text; the old segment All · Yes · No with `tri: true`); `range` with `min` and
+  `max` (or `steps`) is a slider with two thumbs (number fields otherwise, as before); `options` above `pills` (default 8) show the first ones and “Show all
+  n” instead of a combobox (`combo: true` keeps the combobox); smaller gaps between and inside the groups. verify scenario `filter-sheet` ticks the
+  checkbox instead of pressing the Yes segment (same check: the choice becomes a chip); the gallery's host filter asks for `combo: true`, so the scenario
+  still checks a combobox inside a sheet.
+- **The lock no longer moves sticky elements**: `html.tn-locked` sets `overflow: hidden` on the root only; on `body` as well it made body a scroll container,
+  and a sticky table head jumped away (to its unscrolled place) while a sheet was open. found by: board (FUN-151, measured head top −543 px with the sort sheet open)
+- **Scroll lock holds on iOS and in an iframe**: while a sheet, dialog, the image viewer or the drawer is open a one-finger move is cancelled unless it
+  scrolls a box that can still scroll that way (`edgeBlocked`, tests/swipe.test.mjs). Before, `overflow: hidden` alone held the page, which iOS ignores
+  and which an iframe hands on to its parent page. Swiping a bottom sheet down still closes it. found by: board (FUN-151, phone)
+
+### Fixed
+- **A tap outside an open menu reached the row below** (touch): it closed the menu and opened the detail of the row under the finger. The click that follows
+  such a tap is now eaten. found by: board (FUN-151, phone: the list's sort menu)
+
 ## 0.19.0
 
 First real board user beyond the kit (Heimkino board, torrent list, FUN-151): phone lists edge to edge, category colours, a forecast in the line chart.

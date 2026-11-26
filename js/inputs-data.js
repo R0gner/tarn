@@ -176,3 +176,71 @@ export function toggleKept(result) {
   }
   return true;
 }
+
+/* ============================== rangeSlider: stops and values (no DOM) ============================== */
+
+/** At most this many stops on a slider built from min/max/step (more would make a pixel a step and the arrow keys useless). */
+export const SLIDER_STOPS_MAX = 200;
+
+/**
+ * The stops a range slider moves between: `steps` as given (sorted, without duplicates), otherwise min..max in `step` (at most SLIDER_STOPS_MAX,
+ * the step grows when there would be more). Always at least two stops.
+ * @param {{ min?: number, max?: number, step?: number, steps?: number[] }} o
+ * @returns {number[]}
+ */
+export function sliderStops({ min = 0, max = 100, step = 1, steps } = {}) {
+  if (steps && steps.length) {
+    const s = [...new Set(steps.filter((x) => Number.isFinite(x)))].sort((a, b) => a - b);
+    return s.length > 1 ? s : [s[0] ?? 0, (s[0] ?? 0) + 1];
+  }
+  const lo = Math.min(min, max), hi = Math.max(min, max);
+  let st = step > 0 ? step : 1;
+  while ((hi - lo) / st > SLIDER_STOPS_MAX) st *= 2;
+  const out = [];
+  for (let i = 0; lo + i * st < hi - st * 1e-9; i++) out.push(roundTo(lo + i * st, st));
+  out.push(hi);
+  return out.length > 1 ? out : [lo, lo + 1];
+}
+
+/**
+ * Index of the stop nearest to `v`; `fallback` when v is not a number.
+ * @param {number[]} stops
+ * @param {number | null | undefined} v
+ * @param {number} fallback
+ * @returns {number}
+ */
+export function stopIndex(stops, v, fallback) {
+  if (v == null || !Number.isFinite(v)) return fallback;
+  let best = 0;
+  for (let i = 1; i < stops.length; i++) if (Math.abs(stops[i] - v) < Math.abs(stops[best] - v)) best = i;
+  return best;
+}
+
+/**
+ * The filter value of two thumb positions: a thumb at its end means “no limit” on that side. → { min?, max? } (empty object: everything).
+ * @param {number[]} stops
+ * @param {number} lo
+ * @param {number} hi
+ * @returns {{ min?: number, max?: number }}
+ */
+export function rangeOfStops(stops, lo, hi) {
+  /** @type {{ min?: number, max?: number }} */
+  const v = {};
+  if (lo > 0) v.min = stops[lo];
+  if (hi < stops.length - 1) v.max = stops[hi];
+  return v;
+}
+
+/**
+ * Which thumb a press at stop `i` moves: outside the range the nearer end, inside the nearer thumb; both on one stop → null (the drag direction decides).
+ * @param {number} i
+ * @param {number} lo
+ * @param {number} hi
+ * @returns {'lo' | 'hi' | null}
+ */
+export function grabThumb(i, lo, hi) {
+  if (i < lo) return 'lo';
+  if (i > hi) return 'hi';
+  if (lo === hi) return null;
+  return i - lo <= hi - i ? 'lo' : 'hi';
+}

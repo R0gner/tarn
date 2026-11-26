@@ -541,4 +541,16 @@ export const MUTANTS = [
     check: 'overlay', scenarios: ['table-sort-dir'], sizes: ['phone'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/table.js', from: "onClick: () => setSort(flipSort(s)),", to: "onClick: () => setSort(s)," }],
   },
+  {
+    // 0.20 (FUN-151): the head's search icon that opens the field without the focus (on a phone the keyboard stays closed, a second tap is needed)
+    id: 'thead-search-no-focus',
+    check: 'overlay', scenarios: ['table-head'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/tablehead.js', from: "    setSearching(true);\n    input.focus({ preventScroll: true });", to: "    setSearching(true);" }],
+  },
+  {
+    // 0.20: a tap on the current column in the sort sheet that keeps the direction (the old menu: the same column only stayed checked)
+    id: 'thead-sort-no-flip',
+    check: 'overlay', scenarios: ['table-head'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/tablehead.js', from: "onclick: () => { tbl.setSort(nextSort(s, c)); sh?.close('api'); },", to: "onclick: () => { tbl.setSort(s && s.key === c.key ? s : nextSort(s, c)); sh?.close('api'); }," }],
+  },
 ];

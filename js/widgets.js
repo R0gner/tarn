@@ -93,12 +93,22 @@ export function usageBar({ used, total, label, format = fmtBytes, warnAt = 0.8, 
 /** The chevron-down icon, found by its path (a trigger may bring its own through `iconAfter`). */
 const CHEVRON = 'svg path[d="m6 9 6 6 6-6"]';
 
+/** How long after a touch that closed a menu its click is eaten (ms; not an animation). */
+const SWALLOW_MS = 600;
+/** Eat the one click that follows a touch which closed a menu (capture phase, at most SWALLOW_MS). */
+function swallowClick() {
+  const eat = (/** @type {Event} */ e) => { e.preventDefault(); e.stopPropagation(); done(); };
+  const done = () => { document.removeEventListener('click', eat, true); clearTimeout(timer); };
+  const timer = setTimeout(done, SWALLOW_MS);
+  document.addEventListener('click', eat, true);
+}
+
 /**
  * Dropdown menu on a button. menu(anchor, items, { align = 'end' }). A text button as anchor gets the chevron (chevron-down) if it has none.
  * items: [{ label, icon?, onClick, danger?, disabled?, hint?, checked? } | '-' (separator)]; a disabled item stays in the menu, reachable and read
  * by assistive tech (aria-disabled), and shows its reason as `hint` (dashboard-guidelines rule 11)
  * Opens on click on anchor (visible immediately, focus in the menu); arrow keys, Esc (closes the menu first),
- * a click outside and a real width change close it – not the address bar sliding in/out (only the height changes).
+ * a click outside (on touch it only closes, the tap does not reach what lies below) and a real width change close it – not the address bar sliding in/out (only the height changes).
  * Sits above open sheets (overlay layer). Returns anchor.
  * @template {HTMLElement} T
  * @param {T} anchor
@@ -126,8 +136,14 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
     if (refocus && anchor.isConnected) anchor.focus();
   };
   const onResize = () => { if (Math.abs(document.documentElement.clientWidth - width0) >= 1) close(false); };
-  /** @param {Event} e */
-  const outside = (e) => { if (!anchor.isConnected || (el && !el.contains(/** @type {Node} */ (e.target)) && !anchor.contains(/** @type {Node} */ (e.target)))) close(false); };
+  /** A tap outside an open menu only closes it (0.20): on touch the click that follows would otherwise open the row or button under the finger.
+   * @param {Event} e */
+  const outside = (e) => {
+    if (!anchor.isConnected || (el && !el.contains(/** @type {Node} */ (e.target)) && !anchor.contains(/** @type {Node} */ (e.target)))) {
+      close(false);
+      if (/** @type {PointerEvent} */ (e).pointerType && /** @type {PointerEvent} */ (e).pointerType !== 'mouse') swallowClick();
+    }
+  };
   /** @param {KeyboardEvent} e */
   const esc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } };
   function open() {

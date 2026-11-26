@@ -21,6 +21,7 @@ export default {
   "input.moreResults": {"one": "{count} more match – narrow the search", "other": "{count} more matches – narrow the search"},
   "range.from": "From",
   "range.to": "To",
+  "range.all": "All",
   "range.today": "Today",
   "range.7d": "7 days",
   "range.30d": "30 days",

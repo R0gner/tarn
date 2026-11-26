@@ -79,10 +79,10 @@ actions (`toolbarRow`, `menu`).
 ```js
 table({
   columns: [{ key, label, get?, render?, align?: 'right', width?, mono?, wrap?, sortable?: true,
-             mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?, listLabel?, optional? }],
+             mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?, listLabel?, optional?, firstDir?, hidden? }],
   rows, rowKey?, onRow?, status?: (row) => Status, sort?: { key, dir }, onSort?, selected?: key,
-  empty?: 'text', caption?, pageSize?: 50,
-})  // → element with .update({ rows, selected })
+  empty?: 'text', caption?, pageSize?: 50, sortBar?: true, order?: 'sort' | 'keep',
+})  // → element with .update({ rows, selected, resort? }), .getSort(), .setSort(s), .sortColumns(), .isList()
 ```
 
 - Sortable, sticky header, zebra rows, tappable rows (`onRow`: the whole row is the button). `get(row)` gives the sort value and the default text,
@@ -119,15 +119,54 @@ table({
 - **Sorting in list mode:** the header is hidden there, so a sort button above the rows names the column (“Sorted by CPU”)
   and opens a menu of the sortable columns (another one starts in its default direction, numbers descending); beside it an arrow button shows the
   direction (aria-label “Ascending”/“Descending”) and flips it with one tap. It appears when at least two columns are sortable.
+- `firstDir` (0.20): the direction a first tap on a column sorts in. Default: numbers (right-aligned) descending, text ascending; a date column that is
+  not right-aligned (“Added”) gives `firstDir: 'desc'` so the newest come first.
+- `hidden: true` (0.20): a sort key without a column of its own – no header, no cell, but it is offered for sorting (the list's sort and a `tableHead`'s
+  sort sheet; the head's sort button stays visible in table mode while the table is sorted by it). For a stable default order (“added”) whose date
+  would only take the name's room in a wide table.
+- **Live lists that do not jump** (`order: 'keep'`, 0.20): with values that change every few seconds (transfer rates) a sorted list reorders on every
+  update and rows jump under the finger. With `order: 'keep'` an `update({ rows })` keeps the rows where they are (new rows go to their sorted place,
+  gone rows drop out); a sort change, `update({ rows, resort: true })` (a filter or search changed) and the first draw sort as usual. Pick a stable
+  default sort for such a list (name, added), so even the first order means something. Pure part: `keepOrder` in `js/table-data.js`.
+- The element fires `tn-table-sort` (detail: the sort) when its sort changes and `tn-table-mode` (detail: `{ list }`) when it turns into a list or back;
+  `sortBar: false` leaves out its own sort bar (a `tableHead()` carries the sort, see below).
 - `pageSize` rows are drawn at first (default 50, `0` = all); the next ones load by themselves when the footer comes near the visible area while scrolling (`IntersectionObserver`), the *Show more* button stays as the fallback. Drawing rows, not filtering, is what costs time.
 - Sorting uses `sortRows()` (stable, numbers and dates numerically, text in the locale's natural order, empty values last).
+
+## Table head
+
+```js
+const tbl = table({ columns, rows, rowKey, onRow, sort: { key: 'added', dir: 'desc' }, sortBar: false, order: 'keep' });
+const head = tableHead({
+  table: tbl, placeholder: t('torrents.search'), filters,                      // the same filter definitions as filterBar
+  count: (s) => '104 torrents · 3.82 TB', info: (s) => '↑ 4.7 MB/s · ↓ 8.6 MB/s',   // first line; optional second, quieter line
+  onChange: (s) => { tbl.update({ rows: filter(s), resort: true }); head.refresh(); },
+});
+card({ flush: true, bleed: true }, head, tbl);   // the head sits in the card, straight above its table
+// live data: tbl.update({ rows: filter(head.state) }); head.refresh();
+```
+
+`tableHead()` (0.20) is the head of a table or list in **one line**: on the left what the rows are and add up to (`count`, optionally a second line `info`),
+on the right the sort (column + arrow), a search icon and a filter icon (with the number of active filters). It is the head of its table – in the same card,
+above the rows, with the table's own column headers below it on a wide screen – and it stays on top while the list scrolls (`sticky: false` to let it
+scroll away). Built for the phone: no search field, no filter bar, no tiles above the list; the rows start right under one line.
+
+- **Search:** the icon turns the line into a search field (focus at once, so a phone opens its keyboard); the rows filter while typing and the line shows
+  the `count` (e.g. “12 of 104”); ✕ or Escape clears and closes it. Not inside the filter sheet: there the result is hidden behind the sheet.
+- **Sort:** one button names the column and shows the direction as an arrow. It opens a sheet with every sortable column; a tap sorts by that column in
+  its first direction (`firstDir`) and closes the sheet, a tap on the current column turns the direction. While the table is a table (wide screens) its
+  column headers sort and the button hides.
+- **Filter:** the filter sheet of `filterBar` (one group per filter, controls by data type, see [inputs and actions](inputs-and-actions.md#filters)); active
+  filters stand as removable chips in a second line of the head.
+- `head.state` is `{ q, f }` as in `filterBar`; `head.set(state)`, `head.refresh()` (after new rows: count, info, chips), `head.openSearch()`, `head.closeSearch()`.
+- Inside the shell the head sticks under the toolbar; the shell's toolbar search belongs to `filterBar` – a view uses one of the two.
 
 ## Feedback and overlays
 
 | Function | Options |
 |---|---|
 | `toast(text, { tone = 'info', action, duration = 4000 })` | brief message above everything; `action: { label, onClick }`; `duration: 0` stays until closed |
-| `menu(anchor, items, { align = 'end', label })` | popover menu on a button; items `{ label, hint?, icon?, onClick, danger?, disabled?, checked? }`; a text button as anchor gets the chevron if it has none (icon-only triggers stay as they are) |
+| `menu(anchor, items, { align = 'end', label })` | popover menu on a button; items `{ label, hint?, icon?, onClick, danger?, disabled?, checked? }`; a text button as anchor gets the chevron if it has none (icon-only triggers stay as they are). A tap outside only closes it (0.20: on touch the tap no longer reaches the row below) |
 | `usageBar({ used, total, label, format = fmtBytes, warnAt = 0.8, badAt = 0.9, sub, segments })` | fill level; turns warn/bad at the limits; `segments: [{ value, label, color? }]` splits it |
 | `log(entries, { max = 200, wrap, newestFirst = true, empty, time })` | event list in monospace; entries `{ t (epoch ms), level?: 'info'\|'warn'\|'bad'\|'ok'\|'debug', text, src? }`; `time`: `'auto'` or `'time'` |
 | `dataCard(el, () => content, { onItem })` | the hover/tap card for content you only see by pointing; `onItem` is the element's own action (on touch the second tap) |
@@ -139,6 +178,11 @@ table({
 closes), a panel from the right from 700 px (swipe right, scrim, Esc and Back close). `body` and `footer` are nodes, strings or arrays. `onClose(reason)` fires once with
 `'x' | 'esc' | 'scrim' | 'swipe' | 'api'`. `update({ title, sub, body, footer, keepScroll })` changes only the keys present. `kind` goes to `data-kind`
 (a styling hook). The shell uses the same sheet for details below 1000 px.
+
+**The page behind stays put** while a sheet, dialog, image viewer or the drawer is open: the page is locked (`html.tn-locked`), the dialog is modal (a tap on
+the backdrop closes the sheet and reaches nothing behind it), and since 0.20 a one-finger move is cancelled unless it scrolls a box that can still scroll
+that way (the sheet's content, a list in a popover). That holds on iOS, which ignores `overflow: hidden` on the page, and inside an iframe, where a blocked
+scroll would otherwise move the parent page. Swiping a bottom sheet down still closes it. Pure part: `edgeBlocked` in `js/swipe-data.js`.
 
 ### Images
 

@@ -11,6 +11,7 @@ export * from './components.js';
 export { table } from './table.js';
 export { growList } from './growlist.js';
 export { filterBar, matchFilters } from './filterbar.js';
+export { tableHead } from './tablehead.js';
 export { confirm } from './confirm.js';
 export { actionRun } from './actionrun.js';
 export { openSheet } from './sheet.js';

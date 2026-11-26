@@ -1,6 +1,6 @@
 // tarn · gallery: input primitives (inputs.js) in all states.
 import {
-  h, card, section, openSheet, field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange, button, toast, t, getTimeZone, rangeFromPreset,
+  h, card, section, openSheet, field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange, rangeSlider, button, toast, t, getTimeZone, rangeFromPreset,
 } from '../js/tarn.js';
 
 const code = (txt) => h('pre', { class: 'g-code' }, txt.trim());
@@ -44,6 +44,16 @@ export function viewInputs() {
           field({ label: 'Empty' }, combobox({ options: HOSTS, multiple: true, placeholder: 'Any host' })),
           field({ label: 'Disabled' }, combobox({ options: HOSTS, value: 'iris', disabled: true })),
           out))),
+    h('div', { class: 'g-grid2' },
+      demo('rangeSlider()', `rangeSlider({ min: 0, max: 100, step: 5, value: { min, max }, unit, format?, onInput(v), onChange(v) })
+rangeSlider({ steps: [0, 1, 2, 5, 10, 20, 50, 100, 200], unit: 'GB' })   // stops for skewed data
+// value { min?, max? }: a thumb at its end = no limit on that side (full track = {})`,
+        col(
+          field({ label: 'Size' }, rangeSlider({ steps: [0, 1, 2, 5, 10, 20, 50, 100, 200], unit: 'GB', value: { min: 5, max: 100 }, onChange: show })),
+          field({ label: 'CPU' }, rangeSlider({ min: 0, max: 100, step: 5, unit: '%', onChange: show })),
+          field({ label: 'Ratio from' }, rangeSlider({ min: 0, max: 3, step: 0.1, value: { min: 1 }, format: (n) => n.toFixed(1) })),
+          field({ label: 'Disabled' }, rangeSlider({ min: 0, max: 10, value: { min: 2, max: 8 }, disabled: true })))),
+      h('div', {})),
     h('div', { class: 'g-grid2' },
       demo('checkbox() and toggle()', `checkbox({ label, help?, checked, indeterminate?, onChange(checked) })\ntoggle({ label, checked, onChange })   // the setting takes effect at once`,
         col(

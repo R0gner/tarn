@@ -10,16 +10,17 @@ import { icon } from './icons.js';
 import { statusDot, button, iconButton, GO_ICONS } from './primitives.js';
 import { empty } from './components.js';
 import { menu } from './widgets.js';
-import { listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, metricLayout, metricTemplate, metricNeed, isBlankValue } from './table-data.js';
+import { listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, metricLayout, metricTemplate, metricNeed, isBlankValue, keepOrder } from './table-data.js';
 import { sortRows } from './format.js';
 import { t } from './i18n.js';
 
 /** @typedef {import('./dom.js').Child} Child */
 /** @typedef {import('./primitives.js').Status} Status */
 /** @typedef {{ key: string, dir: 'asc' | 'desc' }} SortState */
-/** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?: string, listLabel?: boolean, optional?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `metric` = a labelled measurement in the row's measurement grid (fixed order), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`); `listLabel` = show the label in list mode (default: only for metric); `optional` = a metric only some rows have (progress while loading): an empty value leaves its place in the grid empty, without label and “–”. */
-/** @typedef {{ columns: TableColumn[], rows?: any[], rowKey?: (row: any) => string | number | null | undefined, onRow?: (row: any) => void, go?: import('./primitives.js').Go, onSort?: (sort: SortState) => void, status?: (row: any) => Status | undefined, sort?: SortState | null, selected?: string | number | null, empty?: string, caption?: string, pageSize?: number }} TableOptions */
-/** @typedef {HTMLElement & { update: (o?: { rows?: any[], selected?: string | number | null }) => void }} TableElement */
+/** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?: string, listLabel?: boolean, optional?: boolean, firstDir?: 'asc' | 'desc', hidden?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `metric` = a labelled measurement in the row's measurement grid (fixed order), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`); `listLabel` = show the label in list mode (default: only for metric); `optional` = a metric only some rows have (progress while loading): an empty value leaves its place in the grid empty, without label and “–”; `firstDir` = the direction a first tap sorts in (default: right-aligned descending, otherwise ascending); `hidden` = only a sort key (offered by a tableHead's sort sheet), no header, no cell. */
+/** @typedef {{ columns: TableColumn[], rows?: any[], rowKey?: (row: any) => string | number | null | undefined, onRow?: (row: any) => void, go?: import('./primitives.js').Go, onSort?: (sort: SortState) => void, status?: (row: any) => Status | undefined, sort?: SortState | null, selected?: string | number | null, empty?: string, caption?: string, pageSize?: number, sortBar?: boolean, order?: 'sort' | 'keep' }} TableOptions sortBar: false = no sort bar above the list (a tableHead() carries the sort). order: 'keep' = a live update keeps the rows where they are (no jumping while values overtake each other); a sort change, update({ resort: true }) and new rows still follow the sort. */
+/** @typedef {{ key: string, label: Child, short?: string, align?: 'right', firstDir?: 'asc' | 'desc', hidden?: boolean }} SortColumn */
+/** @typedef {HTMLElement & { update: (o?: { rows?: any[], selected?: string | number | null, resort?: boolean }) => void, getSort: () => SortState | null, setSort: (s: SortState | null) => void, sortColumns: () => SortColumn[], isList: () => boolean }} TableElement The element fires `tn-table-sort` (detail: the sort) when the sort changes and `tn-table-mode` (detail: { list }) when it turns into a list or back. */
 
 /** Rows drawn at first and per step (0.9.2: 50 instead of 20; the next ones come by themselves while scrolling). */
 export const PAGE_SIZE = 50;
@@ -40,7 +41,9 @@ export const MORE_AHEAD = 600;
  */
 export function table(opts) {
   const places = listPlaces(opts.columns);
-  const cols = opts.columns.map((c, i) => ({ sortable: true, ...c, idx: i, mobile: places[i] }));
+  const all = opts.columns.map((c, i) => ({ sortable: true, ...c, idx: i, mobile: c.hidden ? 'hide' : places[i] }));
+  /* hidden (0.20): a sort key without a column of its own (e.g. “added” for a stable default order); it sorts, but draws no header and no cell */
+  const cols = all.filter((c) => !c.hidden);
   const metrics = cols.filter((c) => c.mobile === 'metric');
   const hasAction = cols.some((c) => c.mobile === 'action');
   /** @param {TableColumn} c */
@@ -62,12 +65,22 @@ export function table(opts) {
   /** @type {HTMLElement | null} */ let tbody = null;
   /** @type {HTMLElement | null} */ let more = null;
   let drawn = 0;
+  /** @type {(string | number | null | undefined)[] | null} keys in the order last shown (order: 'keep') */
+  let order = null;
+  let resort = true;
 
   const wrap = h('div', { class: cls('tn-table-wrap', opts.onRow && 'tn-table-click', opts.onRow && opts.go === 'view' && 'is-go-view', metrics.length && 'has-metrics', hasAction && 'has-action') });
   const LIST_BELOW = 600; // container width (px) below which the list always appears
   let list = false, natural = 0;
   /** @param {boolean} on */
   function setList(on) { list = on; wrap.classList.toggle('is-list', on); }
+  /** @type {boolean | null} */ let announced = null;
+  /** Tell a tableHead (or the board) when the table turned into a list or back – once per change, not for the measuring in between. */
+  function announce() {
+    if (announced === list) return;
+    announced = list;
+    wrap.dispatchEvent(new CustomEvent('tn-table-mode', { bubbles: true, detail: { list } }));
+  }
   /** Table or list depending on width. Measure before painting (ResizeObserver runs before paint). */
   function fit() {
     const w = wrap.clientWidth;
@@ -79,6 +92,7 @@ export function table(opts) {
     }
     if (w < LIST_BELOW || t.offsetWidth > w + 0.5) { natural = t.offsetWidth; setList(true); }
     fitMetrics();
+    announce();
   }
   /** One column template for the measurement grid of the whole list (--tn-met-tracks on the wrap): the same measurement at the same x in every row. */
   function fitMetrics() {
@@ -134,18 +148,21 @@ export function table(opts) {
   function setSort(next) {
     sort = next;
     opts.onSort?.(sort);
+    resort = true;
     render();
+    wrap.dispatchEvent(new CustomEvent('tn-table-sort', { bubbles: true, detail: sort }));
   }
   /** List mode hides the header: above the rows a menu picks the column ("By Name") and a button beside it shows the direction as an arrow
    * and flips it (round 11: flipping by picking the same column again was not found on a phone). */
   function sortBar() {
-    const choices = sortChoices(cols, sort);
+    if (opts.sortBar === false) return null;
+    const choices = sortChoices(all, sort);
     if (choices.length < 2) return null;
-    const cur = sort && cols.find((c) => c.key === sort?.key);
+    const cur = sort && all.find((c) => c.key === sort?.key);
     const btn = button(cur ? t('table.sortedBy', { col: String(listName(cur) ?? '') }) : t('table.sort'), { variant: 'ghost', small: true, icon: 'list' });
     btn.setAttribute('aria-label', cur ? t('table.sortedBy', { col: String(listName(cur) ?? '') }) : t('table.sort'));
     menu(btn, choices.map((o) => {
-      const c = /** @type {TableColumn} */ (cols.find((x) => x.key === o.key));
+      const c = /** @type {TableColumn} */ (all.find((x) => x.key === o.key));
       return { label: String(o.label), checked: o.checked, onClick: () => setSort(pickSort(sort, c)) };
     }), { label: t('table.sort') });
     const s = cur ? sort : null;
@@ -214,7 +231,10 @@ export function table(opts) {
   }
   function render() {
     shown = rows;
-    if (sort) { const sk = sort; const c = cols.find((x) => x.key === sk.key); if (c) shown = sortRows(rows, (/** @type {any} */ r) => val(c, r), sk.dir); }
+    if (sort) { const sk = sort; const c = all.find((x) => x.key === sk.key); if (c) shown = sortRows(rows, (/** @type {any} */ r) => val(c, r), sk.dir); }
+    if (opts.order === 'keep' && !resort) shown = keepOrder(order, shown, key);
+    resort = false;
+    order = shown.map(key);
     drawn = 0;
     if (!shown.length) { io?.disconnect(); io = null; wrap.replaceChildren(empty({ title: opts.empty || t('common.noEntries'), compact: true })); return; }
     tbody = h('tbody');
@@ -230,12 +250,22 @@ export function table(opts) {
     natural = 0; setList(false); fit();
   }
   const tableEl = Object.assign(wrap, {
-    /** @param {{ rows?: any[], selected?: string | number | null }} [o] */
+    /** @param {{ rows?: any[], selected?: string | number | null, resort?: boolean }} [o] */
     update(o = {}) {
       if ('rows' in o) rows = o.rows || [];
       if ('selected' in o) selected = o.selected ?? null;
+      if (o.resort) resort = true;
       render();
     },
+    getSort: () => (sort ? { ...sort } : null),
+    /** @param {SortState | null} s */
+    setSort: (s) => setSort(/** @type {SortState} */ (s)),
+    /** @returns {SortColumn[]} */
+    sortColumns: () => sortChoices(all, sort).map((o) => {
+      const c = /** @type {TableColumn} */ (all.find((x) => x.key === o.key));
+      return { key: c.key, label: c.label, short: c.short, align: c.align, firstDir: c.firstDir, hidden: !!c.hidden };
+    }),
+    isList: () => list,
   });
   render();
   return tableEl;

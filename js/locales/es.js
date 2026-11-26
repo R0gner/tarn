@@ -21,6 +21,7 @@ export default {
   "input.moreResults": {"one": "{count} resultado más: acota la búsqueda", "other": "{count} resultados más: acota la búsqueda"},
   "range.from": "Desde",
   "range.to": "Hasta",
+  "range.all": "Todo",
   "range.today": "Hoy",
   "range.7d": "7 días",
   "range.30d": "30 días",

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { metricLayout, metricTemplate, metricNeed, isBlankValue, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow } from '../js/table-data.js';
+import { metricLayout, metricTemplate, metricNeed, isBlankValue, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, keepOrder, firstDir } from '../js/table-data.js';
 
 test('list places: defaults of 0.10 stay (title, last right-aligned value, rest sub)', () => {
   assert.deepEqual(listPlaces([{}, {}, { align: 'right' }, { align: 'right' }]), ['title', 'sub', 'sub', 'value']);
@@ -77,4 +77,27 @@ test('metric need (0.19): placeholders do not pull the width down, but label + d
   assert.equal(isBlankValue(null), true);
   assert.equal(isBlankValue('0 B'), false);
   assert.equal(isBlankValue('1,2 MB/s'), false);
+});
+
+test('firstDir: firstDir wins, otherwise numbers (right) descending and text ascending; nextSort starts there and a second tap turns', () => {
+  assert.equal(firstDir({}), 'asc');
+  assert.equal(firstDir({ align: 'right' }), 'desc');
+  assert.equal(firstDir({ firstDir: 'desc' }), 'desc');
+  assert.equal(firstDir({ align: 'right', firstDir: 'asc' }), 'asc');
+  assert.deepEqual(nextSort({ key: 'name', dir: 'asc' }, { key: 'added', firstDir: 'desc' }), { key: 'added', dir: 'desc' });
+  assert.deepEqual(nextSort({ key: 'added', dir: 'desc' }, { key: 'added', firstDir: 'desc' }), { key: 'added', dir: 'asc' });
+  assert.deepEqual(pickSort(null, { key: 'added', firstDir: 'desc' }), { key: 'added', dir: 'desc' });
+});
+test('keepOrder: shown rows keep their place while values overtake each other; gone rows drop out; new ones go before the next shown row in sort order', () => {
+  const k = (r) => r.id;
+  const rows = (...ids) => ids.map((id) => ({ id }));
+  const ids = (a) => a.map(k).join('');
+  assert.equal(ids(keepOrder(null, rows('c', 'a', 'b'), k)), 'cab');                        // nothing shown yet: the sort
+  assert.equal(ids(keepOrder(['a', 'b', 'c'], rows('c', 'b', 'a'), k)), 'abc');              // overtaking: no jump
+  assert.equal(ids(keepOrder(['a', 'b', 'c'], rows('c', 'a'), k)), 'ac');                    // b is gone
+  assert.equal(ids(keepOrder(['c', 'b', 'a'], rows('x', 'c', 'b', 'a'), k)), 'xcba');        // a new newest row on top (sort by added, nothing moved)
+  assert.equal(ids(keepOrder(['a', 'b', 'c'], rows('x', 'c', 'b', 'a'), k)), 'abxc');        // new x goes in front of c, the first shown row after it in sort order
+  assert.equal(ids(keepOrder(['a', 'b', 'c'], rows('b', 'y', 'a', 'c'), k)), 'yabc');        // y in front of a
+  assert.equal(ids(keepOrder(['a', 'b'], rows('a', 'b', 'z'), k)), 'abz');                   // after the last shown row: at the end
+  assert.equal(keepOrder(['a'], [], k).length, 0);
 });

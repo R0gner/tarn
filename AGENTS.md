@@ -142,6 +142,7 @@ settings entry; do not add more toolbar buttons (verify rule `toolbar-title`).
 | a list of things | `card({ flush: true }, list(items, (x) => metricRow({ … })))`; a reason that must be read in full (problem rows): `metricRow({ wrapSub: true })` |
 | a quiet note under a list or card ("+13 frequent runs hidden") | `card({ flush: true, footer: t('…') }, list(…))`, under a section `section(title, { footer })` – one short sentence, never a second heading |
 | many columns, sorting | `table({ columns, rows, status, onRow })` + `filterBar()`; long texts `wrap: true`, phone role `mobile` |
+| a list's head in one line: count, sort, search, filter (phone first, sticky) | `tableHead({ table, filters, count, info })` above `table({ sortBar: false })` in one card; live values without jumping rows `table({ order: 'keep' })` |
 | facts in the detail | `facts('Title', kv([[k, v, class?], …]))` |
 | a switch of 2–5 options | `segmented()`; sub-areas in the detail `tabs()` |
 | secondary actions | `menu(iconButton('more', { label }), items)` |
