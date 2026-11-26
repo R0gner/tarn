@@ -11,8 +11,8 @@ import { t } from './i18n.js';
 import { edgeBlocked } from './swipe-data.js';
 
 /** @typedef {import('./dom.js').Child} Child */
-/** @typedef {{ title?: string, sub?: string, body?: Child, footer?: Child | null, kind?: string, back?: boolean, onClose?: (reason: 'x' | 'esc' | 'scrim' | 'swipe' | 'api' | 'back') => void }} SheetOptions kind goes to data-kind (styling hook). back: false = the sheet takes no history entry (the shell's detail sheet lives in the URL). */
-/** @typedef {{ title?: string, sub?: string, body?: Child, footer?: Child | null, keepScroll?: boolean }} SheetUpdate Only the keys that are present change; keepScroll keeps the body scroll position when the body is replaced. */
+/** @typedef {{ title?: string, sub?: Child, body?: Child, footer?: Child | null, kind?: string, back?: boolean, onClose?: (reason: 'x' | 'esc' | 'scrim' | 'swipe' | 'api' | 'back') => void }} SheetOptions kind goes to data-kind (styling hook). back: false = the sheet takes no history entry (the shell's detail sheet lives in the URL). sub: a text or (0.22) a node – the chips of the thing under its title, `tags(statusDot(…), tag(…))`, the same as in its list row. */
+/** @typedef {{ title?: string, sub?: Child, body?: Child, footer?: Child | null, keepScroll?: boolean }} SheetUpdate Only the keys that are present change; keepScroll keeps the body scroll position when the body is replaced. */
 /** @typedef {{ el: HTMLDialogElement, body: HTMLElement, update: (o?: SheetUpdate) => void, close: (reason?: string) => void }} Sheet */
 
 /** Breakpoint panel ↔ bottom sheet in px. Must match the @media (max-width: 699px) in css/components.css. */
@@ -94,7 +94,7 @@ export function openSheet(opts = {}) {
   /** @param {SheetUpdate} [o] */
   function update(o = {}) {
     if ('title' in o) titleEl.textContent = o.title || '';
-    if ('sub' in o) { subEl.textContent = o.sub || ''; subEl.hidden = !o.sub; }
+    if ('sub' in o) { mount(subEl, o.sub ?? null); subEl.hidden = o.sub == null || o.sub === ''; }
     if ('body' in o) { const keep = o.keepScroll ? bodyEl.scrollTop : 0; mount(bodyEl, o.body); bodyEl.scrollTop = keep; }
     if ('footer' in o) { mount(footEl, o.footer); footEl.hidden = !o.footer; }
   }

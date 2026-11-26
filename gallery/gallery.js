@@ -2,7 +2,7 @@
 // groups say which part a view shows: "Core · …" (works without the shell) or "Shell · …" (boards only), see docs/getting-started.md "Core and shell".
 // Doubles as a self-test of the app shell. The gallery text is English; kit texts follow the language (en, de).
 import {
-  h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, card, section, statTile,
+  h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, card, section, statTile, keyFigures, progress, lineChart,
   metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
   cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
@@ -124,6 +124,18 @@ function viewCards(ctx) {
         statTile({ label: 'Hover', value: 42, sub: 'state forced', onClick: noop, className: 'is-hover' }),
       ),
       loading({ tiles: 3 })),
+    demo('keyFigures()', `keyFigures({ lead: { value: '14 h 50 min left', sub: 'done tomorrow 12:18, at Ø 412 KB/s over the last hour' },
+  items: [{ label: '↓ Rate', value: '386 KB/s' }, { label: '↑ Rate', value: '17 KB/s', tone: 'ok', sub: '2.15 GB in total' }, { label: 'Ratio', value: '0.02' }] })
+// the top of a detail: the one answer in large type, up to four figures side by side (no boxes, no tap); an item without a value is left out
+// a number shown here does not appear again in the facts below`,
+      h('div', { class: 'g-stage-col' },
+        state('lead and three figures', h('div', { class: 'g-narrow' }, keyFigures({ label: 'Download', lead: { value: `${fmtDuration(53400)} left`, sub: 'done tomorrow 12:18, at Ø 412 KB/s over the last hour' },
+          items: [{ label: '↓ Rate', value: '386 KB/s' }, { label: '↑ Rate', value: '17.1 KB/s', tone: 'ok', sub: '2.15 GB in total' }, { label: 'Ratio', value: fmtNum(0.02, 2, 2) }] }))),
+        state('figures only, a warning, a value that wraps', h('div', { class: 'g-narrow' }, keyFigures({ label: 'Seeding',
+          items: [{ label: '↑ Rate', value: '77 KB/s', tone: 'ok', sub: '2.94 GB in 24 h' }, { label: 'Ratio', value: fmtNum(0.59, 2, 2), sub: '4.45 of 7.49 GB' }, { label: 'Hold', value: '1 day 23 h left', tone: 'warn', sub: 'until 28.11. 21:36' }] }))),
+        state('lead with a tone, an empty item left out', h('div', { class: 'g-narrow-s' }, keyFigures({ label: 'Download', lead: { value: 'Not loading', tone: 'warn', sub: 'nothing in the last hour, 53.4 GB to go' },
+          items: [{ label: '↓ Rate', value: '–' }, { label: 'Hold', value: null }, { label: 'Ratio', value: fmtNum(1.2, 2, 2), tone: 'ok' }] }))),
+        state('four figures', keyFigures({ label: 'Backup', items: [{ label: 'Last run', value: '04:15' }, { label: 'Duration', value: fmtDuration(2950) }, { label: 'Size', value: fmtBytes(7.3e11) }, { label: 'Errors', value: '0', tone: 'ok' }] })))),
     demo('card() and section()', `section('Problems', { count: 2, actions: button(…) },\n  card({ title: 'Backups', sub: 'nas-a, nas-b', actions: iconButton(…), flush: true }, content))`,
       h('div', { class: 'g-grid2' },
         section('Problems', { count: 2, actions: button('All', { variant: 'ghost', small: true, iconAfter: 'chevron-right' }) },
@@ -401,11 +413,11 @@ filters: [
 /* the chips line (0.21): measurements, then chips side by side below them – the area in its colour, the source, a hold as a warning chip, the progress as a filled chip */
 const AREAS = { library: ['Library', 'teal'], fund: ['Fund', 'magenta'] };
 const FILES = [
-  { id: 'f-1', name: 'Mountain.Documentary.2026.2160p.WEB-DL.mkv', area: 'library', site: 'beta.example', status: 'ok', state: 'Sending', up: 1.9e6, ratio: 0.53, seeds: 12, leech: 3, progress: 1, cross: true },
-  { id: 'f-2', name: 'City.Lights.Restored.1080p.BluRay.x264.mkv', area: 'fund', site: 'alpha.example', status: 'info', state: 'Loading', up: 23e3, down: 4.2e6, ratio: 0.01, seeds: 4, leech: 9, progress: 0.48 },
-  { id: 'f-3', name: 'Ocean.Series.S01.1080p.WEB.mkv', area: 'fund', site: 'gamma.example', status: 'ok', state: 'Idle', up: 0, ratio: 1.22, seeds: 31, leech: 0, progress: 1, hold: 'until 28.11.' },
-  { id: 'f-4', name: 'Archive.Concert.1994.FLAC', area: 'library', site: 'alpha.example', status: 'off', state: 'Stopped', up: 0, ratio: 0, seeds: 0, leech: 0, progress: 1 },
-  { id: 'f-5', name: 'Night.Train.2025.1080p.WEB-DL.x264.mkv', area: 'library', site: 'beta.example', status: 'ok', state: 'Sending', up: 410e3, ratio: 2.4, seeds: 112, leech: 13, progress: 1, hold: 'until 30.11.', cross: true },
+  { id: 'f-1', size: 61.9e9, name: 'Mountain.Documentary.2026.2160p.WEB-DL.mkv', area: 'library', site: 'beta.example', status: 'ok', state: 'Sending', up: 1.9e6, ratio: 0.53, seeds: 12, leech: 3, progress: 1, cross: true },
+  { id: 'f-2', size: 14.2e9, name: 'City.Lights.Restored.1080p.BluRay.x264.mkv', area: 'fund', site: 'alpha.example', status: 'info', state: 'Loading', up: 23e3, down: 4.2e6, ratio: 0.01, seeds: 4, leech: 9, progress: 0.48 },
+  { id: 'f-3', size: 7.49e9, name: 'Ocean.Series.S01.1080p.WEB.mkv', area: 'fund', site: 'gamma.example', status: 'ok', state: 'Idle', up: 0, ratio: 1.22, seeds: 31, leech: 0, progress: 1, hold: 'until 28.11.' },
+  { id: 'f-4', size: 1.1e9, name: 'Archive.Concert.1994.FLAC', area: 'library', site: 'alpha.example', status: 'off', state: 'Stopped', up: 0, ratio: 0, seeds: 0, leech: 0, progress: 1 },
+  { id: 'f-5', size: 18.4e9, name: 'Night.Train.2025.1080p.WEB-DL.x264.mkv', area: 'library', site: 'beta.example', status: 'ok', state: 'Sending', up: 410e3, ratio: 2.4, seeds: 112, leech: 13, progress: 1, hold: 'until 30.11.', cross: true },
 ];
 function fileColumns() {
   const rate = (v) => (v > 0 ? `${fmtBytes(v)}/s` : '–');
@@ -421,6 +433,7 @@ function fileColumns() {
     { key: 'ratio', label: 'Ratio', align: 'right', mobile: 'metric', get: (r) => r.ratio, render: (r) => fmtNum(r.ratio, 2, 2) },
     { key: 'seeds', label: 'Seeders / leechers', short: '', align: 'right', mobile: 'metric', sortList: false, render: (r) => `S ${r.seeds} / L ${r.leech}` },
     { key: 'leech', label: 'Leechers', align: 'right', hidden: true, get: (r) => r.leech },
+    { key: 'size', label: 'Size', align: 'right', hidden: true, whenSorted: true, get: (r) => r.size, render: (r) => fmtBytes(r.size) },   // 0.22: shown in the row while sorted by it
   ];
 }
 function chipsDemo() {
@@ -440,8 +453,10 @@ function chipsDemo() {
     count: () => `${rows().length} files`,
     onChange: (s) => { st.q = s.q; st.f = s.f; tbl.update({ rows: rows(), resort: true }); head.refresh(); },
   });
+  /* whenSorted (0.22): sorted by a value the row does not show – it appears at the end of the chips line */
+  const bySize = table({ columns: fileColumns(), rows: FILES.slice(0, 3), status: (r) => r.status, rowKey: (r) => r.id, sort: { key: 'size', dir: 'desc' }, sortBar: false, caption: 'Files sorted by size' });
   return h("div", {}, card({ flush: true, bleed: true }, head, tbl),
-    h('div', {}));
+    section('Sorted by size (whenSorted)', {}, card({ flush: true }, bySize)));
 }
 
 /* tableHead() on the jobs: a list on the phone, a table on wider screens (the column headers sort there and stick under the head) */
@@ -525,8 +540,29 @@ openImageViewer(images, { index: 2, onClose: (reason, index) => … })   // caro
         state('a thumbnail that does not load', imageStrip([PHOTOS[1], 'data:image/png;base64,AA=='])),
         state(`empty list: nothing (${normalizeImages([]).length} images)`, imageStrip([])),
         state('viewer opened directly', stage(button('Open image 3 of 6', { onClick: () => openImageViewer(PHOTOS, { index: 2 }) }))))),
+    demo('A detail with chips and key figures: openSheet({ sub: tags(…) }), keyFigures()', `openSheet({ title: file.name, sub: tags(statusDot('info', { label: 'Loading' }), tag('Library', { color: 'teal' }), …),   // the chips of its list row
+  body: [keyFigures({ lead, items }), progress({ value, label, showValue: true }), lineChart({ …, series: [loaded, { …, dashed: true }] }), facts(…)] })`,
+      stage(button('Open a detail', { onClick: () => openSheet({ title: 'City.Lights.Restored.1080p.BluRay.x264.mkv',
+        sub: tags(statusDot('info', { label: 'Loading' }), tag('Fund', { color: 'magenta' }), tag('alpha.example', { color: categoryColor(0) })),
+        body: detailDemo() }) }))),
     demo('openSheet() directly', `openSheet({ title, sub, body, footer: [button(…)], onClose })   // for non-detail dialogs (e.g. filter)`,
       stage(button('Open sheet', { onClick: () => { const sh = openSheet({ title: 'Example sheet', sub: 'Phone: swipe down closes; wider: panel from the right', body: [kv([['Width', '< 700 px bottom sheet'], ['otherwise', 'panel from the right']]), loading({ rows: 8 })], footer: [button('Close', { variant: 'primary', onClick: () => sh.close() })] }); } }))),
+  ];
+}
+
+/* a download's detail (0.22): key figures on top, the progress, the history with the forecast from now to the end, then the facts */
+function detailDemo() {
+  const t0 = Date.UTC(2026, 10, 25, 20, 0), hour = 3600e3, size = 140e9;
+  const x = Array.from({ length: 25 }, (_, i) => t0 + i * hour), loaded = x.map((_, i) => Math.round(size * 0.62 * Math.pow(i / 24, 0.8)));
+  const end = t0 + 60 * hour;
+  return [
+    keyFigures({ label: 'Download', lead: { value: `${fmtDuration(36 * 3600)} left`, sub: 'done on 28.11. at 08:00, at Ø 412 KB/s over the last hour' },
+      items: [{ label: '↓ Rate', value: '386 KB/s' }, { label: '↑ Rate', value: '17.1 KB/s', tone: 'ok', sub: '2.15 GB in total' }, { label: 'Ratio', value: fmtNum(0.02, 2, 2) }] }),
+    progress({ value: 0.62, label: `${fmtBytes(size * 0.62)} of ${fmtBytes(size)}`, showValue: true }),
+    lineChart({ x: [...x, end], series: [{ label: 'Loaded', values: [...loaded, null], color: 'blue', area: true }, { label: 'Forecast', values: [...x.map((_, i) => (i === 24 ? loaded[24] : null)), size], color: 'blue', dashed: true }],
+      height: 160, zeroBased: true, yFormat: (v) => fmtBytes(v), label: 'Download with forecast', refs: [{ y: size, label: 'Size' }, { x: x[24], label: 'now' }] }),
+    facts('Swarm', kv([['Seeders', '1 in the swarm, 1 connected'], ['Leechers', '3 in the swarm, 2 connected']])),
+    facts('Technical', kv([['State', 'downloading'], ['Hash', '5177ae913ff3988afa5ffc903718b981a0014c4c']], { mono: true })),
   ];
 }
 

@@ -166,3 +166,17 @@ export function metricNeed(label, values, inner, piece = 0, blank = 0) {
 
 /** A value that stands for “no value” in a measurement cell (empty or a dash): it does not count for the width of real values (0.19). */
 export const isBlankValue = (/** @type {string | null | undefined} */ text) => { const x = (text || '').trim(); return !x || x === '–' || x === '-'; };
+
+/**
+ * whenSorted (0.22): the column whose value a list row shows in its sub line because the list is sorted by it – only a column the row does not show
+ * anyway (`mobile: 'hide'` or `hidden`), only while it is the sort. null otherwise (sorted by a shown column, no sort, column without whenSorted).
+ * @template {{ key: string, whenSorted?: boolean, hidden?: boolean, mobile?: string }} C
+ * @param {C[]} columns all columns with their list places
+ * @param {{ key: string } | null | undefined} sort
+ * @returns {C | null}
+ */
+export function sortedShown(columns, sort) {
+  if (!sort) return null;
+  const c = (columns || []).find((x) => x.key === sort.key);
+  return c && c.whenSorted && (c.hidden || c.mobile === 'hide') ? c : null;
+}

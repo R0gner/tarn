@@ -1,5 +1,5 @@
 # gallery #/states · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x1608
+div.tn-app @0,0 1424x1784
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 192x44
       div.tn-brand @16,12 108x24
@@ -70,7 +70,7 @@ div.tn-app @0,0 1424x1608
         svg.tn-icon @16,668 16x16
         span.tn-ellipsis "Buy a switch" @40,668 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x1608
+  div.tn-main @208,0 1216x1784
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -85,7 +85,7 @@ div.tn-app @0,0 1424x1608
         svg.tn-icon @1360,12 16x16
       button.tn-iconbtn.tn-hide-phone "Appearance: System (switch)" @1384,8 28x28
         svg.tn-icon @1392,12 16x16
-    main.tn-content @208,44 1216x1564
+    main.tn-content @208,44 1216x1740
       section.tn-card @224,60 384x280
         header.tn-card-head @224,60 384x40
           div.tn-card-heading @236,72 360x20
@@ -189,9 +189,15 @@ div.tn-app @0,0 1424x1608
               button.tn-imgstrip-btn "Image 2 of 2" @376,1116 128x96
                 img.tn-imgstrip-img.is-broken @376,1116 128x96
           button.tn-btn.tn-btn-default @236,1276 132x28
-      section.tn-card @224,1436 1184x140
+      section.tn-card @224,1436 1184x156
         header.tn-card-head @224,1436 1184x40
           div.tn-card-heading @236,1448 1160x20
-            h3.tn-card-title "openSheet() directly" @236,1448 1160x20
-        div.tn-card-body @224,1476 1184x100
-          button.tn-btn.tn-btn-default @236,1488 92x28
+            h3.tn-card-title "A detail with chips and key figures: openSheet({ sub: tags(…" @236,1448 1160x20
+        div.tn-card-body @224,1476 1184x116
+          button.tn-btn.tn-btn-default @236,1488 100x28
+      section.tn-card @224,1612 1184x140
+        header.tn-card-head @224,1612 1184x40
+          div.tn-card-heading @236,1624 1160x20
+            h3.tn-card-title "openSheet() directly" @236,1624 1160x20
+        div.tn-card-body @224,1652 1184x100
+          button.tn-btn.tn-btn-default @236,1664 92x28

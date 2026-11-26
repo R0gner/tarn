@@ -1,7 +1,7 @@
 // node --test tests/  ·  tiles(): rows close for any number of tiles (fitTiles), the spans add up per row.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fitTiles } from '../js/tiles-data.js';
+import { fitTiles, keyFigureItems } from '../js/tiles-data.js';
 
 /** rows as [tiles, share of the width per tile] for a result */
 const rows = (r) => { const out = []; let i = 0; while (i < r.spans.length) { let used = 0, n = 0; while (i < r.spans.length && used < r.grid) { used += r.spans[i++]; n++; } out.push({ n, used }); } return out; };
@@ -40,4 +40,10 @@ test('columns: at least min wide, two on a phone even when narrower, never more 
   assert.equal(fitTiles(3, 120, { minCols: 1 }).cols, 1);
   assert.equal(fitTiles(2, 2000).cols, 2);
   assert.equal(fitTiles(6, 2000, { min: 300 }).cols, 6);
+});
+
+test('keyFigures (0.22): an item without a value is left out (no empty slot), 0 and a dash are values', () => {
+  const got = keyFigureItems([{ label: 'Up', value: '1 MB/s' }, null, false, { label: 'H&R', value: null }, { label: 'Ratio', value: 0 }, { label: 'Left', value: '' }, { label: 'Seeds', value: '–' }]);
+  assert.deepEqual(got.map((f) => f.label), ['Up', 'Ratio', 'Seeds']);
+  assert.deepEqual(keyFigureItems(undefined), []);
 });

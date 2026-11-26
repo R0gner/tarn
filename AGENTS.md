@@ -20,7 +20,7 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
    timeline) opens that thing's detail in place: `onClick: () => ctx.app.open(id)` and in the view `detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true })`; the
    “Open in …” link inside the detail is the explicit way to the owning view (docs/shell.md “Detail in place”). Do not `app.go()` away from the overview on a row tap.
    **A tap that leads into another view shows the link symbol**: `go: 'view'` on the tile, row, table or button (never the chevron; verify `go-symbol`, docs/components.md “Where a tap leads”).
-3. **Detail layout:** `banner()` for error/notice on top → `facts('Status', kv(…))` → history (`heatRow`, chart) →
+3. **Detail layout:** `banner()` for error/notice on top → what matters now: `keyFigures()` (with its chart) → `facts('Status', kv(…))` → history (`heatRow`, chart) →
    `facts('Events', log(…))` → `facts('Technical', kv(…, { mono: true }))` → actions (`toolbarRow`, `menu`).
 4. **Status only through status tokens** (`ok warn bad unknown pending info off`): `statusDot`, `badge({ tone })`,
    `banner({ tone })`, chart colour `'bad'`. Never colour as the only information – always text/aria as well (the kit does it).
@@ -136,6 +136,7 @@ settings entry; do not add more toolbar buttons (verify rule `toolbar-title`).
 
 | You want … | use |
 |---|---|
+| the answer at the top of a detail (time left, rate, ratio, a deadline) | `keyFigures({ lead: { value, sub }, items: [{ label, value, sub, tone }] })`; the thing's chips under the title: `openSheet({ sub: tags(…) })` / `detail()` → `{ sub: tags(…) }` |
 | a key figure with a goal | `statTile({ label, value, unit, sub, status, onClick })`, trend as `sub: sparkline({ values })`; any number in a row: `tiles(a, b, c, d, e)` (rows close by themselves), `tiles({ className }, …)` |
 | a category in its colour (a tracker, a host) | `tag(name, { color: categoryColor(i) })`; the board fixes the order, the chart series of that category takes the same `color`; several chips of one thing `tags(tag(…), badge(…))`, in a list row as columns `mobile: 'tags'` (a line of chips, no “·”) |
 | the view's main list on a phone edge to edge | `card({ flush: true, bleed: true }, table(…))` (page level only) |

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { metricLayout, metricTemplate, metricNeed, isBlankValue, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, keepOrder, firstDir } from '../js/table-data.js';
+import { metricLayout, metricTemplate, metricNeed, isBlankValue, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, keepOrder, firstDir, sortedShown } from '../js/table-data.js';
 
 test('list places: defaults of 0.10 stay (title, last right-aligned value, rest sub)', () => {
   assert.deepEqual(listPlaces([{}, {}, { align: 'right' }, { align: 'right' }]), ['title', 'sub', 'sub', 'value']);
@@ -107,4 +107,14 @@ test('tags role: a tags column is a place of its own; sortList: false keeps a co
   const cols = [{ key: 'name', label: 'Name' }, { key: 'src', label: 'Source', sortList: false }, { key: 'rate', label: 'Rate', align: 'right' }, { key: 'hid', label: 'Added', hidden: true }];
   assert.deepEqual(sortChoices(cols, null).map((c) => c.key), ['name', 'rate', 'hid']);
   assert.equal(cols[1].sortable, undefined);   // not turned off for the header: a wide table still sorts by it
+});
+test('whenSorted (0.22): the sorted value shows in the list row only when the row does not show it anyway, and only while it is the sort', () => {
+  const cols = [{ key: 'name', mobile: 'title' }, { key: 'ratio', mobile: 'metric', whenSorted: true }, { key: 'size', mobile: 'hide', whenSorted: true },
+    { key: 'added', hidden: true, mobile: 'hide', whenSorted: true }, { key: 'up', mobile: 'hide' }];
+  assert.equal(sortedShown(cols, { key: 'size', dir: 'desc' })?.key, 'size');
+  assert.equal(sortedShown(cols, { key: 'added', dir: 'desc' })?.key, 'added');     // a hidden sort key (with render) as well
+  assert.equal(sortedShown(cols, { key: 'ratio', dir: 'desc' }), null);            // a measurement is in the row already
+  assert.equal(sortedShown(cols, { key: 'up', dir: 'desc' }), null);               // without whenSorted: nothing extra
+  assert.equal(sortedShown(cols, null), null);
+  assert.equal(sortedShown(cols, { key: 'gone', dir: 'asc' }), null);
 });

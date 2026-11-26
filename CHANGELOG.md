@@ -3,6 +3,27 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.22.0
+
+The top of a detail answers the question first (Heimkino board, a torrent's detail, FUN-151 round 5): a download shows how long it still takes and when
+it is done, with the forecast in its chart; a seeding torrent its rate, ratio and the time its hold still runs – instead of a table where the time left
+stood in the middle and the tracker and area were written twice.
+
+### Added
+- **`keyFigures({ lead, items, label })`** (components): the answer at the top of a detail, without boxes or taps. `lead` = one value in large type over
+  the whole width with a quiet sub line (“14 h 50 min left” / “done tomorrow 12:18, at Ø 412 KB/s over the last hour”), `items` = up to four figures side
+  by side (label, value, sub, `tone` colours the value); in one row, also on a phone (no container query: the first draft had one, and in a box that sizes to its content – a gallery state – the block collapsed to one letter per line; found by: verify overflow/gallery cards/–). An item without a value is left out
+  (pure part `keyFigureItems`, `tests/tiles.test.mjs`); a value is never cut with “…”, it wraps. Gallery: Components → Cards and tiles “keyFigures()”, and
+  Overlays “A detail with chips and key figures” (key figures, progress, chart with a forecast from now to the end, facts).
+- **Sheet and detail `sub` as a node**: `openSheet({ sub: tags(statusDot('info', { label }), tag(…)) })` and a view's `detail()` → `{ sub }` (sheet and
+  inspector) take a node – the thing's chips under its title, the same as in its list row; a text works as before.
+- **`table` column `whenSorted: true`**: a column the list row does not show (`mobile: 'hide'`, or `hidden` with a `render`) appears labelled in the row
+  while the list is sorted by it – at the end of the chips line, right-aligned, so it costs no line while it fits (a list without chips: first in the sub
+  line). Pure part `sortedShown` (`tests/table.test.mjs`). Gallery: Table and filter, “sorted by size”.
+
+### Changed
+- Detail layout (AGENTS.md rule 3, docs/components.md): what matters now (`keyFigures()` with its chart) comes before the facts.
+
 ## 0.21.0
 
 The row of a thing in a phone list reads at a glance (Heimkino board, torrent list, FUN-151 round 4): measurements first, then coloured chips side by side

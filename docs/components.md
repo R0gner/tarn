@@ -60,6 +60,7 @@ Never a disclaimer or a method note ([what goes on a view](dashboard-guidelines.
 
 | Function | Options |
 |---|---|
+| `keyFigures({ lead, items, label })` | the top of a detail (0.22): `lead` = the one answer in large type over the whole width (`{ value, sub, tone }`, e.g. a download's “14 h 50 min left” with “done tomorrow 12:18” below), `items` = up to four figures side by side (`{ label, value, sub, tone }`; in one row, also on a phone). No box, no tap; an item without a value is left out; a value is never cut (it wraps). A number shown here does not appear again in the facts below |
 | `statTile({ label, value, unit, sub, status, onClick, go })` | a key figure; `sub` may be text or a `sparkline`; with `onClick` the whole tile is the button (chevron); `go: 'view'` when the tile stands for a view and opens it (link symbol instead of the chevron) |
 | `metricRow({ title, sub, value, valueSub, status, onClick, go, chevron, mono, label, selected, key, wrapSub, wrapTitle })` | one row; with `onClick` the whole row is the button with a chevron on the right (`go: 'detail'`, the default: the detail opens in this view); `go: 'view'` puts the link symbol there instead – the row leads into another view (see “Where a tap leads” below); `wrapSub` lets the sub line wrap (a problem row's reason must be readable in full); `wrapTitle` gives the title up to two lines before it ends in “…” (long names, e.g. listing titles on a phone); `key` identifies the row for the selection in the inspector |
 | `mediaRow({ media, title, lines, onClick, go, key, selected, label, titleLines })` | a row with a picture (a listing, a product, a camera): the picture on the left, the title over the whole remaining width (up to `titleLines` lines, default 3, then “…” with the full text as hint), below it the lines the board gives (a value line, a line of badges and facts); with `onClick` the whole row is the button. No chevron, no status dot and no value column: on a phone those take the title’s room – put the value into a line and the state into a badge (a dot next to a verdict word says the same twice). `go: 'view'`: the link symbol at the end (a jump must be visible) |
@@ -72,7 +73,7 @@ Never a disclaimer or a method note ([what goes on a view](dashboard-guidelines.
 | `error({ title, text, onRetry, compact })` | a failure with a retry button |
 | `loading({ rows = 3, tiles = 0, label })` | skeleton for a view that has no data yet |
 
-Detail layout, top to bottom: `banner()` → `facts('Status', kv(…))` → history (`heatRow`, chart) → `facts('Events', log(…))` → `facts('Technical', kv(…, { mono: true }))` →
+Detail layout, top to bottom: `banner()` → (0.22) what matters now, `keyFigures()` with its chart → `facts('Status', kv(…))` → history (`heatRow`, chart) → `facts('Events', log(…))` → `facts('Technical', kv(…, { mono: true }))` →
 actions (`toolbarRow`, `menu`).
 
 ## Table
@@ -129,6 +130,9 @@ table({
   `tag(text, { progress })`. The row of the Heimkino torrent list: dot (state) + name, three measurements, then area (Library / Fund in their own colours),
   tracker, “H&R open”, “Cross-seed” and the progress of a download as chips. `short: ''` on a metric: a measurement **without a label** whose value says
   what it is (“S 12 / L 3”); the grid keeps its place.
+- `whenSorted: true` (0.22): a column the list row does not show (`mobile: 'hide'`, or `hidden` with a `render`) appears labelled in the row while the list
+  is sorted by it – at the end of the chips line, right-aligned (a list without chips: first in the sub line). Who sorts the torrent list by size sees
+  “Size 61.9 GB” in every row; otherwise the row keeps its three measurements. Not for the default sort (every row would carry it all the time).
 - `sortList: false` (0.21): the column is not offered in the phone's sort list (a `tableHead`'s sort sheet and the table's own sort bar) – for what a phone
   filters rather than sorts (a state, an area, a source); a wide table's header still sorts by it. Together with `hidden: true` the sheet can offer exactly
   the keys that make sense (name, rates, ratio, size, “Seeders”, “Leechers”, added).
@@ -185,7 +189,7 @@ scroll away). Built for the phone: no search field, no filter bar, no tiles abov
 
 ### Sheets
 
-`openSheet({ title, sub, body, footer, kind, onClose })` → `{ el, body, update(opts), close(reason) }` opens a modal dialog: a bottom sheet below 700 px (swipe down
+`openSheet({ title, sub, body, footer, kind, onClose })` → `{ el, body, update(opts), close(reason) }` (`sub`: a text or, 0.22, a node – the thing's chips under its title, `tags(statusDot(…, { label }), tag(…))`, the same chips as its list row; the same holds for a view's `detail()` `sub`) opens a modal dialog: a bottom sheet below 700 px (swipe down
 closes), a panel from the right from 700 px (swipe right, scrim, Esc and Back close). `body` and `footer` are nodes, strings or arrays. `onClose(reason)` fires once with
 `'x' | 'esc' | 'scrim' | 'swipe' | 'api'`. `update({ title, sub, body, footer, keepScroll })` changes only the keys present. `kind` goes to `data-kind`
 (a styling hook). The shell uses the same sheet for details below 1000 px.

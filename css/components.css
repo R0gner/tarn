@@ -278,6 +278,21 @@
 .tn-stat-unit { font-size: var(--tn-fs-label); font-weight: var(--tn-fw-label); color: var(--tn-text-2); margin-left: var(--tn-sp-3); }
 .tn-stat-sub { font-size: var(--tn-fs-label); color: var(--tn-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* ============ Key figures (0.22): the top of a detail – a lead in large type, up to four figures side by side, no boxes ============ */
+.tn-figs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s3); min-width: 0; }
+.tn-figs dl, .tn-figs dd { margin: 0; }
+.tn-figs-lead { display: grid; gap: var(--tn-sp-2); min-width: 0; }
+.tn-figs-lead-v { font-size: var(--tn-fs-stat); font-weight: var(--tn-fw-strong); letter-spacing: var(--tn-ls-tight); line-height: 1.25; overflow-wrap: break-word; }
+.tn-figs-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--tn-s2) var(--tn-s4); min-width: 0; }
+.tn-figs-row[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
+.tn-figs-row[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tn-figs-row[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tn-fig { display: grid; gap: var(--tn-sp-2); align-content: start; min-width: 0; }
+.tn-figs-k { font-size: var(--tn-fs-label); font-weight: var(--tn-fw-label); color: var(--tn-text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* a key figure is never cut ("…" would hide the answer): a long value wraps onto a second line */
+.tn-figs-v { font-size: var(--tn-fs-lg); font-weight: var(--tn-fw-strong); line-height: 1.3; min-width: 0; overflow-wrap: break-word; text-wrap: balance; }
+.tn-figs-sub { font-size: var(--tn-fs-label); color: var(--tn-text-2); min-width: 0; overflow-wrap: break-word; }
+
 /* ============ Rows, list ============ */
 .tn-list { display: grid; grid-template-columns: minmax(0, 1fr); }
 .tn-row {
@@ -389,6 +404,8 @@ th.is-sorted { color: var(--tn-text); }
 /* chips of the tags columns (0.21): side by side, wrapping, no separator between them; the line only exists when a row has a chip */
 .tn-table-wrap.is-list .tn-table td.tn-td-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tn-sp-3) var(--tn-s1); grid-area: tags; min-width: 0; padding-top: var(--tn-s1); }
 .tn-table-wrap.is-list .tn-table td.tn-td-tags:empty { display: none; }
+/* whenSorted (0.22): the sorted value at the end of the chips line, right-aligned (the same x in every row), quiet like the sub line */
+.tn-table-wrap.is-list .tn-table td.tn-td-tags > .tn-lv-sorted { display: inline-flex; flex-wrap: nowrap; margin-left: auto; font-size: var(--tn-fs-label); color: var(--tn-text-2); }
 .tn-table-wrap.is-list.has-tags .tn-table tbody tr { grid-template-areas: "st title value go" "st tags tags go" "st sub sub go"; }
 .tn-table-wrap.is-list.has-tags.has-action .tn-table tbody tr { grid-template-areas: "st title value act go" "st tags tags act go" "st sub sub act go"; }
 /* a labelled value in the sub line (listLabel: true) stays in the line (0.19.0: its flex box started a new line in the one-line sub) */
@@ -651,6 +668,8 @@ dialog.tn-confirm::backdrop { background: var(--tn-scrim); }
 /* the title of a sheet or detail is always whole: it wraps over as many lines as it needs (a long listing title), never "…" */
 .tn-sheet-title { font-size: var(--tn-fs-lg); font-weight: var(--tn-fw-strong); overflow-wrap: break-word; text-wrap: pretty; }
 .tn-sheet-sub { font-size: var(--tn-fs-label); color: var(--tn-text-2); overflow-wrap: anywhere; }
+/* sub as a node (0.22): the chips of the thing under its title (state, area, source), as in its list row */
+.tn-sheet-sub > .tn-tags { display: flex; margin-top: var(--tn-sp-3); }
 .tn-sheet-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: var(--tn-s4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s4); align-content: start; padding-bottom: max(var(--tn-s4), env(safe-area-inset-bottom)); }
 .tn-sheet-foot { display: flex; justify-content: flex-end; gap: var(--tn-s2); padding: var(--tn-s2) var(--tn-s3); border-top: 1px solid var(--tn-sep); flex: none; }
 .tn-sheet-foot:empty { display: none; }

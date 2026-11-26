@@ -37,7 +37,7 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
 /** @typedef {import('./boards-data.js').BoardList} BoardList */
 /** @typedef {import('./boards-data.js').BoardCategory} BoardCategory */
 /** @typedef {{ icon?: string, color?: string }} IconSpecObject Board icon drawn by favicon(): a Lucide name and a colour token name. */
-/** @typedef {{ title: string, sub?: string, body?: Child }} DetailContent What detail() returns for the inspector, panel or bottom sheet. */
+/** @typedef {{ title: string, sub?: Child, body?: Child }} DetailContent What detail() returns for the inspector, panel or bottom sheet. sub: a text or (0.22) a node, e.g. the thing's chips. */
 /** @typedef {{ n: number | string | null | undefined, tone?: Status }} CountSpec Nav counter with a colour. */
 /** @typedef {{ app: App, view: string | undefined, params: Record<string, string>, open: string | null, src: DataState | null, data: any }} ViewContext Argument of render(), detail() and count(). */
 /** @typedef {{ key: string, label: string, params?: Record<string, string>, icon?: string, count?: number | string | CountSpec | null, active?: boolean }} NavEntry One navigation entry of a view with `entries` (e.g. one per order): links to the view with `params`; active when the view is shown and every param matches, or when `active` says so. */
@@ -720,7 +720,7 @@ export function createApp(cfg0) {
     if (inspectorMode()) {
       if (sheet) { closing = true; sheet.close('api'); closing = false; sheet = null; }
       inspTitle.textContent = d.title || '';
-      inspSub.textContent = d.sub || ''; inspSub.hidden = !d.sub;
+      mount(inspSub, d.sub ?? null); inspSub.hidden = d.sub == null || d.sub === '';
       const keep = keepScroll ? inspBody.scrollTop : 0;
       mount(inspBody, d.body); inspBody.scrollTop = keep;
       inspector.hidden = false; appEl.dataset.inspector = 'open';

@@ -22,3 +22,14 @@ export function fitTiles(n, width, { min = 150, gap = 8, minCols = 2 } = {}) {
   const full = grid / cols, wide = grid / last;
   return { cols, grid, spans: Array.from({ length: n }, (_, i) => (i < cols * (rows - 1) ? full : wide)) };
 }
+
+/**
+ * The figures keyFigures() draws (0.22): no empty slots – an item without a value (null, undefined, '') or a falsy item is left out, so a board can list
+ * every figure and pass null where one does not apply (`H&R` without a rule). 0 and '–' stay: they are values.
+ * @template {{ value?: unknown }} T
+ * @param {Array<T | null | undefined | false>} items
+ * @returns {T[]}
+ */
+export function keyFigureItems(items) {
+  return /** @type {T[]} */ ((items || []).filter((f) => f && f.value != null && f.value !== ''));
+}
