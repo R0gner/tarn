@@ -494,6 +494,10 @@ div.tn-app @0,0 392x3924
                     span.tn-dot.tn-s-ok @12,3124 8x8
                   span.tn-sep-dot "·" @44,3120 8x16
                   span.tn-tag.tn-tag-purple "gamma.example" @56,3120 100x20
+                  span.tn-sep-dot "·" @152,3120 8x16
+                  span.tn-lv @164,3120 96x16
+                    span.tn-lv-k "Hold" @164,3120 28x16
+                    span.tn-lv-v "until 28.11." @192,3120 64x16
                 td.tn-td-title "Archive.Concert.1994.FLAC" @12,3152 368x20
                 td.tn-td-metrics @12,3172 368x20
                   span.tn-lv @12,3172 120x20

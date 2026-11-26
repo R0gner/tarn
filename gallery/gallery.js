@@ -263,7 +263,7 @@ const SITES = ['alpha.example', 'beta.example', 'gamma.example'];
 const TRANSFERS = [
   { id: 'tr-1', name: 'Mountain.Documentary.2026.2160p.WEB-DL.mkv', site: 'beta.example', state: 'Sending', status: 'ok', rate: 1.9e6, sent: 33.5e9, progress: 1 },
   { id: 'tr-2', name: 'City.Lights.Restored.1080p.BluRay.x264.mkv', site: 'alpha.example', state: 'Loading', status: 'info', rate: 23e3, sent: 1.6e9, progress: 0.48 },
-  { id: 'tr-3', name: 'Ocean.Series.S01.1080p.WEB.mkv', site: 'gamma.example', state: 'Idle', status: 'ok', rate: 0, sent: 8.3e9, progress: 1 },
+  { id: 'tr-3', name: 'Ocean.Series.S01.1080p.WEB.mkv', site: 'gamma.example', state: 'Idle', status: 'ok', rate: 0, sent: 8.3e9, progress: 1, hold: 'until 28.11.' },
   { id: 'tr-4', name: 'Archive.Concert.1994.FLAC', site: 'alpha.example', state: 'Stopped', status: 'off', rate: 0, sent: 0, progress: 1 },
 ];
 function transferColumns() {
@@ -274,6 +274,7 @@ function transferColumns() {
     { key: 'rate', label: 'Rate', align: 'right', mobile: 'metric', render: (r) => (r.rate ? `${fmtBytes(r.rate)}/s` : '–') },
     { key: 'sent', label: 'Sent', align: 'right', mobile: 'metric', render: (r) => fmtBytes(r.sent) },
     { key: 'progress', label: 'Progress', align: 'right', mobile: 'metric', optional: true, render: (r) => (r.progress < 1 ? fmtPct(r.progress, 0) : null) },
+    { key: 'hold', label: 'Hold', mobile: 'sub', listLabel: true, sortable: false, render: (r) => r.hold ?? null },   // labelled, in the line
   ];
 }
 

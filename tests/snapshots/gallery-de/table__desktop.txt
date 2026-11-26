@@ -412,60 +412,61 @@ div.tn-app @0,0 1424x2248
             div.tn-table-wrap.tn-table-click @224,1640 1184x160
               table.tn-table @224,1640 1184x160
                 caption.tn-sr "Transfers" @224,1672 0x0
-                th @224,1640 128x32
+                th @224,1640 116x32
                   button.tn-th-btn @236,1640 44x32
                     span.tn-sort @272,1656 12x0
-                th @352,1640 484x32
-                  button.tn-th-btn @364,1640 48x32
-                    span.tn-sort @404,1656 12x0
-                th @840,1640 176x32
-                  button.tn-th-btn @852,1640 56x32
-                    span.tn-sort @896,1656 12x0
-                th.tn-right.is-sorted {sort=descending} @1016,1640 128x32
-                  button.tn-th-btn @1088,1640 40x32
-                    span.tn-sort @1088,1648 12x12
-                      svg.tn-icon @1088,1648 12x12
-                th.tn-right @1140,1640 108x32
-                  button.tn-th-btn @1196,1640 44x32
-                    span.tn-sort @1196,1656 12x0
-                th.tn-right @1248,1640 132x32
-                  button.tn-th-btn @1300,1640 68x32
-                    span.tn-sort @1300,1656 12x0
+                th @340,1640 436x32
+                  button.tn-th-btn @352,1640 48x32
+                    span.tn-sort @388,1656 12x0
+                th @776,1640 156x32
+                  button.tn-th-btn @788,1640 56x32
+                    span.tn-sort @832,1656 12x0
+                th.tn-right.is-sorted {sort=descending} @932,1640 112x32
+                  button.tn-th-btn @992,1640 40x32
+                    span.tn-sort @992,1648 12x12
+                      svg.tn-icon @992,1648 12x12
+                th.tn-right @1044,1640 96x32
+                  button.tn-th-btn @1088,1640 44x32
+                    span.tn-sort @1088,1656 12x0
+                th.tn-right @1140,1640 116x32
+                  button.tn-th-btn @1180,1640 68x32
+                    span.tn-sort @1180,1656 12x0
+                th "Hold" @1260,1640 120x32
                 th.tn-td-go @1380,1640 28x32
                 span.tn-dotlabel @236,1680 64x20
                   span.tn-dot.tn-s-ok @236,1684 8x8
-                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @352,1672 484x32
-                span.tn-tag.tn-tag-orange "beta.example" @852,1680 84x20
-                td.tn-right "1,81 MB/s" @1016,1672 128x32
-                td.tn-right "31,2 GB" @1140,1672 108x32
-                td.tn-right @1248,1672 132x32
+                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @340,1672 436x32
+                span.tn-tag.tn-tag-orange "beta.example" @788,1680 84x20
+                td.tn-right "1,81 MB/s" @932,1672 112x32
+                td.tn-right "31,2 GB" @1044,1672 96x32
+                td.tn-right @1140,1672 116x32
                 td.tn-td-go @1380,1672 28x32
                   svg.tn-icon @1380,1680 16x16
                 span.tn-dotlabel @236,1712 64x20
                   span.tn-dot.tn-s-info @236,1716 8x8
-                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @352,1704 484x32
-                span.tn-tag.tn-tag-blue "alpha.example" @852,1712 88x20
-                td.tn-right "22,5 KB/s" @1016,1704 128x32
-                td.tn-right "1,49 GB" @1140,1704 108x32
-                td.tn-right "48 %" @1248,1704 132x32
+                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @340,1704 436x32
+                span.tn-tag.tn-tag-blue "alpha.example" @788,1712 88x20
+                td.tn-right "22,5 KB/s" @932,1704 112x32
+                td.tn-right "1,49 GB" @1044,1704 96x32
+                td.tn-right "48 %" @1140,1704 116x32
                 td.tn-td-go @1380,1704 28x32
                   svg.tn-icon @1380,1712 16x16
                 span.tn-dotlabel @236,1744 36x20
                   span.tn-dot.tn-s-ok @236,1748 8x8
-                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @352,1736 484x32
-                span.tn-tag.tn-tag-purple "gamma.example" @852,1744 100x20
-                td.tn-right "–" @1016,1736 128x32
-                td.tn-right "7,73 GB" @1140,1736 108x32
-                td.tn-right @1248,1736 132x32
+                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @340,1736 436x32
+                span.tn-tag.tn-tag-purple "gamma.example" @788,1744 100x20
+                td.tn-right "–" @932,1736 112x32
+                td.tn-right "7,73 GB" @1044,1736 96x32
+                td.tn-right @1140,1736 116x32
                 td.tn-td-go @1380,1736 28x32
                   svg.tn-icon @1380,1744 16x16
                 span.tn-dotlabel @236,1776 64x20
                   span.tn-dot.tn-s-off @236,1780 8x8
-                td.tn-td-title "Archive.Concert.1994.FLAC" @352,1768 484x32
-                span.tn-tag.tn-tag-blue "alpha.example" @852,1776 88x20
-                td.tn-right "–" @1016,1768 128x32
-                td.tn-right "0 B" @1140,1768 108x32
-                td.tn-right @1248,1768 132x32
+                td.tn-td-title "Archive.Concert.1994.FLAC" @340,1768 436x32
+                span.tn-tag.tn-tag-blue "alpha.example" @788,1776 88x20
+                td.tn-right "–" @932,1768 112x32
+                td.tn-right "0 B" @1044,1768 96x32
+                td.tn-right @1140,1768 116x32
                 td.tn-td-go @1380,1768 28x32
                   svg.tn-icon @1380,1776 16x16
       section.tn-section @224,1956 584x92

@@ -380,6 +380,8 @@ th.is-sorted { color: var(--tn-text); }
 .tn-table-wrap.is-list .tn-table td[data-m="value"] { display: block; grid-area: value; text-align: right; white-space: nowrap; }
 .tn-table-wrap.is-list .tn-table td.tn-td-m { display: block; grid-area: sub; font-size: var(--tn-fs-label); color: var(--tn-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tn-table-wrap.is-list .tn-table td.tn-td-m:empty { display: none; }
+/* a labelled value in the sub line (listLabel: true) stays in the line (0.19.0: its flex box started a new line in the one-line sub) */
+.tn-table-wrap.is-list .tn-table td.tn-td-m > .tn-lv { display: inline-flex; flex-wrap: nowrap; }
 .tn-table-wrap.is-list .tn-table td.tn-td-go { display: grid; place-items: center; grid-area: go; width: auto; }
 .tn-table-wrap.is-list .tn-table td[data-m="action"] { display: grid; place-items: center; grid-area: act; }
 .tn-table-wrap.is-list.has-action .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "st title value act go" "st sub sub act go"; }

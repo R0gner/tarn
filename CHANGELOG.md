@@ -28,6 +28,9 @@ First real board user beyond the kit (Heimkino board, torrent list, FUN-151): ph
 - **Measurement width ignores placeholders.** `metricNeed` took the value width 80 % of the rows reach; in a list where most rows show “–” (95 of
   104 torrents without a rate) that was the dash, and every real rate moved below its label (two lines per row on the phone). Dashes and empty values
   no longer count among the values (`isBlankValue`); label + dash still fit on one line. found by: board (FUN-151 phone screenshot)
+- **A labelled value in the sub line stays in the line.** `listLabel: true` on a sub column drew its label + value as a flex box, which started a
+  new line inside the one-line sub (“Seeding · SpeedApp · Fonds ·” / “H&R until 28.11.”); it is inline now and ends in “…” like the rest of the
+  line. found by: board (FUN-151 phone screenshot)
 
 ## 0.18.0
 
