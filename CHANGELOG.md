@@ -3,6 +3,28 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.23.0
+
+A board's watchlist in a swipe pane (Markt-Scout board, round 2): its page-level lists reach the screen edges also inside `segmented({ pane, swipe })`,
+and a list that is not a table gets the table head's sort.
+
+### Added
+- **`tableHead({ sort })`: sort a list without a table.** `sort: { options: [{ key, label, short?, align?, firstDir? }], value: { key, dir }, onChange }` gives a
+  head without `table` the same sort button and sheet as a table's (a tap sorts by the option in its first direction and closes the sheet, a tap on the
+  current one turns it); the board sorts its rows in `onChange` (`sortRows`). The button stays on every width. New method `getSort()`. Before this a board
+  with a list of `mediaRow`s (or several groups below one head) had no sort in the kit's pattern. Gallery: Table and filter, “A list with a sort”.
+  verify scenario `thead-list-sort` (phone), mutant `thead-list-sort-dead`.
+
+### Fixed
+- **A bleed card inside a swipe pane was cut off by the page edge.** `segmented({ pane, swipe: true })` clips its pane sideways (the neighbour slides in
+  beside it), so a `card({ bleed: true })` in it ended 12 px short of both screen edges on a phone. A swipe pane that holds a bleed card now reaches the
+  screen edges itself and keeps its content where it was (padding of the page edge); the geometry probe allows it the page edge like a bleed card.
+  verify scenario `segpane-bleed` (phone), mutants `segpane-clips-bleed` and `segpane-bleed-too-far`. found by: board (Markt-Scout, round 1: its own
+  workaround in board.css plus a verify exception)
+
+### Tooling
+- Mutant `thead-sort-no-flip` patches the head's shared `setSort` (table or list) instead of the table call.
+
 ## 0.22.0
 
 The top of a detail answers the question first (Heimkino board, a torrent's detail, FUN-151 round 5): a download shows how long it still takes and when

@@ -4,7 +4,7 @@
 import {
   h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, card, section, statTile, keyFigures, progress, lineChart,
   metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
-  cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, STATUS_TEXT, toast, getLocale,
+  cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
 import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes } from './gallery2.js';
 import { viewInputs } from './gallery-inputs.js';
@@ -389,6 +389,13 @@ const head = tableHead({ table: tbl, placeholder: 'Search jobs', filters: [
 ], count: (s) => '12 of 20 jobs', info: () => '3 failing · 1 running',
   onChange: (s) => { tbl.update({ rows: filter(s), resort: true }); head.refresh(); } })
 card({ flush: true, bleed: true }, head, tbl)   // the head sits in the card, straight above its table`),
+    section('A list with a sort: tableHead({ sort })', { className: 'g-lsort' }, listSortDemo(ctx, base)),
+    code(`// a list that is not a table (metricRow, mediaRow, groups below one head): the same sort button and sheet, the board sorts (0.23)
+const head = tableHead({ search: false, count: () => '12 jobs', sort: {
+  options: [{ key: 'name', label: 'Name' }, { key: 'last', label: 'Last run', firstDir: 'desc' }, { key: 'duration', label: 'Duration', align: 'right' }],
+  value: { key: 'name', dir: 'asc' },
+  onChange: (s) => draw(sortRows(jobs, GET[s.key], s.dir)) } })   // a tap sorts (first direction), a tap on the current one turns it
+card({ flush: true }, head, rows)`),
     section('Chips line: mobile: \'tags\', filter checks', { className: 'g-chips' }, chipsDemo()),
     code(`// chips below the measurements (phone list): every column with mobile: 'tags' and a value, side by side, no separator, wrapping
 table({ status: (r) => r.status, columns: [
@@ -457,6 +464,22 @@ function chipsDemo() {
   const bySize = table({ columns: fileColumns(), rows: FILES.slice(0, 3), status: (r) => r.status, rowKey: (r) => r.id, sort: { key: 'size', dir: 'desc' }, sortBar: false, caption: 'Files sorted by size' });
   return h("div", {}, card({ flush: true, bleed: true }, head, tbl),
     section('Sorted by size (whenSorted)', {}, card({ flush: true }, bySize)));
+}
+
+/* tableHead({ sort }) (0.23): a list without a table – sort button and sheet like a table's, the list sorts itself */
+function listSortDemo(ctx, jobs) {
+  const get = { name: (j) => j.name, last: (j) => lastAt(j), duration: (j) => j.durationSec };
+  let sort = { key: 'name', dir: 'asc' };
+  const box = h('div', { class: 'g-lsort-rows' });
+  const draw = () => box.replaceChildren(list(sortRows(jobs.slice(0, 6), get[sort.key], sort.dir), (j) => metricRow({
+    title: j.name, sub: j.host, status: j.status, value: j.durationSec != null ? fmtDuration(j.durationSec) : '–', onClick: () => ctx.app.open(j.id) })));
+  const head = tableHead({
+    search: false, label: 'Jobs: sort', count: () => '6 jobs',
+    sort: { options: [{ key: 'name', label: 'Name' }, { key: 'last', label: 'Last run', firstDir: 'desc' }, { key: 'duration', label: 'Duration', align: 'right' }],
+      value: sort, onChange: (s) => { sort = s; draw(); } },
+  });
+  draw();
+  return card({ flush: true }, head, box);
 }
 
 /* tableHead() on the jobs: a list on the phone, a table on wider screens (the column headers sort there and stick under the head) */

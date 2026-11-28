@@ -173,8 +173,10 @@
     if (!r.width && !r.height) continue;
     const right = r.right - pr.right, left = pr.left - r.left, bottom = r.bottom - pr.bottom;
     /* card({ bleed }) (0.19) reaches the screen edge on a phone on purpose: it may stick out sideways by the page edge (--tn-page-x) and no
-       further, only below 600 px viewport width and never beyond the viewport (mutants bleed-too-far, bleed-desktop) */
-    const edge = el.classList.contains('tn-card-bleed') && innerWidth < 600 ? (parseFloat(s.getPropertyValue('--tn-page-x')) || 0) : 0;
+       further, only below 600 px viewport width and never beyond the viewport (mutants bleed-too-far, bleed-desktop, segpane-bleed-too-far) */
+    /* the same for a swipe pane that holds a bleed card (0.23): it reaches the screen edges so that its clip does not cut the card off */
+    const bleeds = el.classList.contains('tn-card-bleed') || (el.classList.contains('tn-segpane-swipe') && !!el.querySelector('.tn-card-bleed'));
+    const edge = bleeds && innerWidth < 600 ? (parseFloat(s.getPropertyValue('--tn-page-x')) || 0) : 0;
     const bleedOk = edge > 0 && Math.max(right, left) <= edge + o.tol && r.left >= -o.tol && r.right <= de.clientWidth + o.tol;
     const hx = !clips(ps.overflowX) && Math.max(right, left) > o.tol && !bleedOk;
     // vertical only for block children (inline boxes may extend beyond the line height)

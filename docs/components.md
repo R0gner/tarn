@@ -47,7 +47,7 @@ There is no `innerHTML` anywhere; text is set as text.
 | `cols(...kids)` | columns side by side when there is room, stacked otherwise. `cols({ min: 280 }, a, b, c)` sets the minimum column width |
 | `stack(...kids)` | vertical stack with the default spacing |
 | `toolbarRow(...kids)` | button group inside a card or detail |
-| `card({ title, sub, actions, flush, bleed, footer, info, className }, ...kids)` | the container; `flush: true` removes the padding for lists and tables; `bleed: true` (0.19): the view's main list reaches the screen edges on a phone (< 600 px: no page padding, border and radius beside the rows; the rows keep `--tn-page-x` as inner padding, so their text lines up with the content above) – only at page level, never in a sheet or another card; `footer` is one quiet line under the content (“+13 frequent runs hidden”); `info` see below |
+| `card({ title, sub, actions, flush, bleed, footer, info, className }, ...kids)` | the container; `flush: true` removes the padding for lists and tables; `bleed: true` (0.19): the view's main list reaches the screen edges on a phone (< 600 px: no page padding, border and radius beside the rows; the rows keep `--tn-page-x` as inner padding, so their text lines up with the content above) – only at page level, never in a sheet or another card; also inside a page-level `segmented({ pane, swipe: true })` (0.23: the swipe pane reaches the screen edges itself); `footer` is one quiet line under the content (“+13 frequent runs hidden”); `info` see below |
 | `section(title, { count, actions, footer, info, className, fold }, ...kids)` | a titled group without a box, optional counter; `fold: 'id'` (folded) or `{ id, open: true }` makes the title row a button that folds the content, the state survives redraws by id (0.12.0) |
 
 **`info`: an explanation behind a small “i”.** For a display that cannot be read without a key (what a colour, an edge or an axis means): a string or node
@@ -171,6 +171,9 @@ scroll away). Built for the phone: no search field, no filter bar, no tiles abov
 - **Sort:** one button names the column and shows the direction as an arrow. It opens a sheet with every sortable column; a tap sorts by that column in
   its first direction (`firstDir`) and closes the sheet, a tap on the current column turns the direction. While the table is a table (wide screens) its
   column headers sort and the button hides.
+- **A list without a table** (0.23: `metricRow`, `mediaRow`, several groups below one head): `tableHead({ sort: { options: [{ key, label, short?, align?,
+  firstDir? }], value: { key, dir }, onChange(sort) } })` gives it the same button and sheet; the board sorts its rows itself (`sortRows`) in `onChange`
+  and keeps the choice where it keeps its filter. The button stays on every width (a list has no column headers); `head.getSort()` reads the state.
 - **Filter:** the filter sheet of `filterBar` (one group per filter, controls by data type, see [inputs and actions](inputs-and-actions.md#filters)); active
   filters stand as removable chips in a second line of the head.
 - `head.state` is `{ q, f }` as in `filterBar`; `head.set(state)`, `head.refresh()` (after new rows: count, info, chips), `head.openSearch()`, `head.closeSearch()`.

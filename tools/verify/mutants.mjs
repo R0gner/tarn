@@ -31,6 +31,24 @@ export const MUTANTS = [
     css: '.tn-card-bleed { margin-inline: calc(-1 * var(--tn-page-x)); }',
   },
   {
+    // 0.23: tableHead({ sort }) on a list: the sheet picks an option, but the board is never told – the list keeps its order
+    id: 'thead-list-sort-dead',
+    check: 'overlay', scenarios: ['thead-list-sort'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/tablehead.js', from: 'listSort?.onChange?.({ ...next });', to: '' }],
+  },
+  {
+    // 0.23: a bleed card in a swipe pane cut off by the pane's sideways clip (the fault of 0.19–0.22, Markt-Scout board)
+    id: 'segpane-clips-bleed',
+    check: 'overlay', scenarios: ['segpane-bleed'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-segpane-swipe:has(.tn-card-bleed) { margin-inline: 0 !important; padding-inline: 0 !important; }',
+  },
+  {
+    // 0.23: the swipe pane that holds a bleed card reaches beyond the screen
+    id: 'segpane-bleed-too-far',
+    check: 'overlay', scenarios: ['segpane-bleed'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-segpane-swipe:has(.tn-card-bleed) { margin-inline: calc(-2 * var(--tn-page-x)) !important; }',
+  },
+  {
     // TN-26 follow-up 2: the measurement value cut with “…” again (round 9 F1: “Prozesse 1…” for 1,287, “Running since 1 min …”)
     id: 'metric-value-ellipsis',
     page: 'gallery', views: ['table'], sizes: ['phone', 'phone-s'], expect: ['metric-cut'],
@@ -558,6 +576,6 @@ export const MUTANTS = [
     // 0.20: a tap on the current column in the sort sheet that keeps the direction (the old menu: the same column only stayed checked)
     id: 'thead-sort-no-flip',
     check: 'overlay', scenarios: ['table-head'], sizes: ['phone'], expect: ['overlay-behaviour'],
-    patch: [{ file: 'js/tablehead.js', from: "onclick: () => { tbl.setSort(nextSort(s, c)); sh?.close('api'); },", to: "onclick: () => { tbl.setSort(s && s.key === c.key ? s : nextSort(s, c)); sh?.close('api'); }," }],
+    patch: [{ file: 'js/tablehead.js', from: "onclick: () => { setSort(nextSort(s, c)); sh?.close('api'); },", to: "onclick: () => { setSort(s && s.key === c.key ? s : nextSort(s, c)); sh?.close('api'); }," }],   // 0.23: setSort (table or list)
   },
 ];

@@ -217,6 +217,10 @@
   .tn-card-bleed .tn-thead-row { padding-left: max(var(--tn-page-x), env(safe-area-inset-left)); padding-right: max(var(--tn-s1), env(safe-area-inset-right)); }
   .tn-card-bleed .tn-thead-q { padding-left: max(var(--tn-s2), env(safe-area-inset-left)); }
   .tn-card-bleed .tn-thead { border-radius: 0; }
+  /* in a swipe pane (segmented({ pane, swipe })) the pane clips sideways (overflow-x: clip, the neighbour slides in from beside it) and cut the
+     bleed off by the page edge (0.23). A pane that holds a bleed card reaches the screen edges itself and keeps the content where it was
+     (padding = the same page edge); bleed is page level only, so such a pane is page level too */
+  .tn-segpane-swipe:has(.tn-card-bleed) { margin-inline: calc(-1 * var(--tn-page-x)); padding-inline: var(--tn-page-x); }
 }
 
 .tn-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s2); min-width: 0; }

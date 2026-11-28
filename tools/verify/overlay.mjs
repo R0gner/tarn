@@ -200,6 +200,54 @@ export const SCENARIOS = [
       if (s.next || s.track) left.push(`after the swipe from the empty room the panes do not rest (neighbour ${s.next}, transform “${s.track}”)`);
       return left;
     } },
+  { id: 'thead-list-sort', page: 'gallery', hash: 'table', overlay: '.g-lsort .tn-thead', focus: false, when: (sz) => sz.mobile,
+    // 0.23: tableHead({ sort }) on a list without a table – the sort button opens the sheet, a tap on another option sorts the rows by it
+    // (and closes the sheet), a tap on the current option turns the direction
+    open: (io) => io.eval(`(() => { document.querySelector('.g-lsort').scrollIntoView({ block: 'start' }); return null; })()`),
+    assert: async (io) => {
+      const left = [];
+      const titles = () => io.eval(`[...document.querySelectorAll('.g-lsort .tn-row-title')].map((e) => e.textContent.trim()).join('|')`);
+      const label = () => io.eval(`document.querySelector('.g-lsort .tn-thead-sort').getAttribute('aria-label')`);
+      if (await io.count('.g-lsort .tn-thead-sort[hidden]')) { left.push('a list head with sort options shows no sort button'); return left; }
+      const r0 = await titles();
+      await io.press('.g-lsort .tn-thead-sort'); await sleep(250);
+      if (!(await io.count('dialog.tn-sheet[open] .tn-sortopt'))) { left.push('the sort button of a list opens no sheet with the options'); return left; }
+      await io.press('dialog.tn-sheet[open] .tn-sortopt', 'Duration'); await sleep(300);
+      if (await io.count('dialog.tn-sheet[open]')) left.push('choosing an option does not close the sort sheet');
+      const r1 = await titles();
+      if (r1 === r0) left.push('choosing “Duration” does not sort the list');
+      if (!/Duration/.test((await label()) || '')) left.push(`the sort button does not name the chosen option (${await label()})`);
+      await io.press('.g-lsort .tn-thead-sort'); await sleep(250);
+      await io.press('dialog.tn-sheet[open] .tn-sortopt.is-on'); await sleep(300);
+      const r2 = await titles();
+      if (r2 === r1) left.push('a tap on the current option does not turn the direction of the list');
+      return left;
+    } },
+  { id: 'segpane-bleed', page: 'gallery', hash: 'controls', overlay: '.g-bleed-probe', focus: false, when: (sz) => sz.w < 600,   // bleed is phone only
+    // 0.23 (Markt-Scout board, watchlist in a swipe pane): a page-level swipe pane (segmented({ pane, swipe })) with a card({ bleed }) inside.
+    // The pane clips sideways for its neighbour; the bleed card must still reach both screen edges, and the pane itself no further than the screen.
+    // The demo is moved to the top of the view (siblings hidden), a bleed card built from the kit's classes goes into its pane.
+    open: (io) => io.eval(`(() => {
+      const set = document.querySelector('.g-swipe'); const content = document.querySelector('.tn-content');
+      for (const c of [...content.children]) c.style.display = 'none';
+      content.prepend(set);
+      const card = document.createElement('section'); card.className = 'tn-card tn-card-flush tn-card-bleed g-bleed-probe';
+      const body = document.createElement('div'); body.className = 'tn-card-body';
+      const row = document.createElement('div'); row.className = 'tn-row'; row.textContent = 'A page-level list in a swipe pane';
+      body.append(row); card.append(body); set.querySelector('.tn-segpane-body').prepend(card); scrollTo(0, 0); return null; })()`),
+    assert: async (io) => {
+      const left = [];
+      const s = await io.eval(`(() => { const c = document.querySelector('.g-bleed-probe').getBoundingClientRect();
+        const p = document.querySelector('.g-swipe .tn-segpane').getBoundingClientRect(); const y = c.top + c.height / 2;
+        const hit = (x) => !!document.elementFromPoint(x, y)?.closest('.g-bleed-probe');
+        return { cl: Math.round(c.left), cr: Math.round(c.right), w: innerWidth, pl: Math.round(p.left), pr: Math.round(p.right),
+          atLeft: hit(2), atRight: hit(innerWidth - 3), sw: document.scrollingElement.scrollWidth }; })()`);
+      if (s.cl > 0 || s.cr < s.w) left.push(`the bleed card in the swipe pane does not reach the screen edges (${s.cl}…${s.cr} of 0…${s.w})`);
+      if (!s.atLeft || !s.atRight) left.push(`the bleed card is cut off by the swipe pane (visible at the left edge: ${s.atLeft}, at the right edge: ${s.atRight})`);
+      if (s.pl < 0 || s.pr > s.w) left.push(`the swipe pane reaches beyond the screen (${s.pl}…${s.pr} of 0…${s.w})`);
+      if (s.sw > s.w) left.push(`the page scrolls sideways (${s.sw} > ${s.w})`);
+      return left;
+    } },
   // ---- Back by levels (createApp back: 'levels', js/levels.js): the real browser history, driven with taps and history.back() ----
   { id: 'back-views', page: 'board', hash: 'overview', overlay: '.tn-nav-item.is-active', focus: false, when: (sz) => sz.w >= 1000,
     // three view changes, then one Back: the default view; the history grew by one entry at most
