@@ -1,5 +1,5 @@
 # gallery-de #/table · phone 390×844 · dunkel
-div.tn-app @0,0 392x7192
+div.tn-app @0,0 392x7208
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -73,7 +73,7 @@ div.tn-app @0,0 392x7192
         svg.tn-icon @-268,932 16x16
         span.tn-ellipsis "Buy a switch" @-244,928 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x7192
+  div.tn-main @0,0 392x7208
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Seitenleiste umschalten" @4,4 40x40
         svg.tn-icon @16,16 16x16
@@ -82,7 +82,7 @@ div.tn-app @0,0 392x7192
       button.tn-fresh {expanded=false} "jetzt" @296,4 40x40
       button.tn-iconbtn.tn-tsearch-btn "Suchen" @344,4 40x40
         svg.tn-icon @356,16 16x16
-    main.tn-content @0,48 392x7144
+    main.tn-content @0,48 392x7160
       div.tn-filterbar.is-main @12,184 368x16
         div.tn-filter-row2 @12,184 368x16
           div.tn-filter-info "12 of 12" @328,184 48x16
@@ -234,8 +234,8 @@ div.tn-app @0,0 392x7192
                 td.tn-td-status @24,1476 8x8
                   span.tn-dot.tn-s-ok [img] "In Ordnung" @24,1476 8x8
                 td.tn-mono.tn-td-title "tv-layout-heal-watch" @44,1468 172x16
-                button.tn-iconbtn "Watch tv-layout-heal-watch" @336,1464 28x28
-                  svg.tn-icon @344,1468 16x16
+                button.tn-iconbtn "Watch tv-layout-heal-watch" @300,1464 28x28
+                  svg.tn-icon @308,1468 16x16
                 td.tn-td-metrics @44,1492 320x20
                   span.tn-lv @44,1492 96x20
                     span.tn-lv-k "CPU" @44,1496 24x16
@@ -246,11 +246,13 @@ div.tn-app @0,0 392x7192
                   span.tn-lv @280,1492 84x20
                     span.tn-lv-k "Restarts" @280,1496 48x16
                     span.tn-lv-v "0" @332,1492 8x20
+                td.tn-td-go @348,1468 16x16
+                  svg.tn-icon @348,1468 16x16
                 td.tn-td-status @24,1544 8x8
                   span.tn-dot.tn-s-ok [img] "In Ordnung" @24,1544 8x8
                 td.tn-mono.tn-td-title "victoria-metrics" @44,1536 172x16
-                button.tn-iconbtn "Watch victoria-metrics" @336,1532 28x28
-                  svg.tn-icon @344,1536 16x16
+                button.tn-iconbtn "Watch victoria-metrics" @300,1532 28x28
+                  svg.tn-icon @308,1536 16x16
                 td.tn-td-metrics @44,1560 320x20
                   span.tn-lv @44,1560 96x20
                     span.tn-lv-k "CPU" @44,1564 24x16
@@ -261,11 +263,13 @@ div.tn-app @0,0 392x7192
                   span.tn-lv @280,1560 84x20
                     span.tn-lv-k "Restarts" @280,1564 48x16
                     span.tn-lv-v "0" @332,1560 8x20
+                td.tn-td-go @348,1536 16x16
+                  svg.tn-icon @348,1536 16x16
                 td.tn-td-status @24,1612 8x8
                   span.tn-dot.tn-s-ok [img] "In Ordnung" @24,1612 8x8
                 td.tn-mono.tn-td-title "caddy" @44,1604 172x16
-                button.tn-iconbtn "Watch caddy" @336,1600 28x28
-                  svg.tn-icon @344,1604 16x16
+                button.tn-iconbtn "Watch caddy" @300,1600 28x28
+                  svg.tn-icon @308,1604 16x16
                 td.tn-td-metrics @44,1628 320x20
                   span.tn-lv @44,1628 96x20
                     span.tn-lv-k "CPU" @44,1632 24x16
@@ -276,11 +280,13 @@ div.tn-app @0,0 392x7192
                   span.tn-lv @280,1628 84x20
                     span.tn-lv-k "Restarts" @280,1632 48x16
                     span.tn-lv-v "1" @332,1628 8x20
+                td.tn-td-go @348,1604 16x16
+                  svg.tn-icon @348,1604 16x16
                 td.tn-td-status @24,1676 8x8
                   span.tn-dot.tn-s-bad [img] "Fehler" @24,1676 8x8
                 td.tn-mono.tn-td-title "homelab-board-updater" @44,1672 172x16
-                button.tn-iconbtn "Watch homelab-board-updater" @336,1668 28x28
-                  svg.tn-icon @344,1672 16x16
+                button.tn-iconbtn "Watch homelab-board-updater" @300,1668 28x28
+                  svg.tn-icon @308,1672 16x16
                 td.tn-td-metrics @44,1696 320x20
                   span.tn-lv @44,1696 96x20
                     span.tn-lv-k "CPU" @44,1700 24x16
@@ -293,11 +299,13 @@ div.tn-app @0,0 392x7192
                     span.tn-lv-v "14" @332,1696 16x20
                 td.tn-td-m @44,1720 320x20
                   span.tn-badge.tn-badge-bad "failed" @44,1720 40x20
+                td.tn-td-go @348,1672 16x16
+                  svg.tn-icon @348,1672 16x16
                 td.tn-td-status @24,1768 8x8
                   span.tn-dot.tn-s-off [img] "Aus" @24,1768 8x8
                 td.tn-mono.tn-td-title "backup-offsite-rclone-nightly" @44,1752 172x32
-                button.tn-iconbtn "Watch backup-offsite-rclone-nightly" @336,1756 28x28
-                  svg.tn-icon @344,1760 16x16
+                button.tn-iconbtn "Watch backup-offsite-rclone-nightly" @300,1756 28x28
+                  svg.tn-icon @308,1760 16x16
                 td.tn-td-metrics @44,1788 320x20
                   span.tn-lv @44,1788 96x20
                     span.tn-lv-k "CPU" @44,1792 24x16
@@ -310,6 +318,8 @@ div.tn-app @0,0 392x7192
                     span.tn-lv-v "2" @332,1788 8x20
                 td.tn-td-m @44,1808 320x20
                   span.tn-badge.tn-badge-off "stopped" @44,1808 56x20
+                td.tn-td-go @348,1760 16x16
+                  svg.tn-icon @348,1760 16x16
       section.tn-section @12,1852 368x604
         header.tn-section-head @12,1852 368x24
           h2.tn-section-title "Five measurements, long labels" @16,1856 364x16
@@ -327,8 +337,8 @@ div.tn-app @0,0 392x7192
                 td.tn-td-status @24,1952 8x8
                   span.tn-dot.tn-s-ok [img] "In Ordnung" @24,1952 8x8
                 td.tn-mono.tn-td-title "tv-layout-heal-watch" @44,1948 172x16
-                button.tn-iconbtn "Watch tv-layout-heal-watch" @336,1944 28x28
-                  svg.tn-icon @344,1948 16x16
+                button.tn-iconbtn "Watch tv-layout-heal-watch" @300,1944 28x28
+                  svg.tn-icon @308,1948 16x16
                 td.tn-td-metrics @44,1972 320x40
                   span.tn-lv @44,1972 112x20
                     span.tn-lv-k "CPU" @44,1976 24x16
@@ -345,11 +355,13 @@ div.tn-app @0,0 392x7192
                   span.tn-lv @168,1992 96x20
                     span.tn-lv-k "Neustarts" @168,1996 56x16
                     span.tn-lv-v "0" @228,1992 8x20
+                td.tn-td-go @348,1948 16x16
+                  svg.tn-icon @348,1948 16x16
                 td.tn-td-status @24,2040 8x8
                   span.tn-dot.tn-s-ok [img] "In Ordnung" @24,2040 8x8
                 td.tn-mono.tn-td-title "victoria-metrics" @44,2036 172x16
-                button.tn-iconbtn "Watch victoria-metrics" @336,2032 28x28
-                  svg.tn-icon @344,2036 16x16
+                button.tn-iconbtn "Watch victoria-metrics" @300,2032 28x28
+                  svg.tn-icon @308,2036 16x16
                 td.tn-td-metrics @44,2060 320x40
                   span.tn-lv @44,2060 112x20
                     span.tn-lv-k "CPU" @44,2064 24x16
@@ -366,11 +378,13 @@ div.tn-app @0,0 392x7192
                   span.tn-lv @168,2080 96x20
                     span.tn-lv-k "Neustarts" @168,2084 56x16
                     span.tn-lv-v "0" @228,2080 8x20
+                td.tn-td-go @348,2036 16x16
+                  svg.tn-icon @348,2036 16x16
                 td.tn-td-status @24,2132 8x8
                   span.tn-dot.tn-s-ok [img] "In Ordnung" @24,2132 8x8
                 td.tn-mono.tn-td-title "caddy" @44,2124 172x16
-                button.tn-iconbtn "Watch caddy" @336,2120 28x28
-                  svg.tn-icon @344,2124 16x16
+                button.tn-iconbtn "Watch caddy" @300,2120 28x28
+                  svg.tn-icon @308,2124 16x16
                 td.tn-td-metrics @44,2148 320x56
                   span.tn-lv @44,2148 112x20
                     span.tn-lv-k "CPU" @44,2152 24x16
@@ -387,11 +401,13 @@ div.tn-app @0,0 392x7192
                   span.tn-lv @168,2188 96x20
                     span.tn-lv-k "Neustarts" @168,2192 56x16
                     span.tn-lv-v "1" @228,2188 8x20
+                td.tn-td-go @348,2124 16x16
+                  svg.tn-icon @348,2124 16x16
                 td.tn-td-status @24,2236 8x8
                   span.tn-dot.tn-s-bad [img] "Fehler" @24,2236 8x8
                 td.tn-mono.tn-td-title "homelab-board-updater" @44,2232 172x16
-                button.tn-iconbtn "Watch homelab-board-updater" @336,2228 28x28
-                  svg.tn-icon @344,2232 16x16
+                button.tn-iconbtn "Watch homelab-board-updater" @300,2228 28x28
+                  svg.tn-icon @308,2232 16x16
                 td.tn-td-metrics @44,2256 320x56
                   span.tn-lv @44,2256 112x20
                     span.tn-lv-k "CPU" @44,2260 24x16
@@ -410,11 +426,13 @@ div.tn-app @0,0 392x7192
                     span.tn-lv-v "14" @228,2276 16x20
                 td.tn-td-m @44,2316 320x20
                   span.tn-badge.tn-badge-bad "failed" @44,2316 40x20
+                td.tn-td-go @348,2232 16x16
+                  svg.tn-icon @348,2232 16x16
                 td.tn-td-status @24,2364 8x8
                   span.tn-dot.tn-s-off [img] "Aus" @24,2364 8x8
                 td.tn-mono.tn-td-title "backup-offsite-rclone-nightly" @44,2352 172x32
-                button.tn-iconbtn "Watch backup-offsite-rclone-nightly" @336,2356 28x28
-                  svg.tn-icon @344,2360 16x16
+                button.tn-iconbtn "Watch backup-offsite-rclone-nightly" @300,2356 28x28
+                  svg.tn-icon @308,2360 16x16
                 td.tn-td-metrics @44,2388 320x40
                   span.tn-lv @44,2388 112x20
                     span.tn-lv-k "CPU" @44,2388 24x16
@@ -433,529 +451,549 @@ div.tn-app @0,0 392x7192
                     span.tn-lv-v "2" @228,2408 8x20
                 td.tn-td-m @44,2428 320x20
                   span.tn-badge.tn-badge-off "stopped" @44,2428 56x20
-      section.tn-section @12,2868 368x384
-        header.tn-section-head @12,2868 368x24
-          h2.tn-section-title "Page-level list: card({ bleed: true }), optional measurement" @16,2872 364x16
-        section.tn-card.tn-card-flush.tn-card-bleed @0,2900 392x352
-          div.tn-card-body @0,2900 392x352
-            div.tn-table-wrap.tn-table-click.is-list @0,2900 392x352
-              div.tn-table-sortbar @0,2900 392x48
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach Rate" @216,2908 120x36
-                  svg.tn-icon @224,2916 16x16
-                  svg.tn-icon @312,2916 16x16
-                button.tn-iconbtn.tn-table-dir "Absteigend" @340,2904 40x40
-                  svg.tn-icon @352,2916 16x16
-              table.tn-table @0,2952 392x304
-                caption.tn-sr "Transfers" @0,2952 0x0
-                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @12,2960 368x20
-                td.tn-td-metrics @12,2980 368x20
-                  span.tn-lv @12,2980 120x20
-                    span.tn-lv-k "Rate" @12,2980 24x16
-                    span.tn-lv-v "1,81 MB/s" @40,2980 64x20
-                  span.tn-lv @144,2980 108x20
-                    span.tn-lv-k "Sent" @144,2980 24x16
-                    span.tn-lv-v "31,2 GB" @172,2980 52x20
-                  span.tn-lv.tn-lv-empty @260,2992 116x0
-                    span.tn-lv-k @260,2992 0x0
-                    span.tn-lv-v @264,2992 0x0
-                td.tn-td-m @12,3000 368x20
-                  span.tn-dotlabel @12,3000 60x16
-                    span.tn-dot.tn-s-ok @12,3004 8x8
-                  span.tn-sep-dot "·" @72,3000 8x16
-                  span.tn-tag.tn-tag-orange "beta.example" @80,3000 84x20
-                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @12,3036 368x20
-                td.tn-td-metrics @12,3056 368x20
-                  span.tn-lv @12,3056 120x20
-                    span.tn-lv-k "Rate" @12,3056 24x16
-                    span.tn-lv-v "22,5 KB/s" @40,3056 60x20
-                  span.tn-lv @144,3056 108x20
-                    span.tn-lv-k "Sent" @144,3056 24x16
-                    span.tn-lv-v "1,49 GB" @172,3056 52x20
-                  span.tn-lv @260,3056 116x20
-                    span.tn-lv-k "Progress" @260,3056 52x16
-                    span.tn-lv-v "48 %" @316,3056 32x20
-                td.tn-td-m @12,3076 368x20
-                  span.tn-dotlabel @12,3076 60x16
-                    span.tn-dot.tn-s-info @12,3080 8x8
-                  span.tn-sep-dot "·" @72,3076 8x16
-                  span.tn-tag.tn-tag-blue "alpha.example" @80,3076 88x20
-                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @12,3112 368x20
-                td.tn-td-metrics @12,3132 368x20
-                  span.tn-lv @12,3132 120x20
-                    span.tn-lv-k "Rate" @12,3132 24x16
-                    span.tn-lv-v "–" @40,3132 8x20
-                  span.tn-lv @144,3132 108x20
-                    span.tn-lv-k "Sent" @144,3132 24x16
-                    span.tn-lv-v "7,73 GB" @172,3132 52x20
-                  span.tn-lv.tn-lv-empty @260,3144 116x0
-                    span.tn-lv-k @260,3144 0x0
-                    span.tn-lv-v @264,3144 0x0
-                td.tn-td-m @12,3152 368x20
-                  span.tn-dotlabel @12,3152 32x16
-                    span.tn-dot.tn-s-ok @12,3156 8x8
-                  span.tn-sep-dot "·" @44,3152 8x16
-                  span.tn-tag.tn-tag-purple "gamma.example" @56,3152 100x20
-                  span.tn-sep-dot "·" @152,3152 8x16
-                  span.tn-lv @164,3152 96x16
-                    span.tn-lv-k "Hold" @164,3152 28x16
-                    span.tn-lv-v "until 28.11." @192,3152 64x16
-                td.tn-td-title "Archive.Concert.1994.FLAC" @12,3188 368x20
-                td.tn-td-metrics @12,3208 368x20
-                  span.tn-lv @12,3208 120x20
-                    span.tn-lv-k "Rate" @12,3208 24x16
-                    span.tn-lv-v "–" @40,3208 8x20
-                  span.tn-lv @144,3208 108x20
-                    span.tn-lv-k "Sent" @144,3208 24x16
-                    span.tn-lv-v "0 B" @172,3208 20x20
-                  span.tn-lv.tn-lv-empty @260,3220 116x0
-                    span.tn-lv-k @260,3220 0x0
-                    span.tn-lv-v @264,3220 0x0
-                td.tn-td-m @12,3228 368x20
-                  span.tn-dotlabel @12,3228 60x16
-                    span.tn-dot.tn-s-off @12,3232 8x8
-                  span.tn-sep-dot "·" @72,3228 8x16
-                  span.tn-tag.tn-tag-blue "alpha.example" @84,3228 88x20
-      section.tn-section @12,3568 368x92
-        header.tn-section-head @12,3568 368x24
-          h2.tn-section-title "Empty" @16,3572 364x16
-        section.tn-card.tn-card-flush @12,3600 368x60
-          div.tn-card-body @12,3600 364x60
-            div.tn-table-wrap @12,3600 364x60
-              div.tn-empty.tn-empty-compact @12,3600 364x60
-                div.tn-empty-title "No jobs in this selection" @120,3620 148x20
-      section.tn-section @12,3676 368x268
-        header.tn-section-head @12,3676 368x24
-          h2.tn-section-title "Narrow container (list mode)" @16,3680 364x16
-        section.tn-card.tn-card-flush @12,3708 368x236
-          div.tn-card-body @12,3708 364x236
-            div.tn-table-wrap.tn-table-click.is-list @12,3708 364x236
-              div.tn-table-sortbar @12,3708 364x44
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sortieren" @256,3712 112x36
-                  svg.tn-icon @264,3724 16x16
-                  svg.tn-icon @344,3724 16x16
-              table.tn-table @12,3756 364x192
-                td.tn-td-status @24,3776 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,3776 8x8
-                td.tn-td-title "Photo backup" @44,3760 220x20
-                td.tn-right "vor 4 Std." @276,3760 60x20
-                td.tn-td-m "nas-a Backup daily 02:30 45 GB" @44,3780 292x16
-                  span.tn-sep-dot "·" @80,3780 8x16
-                  span.tn-sep-dot "·" @132,3780 8x16
-                  span.tn-sep-dot "·" @208,3780 8x16
-                td.tn-td-go @348,3772 16x16
-                  svg.tn-icon @348,3772 16x16
-                td.tn-td-status @24,3824 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,3824 8x8
-                td.tn-td-title "Document backup" @44,3808 220x20
-                td.tn-right "vor 4 Std." @276,3808 60x20
-                td.tn-td-m "nas-a Backup daily 03:00 2,1 GB" @44,3828 292x16
-                  span.tn-sep-dot "·" @80,3828 8x16
-                  span.tn-sep-dot "·" @132,3828 8x16
-                  span.tn-sep-dot "·" @208,3828 8x16
-                td.tn-td-go @348,3820 16x16
-                  svg.tn-icon @348,3820 16x16
-                td.tn-td-status @24,3872 8x8
-                  span.tn-dot.tn-s-bad [img] "Fehler" @24,3872 8x8
-                td.tn-td-title "Offsite archive sync" @44,3856 220x20
-                td.tn-right "vor 3 Std." @276,3856 60x20
-                td.tn-td-m "nas-b Backup daily 04:15 –" @44,3876 292x16
-                  span.tn-sep-dot "·" @80,3876 8x16
-                  span.tn-sep-dot "·" @132,3876 8x16
-                  span.tn-sep-dot "·" @208,3876 8x16
-                td.tn-td-go @348,3868 16x16
-                  svg.tn-icon @348,3868 16x16
-                td.tn-td-status @24,3920 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,3920 8x8
-                td.tn-td-title "Certificate renewal" @44,3904 232x20
-                td.tn-right "gestern" @292,3904 48x20
-                td.tn-td-m "edge-1 Maintenance Sun 05:00 –" @44,3924 292x16
-                  span.tn-sep-dot "·" @88,3924 8x16
-                  span.tn-sep-dot "·" @172,3924 8x16
-                  span.tn-sep-dot "·" @240,3924 8x16
-                td.tn-td-go @348,3916 16x16
-                  svg.tn-icon @348,3916 16x16
-      section.tn-section @12,3964 368x672
-        header.tn-section-head @12,3964 368x24
-          h2.tn-section-title "Table head: tableHead()" @16,3968 364x16
-        section.tn-card.tn-card-flush @12,3996 368x640
-          div.tn-card-body @12,3996 364x640
-            div.tn-thead.is-sticky [group] "Kopf der Liste: Suche, Sortierung, Filter" @12,3996 364x44
-              div.tn-thead-row @12,3996 364x44
-                div.tn-thead-text @24,4000 176x36
-                  div.tn-thead-count.tn-num "12 jobs" @24,4000 176x20
-                  div.tn-thead-info.tn-num "1 failing · 1,07 TB" @24,4020 176x16
-                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sortiert nach Last run, Absteigend – ändern" @204,4000 80x36
-                  span.tn-thead-sorttext "Last run" @212,4008 48x16
-                  span.tn-thead-sortdir @264,4012 16x16
-                    svg.tn-icon @264,4012 16x16
-                button.tn-iconbtn.tn-thead-searchbtn "Search jobs" @288,3996 40x40
-                  svg.tn-icon @300,4008 16x16
-                button.tn-iconbtn.tn-thead-filterbtn "Filter" @332,3996 40x40
-                  svg.tn-icon @344,4008 16x16
-            div.tn-table-wrap.tn-table-click.is-list @12,4040 364x592
-              table.tn-table @12,4040 364x592
-                caption.tn-sr "Jobs with a table head" @12,4040 0x0
-                td.tn-td-status @24,4060 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4060 8x8
-                td.tn-td-title "Thumbnail generation" @44,4048 212x20
-                td.tn-right "vor 10 Min." @268,4048 68x20
-                td.tn-td-m "media-1 Index every 30 min 150 MB" @44,4064 292x16
-                  span.tn-sep-dot "·" @96,4064 8x16
-                  span.tn-sep-dot "·" @136,4064 8x16
-                  span.tn-sep-dot "·" @220,4064 8x16
-                td.tn-td-go @348,4056 16x16
-                  svg.tn-icon @348,4056 16x16
-                td.tn-td-status @24,4108 8x8
-                  span.tn-dot.tn-s-warn [img] "Warnung" @24,4108 8x8
-                td.tn-td-title "Media library scan" @44,4096 212x20
-                td.tn-right "vor 40 Min." @268,4096 68x20
-                td.tn-td-m "media-1 Index every 2 h 1 TB" @44,4112 292x16
-                  span.tn-sep-dot "·" @96,4112 8x16
-                  span.tn-sep-dot "·" @136,4112 8x16
-                  span.tn-sep-dot "·" @200,4112 8x16
-                td.tn-td-go @348,4104 16x16
-                  svg.tn-icon @348,4104 16x16
-                td.tn-td-status @24,4156 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4156 8x8
-                td.tn-td-title "Disk SMART check" @44,4144 220x20
-                td.tn-right "vor 1 Std." @276,4144 60x20
-                td.tn-td-m "nas-a Check Mon 06:00 –" @44,4160 292x16
-                  span.tn-sep-dot "·" @80,4160 8x16
-                  span.tn-sep-dot "·" @124,4160 8x16
-                  span.tn-sep-dot "·" @200,4160 8x16
-                td.tn-td-go @348,4152 16x16
-                  svg.tn-icon @348,4152 16x16
-                td.tn-td-status @24,4204 8x8
-                  span.tn-dot.tn-s-bad [img] "Fehler" @24,4204 8x8
-                td.tn-td-title "Offsite archive sync" @44,4192 220x20
-                td.tn-right "vor 3 Std." @276,4192 60x20
-                td.tn-td-m "nas-b Backup daily 04:15 –" @44,4208 292x16
-                  span.tn-sep-dot "·" @80,4208 8x16
-                  span.tn-sep-dot "·" @132,4208 8x16
-                  span.tn-sep-dot "·" @208,4208 8x16
-                td.tn-td-go @348,4200 16x16
-                  svg.tn-icon @348,4200 16x16
-                td.tn-td-status @24,4252 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4252 8x8
-                td.tn-td-title "Document backup" @44,4240 220x20
-                td.tn-right "vor 4 Std." @276,4240 60x20
-                td.tn-td-m "nas-a Backup daily 03:00 2,1 GB" @44,4256 292x16
-                  span.tn-sep-dot "·" @80,4256 8x16
-                  span.tn-sep-dot "·" @132,4256 8x16
-                  span.tn-sep-dot "·" @208,4256 8x16
-                td.tn-td-go @348,4248 16x16
-                  svg.tn-icon @348,4248 16x16
-                td.tn-td-status @24,4300 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4300 8x8
-                td.tn-td-title "Photo backup" @44,4288 220x20
-                td.tn-right "vor 4 Std." @276,4288 60x20
-                td.tn-td-m "nas-a Backup daily 02:30 45 GB" @44,4304 292x16
-                  span.tn-sep-dot "·" @80,4304 8x16
-                  span.tn-sep-dot "·" @132,4304 8x16
-                  span.tn-sep-dot "·" @208,4304 8x16
-                td.tn-td-go @348,4296 16x16
-                  svg.tn-icon @348,4296 16x16
-                td.tn-td-status @24,4348 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4348 8x8
-                td.tn-td-title "Log cleanup" @44,4336 220x20
-                td.tn-right "vor 7 Std." @276,4336 60x20
-                td.tn-td-m "app-2 Maintenance daily 00:10 700 MB" @44,4352 292x16
-                  span.tn-sep-dot "·" @84,4352 8x16
-                  span.tn-sep-dot "·" @164,4352 8x16
-                  span.tn-sep-dot "·" @240,4352 8x16
-                td.tn-td-go @348,4344 16x16
-                  svg.tn-icon @348,4344 16x16
-                td.tn-td-status @24,4404 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4404 8x8
-                td.tn-td-title "A very long job name for testing overflow and truncation in " @44,4384 212x36
-                td.tn-right "vor 14 Std." @268,4392 68x20
-                td.tn-td-m "a-really-long-hostname-example Maintenance Cron 15 3 * * 1-5" @44,4420 292x16
-                  span.tn-sep-dot "·" @240,4420 8x16
-                  span.tn-sep-dot "·" @324,4420 8x16
-                  span.tn-sep-dot "·" @440,4420 8x16
-                td.tn-td-go @348,4400 16x16
-                  svg.tn-icon @348,4400 16x16
-                td.tn-td-status @24,4464 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4464 8x8
-                td.tn-td-title "Certificate renewal" @44,4448 232x20
-                td.tn-right "gestern" @292,4448 48x20
-                td.tn-td-m "edge-1 Maintenance Sun 05:00 –" @44,4468 292x16
-                  span.tn-sep-dot "·" @88,4468 8x16
-                  span.tn-sep-dot "·" @172,4468 8x16
-                  span.tn-sep-dot "·" @240,4468 8x16
-                td.tn-td-go @348,4460 16x16
-                  svg.tn-icon @348,4460 16x16
-                td.tn-td-status @24,4512 8x8
-                  span.tn-dot.tn-s-unknown [img] "Unbekannt" @24,4512 8x8
-                td.tn-td-title "Wiki database dump" @44,4496 208x20
-                td.tn-right "vor 3 Tagen" @264,4496 72x20
-                td.tn-td-m "app-2 Backup daily 01:00 50 MB" @44,4516 292x16
-                  span.tn-sep-dot "·" @84,4516 8x16
-                  span.tn-sep-dot "·" @136,4516 8x16
-                  span.tn-sep-dot "·" @208,4516 8x16
-                td.tn-td-go @348,4508 16x16
-                  svg.tn-icon @348,4508 16x16
-                td.tn-td-status @24,4560 8x8
-                  span.tn-dot.tn-s-off [img] "Aus" @24,4560 8x8
-                td.tn-td-title "Mirror repos" @44,4544 200x20
-                td.tn-right "vor 21 Tagen" @256,4544 80x20
-                td.tn-td-m "edge-1 Index disabled 20 GB" @44,4564 292x16
-                  span.tn-sep-dot "·" @88,4564 8x16
-                  span.tn-sep-dot "·" @132,4564 8x16
-                  span.tn-sep-dot "·" @188,4564 8x16
-                td.tn-td-go @348,4556 16x16
-                  svg.tn-icon @348,4556 16x16
-                td.tn-td-status @24,4608 8x8
-                  span.tn-dot.tn-s-pending [img] "Ausstehend" @24,4608 8x8
-                td.tn-td-title "Package update check" @44,4592 272x20
-                td.tn-right "–" @332,4592 8x20
-                td.tn-td-m "app-1 Check once, 11/10/2026, 09:00 –" @44,4612 292x16
-                  span.tn-sep-dot "·" @84,4612 8x16
-                  span.tn-sep-dot "·" @128,4612 8x16
-                  span.tn-sep-dot "·" @284,4612 8x16
-                td.tn-td-go @348,4604 16x16
-                  svg.tn-icon @348,4604 16x16
-      section.tn-section @12,5080 368x352
-        header.tn-section-head @12,5080 368x24
-          h2.tn-section-title "A list with a sort: tableHead({ sort })" @16,5084 364x16
-        section.tn-card.tn-card-flush @12,5112 368x320
-          div.tn-card-body @12,5112 364x320
-            div.tn-thead.is-sticky [group] "Jobs: sort" @12,5112 364x44
-              div.tn-thead-row @12,5112 364x44
-                div.tn-thead-text @24,5128 276x20
-                  div.tn-thead-count.tn-num "6 jobs" @24,5128 276x20
-                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sortiert nach Name, Aufsteigend – ändern" @304,5116 68x36
-                  span.tn-thead-sorttext "Name" @312,5128 32x16
-                  span.tn-thead-sortdir @352,5128 16x16
-                    svg.tn-icon @352,5128 16x16
-            div.tn-list [list] @12,5160 364x276
-              button.tn-row.tn-row-btn @12,5160 364x44
-                span.tn-row-status @24,5176 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,5176 8x8
-                span.tn-row-main @44,5164 252x36
-                  span.tn-row-title.tn-ellipsis "Certificate renewal" @44,5164 252x20
-                  span.tn-row-sub.tn-ellipsis "edge-1" @44,5180 252x16
-                span.tn-row-value @308,5172 28x20
-                  span.tn-num "12 s" @308,5172 28x20
-                span.tn-go @348,5172 16x16
-                  svg.tn-icon @348,5172 16x16
-              button.tn-row.tn-row-btn @12,5204 364x44
-                span.tn-row-status @24,5224 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,5224 8x8
-                span.tn-row-main @44,5208 224x36
-                  span.tn-row-title.tn-ellipsis "Document backup" @44,5208 224x20
-                  span.tn-row-sub.tn-ellipsis "nas-a" @44,5228 224x16
-                span.tn-row-value @280,5216 56x20
-                  span.tn-num "3 min 4 s" @280,5216 56x20
-                span.tn-go @348,5220 16x16
-                  svg.tn-icon @348,5220 16x16
-              button.tn-row.tn-row-btn @12,5248 364x44
-                span.tn-row-status @24,5268 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,5268 8x8
-                span.tn-row-main @44,5256 260x36
-                  span.tn-row-title.tn-ellipsis "Log cleanup" @44,5256 260x20
-                  span.tn-row-sub.tn-ellipsis "app-2" @44,5272 260x16
-                span.tn-row-value @320,5264 20x20
-                  span.tn-num "4 s" @320,5264 20x20
-                span.tn-go @348,5264 16x16
-                  svg.tn-icon @348,5264 16x16
-              button.tn-row.tn-row-btn @12,5296 364x44
-                span.tn-row-status @24,5316 8x8
-                  span.tn-dot.tn-s-warn [img] "Warnung" @24,5316 8x8
-                span.tn-row-main @44,5300 208x36
-                  span.tn-row-title.tn-ellipsis "Media library scan" @44,5300 208x20
-                  span.tn-row-sub.tn-ellipsis "media-1" @44,5320 208x16
-                span.tn-row-value @264,5308 72x20
-                  span.tn-num "49 min 10 s" @264,5308 72x20
-                span.tn-go @348,5312 16x16
-                  svg.tn-icon @348,5312 16x16
-              button.tn-row.tn-row-btn @12,5340 364x44
-                span.tn-row-status @24,5360 8x8
-                  span.tn-dot.tn-s-bad [img] "Fehler" @24,5360 8x8
-                span.tn-row-main @44,5348 252x36
-                  span.tn-row-title.tn-ellipsis "Offsite archive sync" @44,5348 252x20
-                  span.tn-row-sub.tn-ellipsis "nas-b" @44,5364 252x16
-                span.tn-row-value @308,5356 28x20
-                  span.tn-num "31 s" @308,5356 28x20
-                span.tn-go @348,5356 16x16
-                  svg.tn-icon @348,5356 16x16
-              button.tn-row.tn-row-btn @12,5388 364x44
-                span.tn-row-status @24,5408 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,5408 8x8
-                span.tn-row-main @44,5392 236x36
-                  span.tn-row-title.tn-ellipsis "Photo backup" @44,5392 236x20
-                  span.tn-row-sub.tn-ellipsis "nas-a" @44,5412 236x16
-                span.tn-row-value @296,5400 44x20
-                  span.tn-num "21 min" @296,5400 44x20
-                span.tn-go @348,5404 16x16
-                  svg.tn-icon @348,5404 16x16
-      section.tn-section @12,5716 368x788
-        header.tn-section-head @12,5716 368x24
-          h2.tn-section-title "Chips line: mobile: 'tags', filter checks" @16,5720 364x16
-        section.tn-card.tn-card-flush.tn-card-bleed @0,5748 392x456
-          div.tn-card-body @0,5748 392x452
-            div.tn-thead.is-sticky [group] "Kopf der Liste: Suche, Sortierung, Filter" @0,5748 392x44
-              div.tn-thead-row @0,5748 392x44
-                div.tn-thead-text @12,5760 208x20
-                  div.tn-thead-count.tn-num "5 files" @12,5760 208x20
-                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sortiert nach ↑ Rate, Absteigend – ändern" @224,5752 72x36
-                  span.tn-thead-sorttext "↑ Rate" @232,5764 40x16
-                  span.tn-thead-sortdir @276,5764 16x16
-                    svg.tn-icon @276,5764 16x16
-                button.tn-iconbtn.tn-thead-searchbtn "Search files" @304,5752 40x40
-                  svg.tn-icon @316,5764 16x16
-                button.tn-iconbtn.tn-thead-filterbtn "Filter" @348,5752 40x40
-                  svg.tn-icon @360,5764 16x16
-            div.tn-table-wrap.tn-table-click.is-list @0,5792 392x408
-              table.tn-table @0,5792 392x408
-                caption.tn-sr "Files with chips" @0,5792 0x0
-                td.tn-td-status @12,5808 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @12,5808 8x8
-                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @32,5800 348x20
-                td.tn-td-metrics @32,5820 348x20
-                  span.tn-lv @32,5820 136x20
-                    span.tn-lv-k "↑ Rate" @32,5824 40x16
-                    span.tn-lv-v @76,5820 64x20
-                      span.tn-t-ok "1,81 MB/s" @76,5824 64x16
-                  span.tn-lv @180,5820 80x20
-                    span.tn-lv-k "Ratio" @180,5824 28x16
-                    span.tn-lv-v "0,53" @216,5820 28x20
-                  span.tn-lv @276,5820 104x20
-                    span.tn-lv-v "S 12 / L 3" @276,5820 60x20
-                td.tn-td-tags @32,5844 348x24
-                  span.tn-tag.tn-tag-teal "Library" @32,5848 48x20
-                  span.tn-tag.tn-tag-orange "beta.example" @84,5848 84x20
-                  span.tn-tag.tn-tag-cyan "Cross-seed" @172,5848 76x20
-                td.tn-td-status @12,5888 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @12,5888 8x8
-                td.tn-td-title "Night.Train.2025.1080p.WEB-DL.x264.mkv" @32,5884 348x20
-                td.tn-td-metrics @32,5904 348x20
-                  span.tn-lv @32,5904 136x20
-                    span.tn-lv-k "↑ Rate" @32,5904 40x16
-                    span.tn-lv-v @76,5904 56x20
-                      span.tn-t-ok "400 KB/s" @76,5904 56x16
-                  span.tn-lv @180,5904 80x20
-                    span.tn-lv-k "Ratio" @180,5904 28x16
-                    span.tn-lv-v "2,40" @216,5904 28x20
-                  span.tn-lv @276,5904 104x20
-                    span.tn-lv-v "S 112 / L 13" @276,5904 76x20
-                td.tn-td-tags @32,5924 348x24
-                  span.tn-tag.tn-tag-teal "Library" @32,5928 48x20
-                  span.tn-tag.tn-tag-orange "beta.example" @84,5928 84x20
-                  span.tn-badge.tn-badge-warn "Hold until 30.11." @172,5928 100x20
-                  span.tn-tag.tn-tag-cyan "Cross-seed" @276,5928 76x20
-                td.tn-td-status @12,5972 8x8
-                  span.tn-dot.tn-s-info [img] "Hinweis" @12,5972 8x8
-                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @32,5964 348x20
-                td.tn-td-metrics @32,5984 348x20
-                  span.tn-lv @32,5984 136x20
-                    span.tn-lv-k "↑ Rate" @32,5988 40x16
-                    span.tn-lv-v @76,5984 60x20
-                      span.tn-t-ok "22,5 KB/s" @76,5988 60x16
-                  span.tn-lv @180,5984 80x20
-                    span.tn-lv-k "Ratio" @180,5988 28x16
-                    span.tn-lv-v "0,01" @216,5984 28x20
-                  span.tn-lv @276,5984 104x20
-                    span.tn-lv-v "S 4 / L 9" @276,5984 52x20
-                td.tn-td-tags @32,6008 348x24
-                  span.tn-tag.tn-tag-magenta "Fund" @32,6012 40x20
-                  span.tn-tag.tn-tag-blue "alpha.example" @76,6012 88x20
-                  span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @168,6012 40x20
-                td.tn-td-status @12,6052 8x8
-                  span.tn-dot.tn-s-ok [img] "In Ordnung" @12,6052 8x8
-                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @32,6048 348x20
-                td.tn-td-metrics @32,6068 348x20
-                  span.tn-lv @32,6068 136x20
-                    span.tn-lv-k "↑ Rate" @32,6068 40x16
-                    span.tn-lv-v "–" @76,6068 8x20
-                  span.tn-lv @180,6068 80x20
-                    span.tn-lv-k "Ratio" @180,6068 28x16
-                    span.tn-lv-v "1,22" @216,6068 28x20
-                  span.tn-lv @276,6068 104x20
-                    span.tn-lv-v "S 31 / L 0" @276,6068 60x20
-                td.tn-td-tags @32,6088 348x24
-                  span.tn-tag.tn-tag-magenta "Fund" @32,6092 40x20
-                  span.tn-tag.tn-tag-purple "gamma.example" @76,6092 100x20
-                  span.tn-badge.tn-badge-warn "Hold until 28.11." @176,6092 100x20
-                td.tn-td-status @12,6136 8x8
-                  span.tn-dot.tn-s-off [img] "Aus" @12,6136 8x8
-                td.tn-td-title "Archive.Concert.1994.FLAC" @32,6128 348x20
-                td.tn-td-metrics @32,6148 348x20
-                  span.tn-lv @32,6148 136x20
-                    span.tn-lv-k "↑ Rate" @32,6152 40x16
-                    span.tn-lv-v "–" @76,6148 8x20
-                  span.tn-lv @180,6148 80x20
-                    span.tn-lv-k "Ratio" @180,6152 28x16
-                    span.tn-lv-v "0,00" @216,6148 28x20
-                  span.tn-lv @276,6148 104x20
-                    span.tn-lv-v "S 0 / L 0" @276,6148 52x20
-                td.tn-td-tags @32,6172 348x24
-                  span.tn-tag.tn-tag-teal "Library" @32,6176 48x20
-                  span.tn-tag.tn-tag-blue "alpha.example" @84,6176 88x20
-        section.tn-section @12,6204 368x300
-          header.tn-section-head @12,6204 368x24
-            h2.tn-section-title "Sorted by size (whenSorted)" @16,6208 364x16
-          section.tn-card.tn-card-flush @12,6236 368x268
-            div.tn-card-body @12,6236 364x264
-              div.tn-table-wrap.is-list @12,6236 364x264
-                table.tn-table @12,6236 364x264
-                  caption.tn-sr "Files sorted by size" @12,6236 0x0
-                  td.tn-td-status @24,6248 8x8
-                    span.tn-dot.tn-s-ok [img] "In Ordnung" @24,6248 8x8
-                  td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @44,6244 320x20
-                  td.tn-td-metrics @44,6264 320x20
-                    span.tn-lv @44,6264 132x20
-                      span.tn-lv-k "↑ Rate" @44,6268 40x16
-                      span.tn-lv-v @88,6264 64x20
-                        span.tn-t-ok "1,81 MB/s" @88,6264 64x16
-                    span.tn-lv @192,6264 80x20
-                      span.tn-lv-k "Ratio" @192,6268 28x16
-                      span.tn-lv-v "0,53" @224,6264 28x20
-                    span.tn-lv @280,6264 84x20
-                      span.tn-lv-v "S 12 / L 3" @280,6264 60x20
-                  td.tn-td-tags @44,6284 320x24
-                    span.tn-tag.tn-tag-teal "Library" @44,6288 48x20
-                    span.tn-tag.tn-tag-orange "beta.example" @100,6288 84x20
-                    span.tn-tag.tn-tag-cyan "Cross-seed" @184,6288 76x20
-                    span.tn-lv.tn-lv-sorted @292,6288 76x16
-                      span.tn-lv-k "Size" @292,6288 24x16
-                      span.tn-lv-v "57,6 GB" @320,6288 48x16
-                  td.tn-td-status @24,6332 8x8
-                    span.tn-dot.tn-s-info [img] "Hinweis" @24,6332 8x8
-                  td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @44,6328 320x20
-                  td.tn-td-metrics @44,6348 320x20
-                    span.tn-lv @44,6348 132x20
-                      span.tn-lv-k "↑ Rate" @44,6348 40x16
-                      span.tn-lv-v @88,6348 60x20
-                        span.tn-t-ok "22,5 KB/s" @88,6348 60x16
-                    span.tn-lv @192,6348 80x20
-                      span.tn-lv-k "Ratio" @192,6348 28x16
-                      span.tn-lv-v "0,01" @224,6348 28x20
-                    span.tn-lv @280,6348 84x20
-                      span.tn-lv-v "S 4 / L 9" @280,6348 52x20
-                  td.tn-td-tags @44,6368 320x24
-                    span.tn-tag.tn-tag-magenta "Fund" @44,6372 40x20
-                    span.tn-tag.tn-tag-blue "alpha.example" @88,6372 88x20
-                    span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @180,6372 40x20
-                    span.tn-lv.tn-lv-sorted @292,6372 76x16
-                      span.tn-lv-k "Size" @292,6372 24x16
-                      span.tn-lv-v "13,2 GB" @320,6372 48x16
-                  td.tn-td-status @24,6412 8x8
-                    span.tn-dot.tn-s-ok [img] "In Ordnung" @24,6412 8x8
-                  td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @44,6408 320x20
-                  td.tn-td-metrics @44,6428 320x20
-                    span.tn-lv @44,6428 132x20
-                      span.tn-lv-k "↑ Rate" @44,6432 40x16
-                      span.tn-lv-v "–" @88,6428 8x20
-                    span.tn-lv @192,6428 80x20
-                      span.tn-lv-k "Ratio" @192,6432 28x16
-                      span.tn-lv-v "1,22" @224,6428 28x20
-                    span.tn-lv @280,6428 84x20
-                      span.tn-lv-v "S 31 / L 0" @280,6428 60x20
-                  td.tn-td-tags @44,6448 320x40
-                    span.tn-tag.tn-tag-magenta "Fund" @44,6452 40x20
-                    span.tn-tag.tn-tag-purple "gamma.example" @88,6452 100x20
-                    span.tn-badge.tn-badge-warn "Hold until 28.11." @188,6452 100x20
-                    span.tn-lv.tn-lv-sorted @292,6476 76x16
-                      span.tn-lv-k "Size" @292,6476 24x16
-                      span.tn-lv-v "6,98 GB" @320,6476 48x16
+                td.tn-td-go @348,2360 16x16
+                  svg.tn-icon @348,2360 16x16
+      section.tn-section @12,2884 368x384
+        header.tn-section-head @12,2884 368x24
+          h2.tn-section-title "Page-level list: card({ bleed: true }), optional measurement" @16,2888 364x16
+        section.tn-card.tn-card-flush.tn-card-bleed @0,2916 392x352
+          div.tn-card-body @0,2916 392x352
+            div.tn-table-wrap.tn-table-click.is-list @0,2916 392x352
+              div.tn-table-sortbar @0,2916 392x48
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach Rate" @216,2924 120x36
+                  svg.tn-icon @224,2932 16x16
+                  svg.tn-icon @312,2932 16x16
+                button.tn-iconbtn.tn-table-dir "Absteigend" @340,2920 40x40
+                  svg.tn-icon @352,2932 16x16
+              table.tn-table @0,2968 392x304
+                caption.tn-sr "Transfers" @0,2968 0x0
+                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @12,2976 340x20
+                td.tn-td-metrics @12,2996 368x20
+                  span.tn-lv @12,2996 120x20
+                    span.tn-lv-k "Rate" @12,2996 24x16
+                    span.tn-lv-v "1,81 MB/s" @40,2996 64x20
+                  span.tn-lv @144,2996 108x20
+                    span.tn-lv-k "Sent" @144,2996 24x16
+                    span.tn-lv-v "31,2 GB" @172,2996 52x20
+                  span.tn-lv.tn-lv-empty @260,3008 116x0
+                    span.tn-lv-k @260,3008 0x0
+                    span.tn-lv-v @264,3008 0x0
+                td.tn-td-m @12,3016 368x20
+                  span.tn-dotlabel @12,3016 60x16
+                    span.tn-dot.tn-s-ok @12,3020 8x8
+                  span.tn-sep-dot "·" @72,3016 8x16
+                  span.tn-tag.tn-tag-orange "beta.example" @80,3016 84x20
+                td.tn-td-go @364,2976 16x16
+                  svg.tn-icon @364,2976 16x16
+                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @12,3052 340x20
+                td.tn-td-metrics @12,3072 368x20
+                  span.tn-lv @12,3072 120x20
+                    span.tn-lv-k "Rate" @12,3072 24x16
+                    span.tn-lv-v "22,5 KB/s" @40,3072 60x20
+                  span.tn-lv @144,3072 108x20
+                    span.tn-lv-k "Sent" @144,3072 24x16
+                    span.tn-lv-v "1,49 GB" @172,3072 52x20
+                  span.tn-lv @260,3072 116x20
+                    span.tn-lv-k "Progress" @260,3072 52x16
+                    span.tn-lv-v "48 %" @316,3072 32x20
+                td.tn-td-m @12,3092 368x20
+                  span.tn-dotlabel @12,3092 60x16
+                    span.tn-dot.tn-s-info @12,3096 8x8
+                  span.tn-sep-dot "·" @72,3092 8x16
+                  span.tn-tag.tn-tag-blue "alpha.example" @80,3092 88x20
+                td.tn-td-go @364,3052 16x16
+                  svg.tn-icon @364,3052 16x16
+                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @12,3128 340x20
+                td.tn-td-metrics @12,3148 368x20
+                  span.tn-lv @12,3148 120x20
+                    span.tn-lv-k "Rate" @12,3148 24x16
+                    span.tn-lv-v "–" @40,3148 8x20
+                  span.tn-lv @144,3148 108x20
+                    span.tn-lv-k "Sent" @144,3148 24x16
+                    span.tn-lv-v "7,73 GB" @172,3148 52x20
+                  span.tn-lv.tn-lv-empty @260,3160 116x0
+                    span.tn-lv-k @260,3160 0x0
+                    span.tn-lv-v @264,3160 0x0
+                td.tn-td-m @12,3168 368x20
+                  span.tn-dotlabel @12,3168 32x16
+                    span.tn-dot.tn-s-ok @12,3172 8x8
+                  span.tn-sep-dot "·" @44,3168 8x16
+                  span.tn-tag.tn-tag-purple "gamma.example" @56,3168 100x20
+                  span.tn-sep-dot "·" @152,3168 8x16
+                  span.tn-lv @164,3168 96x16
+                    span.tn-lv-k "Hold" @164,3168 28x16
+                    span.tn-lv-v "until 28.11." @192,3168 64x16
+                td.tn-td-go @364,3128 16x16
+                  svg.tn-icon @364,3128 16x16
+                td.tn-td-title "Archive.Concert.1994.FLAC" @12,3204 340x20
+                td.tn-td-metrics @12,3224 368x20
+                  span.tn-lv @12,3224 120x20
+                    span.tn-lv-k "Rate" @12,3224 24x16
+                    span.tn-lv-v "–" @40,3224 8x20
+                  span.tn-lv @144,3224 108x20
+                    span.tn-lv-k "Sent" @144,3224 24x16
+                    span.tn-lv-v "0 B" @172,3224 20x20
+                  span.tn-lv.tn-lv-empty @260,3236 116x0
+                    span.tn-lv-k @260,3236 0x0
+                    span.tn-lv-v @264,3236 0x0
+                td.tn-td-m @12,3244 368x20
+                  span.tn-dotlabel @12,3244 60x16
+                    span.tn-dot.tn-s-off @12,3248 8x8
+                  span.tn-sep-dot "·" @72,3244 8x16
+                  span.tn-tag.tn-tag-blue "alpha.example" @84,3244 88x20
+                td.tn-td-go @364,3204 16x16
+                  svg.tn-icon @364,3204 16x16
+      section.tn-section @12,3584 368x92
+        header.tn-section-head @12,3584 368x24
+          h2.tn-section-title "Empty" @16,3588 364x16
+        section.tn-card.tn-card-flush @12,3616 368x60
+          div.tn-card-body @12,3616 364x60
+            div.tn-table-wrap @12,3616 364x60
+              div.tn-empty.tn-empty-compact @12,3616 364x60
+                div.tn-empty-title "No jobs in this selection" @120,3636 148x20
+      section.tn-section @12,3692 368x268
+        header.tn-section-head @12,3692 368x24
+          h2.tn-section-title "Narrow container (list mode)" @16,3696 364x16
+        section.tn-card.tn-card-flush @12,3724 368x236
+          div.tn-card-body @12,3728 364x236
+            div.tn-table-wrap.tn-table-click.is-list @12,3728 364x236
+              div.tn-table-sortbar @12,3728 364x44
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sortieren" @256,3732 112x36
+                  svg.tn-icon @264,3740 16x16
+                  svg.tn-icon @344,3740 16x16
+              table.tn-table @12,3772 364x192
+                td.tn-td-status @24,3792 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,3792 8x8
+                td.tn-td-title "Photo backup" @44,3776 220x20
+                td.tn-right "vor 4 Std." @276,3776 60x20
+                td.tn-td-m "nas-a Backup daily 02:30 45 GB" @44,3796 292x16
+                  span.tn-sep-dot "·" @80,3796 8x16
+                  span.tn-sep-dot "·" @132,3796 8x16
+                  span.tn-sep-dot "·" @208,3796 8x16
+                td.tn-td-go @348,3788 16x16
+                  svg.tn-icon @348,3788 16x16
+                td.tn-td-status @24,3840 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,3840 8x8
+                td.tn-td-title "Document backup" @44,3824 220x20
+                td.tn-right "vor 4 Std." @276,3824 60x20
+                td.tn-td-m "nas-a Backup daily 03:00 2,1 GB" @44,3844 292x16
+                  span.tn-sep-dot "·" @80,3844 8x16
+                  span.tn-sep-dot "·" @132,3844 8x16
+                  span.tn-sep-dot "·" @208,3844 8x16
+                td.tn-td-go @348,3836 16x16
+                  svg.tn-icon @348,3836 16x16
+                td.tn-td-status @24,3888 8x8
+                  span.tn-dot.tn-s-bad [img] "Fehler" @24,3888 8x8
+                td.tn-td-title "Offsite archive sync" @44,3872 220x20
+                td.tn-right "vor 3 Std." @276,3872 60x20
+                td.tn-td-m "nas-b Backup daily 04:15 –" @44,3892 292x16
+                  span.tn-sep-dot "·" @80,3892 8x16
+                  span.tn-sep-dot "·" @132,3892 8x16
+                  span.tn-sep-dot "·" @208,3892 8x16
+                td.tn-td-go @348,3884 16x16
+                  svg.tn-icon @348,3884 16x16
+                td.tn-td-status @24,3936 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,3936 8x8
+                td.tn-td-title "Certificate renewal" @44,3920 232x20
+                td.tn-right "gestern" @292,3920 48x20
+                td.tn-td-m "edge-1 Maintenance Sun 05:00 –" @44,3940 292x16
+                  span.tn-sep-dot "·" @88,3940 8x16
+                  span.tn-sep-dot "·" @172,3940 8x16
+                  span.tn-sep-dot "·" @240,3940 8x16
+                td.tn-td-go @348,3932 16x16
+                  svg.tn-icon @348,3932 16x16
+      section.tn-section @12,3980 368x672
+        header.tn-section-head @12,3980 368x24
+          h2.tn-section-title "Table head: tableHead()" @16,3984 364x16
+        section.tn-card.tn-card-flush @12,4012 368x640
+          div.tn-card-body @12,4012 364x640
+            div.tn-thead.is-sticky [group] "Kopf der Liste: Suche, Sortierung, Filter" @12,4012 364x44
+              div.tn-thead-row @12,4012 364x44
+                div.tn-thead-text @24,4016 176x36
+                  div.tn-thead-count.tn-num "12 jobs" @24,4016 176x20
+                  div.tn-thead-info.tn-num "1 failing · 1,07 TB" @24,4036 176x16
+                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sortiert nach Last run, Absteigend – ändern" @204,4016 80x36
+                  span.tn-thead-sorttext "Last run" @212,4024 48x16
+                  span.tn-thead-sortdir @264,4028 16x16
+                    svg.tn-icon @264,4028 16x16
+                button.tn-iconbtn.tn-thead-searchbtn "Search jobs" @288,4016 40x40
+                  svg.tn-icon @300,4028 16x16
+                button.tn-iconbtn.tn-thead-filterbtn "Filter" @332,4016 40x40
+                  svg.tn-icon @344,4028 16x16
+            div.tn-table-wrap.tn-table-click.is-list @12,4056 364x592
+              table.tn-table @12,4056 364x592
+                caption.tn-sr "Jobs with a table head" @12,4056 0x0
+                td.tn-td-status @24,4076 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4076 8x8
+                td.tn-td-title "Thumbnail generation" @44,4064 212x20
+                td.tn-right "vor 10 Min." @268,4064 68x20
+                td.tn-td-m "media-1 Index every 30 min 150 MB" @44,4080 292x16
+                  span.tn-sep-dot "·" @96,4080 8x16
+                  span.tn-sep-dot "·" @136,4080 8x16
+                  span.tn-sep-dot "·" @220,4080 8x16
+                td.tn-td-go @348,4072 16x16
+                  svg.tn-icon @348,4072 16x16
+                td.tn-td-status @24,4124 8x8
+                  span.tn-dot.tn-s-warn [img] "Warnung" @24,4124 8x8
+                td.tn-td-title "Media library scan" @44,4112 212x20
+                td.tn-right "vor 40 Min." @268,4112 68x20
+                td.tn-td-m "media-1 Index every 2 h 1 TB" @44,4128 292x16
+                  span.tn-sep-dot "·" @96,4128 8x16
+                  span.tn-sep-dot "·" @136,4128 8x16
+                  span.tn-sep-dot "·" @200,4128 8x16
+                td.tn-td-go @348,4120 16x16
+                  svg.tn-icon @348,4120 16x16
+                td.tn-td-status @24,4172 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4172 8x8
+                td.tn-td-title "Disk SMART check" @44,4160 220x20
+                td.tn-right "vor 1 Std." @276,4160 60x20
+                td.tn-td-m "nas-a Check Mon 06:00 –" @44,4176 292x16
+                  span.tn-sep-dot "·" @80,4176 8x16
+                  span.tn-sep-dot "·" @124,4176 8x16
+                  span.tn-sep-dot "·" @200,4176 8x16
+                td.tn-td-go @348,4168 16x16
+                  svg.tn-icon @348,4168 16x16
+                td.tn-td-status @24,4220 8x8
+                  span.tn-dot.tn-s-bad [img] "Fehler" @24,4220 8x8
+                td.tn-td-title "Offsite archive sync" @44,4208 220x20
+                td.tn-right "vor 3 Std." @276,4208 60x20
+                td.tn-td-m "nas-b Backup daily 04:15 –" @44,4224 292x16
+                  span.tn-sep-dot "·" @80,4224 8x16
+                  span.tn-sep-dot "·" @132,4224 8x16
+                  span.tn-sep-dot "·" @208,4224 8x16
+                td.tn-td-go @348,4216 16x16
+                  svg.tn-icon @348,4216 16x16
+                td.tn-td-status @24,4268 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4268 8x8
+                td.tn-td-title "Document backup" @44,4256 220x20
+                td.tn-right "vor 4 Std." @276,4256 60x20
+                td.tn-td-m "nas-a Backup daily 03:00 2,1 GB" @44,4272 292x16
+                  span.tn-sep-dot "·" @80,4272 8x16
+                  span.tn-sep-dot "·" @132,4272 8x16
+                  span.tn-sep-dot "·" @208,4272 8x16
+                td.tn-td-go @348,4264 16x16
+                  svg.tn-icon @348,4264 16x16
+                td.tn-td-status @24,4316 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4316 8x8
+                td.tn-td-title "Photo backup" @44,4304 220x20
+                td.tn-right "vor 4 Std." @276,4304 60x20
+                td.tn-td-m "nas-a Backup daily 02:30 45 GB" @44,4320 292x16
+                  span.tn-sep-dot "·" @80,4320 8x16
+                  span.tn-sep-dot "·" @132,4320 8x16
+                  span.tn-sep-dot "·" @208,4320 8x16
+                td.tn-td-go @348,4312 16x16
+                  svg.tn-icon @348,4312 16x16
+                td.tn-td-status @24,4364 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4364 8x8
+                td.tn-td-title "Log cleanup" @44,4352 220x20
+                td.tn-right "vor 7 Std." @276,4352 60x20
+                td.tn-td-m "app-2 Maintenance daily 00:10 700 MB" @44,4368 292x16
+                  span.tn-sep-dot "·" @84,4368 8x16
+                  span.tn-sep-dot "·" @164,4368 8x16
+                  span.tn-sep-dot "·" @240,4368 8x16
+                td.tn-td-go @348,4360 16x16
+                  svg.tn-icon @348,4360 16x16
+                td.tn-td-status @24,4420 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4420 8x8
+                td.tn-td-title "A very long job name for testing overflow and truncation in " @44,4400 212x36
+                td.tn-right "vor 14 Std." @268,4408 68x20
+                td.tn-td-m "a-really-long-hostname-example Maintenance Cron 15 3 * * 1-5" @44,4436 292x16
+                  span.tn-sep-dot "·" @240,4436 8x16
+                  span.tn-sep-dot "·" @324,4436 8x16
+                  span.tn-sep-dot "·" @440,4436 8x16
+                td.tn-td-go @348,4416 16x16
+                  svg.tn-icon @348,4416 16x16
+                td.tn-td-status @24,4480 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,4480 8x8
+                td.tn-td-title "Certificate renewal" @44,4464 232x20
+                td.tn-right "gestern" @292,4464 48x20
+                td.tn-td-m "edge-1 Maintenance Sun 05:00 –" @44,4484 292x16
+                  span.tn-sep-dot "·" @88,4484 8x16
+                  span.tn-sep-dot "·" @172,4484 8x16
+                  span.tn-sep-dot "·" @240,4484 8x16
+                td.tn-td-go @348,4476 16x16
+                  svg.tn-icon @348,4476 16x16
+                td.tn-td-status @24,4528 8x8
+                  span.tn-dot.tn-s-unknown [img] "Unbekannt" @24,4528 8x8
+                td.tn-td-title "Wiki database dump" @44,4512 208x20
+                td.tn-right "vor 3 Tagen" @264,4512 72x20
+                td.tn-td-m "app-2 Backup daily 01:00 50 MB" @44,4532 292x16
+                  span.tn-sep-dot "·" @84,4532 8x16
+                  span.tn-sep-dot "·" @136,4532 8x16
+                  span.tn-sep-dot "·" @208,4532 8x16
+                td.tn-td-go @348,4524 16x16
+                  svg.tn-icon @348,4524 16x16
+                td.tn-td-status @24,4576 8x8
+                  span.tn-dot.tn-s-off [img] "Aus" @24,4576 8x8
+                td.tn-td-title "Mirror repos" @44,4560 200x20
+                td.tn-right "vor 21 Tagen" @256,4560 80x20
+                td.tn-td-m "edge-1 Index disabled 20 GB" @44,4580 292x16
+                  span.tn-sep-dot "·" @88,4580 8x16
+                  span.tn-sep-dot "·" @132,4580 8x16
+                  span.tn-sep-dot "·" @188,4580 8x16
+                td.tn-td-go @348,4572 16x16
+                  svg.tn-icon @348,4572 16x16
+                td.tn-td-status @24,4624 8x8
+                  span.tn-dot.tn-s-pending [img] "Ausstehend" @24,4624 8x8
+                td.tn-td-title "Package update check" @44,4608 272x20
+                td.tn-right "–" @332,4608 8x20
+                td.tn-td-m "app-1 Check once, 11/10/2026, 09:00 –" @44,4628 292x16
+                  span.tn-sep-dot "·" @84,4628 8x16
+                  span.tn-sep-dot "·" @128,4628 8x16
+                  span.tn-sep-dot "·" @284,4628 8x16
+                td.tn-td-go @348,4620 16x16
+                  svg.tn-icon @348,4620 16x16
+      section.tn-section @12,5096 368x352
+        header.tn-section-head @12,5096 368x24
+          h2.tn-section-title "A list with a sort: tableHead({ sort })" @16,5100 364x16
+        section.tn-card.tn-card-flush @12,5128 368x320
+          div.tn-card-body @12,5132 364x320
+            div.tn-thead.is-sticky [group] "Jobs: sort" @12,5132 364x44
+              div.tn-thead-row @12,5132 364x44
+                div.tn-thead-text @24,5144 276x20
+                  div.tn-thead-count.tn-num "6 jobs" @24,5144 276x20
+                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sortiert nach Name, Aufsteigend – ändern" @304,5136 68x36
+                  span.tn-thead-sorttext "Name" @312,5144 32x16
+                  span.tn-thead-sortdir @352,5144 16x16
+                    svg.tn-icon @352,5144 16x16
+            div.tn-list [list] @12,5176 364x276
+              button.tn-row.tn-row-btn @12,5176 364x44
+                span.tn-row-status @24,5192 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,5192 8x8
+                span.tn-row-main @44,5180 252x36
+                  span.tn-row-title.tn-ellipsis "Certificate renewal" @44,5180 252x20
+                  span.tn-row-sub.tn-ellipsis "edge-1" @44,5200 252x16
+                span.tn-row-value @308,5188 28x20
+                  span.tn-num "12 s" @308,5188 28x20
+                span.tn-go @348,5188 16x16
+                  svg.tn-icon @348,5188 16x16
+              button.tn-row.tn-row-btn @12,5220 364x44
+                span.tn-row-status @24,5240 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,5240 8x8
+                span.tn-row-main @44,5224 224x36
+                  span.tn-row-title.tn-ellipsis "Document backup" @44,5224 224x20
+                  span.tn-row-sub.tn-ellipsis "nas-a" @44,5244 224x16
+                span.tn-row-value @280,5236 56x20
+                  span.tn-num "3 min 4 s" @280,5236 56x20
+                span.tn-go @348,5236 16x16
+                  svg.tn-icon @348,5236 16x16
+              button.tn-row.tn-row-btn @12,5264 364x44
+                span.tn-row-status @24,5284 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,5284 8x8
+                span.tn-row-main @44,5272 260x36
+                  span.tn-row-title.tn-ellipsis "Log cleanup" @44,5272 260x20
+                  span.tn-row-sub.tn-ellipsis "app-2" @44,5292 260x16
+                span.tn-row-value @320,5280 20x20
+                  span.tn-num "4 s" @320,5280 20x20
+                span.tn-go @348,5280 16x16
+                  svg.tn-icon @348,5280 16x16
+              button.tn-row.tn-row-btn @12,5312 364x44
+                span.tn-row-status @24,5332 8x8
+                  span.tn-dot.tn-s-warn [img] "Warnung" @24,5332 8x8
+                span.tn-row-main @44,5316 208x36
+                  span.tn-row-title.tn-ellipsis "Media library scan" @44,5316 208x20
+                  span.tn-row-sub.tn-ellipsis "media-1" @44,5336 208x16
+                span.tn-row-value @264,5328 72x20
+                  span.tn-num "49 min 10 s" @264,5328 72x20
+                span.tn-go @348,5328 16x16
+                  svg.tn-icon @348,5328 16x16
+              button.tn-row.tn-row-btn @12,5356 364x44
+                span.tn-row-status @24,5376 8x8
+                  span.tn-dot.tn-s-bad [img] "Fehler" @24,5376 8x8
+                span.tn-row-main @44,5364 252x36
+                  span.tn-row-title.tn-ellipsis "Offsite archive sync" @44,5364 252x20
+                  span.tn-row-sub.tn-ellipsis "nas-b" @44,5384 252x16
+                span.tn-row-value @308,5372 28x20
+                  span.tn-num "31 s" @308,5372 28x20
+                span.tn-go @348,5372 16x16
+                  svg.tn-icon @348,5372 16x16
+              button.tn-row.tn-row-btn @12,5404 364x44
+                span.tn-row-status @24,5424 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @24,5424 8x8
+                span.tn-row-main @44,5408 236x36
+                  span.tn-row-title.tn-ellipsis "Photo backup" @44,5408 236x20
+                  span.tn-row-sub.tn-ellipsis "nas-a" @44,5428 236x16
+                span.tn-row-value @296,5420 44x20
+                  span.tn-num "21 min" @296,5420 44x20
+                span.tn-go @348,5420 16x16
+                  svg.tn-icon @348,5420 16x16
+      section.tn-section @12,5732 368x788
+        header.tn-section-head @12,5732 368x24
+          h2.tn-section-title "Chips line: mobile: 'tags', filter checks" @16,5736 364x16
+        section.tn-card.tn-card-flush.tn-card-bleed @0,5764 392x456
+          div.tn-card-body @0,5764 392x452
+            div.tn-thead.is-sticky [group] "Kopf der Liste: Suche, Sortierung, Filter" @0,5764 392x44
+              div.tn-thead-row @0,5764 392x44
+                div.tn-thead-text @12,5776 208x20
+                  div.tn-thead-count.tn-num "5 files" @12,5776 208x20
+                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sortiert nach ↑ Rate, Absteigend – ändern" @224,5768 72x36
+                  span.tn-thead-sorttext "↑ Rate" @232,5780 40x16
+                  span.tn-thead-sortdir @276,5780 16x16
+                    svg.tn-icon @276,5780 16x16
+                button.tn-iconbtn.tn-thead-searchbtn "Search files" @304,5768 40x40
+                  svg.tn-icon @316,5780 16x16
+                button.tn-iconbtn.tn-thead-filterbtn "Filter" @348,5768 40x40
+                  svg.tn-icon @360,5780 16x16
+            div.tn-table-wrap.tn-table-click.is-list @0,5808 392x408
+              table.tn-table @0,5808 392x408
+                caption.tn-sr "Files with chips" @0,5808 0x0
+                td.tn-td-status @12,5824 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @12,5824 8x8
+                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @32,5816 320x20
+                td.tn-td-metrics @32,5840 348x20
+                  span.tn-lv @32,5840 136x20
+                    span.tn-lv-k "↑ Rate" @32,5840 40x16
+                    span.tn-lv-v @76,5840 64x20
+                      span.tn-t-ok "1,81 MB/s" @76,5840 64x16
+                  span.tn-lv @180,5840 80x20
+                    span.tn-lv-k "Ratio" @180,5840 28x16
+                    span.tn-lv-v "0,53" @216,5840 28x20
+                  span.tn-lv @276,5840 104x20
+                    span.tn-lv-v "S 12 / L 3" @276,5840 60x20
+                td.tn-td-tags @32,5860 348x24
+                  span.tn-tag.tn-tag-teal "Library" @32,5864 48x20
+                  span.tn-tag.tn-tag-orange "beta.example" @84,5864 84x20
+                  span.tn-tag.tn-tag-cyan "Cross-seed" @172,5864 76x20
+                td.tn-td-go @364,5820 16x16
+                  svg.tn-icon @364,5820 16x16
+                td.tn-td-status @12,5904 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @12,5904 8x8
+                td.tn-td-title "Night.Train.2025.1080p.WEB-DL.x264.mkv" @32,5900 320x20
+                td.tn-td-metrics @32,5920 348x20
+                  span.tn-lv @32,5920 136x20
+                    span.tn-lv-k "↑ Rate" @32,5924 40x16
+                    span.tn-lv-v @76,5920 56x20
+                      span.tn-t-ok "400 KB/s" @76,5920 56x16
+                  span.tn-lv @180,5920 80x20
+                    span.tn-lv-k "Ratio" @180,5924 28x16
+                    span.tn-lv-v "2,40" @216,5920 28x20
+                  span.tn-lv @276,5920 104x20
+                    span.tn-lv-v "S 112 / L 13" @276,5920 76x20
+                td.tn-td-tags @32,5940 348x24
+                  span.tn-tag.tn-tag-teal "Library" @32,5944 48x20
+                  span.tn-tag.tn-tag-orange "beta.example" @84,5944 84x20
+                  span.tn-badge.tn-badge-warn "Hold until 30.11." @172,5944 100x20
+                  span.tn-tag.tn-tag-cyan "Cross-seed" @276,5944 76x20
+                td.tn-td-go @364,5900 16x16
+                  svg.tn-icon @364,5900 16x16
+                td.tn-td-status @12,5988 8x8
+                  span.tn-dot.tn-s-info [img] "Hinweis" @12,5988 8x8
+                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @32,5980 320x20
+                td.tn-td-metrics @32,6004 348x20
+                  span.tn-lv @32,6004 136x20
+                    span.tn-lv-k "↑ Rate" @32,6004 40x16
+                    span.tn-lv-v @76,6004 60x20
+                      span.tn-t-ok "22,5 KB/s" @76,6004 60x16
+                  span.tn-lv @180,6004 80x20
+                    span.tn-lv-k "Ratio" @180,6004 28x16
+                    span.tn-lv-v "0,01" @216,6004 28x20
+                  span.tn-lv @276,6004 104x20
+                    span.tn-lv-v "S 4 / L 9" @276,6004 52x20
+                td.tn-td-tags @32,6024 348x24
+                  span.tn-tag.tn-tag-magenta "Fund" @32,6028 40x20
+                  span.tn-tag.tn-tag-blue "alpha.example" @76,6028 88x20
+                  span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @168,6028 40x20
+                td.tn-td-go @364,5984 16x16
+                  svg.tn-icon @364,5984 16x16
+                td.tn-td-status @12,6068 8x8
+                  span.tn-dot.tn-s-ok [img] "In Ordnung" @12,6068 8x8
+                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @32,6064 320x20
+                td.tn-td-metrics @32,6084 348x20
+                  span.tn-lv @32,6084 136x20
+                    span.tn-lv-k "↑ Rate" @32,6088 40x16
+                    span.tn-lv-v "–" @76,6084 8x20
+                  span.tn-lv @180,6084 80x20
+                    span.tn-lv-k "Ratio" @180,6088 28x16
+                    span.tn-lv-v "1,22" @216,6084 28x20
+                  span.tn-lv @276,6084 104x20
+                    span.tn-lv-v "S 31 / L 0" @276,6084 60x20
+                td.tn-td-tags @32,6104 348x24
+                  span.tn-tag.tn-tag-magenta "Fund" @32,6108 40x20
+                  span.tn-tag.tn-tag-purple "gamma.example" @76,6108 100x20
+                  span.tn-badge.tn-badge-warn "Hold until 28.11." @176,6108 100x20
+                td.tn-td-go @364,6064 16x16
+                  svg.tn-icon @364,6064 16x16
+                td.tn-td-status @12,6152 8x8
+                  span.tn-dot.tn-s-off [img] "Aus" @12,6152 8x8
+                td.tn-td-title "Archive.Concert.1994.FLAC" @32,6144 320x20
+                td.tn-td-metrics @32,6168 348x20
+                  span.tn-lv @32,6168 136x20
+                    span.tn-lv-k "↑ Rate" @32,6168 40x16
+                    span.tn-lv-v "–" @76,6168 8x20
+                  span.tn-lv @180,6168 80x20
+                    span.tn-lv-k "Ratio" @180,6168 28x16
+                    span.tn-lv-v "0,00" @216,6168 28x20
+                  span.tn-lv @276,6168 104x20
+                    span.tn-lv-v "S 0 / L 0" @276,6168 52x20
+                td.tn-td-tags @32,6188 348x24
+                  span.tn-tag.tn-tag-teal "Library" @32,6192 48x20
+                  span.tn-tag.tn-tag-blue "alpha.example" @84,6192 88x20
+                td.tn-td-go @364,6148 16x16
+                  svg.tn-icon @364,6148 16x16
+        section.tn-section @12,6220 368x300
+          header.tn-section-head @12,6220 368x24
+            h2.tn-section-title "Sorted by size (whenSorted)" @16,6224 364x16
+          section.tn-card.tn-card-flush @12,6252 368x268
+            div.tn-card-body @12,6252 364x264
+              div.tn-table-wrap.is-list @12,6252 364x264
+                table.tn-table @12,6252 364x264
+                  caption.tn-sr "Files sorted by size" @12,6252 0x0
+                  td.tn-td-status @24,6268 8x8
+                    span.tn-dot.tn-s-ok [img] "In Ordnung" @24,6268 8x8
+                  td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @44,6260 320x20
+                  td.tn-td-metrics @44,6280 320x20
+                    span.tn-lv @44,6280 132x20
+                      span.tn-lv-k "↑ Rate" @44,6284 40x16
+                      span.tn-lv-v @88,6280 64x20
+                        span.tn-t-ok "1,81 MB/s" @88,6284 64x16
+                    span.tn-lv @192,6280 80x20
+                      span.tn-lv-k "Ratio" @192,6284 28x16
+                      span.tn-lv-v "0,53" @224,6280 28x20
+                    span.tn-lv @280,6280 84x20
+                      span.tn-lv-v "S 12 / L 3" @280,6280 60x20
+                  td.tn-td-tags @44,6300 320x24
+                    span.tn-tag.tn-tag-teal "Library" @44,6304 48x20
+                    span.tn-tag.tn-tag-orange "beta.example" @100,6304 84x20
+                    span.tn-tag.tn-tag-cyan "Cross-seed" @184,6304 76x20
+                    span.tn-lv.tn-lv-sorted @292,6308 76x16
+                      span.tn-lv-k "Size" @292,6308 24x16
+                      span.tn-lv-v "57,6 GB" @320,6308 48x16
+                  td.tn-td-status @24,6348 8x8
+                    span.tn-dot.tn-s-info [img] "Hinweis" @24,6348 8x8
+                  td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @44,6344 320x20
+                  td.tn-td-metrics @44,6364 320x20
+                    span.tn-lv @44,6364 132x20
+                      span.tn-lv-k "↑ Rate" @44,6364 40x16
+                      span.tn-lv-v @88,6364 60x20
+                        span.tn-t-ok "22,5 KB/s" @88,6364 60x16
+                    span.tn-lv @192,6364 80x20
+                      span.tn-lv-k "Ratio" @192,6364 28x16
+                      span.tn-lv-v "0,01" @224,6364 28x20
+                    span.tn-lv @280,6364 84x20
+                      span.tn-lv-v "S 4 / L 9" @280,6364 52x20
+                  td.tn-td-tags @44,6384 320x24
+                    span.tn-tag.tn-tag-magenta "Fund" @44,6388 40x20
+                    span.tn-tag.tn-tag-blue "alpha.example" @88,6388 88x20
+                    span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @180,6388 40x20
+                    span.tn-lv.tn-lv-sorted @292,6388 76x16
+                      span.tn-lv-k "Size" @292,6388 24x16
+                      span.tn-lv-v "13,2 GB" @320,6388 48x16
+                  td.tn-td-status @24,6432 8x8
+                    span.tn-dot.tn-s-ok [img] "In Ordnung" @24,6432 8x8
+                  td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @44,6424 320x20
+                  td.tn-td-metrics @44,6444 320x20
+                    span.tn-lv @44,6444 132x20
+                      span.tn-lv-k "↑ Rate" @44,6448 40x16
+                      span.tn-lv-v "–" @88,6444 8x20
+                    span.tn-lv @192,6444 80x20
+                      span.tn-lv-k "Ratio" @192,6448 28x16
+                      span.tn-lv-v "1,22" @224,6444 28x20
+                    span.tn-lv @280,6444 84x20
+                      span.tn-lv-v "S 31 / L 0" @280,6444 60x20
+                  td.tn-td-tags @44,6464 320x40
+                    span.tn-tag.tn-tag-magenta "Fund" @44,6468 40x20
+                    span.tn-tag.tn-tag-purple "gamma.example" @88,6468 100x20
+                    span.tn-badge.tn-badge-warn "Hold until 28.11." @188,6468 100x20
+                    span.tn-lv.tn-lv-sorted @292,6492 76x16
+                      span.tn-lv-k "Size" @292,6492 24x16
+                      span.tn-lv-v "6,98 GB" @320,6492 48x16

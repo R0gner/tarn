@@ -98,7 +98,8 @@ table({
   the title over the full width as label + value pairs in a fixed column order (CPU at the same place in every row; `short` is the label there, e.g.
   `short: 'RAM'` for “Memory”; a missing value shows “–”); a state text only when it is not the normal one (a column whose `get` returns `null` for the
   normal state lands in the sub line); one control `mobile: 'action'` (e.g. the watch toggle `iconButton('eye-off', { iconPressed: 'eye', onToggle })`)
-  top right beside the title. Such a list has no chevron (the row is the button; the chevron took the title's room). On a desktop it is a normal table.
+  top right beside the title. A row that opens a detail keeps its chevron at the far right, the toggle left of it (0.25; before, such a list had no
+  chevron and a phone row did not say that a tap opens anything). On a desktop it is a normal table.
 - **The measurement line** (two to six metrics) is one grid with **one column template for the whole list**, so the same measurement stands at the
   same x in every row. The rule, measured once the rows are drawn (again on a width change and when more rows load): each measurement needs its
   label plus the value width that 80 % of the real values reach (`METRIC_FIT_SHARE`; a “–” does not count, 0.19 – in a torrent list 95 of 104 rows have no

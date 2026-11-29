@@ -358,7 +358,7 @@ rows.filter((row) => matchFilters(row, state.f, (row, key) => row[key], { now })
       columns: serviceColumns5(watchSave), rows: SERVICES, status: (r) => r.status, rowKey: (r) => r.id,
       onRow: (r) => toast(r.name), sort: { key: 'cpu', dir: 'desc' }, caption: 'Host services, five measurements',
     }))),
-    code(`// a thing with measurements: title over the full width, the measurements labelled in a fixed order, a toggle that does not open the row
+    code(`// a thing with measurements: title over the full width, the measurements labelled in a fixed order, a toggle that does not open the row, the chevron right of it
 table({ columns: [
   { key: 'name', label: 'Service' },
   { key: 'state', label: 'State', get: (r) => r.failed ? 'failed' : null },         // state text only when it is not the normal one

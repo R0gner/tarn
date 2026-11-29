@@ -3,6 +3,18 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.25.0
+
+A phone row that opens a detail says so also beside its own toggle (Homelab Board, round 12b).
+
+### Changed
+- **A row with measurements and a toggle keeps its chevron.** In list mode a table with `mobile: 'metric'` columns hid the chevron (“the row is the
+  button”), so a phone row of host services with the watch eye did not show that a tap opens its detail. With `onRow` the row now shows the chevron
+  at the far right and the toggle (`mobile: 'action'`) left of it, in the title line; a row that leads into another view keeps its link symbol there
+  as before. On touch the chevron stands 8 px further from the toggle (gap `--tn-s5`): the toggle's 44 px target reaches 8 px past its edge, and the
+  strip right of it is 40 px for a tap on the row (measured at 360 px: toggle target 263–307, chevron strip 307–347, title 214 px). Guideline rule 15 (docs/dashboard-guidelines.md), docs/components.md. verify `go-symbol`: a list row with `data-go="detail"` and no
+  visible chevron is a finding; mutant `metric-row-no-chevron` (gallery table, phone). found by: board (UI check 24.11.: Dienste rows on the phone)
+
 ## 0.24.0
 
 Settings out of the toolbar (Homelab Board, round 12): theme, density and language are rarely changed, so they no longer take room in the toolbar on

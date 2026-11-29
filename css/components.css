@@ -421,19 +421,21 @@ th.is-sorted { color: var(--tn-text); }
 .tn-table-wrap.is-list.has-action .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "st title value act go" "st sub sub act go"; }
 
 /* a thing with measurements (columns with mobile: 'metric'): title over the full width, below it the measurements as a grid of label + value
-   in a fixed order (CPU at the same place in every row), a toggle on the right; the dot stands at the title's first line; no chevron (the row is the button) */
+   in a fixed order (CPU at the same place in every row), a toggle on the right; the dot stands at the title's first line; a row that opens a detail
+   keeps its chevron at the far right, the toggle left of it (0.25: without it a phone row did not say that a tap opens anything) */
 .tn-table-wrap.is-list.has-metrics .tn-table tbody tr {
   grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "st title act" ". met met" ". sub sub";
   row-gap: var(--tn-sp-2); align-items: center; padding-block: var(--tn-s2);
 }
 /* a control in a row is drawn small (it must not make the title line taller); on touch its target stays 44 px (core.css .tn-iconbtn::before) */
 .tn-table td[data-m="action"] .tn-iconbtn { width: var(--tn-sz-28); height: var(--tn-sz-28); }
-.tn-table-wrap.is-list.has-metrics .tn-table td.tn-td-go { display: none; }
-/* a table whose rows lead into another view keeps the link symbol on the phone too (the chevron may go, the jump must stay visible) */
-.tn-table-wrap.is-list.has-metrics.is-go-view .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "st title act go" ". met met met" ". sub sub sub"; }
-.tn-table-wrap.is-list.has-metrics.is-go-view .tn-table td.tn-td-go { display: grid; }
+/* a row that opens something keeps its symbol on the phone too: the chevron (detail, 0.25) or the link symbol (another view) right of the toggle */
+.tn-table-wrap.is-list.has-metrics.tn-table-click .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "st title act go" ". met met met" ". sub sub sub"; }
+/* chevron beside a toggle on touch: the toggle's 44 px target reaches 8 px past its edge, so the chevron moves 8 px further right; the strip right of
+   the target (gap + chevron + row padding) stays ≥ 40 px for a tap on the row (360 px phone: 32 px with the normal gap) */
+@media (pointer: coarse) { .tn-table-wrap.is-list.has-action.tn-table-click .tn-table td.tn-td-go { margin-left: var(--tn-s5); } }
 .tn-table-wrap.is-list.has-metrics.has-tags .tn-table tbody tr { grid-template-areas: "st title act" ". met met" ". tags tags" ". sub sub"; }
-.tn-table-wrap.is-list.has-metrics.has-tags.is-go-view .tn-table tbody tr { grid-template-areas: "st title act go" ". met met met" ". tags tags tags" ". sub sub sub"; }
+.tn-table-wrap.is-list.has-metrics.has-tags.tn-table-click .tn-table tbody tr { grid-template-areas: "st title act go" ". met met met" ". tags tags tags" ". sub sub sub"; }
 /* one template for the whole list (table.js sets --tn-met-tracks from the widest label + value of every measurement): the same measurement at the
    same x in every row; more measurements than fit wrap to a second line of the same grid; a value longer than its cell moves below its label (never cut) */
 .tn-table-wrap.is-list .tn-table td.tn-td-metrics { display: grid; grid-area: met; grid-template-columns: var(--tn-met-tracks, repeat(3, minmax(0, 1fr))); gap: var(--tn-sp-2) var(--tn-s3); align-items: first baseline; }

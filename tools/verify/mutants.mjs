@@ -527,6 +527,12 @@ export const MUTANTS = [
     patch: [{ file: 'js/primitives.js', from: "view: 'arrow-up-right' })", to: "view: 'chevron-right' })" }],
   },
   {
+    // round 12b: a phone row with measurements and a watch toggle opens a detail but hides its chevron again (as up to 0.24)
+    id: 'metric-row-no-chevron',
+    page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['go-symbol'],
+    patch: [{ file: 'css/components.css', from: "/* a row that opens something keeps its symbol on the phone too", to: ".tn-table-wrap.is-list.has-metrics:not(.is-go-view) .tn-table td.tn-td-go { display: none; }\n/* a row that opens something keeps its symbol on the phone too" }],
+  },
+  {
     // round 11b: the phone toolbar search does not reach the filter bar (typing filters nothing)
     id: 'toolbar-search-deaf',
     check: 'overlay', scenarios: ['toolbar-search'], sizes: ['phone'], expect: ['overlay-behaviour'],

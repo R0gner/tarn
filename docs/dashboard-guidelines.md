@@ -95,7 +95,8 @@ Why: the reader expects a row tap to stay where they are; a jump they did not se
 Do: `statTile({ label: 'Hosts', go: 'view', onClick: () => app.go('hosts') })`; a container's open updates as `metricRow({ go: 'view', onClick: () =>
 app.go('updates', { open }) })` in its detail.
 Don't: `metricRow({ onClick: () => app.go('jobs', { open: id }) })` on the overview – a chevron that leaves the view; or a second small button
-on the row (put the jump into the detail).
+on the row (put the jump into the detail). A row with a toggle of its own (the watch eye) still shows its chevron: the toggle left of it, both ≥ 40 px
+to tap on a phone – the toggle says what it switches, the chevron that the row opens.
 
 **16. The toolbar holds what the view needs now; rarely used choices live at the bottom of the sidebar.** Title, search, freshness and the view's
 own action sit in the toolbar; theme, density and language are the kit's settings entry at the bottom right of the sidebar (the phone's drawer).

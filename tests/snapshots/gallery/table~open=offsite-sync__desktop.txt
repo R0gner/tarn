@@ -768,7 +768,7 @@ div.tn-app @0,0 1424x5340
                 caption.tn-sr "Files with chips" @224,4168 0x0
                 td.tn-td-status @236,4184 8x8
                   span.tn-dot.tn-s-ok [img] "OK" @236,4184 8x8
-                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @256,4176 760x20
+                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @256,4176 732x20
                 td.tn-td-metrics @256,4196 760x20
                   span.tn-lv @256,4196 316x20
                     span.tn-lv-k "↑ Rate" @256,4200 40x16
@@ -783,9 +783,11 @@ div.tn-app @0,0 1424x5340
                   span.tn-tag.tn-tag-teal "Library" @256,4224 48x20
                   span.tn-tag.tn-tag-orange "beta.example" @312,4224 84x20
                   span.tn-tag.tn-tag-cyan "Cross-seed" @396,4224 76x20
+                td.tn-td-go @1000,4180 16x16
+                  svg.tn-icon @1000,4180 16x16
                 td.tn-td-status @236,4264 8x8
                   span.tn-dot.tn-s-ok [img] "OK" @236,4264 8x8
-                td.tn-td-title "Night.Train.2025.1080p.WEB-DL.x264.mkv" @256,4260 760x20
+                td.tn-td-title "Night.Train.2025.1080p.WEB-DL.x264.mkv" @256,4260 732x20
                 td.tn-td-metrics @256,4280 760x20
                   span.tn-lv @256,4280 316x20
                     span.tn-lv-k "↑ Rate" @256,4280 40x16
@@ -801,9 +803,11 @@ div.tn-app @0,0 1424x5340
                   span.tn-tag.tn-tag-orange "beta.example" @312,4304 84x20
                   span.tn-badge.tn-badge-warn "Hold until 30.11." @396,4304 100x20
                   span.tn-tag.tn-tag-cyan "Cross-seed" @500,4304 76x20
+                td.tn-td-go @1000,4260 16x16
+                  svg.tn-icon @1000,4260 16x16
                 td.tn-td-status @236,4348 8x8
                   span.tn-dot.tn-s-info [img] "Note" @236,4348 8x8
-                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @256,4340 760x20
+                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @256,4340 732x20
                 td.tn-td-metrics @256,4360 760x20
                   span.tn-lv @256,4360 316x20
                     span.tn-lv-k "↑ Rate" @256,4364 40x16
@@ -818,9 +822,11 @@ div.tn-app @0,0 1424x5340
                   span.tn-tag.tn-tag-magenta "Fund" @256,4388 40x20
                   span.tn-tag.tn-tag-blue "alpha.example" @300,4388 88x20
                   span.tn-tag.tn-tag-blue.tn-tag-progress "48%" @392,4388 36x20
+                td.tn-td-go @1000,4344 16x16
+                  svg.tn-icon @1000,4344 16x16
                 td.tn-td-status @236,4428 8x8
                   span.tn-dot.tn-s-ok [img] "OK" @236,4428 8x8
-                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @256,4424 760x20
+                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @256,4424 732x20
                 td.tn-td-metrics @256,4444 760x20
                   span.tn-lv @256,4444 316x20
                     span.tn-lv-k "↑ Rate" @256,4444 40x16
@@ -834,9 +840,11 @@ div.tn-app @0,0 1424x5340
                   span.tn-tag.tn-tag-magenta "Fund" @256,4468 40x20
                   span.tn-tag.tn-tag-purple "gamma.example" @300,4468 100x20
                   span.tn-badge.tn-badge-warn "Hold until 28.11." @400,4468 100x20
+                td.tn-td-go @1000,4424 16x16
+                  svg.tn-icon @1000,4424 16x16
                 td.tn-td-status @236,4512 8x8
                   span.tn-dot.tn-s-off [img] "Off" @236,4512 8x8
-                td.tn-td-title "Archive.Concert.1994.FLAC" @256,4504 760x20
+                td.tn-td-title "Archive.Concert.1994.FLAC" @256,4504 732x20
                 td.tn-td-metrics @256,4524 760x20
                   span.tn-lv @256,4524 316x20
                     span.tn-lv-k "↑ Rate" @256,4528 40x16
@@ -849,6 +857,8 @@ div.tn-app @0,0 1424x5340
                 td.tn-td-tags @256,4544 760x24
                   span.tn-tag.tn-tag-teal "Library" @256,4548 48x20
                   span.tn-tag.tn-tag-blue "alpha.example" @312,4548 88x20
+                td.tn-td-go @1000,4508 16x16
+                  svg.tn-icon @1000,4508 16x16
         section.tn-section @224,4580 804x280
           header.tn-section-head @224,4580 804x24
             h2.tn-section-title "Sorted by size (whenSorted)" @228,4584 800x16

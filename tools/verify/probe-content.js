@@ -81,7 +81,10 @@
   for (const el of document.querySelectorAll('[data-go]')) {
     if (ignored(el) || !visible(el)) continue;
     const go = el.getAttribute('data-go'), link = marks(el, LINK).length, chev = marks(el, CHEVRON).length;
-    const bad = go === 'view' ? (!link ? 'shows no link symbol' : chev ? 'shows the chevron as well' : '') : link ? 'stays in the view but shows the link symbol' : '';
+    /* a list row that opens a detail shows its chevron, also beside a toggle of its own (0.25; a phone row with measurements and the eye had none) */
+    const listRow = el.matches('tr') && !!el.closest('.tn-table-wrap.is-list');
+    const bad = go === 'view' ? (!link ? 'shows no link symbol' : chev ? 'shows the chevron as well' : '') : link ? 'stays in the view but shows the link symbol'
+      : listRow && !chev ? 'opens a detail but shows no chevron' : '';
     if (!bad) continue;
     const name = norm(el.getAttribute('aria-label') || el.textContent || '').slice(0, 40);
     findings.push({ rule: 'go-symbol', sel: desc(el), where: name || desc(el), el,
