@@ -31,13 +31,9 @@ div.tn-app @0,0 1424x900
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
       h1.tn-toolbar-title.tn-ellipsis "Hosts" @252,12 36x20
-      div.tn-toolbar-spacer @292,20 512x0
-      button.tn-fresh {expanded=false} "Updated 2 min. ago" @812,8 128x28
-      button.tn-iconbtn.tn-hide-phone "Reload" @940,8 28x28
-        svg.tn-icon @948,12 16x16
-      button.tn-iconbtn.tn-hide-phone {expanded=false} "Language" @972,8 28x28
-        svg.tn-icon @980,12 16x16
-      button.tn-iconbtn.tn-hide-phone "Appearance: System (switch)" @1004,8 28x28
+      div.tn-toolbar-spacer @292,20 576x0
+      button.tn-fresh {expanded=false} "Updated 2 min. ago" @876,8 128x28
+      button.tn-iconbtn.tn-hide-phone "Reload" @1004,8 28x28
         svg.tn-icon @1012,12 16x16
     main.tn-content @208,44 836x656
       section.tn-card.tn-card-flush @224,60 804x276

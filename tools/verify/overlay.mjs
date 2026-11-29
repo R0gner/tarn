@@ -987,13 +987,24 @@ export const SCENARIOS = [
       if (await io.count('.tn-install')) left.push('the entry stays visible in an installed app');
       return left;
     } },
-  { id: 'settings-phone', page: 'gallery', hash: 'foundations', overlay: 'dialog.tn-sheet[open]', focus: true, when: (sz) => sz.w < 600,
-    // phone: theme, density and language are ONE settings entry in the toolbar (not three buttons); the sheet changes them
-    open: (io) => io.press('.tn-settings-btn'),
+  { id: 'settings', page: 'gallery', hash: 'foundations', overlay: 'dialog.tn-sheet[open]', focus: true,
+    // theme, density and language are ONE settings entry at the bottom right of the sidebar (the phone's drawer), not in the toolbar (0.24); the
+    // sheet changes them, and on the phone the drawer is closed behind it
+    open: async (io) => {
+      if (io.size.w < 1000 && (await io.eval(`!!document.querySelector('.tn-sidebar .tn-settings-btn')`))) { await io.press('.tn-sb-toggle'); await sleep(320); }
+      await io.press('.tn-settings-btn');
+    },
     assert: async (io) => {
       const left = [];
-      const hidden = await io.eval(`['.tn-toolbar .tn-hide-phone'].flatMap((s) => [...document.querySelectorAll(s)]).filter((e) => e.checkVisibility()).length`);
-      if (hidden) left.push(`${hidden} toolbar buttons that belong in the settings sheet are still visible`);
+      const where = await io.eval(`(() => { const b = document.querySelector('.tn-settings-btn'), s = document.querySelector('.tn-sidebar');
+        const r = b?.getBoundingClientRect(), q = s.getBoundingClientRect();
+        return { n: document.querySelectorAll('.tn-settings-btn').length, foot: !!b?.closest('.tn-sidebar-foot'), toolbar: document.querySelectorAll('.tn-toolbar .tn-settings-btn, .tn-toolbar .tn-hide-phone[aria-label*="' + (b?.getAttribute('aria-label') || '-') + '"]').length,
+          fromBottom: r ? Math.round(q.bottom - r.bottom) : -1, fromRight: r ? Math.round(q.right - r.right) : -1, drawer: document.querySelector('.tn-app')?.dataset.drawer || '' }; })()`);
+      if (where.n !== 1 || !where.foot) left.push(`settings entry: ${where.n} found, in the sidebar foot: ${where.foot} (1 in the foot expected)`);
+      if (where.toolbar) left.push('a settings entry sits in the toolbar');
+      if (where.fromBottom < 0 || where.fromBottom > 40) left.push(`settings entry ${where.fromBottom} px above the sidebar's bottom (at the very bottom expected)`);
+      if (where.fromRight < 0 || where.fromRight > 32) left.push(`settings entry ${where.fromRight} px from the sidebar's right edge (bottom right expected)`);
+      if (io.size.w < 1000 && where.drawer === 'open') left.push('the drawer stays open behind the settings sheet');
       const n = await io.eval(`({ seg: document.querySelectorAll('dialog.tn-sheet[open] .tn-seg').length, sel: document.querySelectorAll('dialog.tn-sheet[open] select').length })`);
       if (n.seg !== 2 || n.sel !== 1) left.push(`settings sheet: ${n.seg} segmented controls and ${n.sel} language choice (2 and 1 expected: theme, density, language)`);
       await io.press('dialog.tn-sheet[open] .tn-seg-btn[data-value="light"]'); await sleep(80);
@@ -1135,9 +1146,13 @@ export const SCENARIOS = [
   { id: 'edge-scrollbar', page: 'board', hash: 'jobs', overlay: '.tn-tooltip:not([hidden])', focus: false, when: (sz) => !sz.mobile && sz.w >= 1000,
     // a control at the right edge with a scrollbar that takes space: the hint and the menu stay inside the laid-out page, both while the page
     // does not scroll (html { scrollbar-gutter: stable } reserves the gutter, documentElement.clientWidth still counts it) and while it scrolls
+    // since 0.24 the kit puts no menu and no hint button at the right edge of the toolbar (theme and language moved into the settings sheet): the
+    // probe adds a board's own menu and a button with a hint there, as toolbarExtra would
     open: async (io) => {
+      await io.eval(`(async () => { const tb = document.querySelector('.tn-toolbar'); if (tb.querySelector('[aria-haspopup="menu"]')) return true;
+        const m = await import('/js/tarn.js'); const b = m.iconButton('more', { label: 'Probe menu' }); m.menu(b, [{ label: 'One' }, { label: 'Two' }]); tb.append(b, m.iconButton('info', { label: 'Probe hint' })); return true; })()`);
       await io.eval(`(() => { const bs = [...document.querySelectorAll('.tn-toolbar button')].filter((b) => b.checkVisibility());
-        bs[bs.length - 1].dataset.tnProbe = 'tip'; const m = bs.filter((b) => b.hasAttribute('aria-haspopup')).pop(); if (m) m.dataset.tnProbe = 'menu'; return true; })()`);
+        bs[bs.length - 1].dataset.tnProbe = 'tip'; const m = bs.filter((b) => b.getAttribute('aria-haspopup') === 'menu').pop(); if (m) m.dataset.tnProbe = 'menu'; return true; })()`);
       await io.hover('[data-tn-probe="tip"]');
     },
     assert: async (io) => {

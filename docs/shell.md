@@ -33,9 +33,9 @@ source.start();
 | `favicon` | `{ icon, color }` for the page icon only |
 | `boards`, `categories`, `boardId` | board switcher, see [Several boards](#several-boards) |
 | `locale`, `fallbackLocale`, `locales`, `messages`, `timeZone` | language and time zone, see [Languages](#languages-and-time-zones) |
-| `densitySwitch` | `true` adds a compact ↔ comfortable button next to the theme button |
+| `densitySwitch` | `true` adds a compact ↔ comfortable choice to the settings sheet |
 | `notifications` | `{ api, … }` adds the Notifications entry to the sidebar, see [notifications](notifications.md) |
-| `toolbarExtra` | one extra element in the toolbar |
+| `toolbarExtra` | one extra element in the toolbar (a board's own action; the kit's settings live in the sidebar foot) |
 | `back` | `'levels'` (default): Back goes by levels, see [Back](#back); `'history'`: every view change is a history entry (before 0.6.0) |
 | `exitHint` | `false` turns off the "Press back again to close" hint of an installed app (default on; only with `back: 'levels'`) |
 | `inspector` | `false` shows details as a panel or sheet on every width instead of the inspector on wide screens |
@@ -175,7 +175,10 @@ The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.t
 - Freshness text: a button that opens the source list of the view (name, age, refresh interval, note of every source; stale ones marked) with a
   reload button in it. It is not a reload button itself: a tap that seemed to do nothing was the complaint. Reload turns its icon for at least about
   half a second (reduced motion: no turning, the button is dimmed while busy).
-- Phone toolbar (< 600 px): burger, view title, freshness text and one settings entry (theme, density, language in one sheet). There is no reload
+- **Settings** (0.24): theme, density and language are one settings entry at the bottom right of the sidebar (on the phone the drawer), next to
+  the install entry; it opens one sheet. They are rarely changed, so they take no room in the toolbar on any width. A board's own toolbar action
+  still goes in with `toolbarExtra`. verify scenario `settings`.
+- Phone toolbar (< 600 px): burger, view title, freshness text and what the view needs (search icon). There is no reload
   button in the phone toolbar: tap the freshness text, then “Reload” in the source list. The freshness text gives way
   before the view title does; it shows only the age (“2 min ago”, 0.18.0; red when stale; the label and the source list say it in full).
   Do not add more toolbar buttons; verify rule `toolbar-title` fails when a toolbar crowds the title out.
@@ -234,7 +237,7 @@ createApp({
 
 - **Choice:** forced `locale` (or `?lang=de` in the URL, for previews and tests) > the choice stored from the language menu (`tn-locale`) >
   `navigator.languages` matched against the offered languages > `fallbackLocale` > English. `<html lang>` is set.
-- **Language menu** (toolbar, next to the theme button): visible only when more than one language is offered and none is forced. “Automatic” is the first
+- **Language choice** (settings sheet in the sidebar foot): offered only when more than one language is offered and none is forced. “Automatic” is the first
   entry; a choice is stored and applied by reloading.
 - **Texts:** `t(key, vars)` with `{name}` placeholders and plural forms (`{ one, other }` with `vars.count`). A missing key shows English and warns in the
   console; verify reports it. `setLocale()`, `getLocale()`, `addMessages()`, `KIT_LOCALES`, `LOCALE_NAMES` are exported. Data (job names, agent reports) is
@@ -244,7 +247,7 @@ createApp({
 
 ## Theme and density
 
-- **Theme:** system, light or dark. The toolbar button cycles system → light → dark; the choice is stored as `tn-theme` and applied by
+- **Theme:** system, light or dark. Chosen in the settings sheet (sidebar foot); the choice is stored as `tn-theme` and applied by
   `js/theme-init.js` before the first paint (`data-theme` on `<html>`).
 - **Density:** `compact` (default) or `comfortable` (car screens, big fingers: larger type, more space, every interactive element ≥ 48 px).
   `<html data-density="comfortable">` (a plain page sets it itself, like `starter/`), `setDensity('comfortable', { persist: true })` (stored as

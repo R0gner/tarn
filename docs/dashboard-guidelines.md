@@ -97,6 +97,12 @@ app.go('updates', { open }) })` in its detail.
 Don't: `metricRow({ onClick: () => app.go('jobs', { open: id }) })` on the overview – a chevron that leaves the view; or a second small button
 on the row (put the jump into the detail).
 
+**16. The toolbar holds what the view needs now; rarely used choices live at the bottom of the sidebar.** Title, search, freshness and the view's
+own action sit in the toolbar; theme, density and language are the kit's settings entry at the bottom right of the sidebar (the phone's drawer).
+Why: every icon in the toolbar is on every screen and takes room from the title, for a choice made once.
+Do: `createApp({ toolbarExtra: iconButton('plus', { label: 'New job' }) })` for the one action the board needs on every screen.
+Don't: a theme or language button of the board's own in the toolbar next to the freshness text.
+
 ## How much goes on the overview
 
 Start from the question "do I need to act, and where?". That gives tiles for the few figures with a goal (four to six), a Problems list, and at most

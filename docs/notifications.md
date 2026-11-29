@@ -68,5 +68,5 @@ user agent and the standalone flag, which is how the tests and the gallery run e
 backend. `openInstallHint` and `manualInstall` serve the install hint (see [identity, icons, installing](identity.md#installing)).
 
 Checks: the overlay scenarios `notifications` (every state through the gallery's mock, and the flow tap → prompt once → on → test → off, with nothing asked
-before the tap), `install-hint` and `settings-phone`; `tests/notifications.test.mjs` (state machine, server calls, platform detection, the worker with a
+before the tap), `install-hint` and `settings`; `tests/notifications.test.mjs` (state machine, server calls, platform detection, the worker with a
 mocked scope); mutants `notifications-ask-on-open`, `install-hint-absent`, `toolbar-crowded`.

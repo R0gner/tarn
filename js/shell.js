@@ -17,7 +17,7 @@ import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams } from
 import { stackFor, withLayer, withoutLayer, backStep, plan } from './levels.js';
 import { fmtAgo, fmtFull, fmtDuration } from './format.js';
 import { favicon } from './favicon.js';
-import { getDensity, setDensity, watchDensity } from './density.js';
+import { getDensity, setDensity } from './density.js';
 import { menu, toast } from './widgets.js';
 import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
 import { t, setLocale, setTimeZone, addMessages, resolveLocale, KIT_LOCALES, LOCALE_NAMES } from './i18n.js';
@@ -62,7 +62,7 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
  *   messages?: Record<string, Record<string, any>>,
  *   timeZone?: string,
  *   toolbarExtra?: Child,
- *   densitySwitch?: boolean,   // button next to the theme switch: compact ↔ comfortable (stored; for galleries and boards that offer both)
+ *   densitySwitch?: boolean,   // a compact ↔ comfortable choice in the settings sheet (stored; for galleries and boards that offer both)
  *   notifications?: import('./notifications-data.js').NotificationsOptions,   // adds the entry "Notifications" (web push, browser half) to the sidebar; README "Notifications"
  *   back?: 'levels' | 'history',   // 'levels' (default): Back closes the topmost layer, then goes to the default view, then leaves; 'history': every view change is a history entry (before 0.6.0)
  *   ranges?: TimeRange[],   // presets of the time range control (default 1 h, 6 h, 24 h, 7 d, 30 d); a preset with `label` shows that text
@@ -162,9 +162,13 @@ export function createApp(cfg0) {
   const notif = cfg.notifications ? notifications(cfg.notifications) : null;
   const notifBtn = notif ? button(t('notif.title'), { variant: 'ghost', icon: 'bell', className: 'tn-notif-entry', onClick: () => { notif.open(); setDrawer(false); } }) : null;
   installWatchers.add(syncInstall); syncInstall();
+  /* Settings (0.24): theme, density and language are rarely changed, so they live at the bottom of the sidebar (the phone's drawer), on the
+     right of the install entry, not in the toolbar; the toolbar keeps the title, the freshness text and what the view needs (toolbarExtra). */
+  const settingsBtn = iconButton('settings', { label: t('shell.settings'), onClick: () => { setDrawer(false); openSettings(); }, className: 'tn-settings-btn' });
+  settingsBtn.setAttribute('aria-haspopup', 'dialog');
   const sidebar = h('aside', { class: 'tn-sidebar', id: 'tn-sidebar' },
     h('div', { class: 'tn-sidebar-head' }, brand()), navEl,
-    h('div', { class: 'tn-sidebar-foot' }, notifBtn, installBtn));
+    h('div', { class: 'tn-sidebar-foot' }, notifBtn, h('div', { class: 'tn-sidebar-row' }, installBtn, settingsBtn)));
   const scrim = h('div', { class: 'tn-scrim', 'aria-hidden': 'true', onclick: () => setDrawer(false) });
   const sbBtn = iconButton('sidebar', { label: t('shell.toggleSidebar'), onClick: toggleSidebar, className: 'tn-sb-toggle' });
   const viewTitle = h('h1', { class: 'tn-toolbar-title tn-ellipsis' });
@@ -178,17 +182,11 @@ export function createApp(cfg0) {
   const fresh = h('button', { class: 'tn-fresh', type: 'button', onclick: () => (pop ? closePop(false) : openPop()), hidden: !cfg.source, 'aria-haspopup': 'dialog', 'aria-expanded': 'false' });
   const reloadBtn = iconButton('refresh', { label: t('common.reload'), onClick: () => doReload(), className: 'tn-hide-phone' });
   reloadBtn.hidden = !cfg.source;
-  const themeBtn = iconButton('contrast', { label: t('shell.theme'), onClick: cycleTheme, className: 'tn-hide-phone' });
-  const densityBtn = cfg.densitySwitch ? iconButton('list', { label: t('shell.density'), onClick: cycleDensity, className: 'tn-hide-phone' }) : null;
-  /* Language menu: only with more than one offered language and no forced locale; the choice is stored and applied by reloading. */
-  const langBtn = offered.length > 1 && !cfg0.locale ? menu(iconButton('languages', { label: t('shell.language'), className: 'tn-hide-phone' }), [
-    { label: t('shell.languageAuto'), checked: !stored || stored === 'auto', onClick: () => chooseLocale('auto') },
-    ...offered.map((l) => ({ label: LOCALE_NAMES[l] || l, checked: stored === l, onClick: () => chooseLocale(l) })),
-  ]) : null;
+  const densityOn = !!cfg.densitySwitch;
+  /* Language choice: only with more than one offered language and no forced locale; the choice is stored and applied by reloading. */
+  const langOn = offered.length > 1 && !cfg0.locale;
   /** @param {string} l */
   function chooseLocale(l) { try { localStorage.setItem('tn-locale', l); } catch {} const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href; if (u.href === location.href) location.reload(); }
-  /* Phone (< 600 px): theme, density and language leave the toolbar for ONE settings entry; otherwise the view title is cut off. */
-  const settingsBtn = iconButton('settings', { label: t('shell.settings'), onClick: openSettings, className: 'tn-settings-btn' });
   const rangeSlot = h('div', { class: 'tn-range', hidden: true });
   /* Main filter bar (round 11): the first filterBar() in the view's content (not `inline`, not in a card) is the view's search and filter. On the
      phone (< 600 px) it leaves the content: a search icon in the toolbar turns the title into a search field (✕ or Escape clears and closes it,
@@ -220,7 +218,7 @@ export function createApp(cfg0) {
   tsBox.addEventListener('pointerdown', () => { tsHeld = true; });
   for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, () => { if (tsHeld) requestAnimationFrame(() => { tsHeld = false; }); }, true);
   searchBtn.hidden = true; filterTb.hidden = true;
-  const toolbar = h('header', { class: 'tn-toolbar' }, sbBtn, viewTitle, infoBtn, tsBox, h('div', { class: 'tn-toolbar-spacer' }), cfg.toolbarExtra || null, rangeSlot, fresh, reloadBtn, searchBtn, langBtn, densityBtn, themeBtn, settingsBtn);
+  const toolbar = h('header', { class: 'tn-toolbar' }, sbBtn, viewTitle, infoBtn, tsBox, h('div', { class: 'tn-toolbar-spacer' }), cfg.toolbarExtra || null, rangeSlot, fresh, reloadBtn, searchBtn);
   const banners = h('div', { class: 'tn-banners' });
   const content = h('main', { class: 'tn-content', id: 'tn-content', tabindex: '-1' });
   const inspTitle = h('h2', { class: 'tn-sheet-title' });
@@ -354,41 +352,25 @@ export function createApp(cfg0) {
 
   /* ---- Theme: System → Light → Dark → System ---- */
   function themeNow() { return document.documentElement.dataset.theme || 'system'; }
-  function cycleTheme() { setTheme(/** @type {string} */ ({ system: 'light', light: 'dark', dark: 'system' }[themeNow()])); }
   /** @param {string} next 'system' | 'light' | 'dark' */
   function setTheme(next) {
     if (next === 'system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = next;
     try { next === 'system' ? localStorage.removeItem('tn-theme') : localStorage.setItem('tn-theme', next); } catch {}
-    syncTheme();
-  }
-  function syncTheme() {
-    const mode = themeNow();
-    const label = t({ system: 'shell.themeSystem', light: 'shell.themeLight', dark: 'shell.themeDark' }[mode]);
-    themeBtn.dataset.tip = label; themeBtn.setAttribute('aria-label', t('shell.themeSwitch', { label }));
-    themeBtn.replaceChildren(icon({ system: 'contrast', light: 'sun', dark: 'moon' }[mode]));
   }
 
-  /* ---- Density: Compact ↔ Comfortable (only with createApp({ densitySwitch: true })) ---- */
-  function cycleDensity() { chooseDensity(getDensity() === 'compact' ? 'comfortable' : 'compact'); }
+  /* ---- Density: Compact ↔ Comfortable (only with createApp({ densitySwitch: true }); chosen in the settings sheet) ---- */
   /** @param {'compact' | 'comfortable'} d */
-  function chooseDensity(d) { setDensity(d, { persist: true }); syncDensity(); }
-  function syncDensity() {
-    if (!densityBtn) return;
-    const mode = getDensity();
-    const label = t(mode === 'comfortable' ? 'shell.densityComfortable' : 'shell.densityCompact');
-    densityBtn.dataset.tip = label; densityBtn.setAttribute('aria-label', t('shell.densitySwitch', { label }));
-    densityBtn.replaceChildren(icon(mode === 'comfortable' ? 'grid' : 'list'));
-  }
+  function chooseDensity(d) { setDensity(d, { persist: true }); }
 
-  /* ---- Settings sheet (phone): theme, density, language in one place ---- */
+  /* ---- Settings sheet (sidebar foot, every width): theme, density, language in one place ---- */
   function openSettings() {
     const rows = [
       field({ label: t('shell.theme') }, segmented({ label: t('shell.theme'), value: themeNow(), onChange: setTheme, options: [
         { value: 'system', label: t('shell.optSystem') }, { value: 'light', label: t('shell.optLight') }, { value: 'dark', label: t('shell.optDark') }] })),
     ];
-    if (densityBtn) rows.push(field({ label: t('shell.density') }, segmented({ label: t('shell.density'), value: getDensity(), onChange: (v) => chooseDensity(v), options: [
+    if (densityOn) rows.push(field({ label: t('shell.density') }, segmented({ label: t('shell.density'), value: getDensity(), onChange: (v) => chooseDensity(v), options: [
       { value: 'compact', label: t('shell.optCompact') }, { value: 'comfortable', label: t('shell.optComfortable') }] })));
-    if (langBtn) rows.push(field({ label: t('shell.language') }, select({ label: t('shell.language'), value: stored && offered.includes(stored) ? stored : 'auto', onChange: (v) => chooseLocale(String(v)),
+    if (langOn) rows.push(field({ label: t('shell.language') }, select({ label: t('shell.language'), value: stored && offered.includes(stored) ? stored : 'auto', onChange: (v) => chooseLocale(String(v)),
       options: [{ value: 'auto', label: t('shell.languageAuto') }, ...offered.map((l) => ({ value: l, label: LOCALE_NAMES[l] || l }))] })));
     openSheet({ title: t('shell.settings'), body: rows });
   }
@@ -908,10 +890,7 @@ export function createApp(cfg0) {
   if (cfg.icon && typeof cfg.icon === 'object') favicon(cfg.icon); else if (cfg.favicon) favicon(cfg.favicon);
   (cfg.root || document.body).append(appEl);
   if (wantsViewportDebug()) viewportDebug();   // ?tn-debug=viewport: live viewport figures (js/viewport-debug.js); nothing without the parameter
-  syncTheme(); syncDensity(); syncSidebarA11y();
-  /* The buttons name the theme and density in effect, also when something else changes them (setDensity() in a board, data-density set by a page). */
-  watchDensity(syncDensity);
-  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  syncSidebarA11y();
   if (levels) {
     /* reload: the stack and position stamped into history.state come back (open sheets do not); a fresh load (deep link, notification) starts
        with the one entry the browser has – the missing lower entries follow with the first touch (all at once; docs/shell.md "Back") */

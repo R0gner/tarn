@@ -3,6 +3,26 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.24.0
+
+Settings out of the toolbar (Homelab Board, round 12): theme, density and language are rarely changed, so they no longer take room in the toolbar on
+any screen.
+
+### Changed
+- **Settings live at the bottom right of the sidebar.** The one settings entry (theme, density, language in one sheet) moved from the phone toolbar
+  into the sidebar foot, on the right of the install entry; on the phone it is in the drawer (a tap closes the drawer and opens the sheet). From 600 px
+  the three toolbar buttons (theme cycle, density, language menu) are gone too: the same sheet on every width. The toolbar keeps the title, the
+  freshness text, the search icon and what the view brings; a board's own action still goes in with `toolbarExtra` (unchanged API). The phone title
+  gets the room of one more button. Catalog keys `shell.themeSystem|Light|Dark|Switch`, `shell.densityCompact|Comfortable|Switch` removed (no
+  longer shown). Guideline rule 16 (docs/dashboard-guidelines.md): the toolbar holds what the view needs now. verify scenario `settings` (was
+  `settings-phone`: phone and desktop, the entry in the sidebar foot at the bottom right, the drawer closed behind the sheet), mutant
+  `settings-in-toolbar`; mutant `toolbar-crowded` puts three buttons back into the phone toolbar itself; scenario `edge-scrollbar` adds a board's own
+  menu and hint button at the toolbar's right edge (the kit has none there now). found by: board (Max, 29.11.)
+
+### Added
+- Gallery: “Tabs in a view” (Shell · App frame) – a tab bar as a direct part of the view with a bleed list in its pane, so geometry checks it on every
+  size (the sideways bleed of 0.18.0 was found only by the Homelab Board check). Snapshots: new `gallery/viewtabs__phone|desktop`.
+
 ## 0.23.0
 
 A board's watchlist in a swipe pane (Markt-Scout board, round 2): its page-level lists reach the screen edges also inside `segmented({ pane, swipe })`,

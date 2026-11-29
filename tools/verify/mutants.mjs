@@ -290,11 +290,22 @@ export const MUTANTS = [
   },
   {
     // the old phone toolbar: theme, density and language as three separate buttons next to the reload button and the freshness text
-    // (no single settings entry): the view title of the gallery is cut to “Foundati…” on a 390 px phone. Since 0.18 the phone freshness text is the
-    // age alone (“now”), which leaves the title room even then; the mutant gives it the width of the old “Updated now” (about 120 px) back
+    // (no single settings entry): the view title of the gallery is cut to “Foundati…” on a 390 px phone. Since 0.24 those buttons do not exist
+    // (settings live in the sidebar foot), so the mutant puts three icon buttons back into the toolbar, shows the reload button and gives the
+    // freshness text the width of the old “Updated now” (about 120 px)
     id: 'toolbar-crowded',
     page: 'gallery', views: ['foundations', 'themes'], sizes: ['phone'], expect: ['toolbar-title'],
-    css: '.tn-hide-phone { display: inline-grid !important; } .tn-toolbar .tn-settings-btn { display: none !important; } .tn-toolbar .tn-fresh { min-width: var(--tn-sz-120) !important; }',
+    css: '.tn-hide-phone { display: inline-grid !important; } .tn-toolbar .tn-fresh { min-width: var(--tn-sz-120) !important; }',
+    js: `(() => { const fix = () => { const tb = document.querySelector('.tn-toolbar'), s = document.querySelector('.tn-settings-btn');
+      if (!tb || !s || tb.querySelector('.tn-mut-crowd')) return; for (let i = 0; i < 3; i++) { const c = s.cloneNode(true); c.className = 'tn-iconbtn tn-mut-crowd'; tb.append(c); } };
+      fix(); new MutationObserver(fix).observe(document.body, { subtree: true, childList: true }); return true; })()`,
+  },
+  {
+    // the settings entry back in the toolbar (before 0.24 on every phone screen): it takes the title's room for a rarely used choice
+    id: 'settings-in-toolbar',
+    check: 'overlay', scenarios: ['settings'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    js: `(() => { const fix = () => { const tb = document.querySelector('.tn-toolbar'), s = document.querySelector('.tn-settings-btn');
+      if (tb && s && s.parentElement !== tb) tb.append(s); }; fix(); new MutationObserver(fix).observe(document.body, { subtree: true, childList: true }); return true; })()`,
   },
   {
     // earlier starter fault: the language switch shrinks in a full header row and scrolls sideways (comfortable phone: “Deutsch” cut off)

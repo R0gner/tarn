@@ -6,7 +6,7 @@ import {
   metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
   cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
-import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes } from './gallery2.js';
+import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes, viewTabsInView } from './gallery2.js';
 import { viewInputs } from './gallery-inputs.js';
 import { viewForms, viewActions } from './gallery-forms.js';
 import { REPORT, SECURITY_CASES } from './markdown-sample.js';
@@ -614,6 +614,8 @@ const app = createApp({
     { id: 'states', label: 'States and sheets', icon: 'alert', render: viewStates },
     { id: 'datasources', label: 'Data sources', icon: 'database', render: viewDataSources, source: dataSourcesSource },
     { id: 'shell', group: 'Shell · App frame', label: 'Shell and boards', icon: 'sidebar', render: viewShell },
+    // a tab bar as a direct part of the view (fixed under the toolbar) with a bleed list in its pane (0.24; the 0.18.0 sideways bleed)
+    { id: 'viewtabs', label: 'Tabs in a view', icon: 'list', render: viewTabsInView },
     // one navigation entry per thing (views[].entries), title from the data and ⓘ next to it (0.11.0)
     { id: 'things', label: 'Entries per thing', icon: 'list', render: viewThings, entries: thingEntries, title: thingTitle, info: thingInfo, infoIcon: 'file-text' },
   ],
