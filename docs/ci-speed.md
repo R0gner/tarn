@@ -82,3 +82,17 @@ Same host as the baseline (load 13–16, I/O pressure "full" 55–70 %): noisy, 
 
 Open: the other fixed `sleep()` calls in `overlay.mjs` (130), one scenario per step; the image-zoom mutants may overlap (check pairwise before pruning); the
 found-by data starts with the first entry after this version.
+
+## Sleeps replaced (stage 3, branch ci3, 24.11.2026)
+
+One scenario (or group) per commit, each with 20 green runs in a row and its mutants detected. The fixed pauses left in `overlay.mjs` add up
+to about 17 s per size (sum over all scenarios); the rest of the overlay time is page loads and real time (transitions, negative windows).
+
+| Scenario | Fixed waits before → after | Worker s per run before → after | Mutants |
+|---|---|---|---|
+| `segmented-swipe` (phone) | 6 × 350 ms after a release, 120 ms reduced motion → rest condition (label, track, neighbour, marker and scroll unchanged on two polls, no animation; at most the old pause) | 9/8/9/9 (4 runs) → 8.1 avg (20 runs) | 6 detected |
+| `form-submit` | 120 + 60 + 100 ms → error/focus, busy, „Running …“ conditions (at most the old pause; the 30 ms click spacing kept) | 4.4 avg (5 runs) → 4.7 avg (20 runs): no measurable gain, the waits are now conditions | `double-submit` detected |
+
+Kept on purpose: the gesture steps (8–10 moves of 16 ms), the holds and negative windows (“nothing happens within 300 ms”), and every
+pause whose end is not observable (native scroll, `touch-press` flash). Open: `param-stale-open`, `touch-press`, `detail-long-title`,
+`confirm-typed` and the other scenarios with 300–700 ms of fixed waits.
