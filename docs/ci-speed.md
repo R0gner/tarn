@@ -82,3 +82,32 @@ Same host as the baseline (load 13–16, I/O pressure "full" 55–70 %): noisy, 
 
 Open: the other fixed `sleep()` calls in `overlay.mjs` (130), one scenario per step; the image-zoom mutants may overlap (check pairwise before pruning); the
 found-by data starts with the first entry after this version.
+
+## Sleeps replaced (stage 3, branch ci3, 24.11.2026)
+
+One scenario (or group) per commit, each with 20 green runs in a row and its mutants detected. The fixed pauses left in `overlay.mjs` add up
+to about 17 s per size (sum over all scenarios); the rest of the overlay time is page loads and real time (transitions, negative windows).
+
+| Scenario | Fixed waits before → after | Worker s per run before → after | Mutants |
+|---|---|---|---|
+| `segmented-swipe` (phone) | 6 × 350 ms after a release, 120 ms reduced motion → rest condition (label, track, neighbour, marker and scroll unchanged on two polls, no animation; at most the old pause) | 9/8/9/9 (4 runs) → 8.1 avg (20 runs) | 6 detected |
+| `form-submit` | 120 + 60 + 100 ms → error/focus, busy, „Running …“ conditions (at most the old pause; the 30 ms click spacing kept) | 4.4 avg (5 runs) → 4.7 avg (20 runs): no measurable gain, the waits are now conditions | `double-submit` detected |
+
+Kept on purpose: the gesture steps (8–10 moves of 16 ms), the holds and negative windows (“nothing happens within 300 ms”), and every
+pause whose end is not observable (native scroll, `touch-press` flash). Open: `param-stale-open`, `touch-press`, `detail-long-title`,
+`confirm-typed` and the other scenarios with 300–700 ms of fixed waits.
+
+## Two flaky spots fixed (stage 4, branch ci4, 29.11.2026, 0.24.1)
+
+Found on 0.17.1 (24.11.): `image-zoom` (phone) red in about 1 of 5 single runs, and once "measurement aborted – Cannot read properties of null (reading 's')"
+in a full run. A quiet host does not show either (30 of 30 and, with 16 busy loops on the host, 20 of 20 single runs green), so the page's CPU was slowed
+through CDP (`Emulation.setCPUThrottlingRate`, a local test knob, not in the tree) until it did.
+
+| Spot | Cause | Fix | Proof |
+|---|---|---|---|
+| `image-zoom` wait for rest | the counter of "unchanged polls" lived in the page and survived from one wait to the next: a wait started right after a release could return on the count of the one before, before the first frame of the glide (script-driven, so not in `getAnimations`); polls every 20 ms also run several times within one slow frame | the wait runs in the page per animation frame, starts from zero on every call and needs three equal frames in a row and no running animation | throttled 25×: 4–6 of 10 runs red (the same series as the next row) |
+| `image-zoom` fling gesture | the fast drag was sent with `sleep(8)` between its touch events; the release speed is read from the events' times and counts as 0 after `FLING_IDLE` (40 ms) without a move, so a slow sender looked like a resting finger ("stops where the finger lifts, no glide"). The double tap had the same dependency on `DOUBLE_TAP_MS` (300) | the fast drag and the touch double tap carry exact CDP timestamps (`Input.dispatchTouchEvent` `timestamp`) | 25× throttled: 10 of 10 green (before: 4–6 red of 10; the double-tap timestamps came after this series). 40× (also before them): 7 of 8, the red one was the double tap (“2 → 2 → 2 → 2”) – not re-run since. Then, unthrottled on the final tree: **50 single runs in a row green**; the 7 viewer mutants all detected |
+| `Cannot read properties of null (reading 's')` | `(await st()).s` after the viewer had been closed (a late single tap after a double tap that missed its window). A null read in a scenario's own code is a plain `TypeError`, so the whole measurement aborted and said nothing about the scenario | `image-zoom` reads the state through `st()`, which reports a gone viewer as an `overlay-missing` finding; any other script error aborts as before but names scenario, size and step (`scenarioError`; tests/verify-overlay-errors.test.mjs) | unit tests; the scenario can only abort with its name now |
+
+Left as it is: the `segmented-swipe` wait from stage 3 also keeps a counter in the page (`window.__rest`) but needs the expected label as well, so it cannot
+resolve on stale state; not changed here. The extreme throttle (40×) is not a load this host reaches; it is a way to find the next such spot.

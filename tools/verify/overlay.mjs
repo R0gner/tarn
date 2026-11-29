@@ -79,11 +79,18 @@ export const SCENARIOS = [
     assert: async (io) => {
       const left = [];
       const tp = (type, px, py) => io.page.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y: py, id: 0 }] });
-      const drag = async (x, y, dx, dy, { hold = false } = {}) => {
+      const drag = async (x, y, dx, dy, { hold = false, lab = 'Runs' } = {}) => {
         await tp('touchStart', x, y); await sleep(30);
         for (let i = 1; i <= 10; i++) { await tp('touchMove', x + (dx * i) / 10, y + (dy * i) / 10); await sleep(16); }
-        if (!hold) { await tp('touchEnd', x + dx, y + dy); await sleep(350); }
+        if (!hold) { await tp('touchEnd', x + dx, y + dy); await rest(lab); }
       };
+      // after a release: the panes have come to rest on the expected part (label), no neighbour is left and nothing is animating; the state
+      // is the same on two polls in a row (a script-driven glide changes it every frame). At most the old pause, so a faulty swipe fails as before
+      const rest = (label, max = 350) => io.until(`(() => { const s = document.querySelector('.g-swipe'); if (!s) return true;
+        const tr = s.querySelector('.tn-segpane-track'), on = s.querySelector('.tn-seg-btn[aria-checked="true"]'), m = s.querySelector('.tn-seg-marker');
+        const k = [on && on.textContent.trim(), tr ? tr.style.transform : '', !!s.querySelector('.tn-segpane-next'), m ? m.getBoundingClientRect().left : 0, scrollY].join('|');
+        const c = window.__rest || (window.__rest = { k: '', n: 0 }); c.n = c.k === k ? c.n + 1 : 0; c.k = k;
+        return c.n >= 2 && c.k.startsWith(${JSON.stringify(label)} + '|') && s.getAnimations({ subtree: true }).length === 0; })()`, max);
       const st = () => io.eval(`(() => { const s = document.querySelector('.g-swipe'); const on = s.querySelector('.tn-seg-btn[aria-checked="true"]');
         const tr = s.querySelector('.tn-segpane-track'), m = s.querySelector('.tn-seg-marker');
         return { on: on && on.textContent.trim(), track: tr.style.transform, next: !!s.querySelector('.tn-segpane-next'), marker: !!m && m.checkVisibility(),
@@ -104,26 +111,26 @@ export const SCENARIOS = [
       if (!s.next) left.push('while the finger pulls, no neighbour is drawn beside the content');
       if (!(s.dx < -pull / 2)) left.push(`the content does not follow the finger (offset ${s.dx} px for a ${pull} px pull)`);
       if (!s.marker) left.push('the marker does not glide while the finger pulls');
-      await tp('touchEnd', p.x - pull, p.y); await sleep(350);
+      await tp('touchEnd', p.x - pull, p.y); await rest('Photos');
       s = await st();
       if (!/^Photos/.test(s.on || '')) return [...left, `a swipe to the left on Runs shows ${s.on} instead of Photos`];
       if (s.next || s.track) left.push(`after the swipe the panes do not rest (neighbour ${s.next}, transform “${s.track}”)`);
       if (!s.strip) left.push('Photos does not show its content after the swipe');
       // a swipe that starts in the image strip (it scrolls sideways itself) belongs to the strip
       p = await point('.g-swipe .tn-imgstrip', 0.8);
-      await drag(p.x, p.y, -150, 0);
+      await drag(p.x, p.y, -150, 0, { lab: 'Photos' });
       s = await st();
       if (!/^Photos/.test(s.on || '')) left.push(`a swipe in the image strip switched to ${s.on}`);
       if (!((await io.eval(`document.querySelector('.g-swipe .tn-imgstrip').scrollLeft`)) > 0)) left.push('a swipe in the image strip does not scroll the strip');
       // … also at its end, where the strip has nothing left to scroll
       await io.eval(`(() => { const e = document.querySelector('.g-swipe .tn-imgstrip'); e.scrollLeft = e.scrollWidth; return null; })()`); await sleep(60);
       p = await point('.g-swipe .tn-imgstrip', 0.8);
-      await drag(p.x, p.y, -150, 0);
+      await drag(p.x, p.y, -150, 0, { lab: 'Photos' });
       s = await st();
       if (!/^Photos/.test(s.on || '')) return [...left, `a swipe in the image strip at its end switched to ${s.on}`];
       // back to the right from below the strip
       p = await point('.g-swipe .tn-segpane-body > .tn-card', 0.3);
-      await drag(p.x, p.y, 160, 0);
+      await drag(p.x, p.y, 160, 0, { lab: 'Runs' });
       s = await st();
       if (!/^Runs/.test(s.on || '')) left.push(`a swipe to the right on Photos shows ${s.on} instead of Runs`);
       // the first part: a rubber band (moves a little), no wrap to the last part
@@ -131,7 +138,7 @@ export const SCENARIOS = [
       await drag(p.x, p.y, 200, 0, { hold: true });
       s = await st();
       if (!(s.dx > 0 && s.dx < 60)) left.push(`at the first part the content moves ${s.dx} px for a 200 px pull (rubber band expected)`);
-      await tp('touchEnd', p.x + 200, p.y); await sleep(350);
+      await tp('touchEnd', p.x + 200, p.y); await rest('Runs');
       s = await st();
       if (!/^Runs/.test(s.on || '')) left.push(`a swipe to the right on the first part shows ${s.on}`);
       // vertical drag: the page scrolls, nothing switches (room below: the gallery may end soon after the demo)
@@ -139,7 +146,7 @@ export const SCENARIOS = [
       await io.eval(`(() => { document.querySelector('.g-swipe').scrollIntoView({ block: 'start', behavior: 'instant' }); return null; })()`);
       const y0 = await io.eval('scrollY');
       p = await point('.g-swipe .tn-segpane-body', 0.5);
-      await drag(p.x, p.y + 40, 40, -160);
+      await drag(p.x, p.y + 40, 40, -160, { lab: 'Runs' });
       s = await st();
       if (!/^Runs/.test(s.on || '')) left.push(`a mostly vertical drag switched to ${s.on}`);
       if (!((await io.eval('scrollY')) > y0)) left.push('a mostly vertical drag on the content does not scroll the page');
@@ -151,7 +158,7 @@ export const SCENARIOS = [
         await drag(p.x, p.y, -pull, 0, { hold: true });
         s = await st();
         if (s.track || s.next) left.push(`with reduced motion the content moves with the finger (transform “${s.track}”)`);
-        await tp('touchEnd', p.x - pull, p.y); await sleep(120);
+        await tp('touchEnd', p.x - pull, p.y); await io.until(`document.querySelector('.g-swipe .tn-seg-btn[aria-checked="true"]')?.textContent.trim().startsWith('Photos')`, 120);
         s = await st();
         if (!/^Photos/.test(s.on || '')) left.push(`with reduced motion a swipe to the left shows ${s.on} instead of Photos`);
       } finally {
@@ -432,24 +439,47 @@ export const SCENARIOS = [
     assert: async (io) => {
       const left = [];
       const VIEW = 'dialog.tn-viewer[open]';
-      const st = () => io.eval(`(() => { const d = document.querySelector('${VIEW}'); if (!d) return null;
+      const look = () => io.eval(`(() => { const d = document.querySelector('${VIEW}'); if (!d) return null;
         const sl = d.querySelector('.tn-viewer-slide.is-current'), img = sl.querySelector('.tn-viewer-img'), tr = getComputedStyle(img).transform;
         const m = new DOMMatrix(tr === 'none' ? undefined : tr), f = sl.querySelector('.tn-viewer-frame').getBoundingClientRect(), r = img.getBoundingClientRect();
         return { count: d.querySelector('.tn-viewer-count').textContent, s: Math.round(m.a * 100) / 100, tx: Math.round(m.e), ty: Math.round(m.f),
           lx: Math.round(Math.max(0, (m.a * img.offsetWidth - f.width) / 2)), ly: Math.round(Math.max(0, (m.a * img.offsetHeight - f.height) / 2)),
           cx: Math.round(f.left + f.width / 2), cy: Math.round(f.top + f.height / 2), bottom: Math.round(Math.min(innerHeight - 6, r.bottom + (innerHeight - r.bottom) / 2)) }; })()`);
+      // look() is null once the viewer is gone; st() is for every place that reads the state and needs the viewer: a closed viewer there is a finding
+      // ("overlay-missing", naming the step), never a null read that aborts the whole measurement
+      const st = async () => { const z = await look(); if (!z) throw Object.assign(new Error('the viewer is gone where the scenario still needs it (a tap or key closed it earlier)'), { missing: true }); return z; };
       // the slide after the current one: its image loaded and decoded, and (while a finger drags) partly in view
       const nextSlide = () => io.eval(`(() => { const d = document.querySelector('${VIEW}'); const sl = d.querySelector('.tn-viewer-slide.is-current + .tn-viewer-slide'); if (!sl) return null;
         const img = sl.querySelector('.tn-viewer-img'), r = img.getBoundingClientRect();
         return { ready: img.complete && img.naturalWidth > 0, inView: r.width > 0 && r.left < document.documentElement.clientWidth - 20 && r.right > 0, left: Math.round(r.left) }; })()`);
-      // wait for the image to come to rest instead of a fixed pause: the visible count, the current and next slide's position and the zoom
-      // are the same on three polls in a row and nothing in the viewer is animating (CSS transition, or the glide, which is script-driven)
-      const calm = (max = 1500) => io.until(`(() => { const d = document.querySelector('${VIEW}'); if (!d) return true;
-        const sl = d.querySelector('.tn-viewer-slide.is-current'), nx = sl.nextElementSibling, img = sl.querySelector('.tn-viewer-img');
-        const k = [d.querySelector('.tn-viewer-count').textContent, getComputedStyle(img).transform, sl.getBoundingClientRect().left, nx ? nx.getBoundingClientRect().left : 0].join('|');
-        const c = window.__calm || (window.__calm = { k: '', n: 0 }); c.n = c.k === k ? c.n + 1 : 0; c.k = k;
-        return c.n >= 2 && d.getAnimations({ subtree: true }).length === 0; })()`, max);
-      const dbl = async (x, y) => { await io.tapAt(x, y); await sleep(60); await io.tapAt(x, y); await calm(); };
+      // wait for the image to come to rest instead of a fixed pause. Judged per animation frame, in the page, from a fresh start on every call: the
+      // visible count, the current and next slide's position and the zoom are identical in three frames in a row and nothing in the viewer is
+      // animating (CSS transition; the glide is script-driven and not in getAnimations, but it moves the zoom on every frame). A call never
+      // inherits a "calm" from the call before (a counter kept in the page made the wait return at once, before the first frame of a glide that
+      // had just been released, under load: found 29.11.2026), and it needs at least two frames of its own, so a change the last input has
+      // only just caused is seen before the page counts as resting. Resolves true at rest or when the viewer is gone, false after max ms.
+      const calm = (max = 1500) => io.eval(`new Promise((resolve) => {
+        const t0 = performance.now(); let prev = null, same = 0;
+        const tick = () => {
+          const d = document.querySelector('${VIEW}'); if (!d) return resolve(true);
+          const sl = d.querySelector('.tn-viewer-slide.is-current'), nx = sl.nextElementSibling, img = sl.querySelector('.tn-viewer-img');
+          const k = [d.querySelector('.tn-viewer-count').textContent, getComputedStyle(img).transform, sl.getBoundingClientRect().left, nx ? nx.getBoundingClientRect().left : 0].join('|');
+          same = k === prev ? same + 1 : 0; prev = k;
+          if (same >= 2 && d.getAnimations({ subtree: true }).length === 0) return resolve(true);
+          if (performance.now() - t0 >= ${max}) return resolve(false);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      })`);
+      // a double tap: on touch both taps carry exact timestamps (40 ms down, 60 ms between, DOUBLE_TAP_MS is 300) instead of pauses this process
+      // may overshoot on a loaded host; two taps that miss the window are two single taps, and the second one closes the viewer
+      const dbl = async (x, y) => {
+        if (io.mobile) {
+          const t0 = Date.now() / 1000, ev = (type, ms) => io.page.send('Input.dispatchTouchEvent', { type, timestamp: t0 + ms / 1000, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(y), id: 0 }] });
+          await ev('touchStart', 0); await ev('touchEnd', 40); await ev('touchStart', 100); await ev('touchEnd', 140);
+        } else { await io.tapAt(x, y); await sleep(60); await io.tapAt(x, y); }
+        await calm();
+      };
       const tp = (type, pts) => io.page.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map((p, id) => ({ x: Math.round(p.x), y: Math.round(p.y), id })) });
       // a finger drag in 8 steps; end: false keeps the finger down (for a look during the drag), finish() lifts it
       const drag = async (x, y, dx, dy, end = true) => {
@@ -459,17 +489,17 @@ export const SCENARIOS = [
       };
       const lift = async () => { await tp('touchEnd', []); await calm(); };
       await io.key('ArrowRight', 39); await calm();
-      let s = await st();
+      let s = await look();
       if (!s || s.count !== '2 / 6') return [`ArrowRight shows ${JSON.stringify(s)} instead of 2 / 6`];
       const steps = [];
-      for (let i = 0; i < 4; i++) { await dbl(s.cx, s.cy); const z = await st(); steps.push(z ? z.s : 'closed'); }
+      for (let i = 0; i < 4; i++) { await dbl(s.cx, s.cy); const z = await look(); steps.push(z ? z.s : 'closed'); }
       if (steps.join(' ') !== '2 3.5 1 2') left.push(`double taps step through ${steps.join(' → ')} instead of 2 → 3.5 → 1 → 2`);
       if (!(await io.count(VIEW))) return [...left, 'a double tap closed the viewer'];
       if (io.mobile) {
         // zoomed 2×: a drag down pans (here: nothing to pan vertically) and does not close
         s = await st();
         await drag(s.cx, s.cy, 0, 200);
-        let z = await st();
+        let z = await look();
         if (!z) return [...left, 'a drag down on a zoomed image closes the viewer'];
         if (z.s !== 2 || Math.abs(z.ty) > z.ly + 1) left.push(`a drag down at 2× leaves scale ${z.s}, shift ${z.ty} (limit ${z.ly})`);
         // a short drag left pans the image and stays on it (its edge is not reached)
@@ -495,14 +525,18 @@ export const SCENARIOS = [
         await tp('touchStart', [{ x: z.cx - 30, y: z.cy }, { x: z.cx + 30, y: z.cy }]); await sleep(30);
         for (let i = 1; i <= 8; i++) { const h2 = 30 + (80 * i) / 8; await tp('touchMove', [{ x: z.cx - h2, y: z.cy }, { x: z.cx + h2, y: z.cy }]); await sleep(16); }
         await lift();
-        const p = await st();
+        const p = await look();
         if (!p || !(p.s > 2)) left.push(`a pinch to the 3.7-fold distance gives scale ${p && p.s}`);
         // fling: zoomed, a fast drag that is released while moving glides on in its direction and slows down; it never pages; a new finger holds
         // it where it is (and that press does not close); with reduced motion the image stops where the finger lifted
-        const fast = async (dx) => {   // 60 px in 6 moves of 8 ms (about 1 px/ms), released at once
-          await tp('touchStart', [{ x: p.cx, y: p.cy }]); await sleep(20);
-          for (let i = 1; i <= 6; i++) { await tp('touchMove', [{ x: p.cx + (dx * i) / 6, y: p.cy }]); await sleep(8); }
-          await tp('touchEnd', []);
+        // The release speed is measured from the events' own times (FLING_WINDOW, FLING_IDLE = 40 ms), so the events carry exact CDP timestamps
+        // instead of depending on how fast this process can send them: on a loaded host the pauses between the sends stretched past FLING_IDLE and
+        // the release counted as a resting finger (no glide: a flaky "stops where the finger lifts", found 29.11.2026).
+        const fast = async (dx) => {   // 60 px in 6 moves of 8 ms (1 px/ms), released 8 ms after the last move
+          const t0 = Date.now() / 1000, ev = (type, ms, x) => io.page.send('Input.dispatchTouchEvent', { type, timestamp: t0 + ms / 1000, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(p.cy), id: 0 }] });
+          await ev('touchStart', 0, p.cx);
+          for (let i = 1; i <= 6; i++) await ev('touchMove', 20 + 8 * i, p.cx + (dx * i) / 6);
+          await ev('touchEnd', 20 + 8 * 7, p.cx + dx);
         };
         if (p && p.s > 2 && p.lx > 300) {
           let f0 = await st();
@@ -538,8 +572,10 @@ export const SCENARIOS = [
       await dbl(s.cx, s.bottom);
       if (!(await io.count(VIEW))) return [...left, 'a double tap beside the image closes the viewer'];
       await io.key('-'); await calm();   // back to 1× (zoomed on a wide screen the image covers everything: no "beside" left)
-      if ((await st()).s !== 1) left.push('the - key does not zoom back to 1×');
-      await io.tapAt(s.cx, (await st()).bottom); await sleep(120);
+      const back = await look();
+      if (!back) return [...left, 'the viewer is gone after a double tap beside the image and the - key (a late single tap closed it, or the key did)'];
+      if (back.s !== 1) left.push('the - key does not zoom back to 1×');
+      await io.tapAt(s.cx, back.bottom); await sleep(120);
       if (!(await io.count(VIEW))) left.push('a single tap closes before the double-tap wait is over');
       await io.gone(VIEW, 900);
       if (await io.count(VIEW)) left.push('a single tap beside the image does not close the viewer');
@@ -1506,16 +1542,19 @@ export const SCENARIOS = [
     },
     assert: async (io) => {
       const left = [];
-      await io.press('dialog.tn-sheet[open] button[type=submit]'); await sleep(120);
+      // the error and the focus come up at once: wait for them (at most the old 120 ms), then read the state
+      await io.press('dialog.tn-sheet[open] button[type=submit]');
+      await io.until(`!!document.querySelector('dialog.tn-sheet[open] .tn-form .tn-field-error:not([hidden])') && !!document.activeElement?.matches('.tn-form input[type=text]')`, 120);
       const e = await io.eval(`({ err: document.querySelectorAll('dialog.tn-sheet[open] .tn-form .tn-field-error:not([hidden])').length, focus: document.activeElement?.matches('.tn-form input[type=text]'), subs: window.__subs, invalid: document.querySelector('dialog.tn-sheet[open] .tn-form input[type=text]')?.getAttribute('aria-invalid') })`);
       if (e.subs !== 0) left.push('an invalid form is submitted');
       if (e.err < 1 || e.invalid !== 'true') left.push('no error on the empty required field');
       if (!e.focus) left.push('focus does not go to the first invalid field');
       await io.eval(`(() => { const i = document.querySelector('dialog.tn-sheet[open] .tn-form input[type=text]'); i.value = '1.0.0'; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
-      await io.press('dialog.tn-sheet[open] button[type=submit]'); await sleep(60);
+      await io.press('dialog.tn-sheet[open] button[type=submit]'); await io.until('!!window.__f.busy', 60);
       // the second tap: a running button no longer takes pointer events, so the repeated click is sent to the element itself (a double tap on a slow device)
       await io.eval(`document.querySelector('dialog.tn-sheet[open] button[type=submit]').click()`); await sleep(30);
-      await io.eval(`window.__f.requestSubmit()`); await sleep(100);
+      await io.eval(`window.__f.requestSubmit()`);
+      await io.until(`document.querySelector('dialog.tn-sheet[open] button[type=submit]')?.textContent.trim() === 'Running …' && document.querySelectorAll('dialog.tn-sheet[open] .tn-form .is-disabled').length > 0`, 100);
       const run = await io.eval(`({ label: document.querySelector('dialog.tn-sheet[open] button[type=submit]').textContent.trim(), busy: window.__f.busy, locked: document.querySelectorAll('dialog.tn-sheet[open] .tn-form .is-disabled').length })`);
       if (run.label !== 'Running …') left.push(`button says “${run.label}” while running`);
       if (run.locked < 1) left.push('fields are not locked while running');
@@ -1636,6 +1675,14 @@ const STATE_JS = (sel, focus) => `(() => {
   };
 })()`;
 
+/** A script error inside a scenario (a null read in a scenario's own code, a lost browser) aborts the measurement; it must say where: scenario, size and step. */
+export function scenarioError(e, sc, size, step) {
+  const err = e instanceof Error ? e : new Error(String(e));
+  if (err.missing) return err;   // a missing overlay is a finding of its own, not an abort
+  if (!err.scenario) { err.scenario = `${sc.id} ${size.name}`; err.message = `overlay scenario ${sc.id} (${size.name}, ${step}): ${err.message}`; }
+  return err;
+}
+
 /** One task per size × scenario (every task reloads the page: clean state; the unit that one worker runs). */
 export function overlayTasks({ sizes, only, scenarios = SCENARIOS } = {}) {
   const list = sizes && sizes.length ? sizes : OVERLAY_SIZES.map(parseSize);
@@ -1672,7 +1719,7 @@ export async function overlayTask(w, task, opts = {}) {
     if (sc.steady) await evaluate(page, STEADY_START_JS);
     release = await sc.open(io);
   } catch (e) {
-    if (!e.missing) throw e;
+    if (!e.missing) throw scenarioError(e, sc, size, 'open');
     findings.push({ ...ctx, rule: 'overlay-missing', where: '', text: e.message });
     return { findings, scenarios: 1 };
   }
@@ -1683,7 +1730,7 @@ export async function overlayTask(w, task, opts = {}) {
   const add = (rule, text) => findings.push({ ...ctx, rule, where: sc.hash, text });
   if (sc.assert) {
     try { for (const text of await sc.assert(io, size)) add('overlay-behaviour', text); }
-    catch (e) { if (!e.missing) throw e; add('overlay-missing', e.message); }
+    catch (e) { if (!e.missing) throw scenarioError(e, sc, size, 'assert'); add('overlay-missing', e.message); }
   }
   if (sc.steady) { await sleep(120); for (const text of await evaluate(page, STEADY_END_JS)) add('overlay-shift', text); }
   if (st.missing) add('overlay-missing', `${sc.overlay} does not appear`);
