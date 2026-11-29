@@ -35,9 +35,9 @@
 
   /* Text */
   --tn-text:          light-dark(oklch(0.225 0.006 265), oklch(0.955 0.003 265));
-  --tn-text-2:        light-dark(oklch(0.50 0.010 265),  oklch(0.72 0.008 265));
-  --tn-text-3:        light-dark(oklch(0.55 0.008 265),  oklch(0.56 0.008 265));
-  /* text-3 on tinted surfaces (page background, log, zebra): slightly darker in light for ≥ 4.5:1, dark = text-3 */
+  --tn-text-2:        light-dark(oklch(0.47 0.010 265),  oklch(0.72 0.008 265));   /* ≥ 4.5:1 also as the neutral badge in an active sidebar item */
+  --tn-text-3:        light-dark(oklch(0.52 0.008 265),  oklch(0.64 0.008 265));   /* ≥ 4.5:1 on page, card, input field and popover (0.25.1; dark was 3.3–4.0:1) */
+  /* text-3 on tinted surfaces (page background, log, zebra): a little darker in light (also on the sunken background), dark = text-3 */
   --tn-text-3-tint:   light-dark(oklch(0.49 0.009 265),  var(--tn-text-3));
   /* placeholder text in input fields (card-2, popover): ≥ 4.5:1 in both modes; text-3 reaches only 3.4:1 on dark input fields */
   --tn-placeholder:   light-dark(oklch(0.52 0.009 265),  oklch(0.66 0.008 265));
@@ -61,19 +61,19 @@
   --tn-lime:          light-dark(oklch(0.62 0.18 125),  oklch(0.82 0.18 125));
   --tn-brown:         light-dark(oklch(0.52 0.09 50),   oklch(0.62 0.09 50));
   --tn-magenta:       light-dark(oklch(0.60 0.20 325),  oklch(0.68 0.20 325));
-  /* the same hues as text on their tinted surface (tag()): darker in light, lighter in dark, ≥ 4.5:1 */
-  --tn-blue-text:     light-dark(oklch(0.53 0.16 256), oklch(0.76 0.14 256));
-  --tn-orange-text:   light-dark(oklch(0.54 0.16 58),  oklch(0.81 0.14 58));
-  --tn-purple-text:   light-dark(oklch(0.55 0.16 300), oklch(0.76 0.14 300));
-  --tn-green-text:    light-dark(oklch(0.51 0.16 152), oklch(0.77 0.14 152));
-  --tn-red-text:      light-dark(oklch(0.55 0.16 22),  oklch(0.78 0.14 22));
-  --tn-teal-text:     light-dark(oklch(0.51 0.12 182), oklch(0.79 0.12 182));
-  --tn-pink-text:     light-dark(oklch(0.55 0.16 357), oklch(0.77 0.14 357));
-  --tn-yellow-text:   light-dark(oklch(0.53 0.15 92),  oklch(0.85 0.14 92));
-  --tn-cyan-text:     light-dark(oklch(0.51 0.14 230), oklch(0.79 0.14 230));
-  --tn-lime-text:     light-dark(oklch(0.52 0.16 125), oklch(0.85 0.14 125));
-  --tn-brown-text:    light-dark(oklch(0.53 0.09 50),  oklch(0.74 0.09 50));
-  --tn-magenta-text:  light-dark(oklch(0.55 0.16 325), oklch(0.77 0.14 325));
+  /* the same hues as text on their tinted surface (tag()): darker in light, lighter in dark, ≥ 4.5:1 on page, card and zebra (0.25.1: light was 3.8–4.1:1 off the card) */
+  --tn-blue-text:     light-dark(oklch(0.5 0.16 256), oklch(0.76 0.14 256));
+  --tn-orange-text:   light-dark(oklch(0.51 0.16 58),  oklch(0.81 0.14 58));
+  --tn-purple-text:   light-dark(oklch(0.51 0.16 300), oklch(0.76 0.14 300));
+  --tn-green-text:    light-dark(oklch(0.475 0.16 152), oklch(0.77 0.14 152));
+  --tn-red-text:      light-dark(oklch(0.505 0.16 22),  oklch(0.78 0.14 22));
+  --tn-teal-text:     light-dark(oklch(0.47 0.12 182), oklch(0.79 0.12 182));
+  --tn-pink-text:     light-dark(oklch(0.51 0.16 357), oklch(0.77 0.14 357));
+  --tn-yellow-text:   light-dark(oklch(0.5 0.15 92),  oklch(0.85 0.14 92));
+  --tn-cyan-text:     light-dark(oklch(0.475 0.14 230), oklch(0.79 0.14 230));
+  --tn-lime-text:     light-dark(oklch(0.485 0.16 125), oklch(0.85 0.14 125));
+  --tn-brown-text:    light-dark(oklch(0.495 0.09 50),  oklch(0.74 0.09 50));
+  --tn-magenta-text:  light-dark(oklch(0.51 0.16 325), oklch(0.77 0.14 325));
 
   /* Status – traffic light. Use only these variables for states. */
   --tn-ok:            var(--tn-green);
@@ -82,15 +82,16 @@
   --tn-unknown:       var(--tn-indicator);
   --tn-pending:       var(--tn-purple);
   --tn-info:          var(--tn-blue);
-  /* Status as text (badges, status text, danger button): tinted darker in light for ≥ 4.5:1, dark = status value.
+  /* Status as text (badges, status text, danger button): ≥ 4.5:1 on its own badge surface over page, card, input field and popover (0.25.1: badges were
+     3.8–4.1:1); darker in light, lighter in dark for bad/info/pending (ok and warn already pass there).
      Status dots, surfaces (--tn-*-bg) and chart colours keep the status values above. */
-  --tn-ok-text:       light-dark(oklch(0.50 0.13 152), var(--tn-ok));
-  --tn-warn-text:     light-dark(oklch(0.52 0.12 70),  var(--tn-warn));
-  --tn-bad-text:      light-dark(oklch(0.52 0.19 25),  var(--tn-bad));
-  --tn-info-text:     light-dark(oklch(0.50 0.16 256), var(--tn-info));
-  --tn-pending-text:  light-dark(oklch(0.50 0.17 300), var(--tn-pending));
-  /* Primary button background (white text): darker in light for ≥ 5:1, dark = accent */
-  --tn-primary:       light-dark(oklch(0.53 0.17 256), var(--tn-accent));
+  --tn-ok-text:       light-dark(oklch(0.47 0.13 152),  var(--tn-ok));
+  --tn-warn-text:     light-dark(oklch(0.495 0.12 70), var(--tn-warn));
+  --tn-bad-text:      light-dark(oklch(0.495 0.19 25), oklch(0.725 0.17 25));
+  --tn-info-text:     light-dark(oklch(0.485 0.16 256), oklch(0.695 0.16 256));
+  --tn-pending-text:  light-dark(oklch(0.50 0.17 300), oklch(0.71 0.16 300));
+  /* Primary button background and filter count (white text): ≥ 4.5:1 in both modes (0.25.1: dark was the accent, 3.1:1) */
+  --tn-primary:       light-dark(oklch(0.53 0.17 256), oklch(0.57 0.17 256));
   /* Status as surface (badges, banners): colour with low opacity */
   --tn-ok-bg:         color-mix(in oklch, var(--tn-ok) 14%, transparent);
   --tn-warn-bg:       color-mix(in oklch, var(--tn-warn) 16%, transparent);

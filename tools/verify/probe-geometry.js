@@ -19,7 +19,7 @@
 //   touch48    comfortable density (opts.strictTouch): interactive element, own box < 48 px; no exceptions
 //   contrast   text/background contrast below 4.5 (large 3) – warning
 (function tnGeometry(opts) {
-  const o = Object.assign({ tol: 1, alignTol: 1.5, minTouch: 40, touch: false, contrast: true, maxPerRule: 60 }, opts || {});
+  const o = Object.assign({ tol: 1, alignTol: 1.5, minTouch: 32, touch: false, contrast: true, maxPerRule: 60 }, opts || {});
   const findings = [], warnings = [];
   const de = document.documentElement;
   const VW = de.clientWidth;

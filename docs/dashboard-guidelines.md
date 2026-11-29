@@ -95,7 +95,7 @@ Why: the reader expects a row tap to stay where they are; a jump they did not se
 Do: `statTile({ label: 'Hosts', go: 'view', onClick: () => app.go('hosts') })`; a container's open updates as `metricRow({ go: 'view', onClick: () =>
 app.go('updates', { open }) })` in its detail.
 Don't: `metricRow({ onClick: () => app.go('jobs', { open: id }) })` on the overview – a chevron that leaves the view; or a second small button
-on the row (put the jump into the detail). A row with a toggle of its own (the watch eye) still shows its chevron: the toggle left of it, both ≥ 40 px
+on the row (put the jump into the detail). A row with a toggle of its own (the watch eye) still shows its chevron: the toggle left of it, both at least the touch minimum of rule 17
 to tap on a phone – the toggle says what it switches, the chevron that the row opens.
 
 **16. The toolbar holds what the view needs now; rarely used choices live at the bottom of the sidebar.** Title, search, freshness and the view's
@@ -103,6 +103,12 @@ own action sit in the toolbar; theme, density and language are the kit's setting
 Why: every icon in the toolbar is on every screen and takes room from the title, for a choice made once.
 Do: `createApp({ toolbarExtra: iconButton('plus', { label: 'New job' }) })` for the one action the board needs on every screen.
 Don't: a theme or language button of the board's own in the toolbar next to the freshness text.
+
+**17. Tarn stays compact: touch targets are at least 32 px, with a mouse at least 24 px.** That is below the 44/48 px of the platform guidelines, chosen on purpose
+for information density (compact is the default; `comfortable` density keeps 48 px). The hit area counts, not only the drawn box: a small icon may carry a larger invisible touch area.
+Why: a board shows many rows, switches and counters on one phone screen; the owner has used the compact sizes daily without trouble, and bigger controls would cost the overview.
+Do: use the kit's controls as they are (segmented switches 34 px, sort and filter buttons 36 px on touch); a new control is at least 32 px high and wide on touch.
+Don't: enlarge the kit's controls "to be safe", nor build a touch control below 32 px (a 24 px icon is fine with a 32 px touch area).
 
 ## How much goes on the overview
 
@@ -121,5 +127,5 @@ wrong block: fix that first (rule 2). The one exception is a display that cannot
 ## What the checks find
 
 `verify` fails on running text that is always visible in a card, section, tile or row beyond a limit, on an info banner that sits on a view, and on an
-`info` text over 280 characters (limits and exceptions: [checks](checks.md#content)). Rule 15 is checked for the symbol (`go-symbol`: a `go: 'view'` element shows the link symbol and no chevron), not for the handler. Rules 1, 6 and 8 to 14 cannot be checked by a machine, rules
+`info` text over 280 characters (limits and exceptions: [checks](checks.md#content)). Rule 15 is checked for the symbol (`go-symbol`: a `go: 'view'` element shows the link symbol and no chevron), not for the handler. Rule 17 is checked as `touch` (hit area below 32 px on touch sizes). Rules 1, 6 and 8 to 14 cannot be checked by a machine, rules
 2, 3, 4 and 7 only by length and placement: check those yourself before handing in.

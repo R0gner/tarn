@@ -37,7 +37,7 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
 8. **Data through `dataSource`**: the toolbar shows “Updated … ago” (red from `staleAfter`), a banner on error/stale data; the last
    state stays visible. Every view handles `!ctx.data` with `loading()` or `error({ onRetry })`.
 9. **Mobile first**: everything must work at 390 px without sideways scrolling (also `timeline`: the axis fits the width). Density
-    (`compact` default, `comfortable` for car screens: `data-density` on `<html>`, 48 px targets) is a token matter: never branch on it in a component.
+    (`compact` default, `comfortable` for car screens: `data-density` on `<html>`, 48 px targets) is a token matter: never branch on it in a component. Tarn stays compact on purpose: touch targets at least 32 px, with a mouse 24 px (docs/dashboard-guidelines.md rule 17); do not enlarge kit controls.
 10. **Hover, hints, overlays only through the kit:** content you only see by pointing (heat map, timeline bars, chart points) is a
     data card (`dataCard()`); text and icon buttons get the small hint (`iconButton`, `tooltip()`; truncated text automatically). No
     `title` attributes, no own popups: menus, toasts and tooltips automatically sit above open sheets (overlay layer, see docs/design.md).

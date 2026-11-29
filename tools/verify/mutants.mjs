@@ -142,6 +142,13 @@ export const MUTANTS = [
     css: '.tn-iconbtn { width: 40px; height: 40px; }',
   },
   {
+    // Tarn's own touch minimum is 32 px (guideline rule 17): an icon button shrunk to 28 px on touch, hit area included, is reported (`touch`); the kit's
+    // 34 px segmented buttons and 36 px buttons stay green (base pass)
+    id: 'touch-target-below-32',
+    page: 'gallery', views: ['buttons'], sizes: ['phone'], expect: ['touch'],
+    css: '.tn-iconbtn { width: 28px; height: 28px; min-width: 0; min-height: 0; } .tn-iconbtn::before, .tn-iconbtn::after { display: none; }',
+  },
+  {
     // comfortable density: the token itself is lowered (every control that follows --tn-hit gets small)
     id: 'comfortable-hit-token-lowered',
     page: 'gallery-comfortable', views: ['buttons', 'inputs'], sizes: ['phone', 'desktop'], expect: ['touch48'],

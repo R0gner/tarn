@@ -60,6 +60,14 @@ touchscreen or a big finger: larger type, more space, every interactive element 
 [shell](shell.md#theme-and-density). Components never branch on the density (lint rule `density`: `data-density` appears only in `css/tokens.css`); a
 control that must change gets a token.
 
+**Compact on purpose.** In compact density Tarn's own minimum for a touch target is **32 px** (hit area included) and **24 px** with a mouse – below the
+44/48 px of the platform guidelines, chosen for information density (segmented switches 34 px, sort and filter buttons 36 px on the phone). Do not enlarge
+kit controls; [guideline rule 17](dashboard-guidelines.md), verify rule `touch` (mutant `touch-target-below-32`).
+
+**Contrast.** Small text reaches 4.5:1 in both themes: status badges (`--tn-*-text` on their tinted surface), muted text (`--tn-text-2`, `--tn-text-3` on
+page, card, input field and popover), tag text, and the white text on `--tn-primary` (primary button, filter count). `tests/contrast.test.mjs` computes it
+from the tokens; the geometry check reports measured contrast below 4.5 as a warning.
+
 | Token | compact | comfortable |
 |---|---|---|
 | `--tn-fs-xs` / `-section` / `-label` / `-body` / `-lg` / `-stat` / `-input` | 11 / 11.5 / 12 / 13 / 15 / 20 / 16 px | 13 / 14 / 15 / 17 / 20 / 28 / 18 px |

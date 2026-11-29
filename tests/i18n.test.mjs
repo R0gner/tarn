@@ -90,7 +90,7 @@ test('formats follow the locale and the time zone', () => {
   setLocale('de'); assert.equal(fmtNum(12345.678), '12.345,68'); assert.equal(fmtTime(t0), '07:15'); assert.equal(fmtDate(t0), '09.11.2026');
   setLocale('fr'); assert.equal(fmtDuration(7300), '2 h 1 min'); assert.match(fmtAgo(300), /5\s*min/);
   setLocale('es'); assert.equal(fmtDuration(200000), '2 d 7 h');
-  setLocale('de'); assert.equal(fmtDuration(200000), '2 T 7 Std.');
+  setLocale('de'); assert.equal(fmtDuration(200000), '2 Tg. 7 Std.');
   setLocale('en'); assert.equal(fmtDuration(200000), '2 d 7 h'); assert.equal(fmtAgo(5), 'now');
   const now = Date.UTC(2026, 10, 9, 9, 0);
   assert.match(fmtWhen(Date.UTC(2026, 10, 8, 21, 10), now), /^yesterday /);

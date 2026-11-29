@@ -13,7 +13,7 @@ export default {
   "unit.s": "s",
   "unit.min": "min",
   "unit.h": "Std.",
-  "unit.d": "T",
+  "unit.d": "Tg.",
   "input.select": "Auswählen …",
   "input.search": "Suchen …",
   "input.noMatches": "Keine Treffer",

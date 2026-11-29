@@ -311,3 +311,7 @@ input[type="number"].tn-input-el { appearance: textfield; }
     content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, var(--tn-hit)); height: max(100%, var(--tn-hit)); transform: translate(-50%, -50%);
   }
 }
+/* Mouse: Tarn's minimum is 24 px (guideline rule 17); the small segmented switch is drawn 22 px, its hit area reaches 24 px without a visual change */
+@media not (pointer: coarse) {
+  .tn-seg-sm .tn-seg-btn::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, var(--tn-sz-24)); transform: translateY(-50%); }
+}

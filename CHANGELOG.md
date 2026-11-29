@@ -3,6 +3,25 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.25.1
+
+Small text stronger, German days as "Tg.", and Tarn's compact tap-target size written down as a rule (Homelab Board, round 13).
+
+### Changed
+- **German days read "Tg."** (`unit.d`: "2 T 7 Std." → "2 Tg. 7 Std."; the filter pills "7 T." / "30 T." → "7 Tg." / "30 Tg."). The other languages keep their units (en/es "d", fr "j").
+  tests/format.test.mjs, tests/i18n.test.mjs; snapshots rewritten (intended, gallery-de table phone and desktop: the unit is 12 px wider, the following column moves 4 px). found by: review (owner decision 29.11.)
+- **Small text reaches 4.5:1 in both themes – tokens only, no per-component change.** Measured on the gallery and the sample board (light/dark, desktop) before → after:
+  status badges light 4.09–4.10 (ok, warn, bad) → ≥ 4.6, info 4.33 → ≥ 4.6; dark bad 3.79–3.86 → 4.56, info 4.03 → 4.57, pending 3.81–4.16 → 4.62 (`--tn-*-text`);
+  sidebar group labels and every muted dark text (`--tn-text-3`: group labels, tab counts, log time, section counts, tooltips) dark 3.6–4.0 → 4.6–5.5 (`oklch(0.56)` → `0.64`), light text-3 on the sunken page 4.0 → 4.6 (`0.55` → `0.52`);
+  neutral badge in an active sidebar item light 4.06–4.10 → 4.62 (`--tn-text-2` `0.50` → `0.47`);
+  filter count and primary button (white on `--tn-primary`) dark 3.14 → 4.53 (`oklch(0.57 0.17 256)`, no longer the accent; light stays 5.37);
+  tag text light 3.8–4.1 off the card (page, zebra) → ≥ 4.55 (twelve `--tn-*-text` darker by 0.03–0.04 L). Dark tags, ok/warn badges in dark and the comfortable (high contrast) values are unchanged.
+  New tests/contrast.test.mjs computes all of this from the tokens (five tests, red on 0.25.0). docs/design.md "Contrast". found by: board (UI check 24.11./29.11., audit contrast hints); tests/contrast.test.mjs
+- **Tarn's own touch minimum is 32 px (24 px with a mouse), written down.** Guideline rule 17 (docs/dashboard-guidelines.md), AGENTS.md principle 9, docs/design.md "Compact on purpose": below the 44/48 px recommendation on purpose, for density;
+  the kit's controls (segmented switch 34 px, sort/filter buttons 36 px on touch) stay as they are. verify `touch` (geometry) took 40 px: now `minTouch` 32 (hit area incl. touch extension, touch sizes); `touch48` of the comfortable density is unchanged.
+  With a mouse the small segmented switch (drawn 22 px high) got an invisible hit area of 24 px (`.tn-seg-sm .tn-seg-btn::before`, `not (pointer: coarse)`), so the 24 px rule holds without a visible change; the ui-probe audit (desktop) no longer reports the view tabs and range switches.
+  Mutant `touch-target-below-32` (gallery buttons, phone). found by: review (owner decision 29.11.); the 22 px switch by: board (ui-probe audit, desktop 24 px)
+
 ## 0.25.0
 
 A phone row that opens a detail says so also beside its own toggle (Homelab Board, round 12b).

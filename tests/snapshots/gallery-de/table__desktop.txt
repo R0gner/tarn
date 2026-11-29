@@ -345,7 +345,7 @@ div.tn-app @0,0 1424x4344
                 td.tn-right "21,4 %" @632,1236 104x36
                 td.tn-right "7,12 GB" @736,1236 132x36
                 td.tn-right "43" @868,1236 140x36
-                td.tn-right "3 T" @1004,1236 140x36
+                td.tn-right "3 Tg." @1004,1236 140x36
                 td.tn-right "0" @1144,1236 144x36
                 button.tn-iconbtn "Watch tv-layout-heal-watch" @1300,1240 28x28
                   svg.tn-icon @1308,1244 16x16
@@ -357,7 +357,7 @@ div.tn-app @0,0 1424x4344
                 td.tn-right "3,8 %" @632,1272 104x36
                 td.tn-right "1,4 GB" @736,1272 132x36
                 td.tn-right "12" @868,1272 140x36
-                td.tn-right "41 T" @1004,1272 140x36
+                td.tn-right "41 Tg." @1004,1272 140x36
                 td.tn-right "0" @1144,1272 144x36
                 button.tn-iconbtn "Watch victoria-metrics" @1300,1276 28x28
                   svg.tn-icon @1308,1280 16x16

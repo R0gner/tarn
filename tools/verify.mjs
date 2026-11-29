@@ -12,7 +12,7 @@
 //   types     TypeScript as a pure type checker over the JSDoc types of js/ (jsconfig.json, pinned version, fetched with npx;
 //             skipped with a note when offline). Alias: --types = --only types
 //   geometry  DOM geometry per page × size × scheme × view: overflow, truncated text, overlap, misaligned siblings, words broken
-//             letter by letter, touch targets < 40 px (touch sizes), missing translations, favicon/title, console errors;
+//             letter by letter, touch targets < 32 px (touch sizes; Tarn's own minimum, guideline rule 17), missing translations, favicon/title, console errors;
 //             contrast only as a warning
 //   overlay   menus, toasts, tooltips, sheets/panels are on top (elementFromPoint), not inert, focus in the menu; behaviour cases
 //   snapshots text outline of the DOM per view and state against tests/snapshots/ (diff on a mismatch)

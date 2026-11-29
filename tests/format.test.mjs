@@ -35,7 +35,7 @@ test('duration and age', () => {
   assert.equal(fmtDuration(42), '42 s');
   assert.equal(fmtDuration(125), '2 min 5 s');
   assert.equal(fmtDuration(7300), '2 Std. 1 min');
-  assert.equal(fmtDuration(200000), '2 T 7 Std.');
+  assert.equal(fmtDuration(200000), '2 Tg. 7 Std.');
   assert.equal(fmtAgo(5), 'jetzt');
   assert.equal(fmtAgo(300), 'vor 5 Min.');
   assert.equal(fmtAgo(7200), 'vor 2 Std.');
