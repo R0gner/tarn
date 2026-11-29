@@ -3,6 +3,25 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.24.1
+
+Tooling only (the kit's js/ and css/ are unchanged): two flaky spots of the check runner fixed, and the sleeps stage 3 (branch ci3) taken over.
+
+### Tooling
+- **verify overlay `image-zoom` (phone) no longer flakes.** Two causes, found by slowing the page's CPU (`Emulation.setCPUThrottlingRate` 25×: 4–6 of 10 runs red,
+  0 of 10 after the fix; the same runs unthrottled were green, which is why it showed up only under load). 1: the wait for the image "to come to rest" kept its
+  counter in the page between calls, so a call right after a release could return at once on the count of the call before, before the first frame of a
+  glide (a script-driven glide is not in `getAnimations`); it is now judged per animation frame, from a fresh start on each call, in three frames in a
+  row. 2: the fling gesture itself depended on the pauses this process sent between its touch events: past `FLING_IDLE` (40 ms) the release counted as a
+  resting finger and there was no glide ("stops where the finger lifts, no glide"). The fast drag and the double tap (touch) now carry exact CDP
+  timestamps. found by: verify (stage 2 follow-up, 1 of 5 single runs red under load, 24.11.2026)
+- **A script error inside an overlay scenario names the scenario.** "measurement aborted – Cannot read properties of null (reading 's')" came from
+  `image-zoom` reading the viewer's state after something had closed it (a late single tap after a double tap that missed its window): an unguarded
+  `(await st()).s`. In `image-zoom` the state is now read through `st()`, which reports a gone viewer as an `overlay-missing` finding; every other script
+  error in a scenario aborts as before, but with "overlay scenario <id> (<size>, open|assert): …" (`scenarioError`, tests/verify-overlay-errors.test.mjs).
+  found by: a full run on 0.17.1 (aborted once, green on the retry)
+- Branch ci3 merged: `segmented-swipe` and `form-submit` wait for conditions instead of fixed pauses (docs/ci-speed.md "Sleeps replaced").
+
 ## 0.24.0
 
 Settings out of the toolbar (Homelab Board, round 12): theme, density and language are rarely changed, so they no longer take room in the toolbar on
