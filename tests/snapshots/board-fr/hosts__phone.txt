@@ -31,10 +31,8 @@ div.tn-app @0,0 392x844
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Afficher ou masquer la barre latérale" @4,4 40x40
         svg.tn-icon @16,16 16x16
       h1.tn-toolbar-title.tn-ellipsis "Hôtes" @52,16 36x20
-      div.tn-toolbar-spacer @92,24 164x0
-      button.tn-fresh {expanded=false} "il y a 2 min" @260,4 76x40
-      button.tn-iconbtn.tn-settings-btn "Réglages" @344,4 40x40
-        svg.tn-icon @356,16 16x16
+      div.tn-toolbar-spacer @92,24 208x0
+      button.tn-fresh {expanded=false} "il y a 2 min" @304,4 76x40
     main.tn-content @0,48 392x628
       section.tn-card.tn-card-flush @12,60 368x276
         div.tn-card-body @12,60 364x276

@@ -129,8 +129,8 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
 
 A board that wants notifications adds `createApp({ notifications: { api: '/api/push' } })` (sidebar entry + sheet; all states and texts are the kit's), serves
 `vendor/tarn/js/push-sw.js` from its own root (e.g. `GET /sw.js`) and implements the five server calls of docs/notifications.md. No own notification UI, no
-permission prompt outside the sheet (it only ever follows a tap), no service worker with an offline cache. On phones theme, density and language live in one
-settings entry; do not add more toolbar buttons (verify rule `toolbar-title`).
+permission prompt outside the sheet (it only ever follows a tap), no service worker with an offline cache. Theme, density and language live in one
+settings entry at the bottom of the sidebar (the phone's drawer); do not add toolbar buttons for them (verify rule `toolbar-title`, scenario `settings`).
 
 ## Choosing building blocks
 

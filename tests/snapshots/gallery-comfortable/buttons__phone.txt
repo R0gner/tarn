@@ -6,7 +6,7 @@ div.tn-app @0,0 392x3020
         span.tn-bicon @-260,16 24x24
           img.tn-bicon-img @-260,16 24x24
         span.tn-ellipsis "Tarn Gallery" @-224,16 100x24
-    nav.tn-nav "Views" @-272,56 256x1048
+    nav.tn-nav "Views" @-272,56 256x1100
       div.tn-nav-group [presentation] "Core · Tokens" @-272,56 256x32
       a.tn-nav-item @-272,88 256x48
         svg.tn-icon @-260,104 20x20
@@ -64,21 +64,22 @@ div.tn-app @0,0 392x3020
         span.tn-ellipsis "Shell and boards" @-228,972 136x24
       a.tn-nav-item @-272,1008 256x48
         svg.tn-icon @-260,1024 20x20
-        span.tn-ellipsis "NAS for the storeroom" @-228,1020 164x24
-        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-56,1020 24x24
+        span.tn-ellipsis "Tabs in a view" @-228,1020 116x24
       a.tn-nav-item @-272,1056 256x48
         svg.tn-icon @-260,1072 20x20
-        span.tn-ellipsis "Buy a switch" @-228,1068 104x24
+        span.tn-ellipsis "NAS for the storeroom" @-228,1068 164x24
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-56,1068 24x24
+      a.tn-nav-item @-272,1108 256x48
+        svg.tn-icon @-260,1120 20x20
+        span.tn-ellipsis "Buy a switch" @-228,1120 104x24
   div.tn-scrim @0,0 392x844
   div.tn-main @0,0 392x3020
     header.tn-toolbar @0,0 392x56
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @8,4 48x48
         svg.tn-icon @20,16 20x20
       h1.tn-toolbar-title.tn-ellipsis "Buttons and status" @68,16 152x24
-      div.tn-toolbar-spacer @224,28 40x0
-      button.tn-fresh {expanded=false} "now" @272,4 52x48
-      button.tn-iconbtn.tn-settings-btn "Settings" @332,4 48x48
-        svg.tn-icon @344,16 20x20
+      div.tn-toolbar-spacer @224,28 92x0
+      button.tn-fresh {expanded=false} "now" @324,4 52x48
     main.tn-content @0,56 392x2964
       section.tn-card @16,72 360x900
         header.tn-card-head @16,72 356x48

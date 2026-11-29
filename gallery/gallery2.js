@@ -164,7 +164,7 @@ openInstallHint(manualInstall(platform))                 // iPhone/iPad/Safari: 
 export function viewShell(ctx) {
   const sw = (label, opts) => { const b = button(label, { icon: 'grid', iconAfter: 'chevron-down' }); boardSwitcher(b, opts); return b; };
   return [
-    h('p', { class: 'g-intro' }, 'The shell is createApp() with its data source, the board icon and switcher, language menu and install button. A board gets its look from the tokens, its behaviour from the shell.'),
+    h('p', { class: 'g-intro' }, 'The shell is createApp() with its data source, the board icon and switcher, the settings entry (theme, density, language) and install button. A board gets its look from the tokens, its behaviour from the shell.'),
     demo('boardSwitcher() and boardGrid()', `createApp({ title: 'Maintenance', icon: { icon: 'server', color: 'blue' }, boardId: 'maintenance',
   boards: [{ id, name, href, icon?, category? }, …] | '/boards.json', categories: [{ id, label }] })
 boardSwitcher(button, { boards, categories, boardId })   // or on your own button
@@ -183,11 +183,17 @@ boardSwitcher(button, { boards, categories, boardId })   // or on your own butto
         h('div', { class: 'g-grid2' },
           state('flat grid', card({}, boardGrid(normalizeBoards(flat), { current: 'network' }))),
           state('grid with categories', card({}, boardGrid(normalizeBoards(DEMO_BOARDS, DEMO_CATEGORIES), { current: 'media' })))))),
+    demo('Settings: bottom right of the sidebar', `// theme, density and language are ONE settings entry at the bottom right of the sidebar (phone: in the drawer), next to the
+// install entry; it opens one sheet. The toolbar keeps the title, the freshness text, the search icon and the view's own action:
+createApp({ toolbarExtra: iconButton('plus', { label: 'New job' }) })   // a board's own action on every screen`,
+      stage(
+        state('the entry (this gallery: bottom right of the sidebar)', button('Open settings', { icon: 'settings', onClick: () => /** @type {HTMLElement | null} */ (document.querySelector('.tn-settings-btn'))?.click() })),
+        state('toolbarExtra: the board\'s own action', iconButton('plus', { label: 'New job', onClick: () => toast('New job') })))),
     notificationsDemo(),
     demo('Board identity: favicon() and language', `// Every board has its own favicon (SVG) and a descriptive title ("View · Board").
 // With a file: <link rel="icon" type="image/svg+xml" href="favicon.svg">  (made by tools/brand.mjs; template: example/favicon.svg)
 // Without a file:  favicon({ icon: 'server', color: 'purple' })   // or createApp({ icon: { icon, color } })
-// Language: createApp({ locale?, locales?, messages? }); the language menu appears when more than one language is offered`,
+// Language: createApp({ locale?, locales?, messages? }); the settings sheet offers a language choice when more than one language is offered`,
       stage(
         state('Kit logo (icons/logo.svg)', h('img', { src: '../icons/logo.svg', width: 32, height: 32, alt: 'Tarn logo' })),
         state('Sample board', h('img', { src: '../example/favicon.svg', width: 32, height: 32, alt: 'Sample board icon' })),
@@ -203,6 +209,20 @@ boardSwitcher(button, { boards, categories, boardId })   // or on your own butto
         const s = ctx?.src || {};
         return kv([['URL', './fixture.json'], ['State', s.loading ? 'loading …' : s.error ? `Error: ${s.error}` : 'ok'], ['Fetched', s.fetchedAt ? fmtWhen(s.fetchedAt) : '–'], ['Age', fmtAgo(s.age)], ['Stale after', fmtDuration(s.staleAfter)]]);
       })())),
+  ];
+}
+
+/* A tab bar directly inside a view (not in a demo card): the bar sticks under the toolbar and covers the content's width, the pane's bleed list
+   reaches the phone's screen edges, nothing scrolls sideways. 0.18.0 let such a bar bleed sideways; only a board check found it (Homelab Board). */
+export function viewTabsInView() {
+  const hosts = ['nas-a', 'nas-b', 'pi-kitchen', 'pi-garage', 'mini-01', 'mini-02', 'backup-offsite', 'router', 'ap-upstairs', 'ap-cellar', 'printer', 'tv-living'];
+  const all = hosts.map((n, i) => ({ n, i, s: i % 5 === 3 ? 'bad' : i % 4 === 1 ? 'warn' : 'ok' }));
+  const bad = all.filter((x) => x.s !== 'ok');
+  const rows = (xs) => card({ flush: true, bleed: true }, list(xs, (x) => metricRow({ title: x.n, sub: `${10 + x.i} services`, status: x.s, onClick: () => toast(x.n) })));
+  return [
+    segmented({ label: 'Hosts', value: 'all', swipe: true,
+      options: [{ value: 'all', label: 'All', count: all.length }, { value: 'problems', label: 'Problems', count: bad.length, tone: 'bad' }, { value: 'off', label: 'Off', count: 0 }],
+      pane: (v) => (v === 'all' ? rows(all) : v === 'problems' ? rows(bad) : empty({ title: 'No hosts off', compact: true })) }),
   ];
 }
 

@@ -6,7 +6,7 @@ div.tn-app @0,0 1424x1320
         span.tn-bicon @16,12 24x24
           img.tn-bicon-img @16,12 24x24
         span.tn-ellipsis "Tarn Gallery" @48,12 76x20
-    nav.tn-nav "Views" @8,44 192x644
+    nav.tn-nav "Views" @8,44 192x676
       div.tn-nav-group [presentation] "Core · Tokens" @8,44 192x24
       a.tn-nav-item @8,68 192x28
         svg.tn-icon @16,76 16x16
@@ -64,26 +64,23 @@ div.tn-app @0,0 1424x1320
         span.tn-ellipsis "Shell and boards" @40,608 104x20
       a.tn-nav-item @8,632 192x28
         svg.tn-icon @16,640 16x16
-        span.tn-ellipsis "NAS for the storeroom" @40,636 124x20
-        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @172,636 24x20
+        span.tn-ellipsis "Tabs in a view" @40,636 88x20
       a.tn-nav-item @8,660 192x28
         svg.tn-icon @16,668 16x16
-        span.tn-ellipsis "Buy a switch" @40,668 80x20
+        span.tn-ellipsis "NAS for the storeroom" @40,668 124x20
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @172,668 24x20
+      a.tn-nav-item @8,692 192x28
+        svg.tn-icon @16,696 16x16
+        span.tn-ellipsis "Buy a switch" @40,696 80x20
   div.tn-scrim @0,0 1424x900
   div.tn-main @208,0 1216x1320
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
       h1.tn-toolbar-title.tn-ellipsis "Buttons and status" @252,12 116x20
-      div.tn-toolbar-spacer @372,20 816x0
-      button.tn-fresh {expanded=false} "Updated now" @1192,8 92x28
-      button.tn-iconbtn.tn-hide-phone "Reload" @1288,8 28x28
-        svg.tn-icon @1296,12 16x16
-      button.tn-iconbtn.tn-hide-phone {expanded=false} "Language" @1320,8 28x28
-        svg.tn-icon @1328,12 16x16
-      button.tn-iconbtn.tn-hide-phone "Density: Compact (switch)" @1352,8 28x28
-        svg.tn-icon @1360,12 16x16
-      button.tn-iconbtn.tn-hide-phone "Appearance: System (switch)" @1384,8 28x28
+      div.tn-toolbar-spacer @372,20 912x0
+      button.tn-fresh {expanded=false} "Updated now" @1288,8 92x28
+      button.tn-iconbtn.tn-hide-phone "Reload" @1384,8 28x28
         svg.tn-icon @1392,12 16x16
     main.tn-content @208,44 1216x1276
       section.tn-card @224,60 1184x364

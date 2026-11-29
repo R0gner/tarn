@@ -43,6 +43,10 @@
 .tn-sidebar-foot { margin-top: auto; padding-top: var(--tn-s4); position: sticky; bottom: 0; background: inherit; }
 .tn-sidebar-foot:not(:has(> :not([hidden]))) { display: none; }   /* nothing to show (no install prompt, no notifications entry) */
 .tn-install, .tn-notif-entry { width: 100%; justify-content: flex-start; }
+/* last row of the sidebar (the phone's drawer): the install entry and, at the right, the settings entry (theme, density, language; 0.24) */
+.tn-sidebar-row { display: flex; align-items: center; gap: var(--tn-s1); }
+.tn-sidebar-row > .tn-install { flex: 1; width: auto; min-width: 0; }
+.tn-sidebar-row > .tn-settings-btn { flex: none; margin-left: auto; color: var(--tn-text-2); }
 .tn-nav-group { padding: var(--tn-s3) var(--tn-s2) var(--tn-s1); font-size: var(--tn-fs-section); font-weight: var(--tn-fw-strong); color: var(--tn-text-3-tint); }
 .tn-nav-group:first-child { padding-top: var(--tn-s1); }
 /* collapsible group (navGroups[id].collapsible): the heading is a button, the chevron turns when folded */
@@ -82,7 +86,6 @@
 .tn-toolbar-title { font-size: var(--tn-fs-body); font-weight: var(--tn-fw-strong); margin-left: var(--tn-s1); }
 .tn-toolbar-info { flex: none; color: var(--tn-text-3); }   /* ⓘ next to the title (view.info) */
 .tn-toolbar-spacer { flex: 1; }
-.tn-settings-btn { display: none; }   /* phone only, see the media query below */
 .tn-fresh {
   font-size: var(--tn-fs-label); color: var(--tn-text-2); font-variant-numeric: tabular-nums;
   min-height: var(--tn-hit); padding: 0 var(--tn-s2); border-radius: var(--tn-r); white-space: nowrap;
@@ -175,7 +178,6 @@
   .tn-hide-phone { display: none; }
   .tn-range-long { display: none; }
   .tn-range-short { display: inline; }
-  .tn-toolbar .tn-settings-btn { display: inline-grid; }
   .tn-content { padding: var(--tn-s3) var(--tn-page-x); gap: var(--tn-s4); }
   .tn-banners { padding: var(--tn-s2) var(--tn-s3) 0; }
   .tn-toolbar { padding-left: max(var(--tn-s1), env(safe-area-inset-left)); padding-right: max(var(--tn-s2), env(safe-area-inset-right)); }
