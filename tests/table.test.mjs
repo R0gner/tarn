@@ -38,6 +38,12 @@ test('a control inside a row does not open the row', () => {
   assert.equal(opensRow({ closest: () => null }, row), true);
   assert.equal(opensRow({ closest: () => row }, row), true);
   assert.equal(opensRow(null, row), true);
+  // the clicked icon was swapped out of its button before the click reached the row: closest() finds nothing, the event path still has the button
+  const el = (tag) => ({ tag, matches: (sel) => sel.split(', ').includes(tag) });
+  const tr = el('tr'), b = el('button'), svg = el('svg'), td = el('td');
+  assert.equal(opensRow({ closest: () => null }, tr, [svg, b, td, tr, el('tbody')]), false);
+  assert.equal(opensRow({ closest: () => null }, tr, [svg, td, tr]), true);
+  assert.equal(opensRow({ closest: () => null }, tr, [td, tr]), true);
 });
 
 test('measurement grid: as many per line as fit, balanced, at most six', () => {

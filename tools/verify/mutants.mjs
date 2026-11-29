@@ -31,6 +31,12 @@ export const MUTANTS = [
     css: '.tn-card-bleed { margin-inline: calc(-1 * var(--tn-page-x)); }',
   },
   {
+    // 0.25: the row reads only e.target.closest() again – a click on a toggle whose icon is swapped before the click reaches the row opens the row
+    id: 'row-toggle-opens-row',
+    check: 'overlay', scenarios: ['row-toggle-click'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/table.js', from: ", /** @type {any[]} */ (e.composedPath())", to: '' }],
+  },
+  {
     // 0.23: tableHead({ sort }) on a list: the sheet picks an option, but the board is never told – the list keeps its order
     id: 'thead-list-sort-dead',
     check: 'overlay', scenarios: ['thead-list-sort'], sizes: ['phone'], expect: ['overlay-behaviour'],

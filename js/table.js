@@ -199,7 +199,7 @@ export function table(opts) {
     const tr = h('tr', {
       class: cls(k != null && k === selected && 'is-selected'),
       tabindex: opts.onRow ? '0' : null, 'data-key': k ?? null, 'data-go': opts.onRow ? (opts.go === 'view' ? 'view' : 'detail') : null,
-      onclick: onRow ? (/** @type {MouseEvent} */ e) => { if (opensRow(/** @type {any} */ (e.target), e.currentTarget)) onRow(r); } : null,
+      onclick: onRow ? (/** @type {MouseEvent} */ e) => { if (opensRow(/** @type {any} */ (e.target), e.currentTarget, /** @type {any[]} */ (e.composedPath()))) onRow(r); } : null,
       onkeydown: onRow ? (/** @type {KeyboardEvent} */ e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRow(r); } } : null,
     },
     opts.status && h('td', { class: 'tn-td-status', 'data-m': 'status' }, statusDot(st || 'unknown')),

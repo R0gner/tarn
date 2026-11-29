@@ -223,6 +223,23 @@ export const SCENARIOS = [
       if (r2 === r1) left.push('a tap on the current option does not turn the direction of the list');
       return left;
     } },
+  { id: 'row-toggle-click', page: 'gallery', hash: 'table', overlay: '.g-services .tn-table', focus: false, when: (sz) => sz.w >= 1000,
+    // 0.25: a mouse click on a row's toggle that swaps its icon (watch eye, iconButton({ iconPressed })) toggles it and does not open the row; the
+    // click lands on the svg, which the toggle replaces before the click reaches the row (found by: board, UI validator 29.11., Host-Dienste)
+    open: (io) => io.eval(`(() => { document.querySelector('.g-services').scrollIntoView({ block: 'center' }); document.querySelectorAll('.tn-toast').forEach((t) => t.remove()); return null; })()`),
+    assert: async (io) => {
+      const left = [];
+      const r = await io.eval(`(() => { const tr = [...document.querySelectorAll('.g-services tbody tr')].find((t) => t.textContent.includes('victoria-metrics'));
+        const b = tr?.querySelector('td[data-m="action"] button'); const svg = b?.querySelector('svg'); if (!svg) return null;
+        const before = b.getAttribute('aria-pressed'); svg.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        return { before, after: b.getAttribute('aria-pressed') }; })()`);
+      if (!r) { left.push('the gallery services table has no row toggle with an icon'); return left; }
+      await sleep(250);
+      const toasts = await io.eval(`[...document.querySelectorAll('.tn-toast-text')].map((t) => t.textContent.trim())`);
+      if (r.after === r.before) left.push(`a click on the row toggle's icon does not toggle it (aria-pressed ${r.before} → ${r.after})`);
+      if (toasts.includes('victoria-metrics')) left.push('a click on the row toggle\'s icon also opens the row');
+      return left;
+    } },
   { id: 'segpane-bleed', page: 'gallery', hash: 'controls', overlay: '.g-bleed-probe', focus: false, when: (sz) => sz.w < 600,   // bleed is phone only
     // 0.23 (Markt-Scout board, watchlist in a swipe pane): a page-level swipe pane (segmented({ pane, swipe })) with a card({ bleed }) inside.
     // The pane clips sideways for its neighbour; the bleed card must still reach both screen edges, and the pane itself no further than the screen.

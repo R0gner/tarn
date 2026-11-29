@@ -99,13 +99,25 @@ export function flipSort(sort) {
   return { key: sort.key, dir: sort.dir === 'asc' ? 'desc' : 'asc' };
 }
 
+const ROW_CONTROLS = 'button, a[href], input, select, textarea, label, [role="button"], [role="switch"], [role="checkbox"]';
+
 /**
  * Should a click or key on `target` inside a row open the row? Not when it lands on a control inside the row (a toggle, a link, a field).
+ * `path` (the event's composedPath(), 0.25): the elements the event passed on its way up, as they were when it was dispatched. A toggle that swaps
+ * its icon on click (`iconButton({ iconPressed })`) detaches the clicked svg before the click reaches the row; `closest()` from the detached svg
+ * finds no button, and a mouse click on the eye opened the row's detail (found by: board, UI validator 29.11., desktop Host-Dienste).
  * @param {{ closest?: (sel: string) => any } | null} target
  * @param {any} row
+ * @param {Array<{ matches?: (sel: string) => boolean }>} [path]
  */
-export function opensRow(target, row) {
-  const hit = target?.closest?.('button, a[href], input, select, textarea, label, [role="button"], [role="switch"], [role="checkbox"]');
+export function opensRow(target, row, path) {
+  if (path?.length) {
+    for (const el of path) {
+      if (el === row) return true;
+      if (el?.matches?.(ROW_CONTROLS)) return false;
+    }
+  }
+  const hit = target?.closest?.(ROW_CONTROLS);
   return !hit || hit === row;
 }
 

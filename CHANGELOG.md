@@ -15,6 +15,12 @@ A phone row that opens a detail says so also beside its own toggle (Homelab Boar
   strip right of it is 40 px for a tap on the row (measured at 360 px: toggle target 263–307, chevron strip 307–347, title 214 px). Guideline rule 15 (docs/dashboard-guidelines.md), docs/components.md. verify `go-symbol`: a list row with `data-go="detail"` and no
   visible chevron is a finding; mutant `metric-row-no-chevron` (gallery table, phone). found by: board (UI check 24.11.: Dienste rows on the phone)
 
+### Fixed
+- **A mouse click on a row's icon toggle opened the row as well.** `iconButton({ iconPressed, onToggle })` swaps its icon on click, so the clicked svg
+  was out of the button before the click reached the row, `closest('button')` found nothing and the row opened its detail (desktop; a touch tap lands on
+  the button's 44 px target and was fine). The row now reads the event's `composedPath()` (`opensRow(target, row, path)`, tests/table.test.mjs). verify
+  scenario `row-toggle-click` (gallery, desktop), mutant `row-toggle-opens-row`. found by: board (UI validator 29.11., desktop Host-Dienste)
+
 ## 0.24.0
 
 Settings out of the toolbar (Homelab Board, round 12): theme, density and language are rarely changed, so they no longer take room in the toolbar on
