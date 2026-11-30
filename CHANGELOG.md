@@ -3,6 +3,14 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.26.2
+
+A nested section keeps the section gap too (Markt-Scout, round 16b).
+
+### Fixed
+- **A section inside a section or fold has 16 px above its heading, not 8 px.** 0.26.1 set the margin of `.tn-section` to 0 inside `.tn-section` and `.tn-section-fold` and relied on the parent's gap, which is only `--tn-s2` (8 px) there: in the Markt-Scout, “Zahlen” and “Pausiert” (a folding section after a card inside a section) sat 8 px under the card. Now a nested section after other content adds `--tn-s4` − `--tn-s2` (8 px) on top of the parent gap = 16 px; in `.tn-stack`, `.tn-content` and `.tn-cols` (gap 16 px) nothing is added, no double gap.
+  verify: gallery case in cards (`section({ fold })`: card, then a folding section inside a section), mutant `section-gap-nested`. found by: Markt-Scout verify (section-gap)
+
 ## 0.26.1
 
 A section heading no longer sticks to the block above it (Homelab Board, round 16).

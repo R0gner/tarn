@@ -227,6 +227,8 @@
    Grid parents (stack, content, cols, section bodies) already space their children with their own gap, so they get none on top. */
 * + .tn-section { margin-block-start: var(--tn-s4); }
 :is(.tn-stack, .tn-content, .tn-cols, .tn-section, .tn-section-fold) > .tn-section { margin-block-start: 0; }
+/* a section or fold has a small gap (--tn-s2) between its children: a nested section after other content tops it up to the section gap (no double gap) */
+:is(.tn-section, .tn-section-fold) > * + .tn-section { margin-block-start: calc(var(--tn-s4) - var(--tn-s2)); }
 .tn-section-head { display: flex; align-items: center; gap: var(--tn-s2); min-height: var(--tn-sz-24); padding: 0 var(--tn-sp-2); }
 .tn-section-title {
   flex: 1; display: flex; align-items: baseline; gap: var(--tn-s2);

@@ -113,7 +113,9 @@ function viewCards(ctx) {
     demo('section({ fold })', `section('More candidates', { count: 12, fold: { id: 'more', open: false } }, card({ flush: true }, list(…)))
 // the title row folds the content; the state survives redraws (id), not a reload`,
       section('Folded', { count: 2, fold: 'g-fold-closed' }, box('Hidden until the title is tapped.')),
-      section('Open', { count: 1, fold: { id: 'g-fold-open', open: true } }, box('Shown, folds on a tap on the title.'))),
+      section('Open', { count: 1, fold: { id: 'g-fold-open', open: true } }, box('Shown, folds on a tap on the title.')),
+      // a card, then a folding section inside a section (gap 8 px): the nested heading still has the 16 px section gap above it
+      section('Group', {}, card({}, box('Card above the nested section.')), section('Nested, folded', { count: 1, fold: { id: 'g-fold-nested', open: true } }, box('The heading above sits 16 px under the card.')))),
     demo('statTile()', `statTile({ label: 'Jobs', value: 12, sub: '1 error', status: 'bad', onClick: () => app.go('table') })\ntiles(tile, tile, …)   // grid, two columns on phones`,
       tiles(
         statTile({ label: 'Jobs', value: jobs.length, sub: `${bad} ${bad === 1 ? 'error' : 'errors'} · ${warn} ${warn === 1 ? 'warning' : 'warnings'}`, status: bad ? 'bad' : 'ok', onClick: () => ctx.app.go('table') }),

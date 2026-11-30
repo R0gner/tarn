@@ -320,6 +320,12 @@ export const MUTANTS = [
     css: '.tn-content, .tn-stack, .tn-section-fold { gap: 0 !important; row-gap: 0 !important; } .tn-section { row-gap: var(--tn-s2) !important; margin-block-start: 0 !important; }',
   },
   {
+    // a section nested in a section (gap 8 px) after a card: before 0.26.2 the nested heading sat 8 px under the card (margin 0, only the parent's gap)
+    id: 'section-gap-nested',
+    page: 'gallery', views: ['cards'], sizes: ['phone', 'desktop'], expect: ['section-gap'],
+    css: ':is(.tn-section, .tn-section-fold) > * + .tn-section { margin-block-start: 0 !important; }',
+  },
+  {
     // the settings entry back in the toolbar (before 0.24 on every phone screen): it takes the title's room for a rarely used choice
     id: 'settings-in-toolbar',
     check: 'overlay', scenarios: ['settings'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
