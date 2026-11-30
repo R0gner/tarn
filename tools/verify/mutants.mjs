@@ -316,7 +316,7 @@ export const MUTANTS = [
   {
     // sections squeezed together again (an app's plain wrapper div before 0.26.1, or a grid without gap): the heading sticks to the block above
     id: 'section-gap-zero',
-    page: 'gallery', views: ['cards', 'states'], sizes: ['phone', 'desktop'], expect: ['section-gap'],
+    page: 'gallery', views: ['foundations'], sizes: ['phone', 'desktop'], expect: ['section-gap'],
     css: '.tn-content, .tn-stack, .tn-section-fold { gap: 0 !important; row-gap: 0 !important; } .tn-section { row-gap: var(--tn-s2) !important; margin-block-start: 0 !important; }',
   },
   {
