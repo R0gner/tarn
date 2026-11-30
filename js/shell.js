@@ -162,13 +162,13 @@ export function createApp(cfg0) {
   const notif = cfg.notifications ? notifications(cfg.notifications) : null;
   const notifBtn = notif ? button(t('notif.title'), { variant: 'ghost', icon: 'bell', className: 'tn-notif-entry', onClick: () => { notif.open(); setDrawer(false); } }) : null;
   installWatchers.add(syncInstall); syncInstall();
-  /* Settings (0.24): theme, density and language are rarely changed, so they live at the bottom of the sidebar (the phone's drawer), on the
-     right of the install entry, not in the toolbar; the toolbar keeps the title, the freshness text and what the view needs (toolbarExtra). */
-  const settingsBtn = iconButton('settings', { label: t('shell.settings'), onClick: () => { setDrawer(false); openSettings(); }, className: 'tn-settings-btn' });
+  /* Settings (0.26): theme, density and language are rarely changed, so they are a normal entry at the top of the sidebar foot (the phone's drawer),
+     above Notifications and the install entry: icon + label like those, always there; the toolbar keeps the title, the freshness text and what the view needs (toolbarExtra). */
+  const settingsBtn = button(t('shell.settings'), { variant: 'ghost', icon: 'settings', className: 'tn-settings-entry', onClick: () => { setDrawer(false); openSettings(); } });
   settingsBtn.setAttribute('aria-haspopup', 'dialog');
   const sidebar = h('aside', { class: 'tn-sidebar', id: 'tn-sidebar' },
     h('div', { class: 'tn-sidebar-head' }, brand()), navEl,
-    h('div', { class: 'tn-sidebar-foot' }, notifBtn, h('div', { class: 'tn-sidebar-row' }, installBtn, settingsBtn)));
+    h('div', { class: 'tn-sidebar-foot' }, settingsBtn, notifBtn, installBtn));
   const scrim = h('div', { class: 'tn-scrim', 'aria-hidden': 'true', onclick: () => setDrawer(false) });
   const sbBtn = iconButton('sidebar', { label: t('shell.toggleSidebar'), onClick: toggleSidebar, className: 'tn-sb-toggle' });
   const viewTitle = h('h1', { class: 'tn-toolbar-title tn-ellipsis' });

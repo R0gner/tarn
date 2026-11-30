@@ -99,7 +99,7 @@ on the row (put the jump into the detail). A row with a toggle of its own (the w
 to tap on a phone – the toggle says what it switches, the chevron that the row opens.
 
 **16. The toolbar holds what the view needs now; rarely used choices live at the bottom of the sidebar.** Title, search, freshness and the view's
-own action sit in the toolbar; theme, density and language are the kit's settings entry at the bottom right of the sidebar (the phone's drawer).
+own action sit in the toolbar; theme, density and language are the kit's settings entry, a normal entry (icon + label) at the top of the sidebar foot above Notifications and Install (the phone's drawer).
 Why: every icon in the toolbar is on every screen and takes room from the title, for a choice made once.
 Do: `createApp({ toolbarExtra: iconButton('plus', { label: 'New job' }) })` for the one action the board needs on every screen.
 Don't: a theme or language button of the board's own in the toolbar next to the freshness text.

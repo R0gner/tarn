@@ -175,8 +175,9 @@ The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.t
 - Freshness text: a button that opens the source list of the view (name, age, refresh interval, note of every source; stale ones marked) with a
   reload button in it. It is not a reload button itself: a tap that seemed to do nothing was the complaint. Reload turns its icon for at least about
   half a second (reduced motion: no turning, the button is dimmed while busy).
-- **Settings** (0.24): theme, density and language are one settings entry at the bottom right of the sidebar (on the phone the drawer), next to
-  the install entry; it opens one sheet. They are rarely changed, so they take no room in the toolbar on any width. A board's own toolbar action
+- **Settings** (0.24, a normal entry since 0.26): theme, density and language are one settings entry, icon + label “Settings”, the first entry of the
+  sidebar foot (on the phone the drawer): foot order top to bottom Settings · Notifications · Install, the last two drop out where a board does not use them
+  or the app is installed; same row style as they. The sidebar has no icon rail (closed = hidden), so there is no icon-only form. It opens one sheet. They are rarely changed, so they take no room in the toolbar on any width. A board's own toolbar action
   still goes in with `toolbarExtra`. verify scenario `settings`.
 - Phone toolbar (< 600 px): burger, view title, freshness text and what the view needs (search icon). There is no reload
   button in the phone toolbar: tap the freshness text, then “Reload” in the source list. The freshness text gives way

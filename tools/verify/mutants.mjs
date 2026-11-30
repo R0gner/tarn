@@ -309,7 +309,7 @@ export const MUTANTS = [
     id: 'toolbar-crowded',
     page: 'gallery', views: ['foundations', 'themes'], sizes: ['phone'], expect: ['toolbar-title'],
     css: '.tn-hide-phone { display: inline-grid !important; } .tn-toolbar .tn-fresh { min-width: var(--tn-sz-120) !important; }',
-    js: `(() => { const fix = () => { const tb = document.querySelector('.tn-toolbar'), s = document.querySelector('.tn-settings-btn');
+    js: `(() => { const fix = () => { const tb = document.querySelector('.tn-toolbar'), s = document.querySelector('.tn-settings-entry');
       if (!tb || !s || tb.querySelector('.tn-mut-crowd')) return; for (let i = 0; i < 3; i++) { const c = s.cloneNode(true); c.className = 'tn-iconbtn tn-mut-crowd'; tb.append(c); } };
       fix(); new MutationObserver(fix).observe(document.body, { subtree: true, childList: true }); return true; })()`,
   },
@@ -317,8 +317,15 @@ export const MUTANTS = [
     // the settings entry back in the toolbar (before 0.24 on every phone screen): it takes the title's room for a rarely used choice
     id: 'settings-in-toolbar',
     check: 'overlay', scenarios: ['settings'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
-    js: `(() => { const fix = () => { const tb = document.querySelector('.tn-toolbar'), s = document.querySelector('.tn-settings-btn');
+    js: `(() => { const fix = () => { const tb = document.querySelector('.tn-toolbar'), s = document.querySelector('.tn-settings-entry');
       if (tb && s && s.parentElement !== tb) tb.append(s); }; fix(); new MutationObserver(fix).observe(document.body, { subtree: true, childList: true }); return true; })()`,
+  },
+  {
+    // the settings entry as a gear icon button on the right of the install entry again (0.24-0.25), not a normal entry above Notifications
+    id: 'settings-gear-button',
+    check: 'overlay', scenarios: ['settings'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    js: `(() => { const fix = () => { const s = document.querySelector('.tn-settings-entry'), foot = s?.closest('.tn-sidebar-foot');
+      if (!s || !foot || s.classList.contains('tn-mut-gear')) return; s.classList.add('tn-mut-gear'); s.style.width = 'auto'; foot.append(s); }; fix(); new MutationObserver(fix).observe(document.body, { subtree: true, childList: true }); return true; })()`,
   },
   {
     // earlier starter fault: the language switch shrinks in a full header row and scrolls sideways (comfortable phone: “Deutsch” cut off)

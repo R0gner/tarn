@@ -3,6 +3,13 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.26.0
+
+Settings as a normal sidebar entry (Homelab Board, round 15).
+
+### Changed
+- **The settings entry is a normal entry, not a gear button.** Since 0.24 it was an icon button on the right of the install entry; now it is an entry like Notifications and Install: icon + label “Settings” / “Einstellungen”, same row style, height and hover/focus (`.tn-settings-entry`, was `.tn-settings-btn`; the `.tn-sidebar-row` wrapper is gone). Order in the sidebar foot, top to bottom: Settings · Notifications · Install; the last two drop out where a board does not use them or the app is installed, settings is always there. The phone's drawer shows the same entry in the same place. What it opens (the settings sheet) and its accessible name are unchanged; the sidebar has no icon rail (closed = hidden), so there is no icon-only form. verify scenario `settings` checks the entry (icon + label, first in the foot, same height as its siblings, full row, no old gear button), mutant `settings-gear-button` puts it back as a button after the install entry; mutants `toolbar-crowded` and `settings-in-toolbar` follow the new class. Docs: shell.md, guideline rule 16, gallery “Settings: a sidebar entry”. found by: board (Max, 30.11.)
+
 ## 0.25.2
 
 The last two contrast warnings of the board check and a missing mouse hit area (Homelab Board, round 14).

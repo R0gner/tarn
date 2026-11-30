@@ -1034,22 +1034,31 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'settings', page: 'gallery', hash: 'foundations', overlay: 'dialog.tn-sheet[open]', focus: true,
-    // theme, density and language are ONE settings entry at the bottom right of the sidebar (the phone's drawer), not in the toolbar (0.24); the
-    // sheet changes them, and on the phone the drawer is closed behind it
+    // theme, density and language are ONE settings entry: a normal entry (icon + label "Settings"/"Einstellungen") at the top of the sidebar foot
+    // (the phone's drawer), above Notifications and the install entry, same row style and height as they (0.26; 0.24-0.25: a gear button on the right
+    // of the install entry); the sheet changes them, and on the phone the drawer is closed behind it
     open: async (io) => {
-      if (io.size.w < 1000 && (await io.eval(`!!document.querySelector('.tn-sidebar .tn-settings-btn')`))) { await io.press('.tn-sb-toggle'); await sleep(320); }
-      await io.press('.tn-settings-btn');
+      if (io.size.w < 1000 && (await io.eval(`!!document.querySelector('.tn-sidebar .tn-settings-entry')`))) { await io.press('.tn-sb-toggle'); await sleep(320); }
+      await io.press('.tn-settings-entry');
     },
     assert: async (io) => {
       const left = [];
-      const where = await io.eval(`(() => { const b = document.querySelector('.tn-settings-btn'), s = document.querySelector('.tn-sidebar');
-        const r = b?.getBoundingClientRect(), q = s.getBoundingClientRect();
-        return { n: document.querySelectorAll('.tn-settings-btn').length, foot: !!b?.closest('.tn-sidebar-foot'), toolbar: document.querySelectorAll('.tn-toolbar .tn-settings-btn, .tn-toolbar .tn-hide-phone[aria-label*="' + (b?.getAttribute('aria-label') || '-') + '"]').length,
-          fromBottom: r ? Math.round(q.bottom - r.bottom) : -1, fromRight: r ? Math.round(q.right - r.right) : -1, drawer: document.querySelector('.tn-app')?.dataset.drawer || '' }; })()`);
+      const where = await io.eval(`(() => { const b = document.querySelector('.tn-settings-entry'), foot = b?.closest('.tn-sidebar-foot');
+        const kids = foot ? [...foot.children].filter((e) => !e.hidden) : [], rows = kids.map((e) => Math.round(e.getBoundingClientRect().height));
+        const r = b?.getBoundingClientRect();
+        return { n: document.querySelectorAll('.tn-settings-entry').length, old: document.querySelectorAll('.tn-settings-btn, .tn-sidebar-row').length, foot: !!foot,
+          first: kids[0] === b, label: (b?.textContent || '').trim(), name: b?.getAttribute('aria-label') || '', icon: !!b?.querySelector('.tn-icon'), rows,
+          width: r ? Math.round(r.width) : 0, footW: foot ? Math.round(foot.getBoundingClientRect().width) : 0,
+          toolbar: document.querySelectorAll('.tn-toolbar .tn-settings-entry, .tn-toolbar .tn-hide-phone[aria-label*="' + (b?.textContent.trim() || '-') + '"]').length,
+          order: kids.map((e) => (e.className.match(/tn-(settings-entry|notif-entry|install)/) || ['?'])[0]),
+          drawer: document.querySelector('.tn-app')?.dataset.drawer || '' }; })()`);
       if (where.n !== 1 || !where.foot) left.push(`settings entry: ${where.n} found, in the sidebar foot: ${where.foot} (1 in the foot expected)`);
+      if (where.old) left.push('the old gear button / .tn-sidebar-row is still there (settings is a normal entry since 0.26)');
+      if (!where.first) left.push(`the settings entry is not the first entry of the sidebar foot (order: ${where.order.join(' > ')}; settings > notifications > install expected)`);
+      if (!where.icon || !where.label) left.push(`the settings entry has icon: ${where.icon} and label: "${where.label}" (icon + label expected)`);
+      if (new Set(where.rows).size > 1) left.push(`foot entries differ in height (${where.rows.join(', ')} px; the same row style expected)`);
+      if (where.footW && where.width < where.footW - 2) left.push(`the settings entry is ${where.width} px wide in a ${where.footW} px foot (full row expected)`);
       if (where.toolbar) left.push('a settings entry sits in the toolbar');
-      if (where.fromBottom < 0 || where.fromBottom > 40) left.push(`settings entry ${where.fromBottom} px above the sidebar's bottom (at the very bottom expected)`);
-      if (where.fromRight < 0 || where.fromRight > 32) left.push(`settings entry ${where.fromRight} px from the sidebar's right edge (bottom right expected)`);
       if (io.size.w < 1000 && where.drawer === 'open') left.push('the drawer stays open behind the settings sheet');
       const n = await io.eval(`({ seg: document.querySelectorAll('dialog.tn-sheet[open] .tn-seg').length, sel: document.querySelectorAll('dialog.tn-sheet[open] select').length })`);
       if (n.seg !== 2 || n.sel !== 1) left.push(`settings sheet: ${n.seg} segmented controls and ${n.sel} language choice (2 and 1 expected: theme, density, language)`);

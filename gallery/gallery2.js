@@ -183,11 +183,11 @@ boardSwitcher(button, { boards, categories, boardId })   // or on your own butto
         h('div', { class: 'g-grid2' },
           state('flat grid', card({}, boardGrid(normalizeBoards(flat), { current: 'network' }))),
           state('grid with categories', card({}, boardGrid(normalizeBoards(DEMO_BOARDS, DEMO_CATEGORIES), { current: 'media' })))))),
-    demo('Settings: bottom right of the sidebar', `// theme, density and language are ONE settings entry at the bottom right of the sidebar (phone: in the drawer), next to the
-// install entry; it opens one sheet. The toolbar keeps the title, the freshness text, the search icon and the view's own action:
+    demo('Settings: a sidebar entry', `// theme, density and language are ONE settings entry (icon + label) at the top of the sidebar foot (phone: in the drawer), above
+// Notifications and the install entry, same row style; it opens one sheet. The toolbar keeps the title, freshness, search and the view's action:
 createApp({ toolbarExtra: iconButton('plus', { label: 'New job' }) })   // a board's own action on every screen`,
       stage(
-        state('the entry (this gallery: bottom right of the sidebar)', button('Open settings', { icon: 'settings', onClick: () => /** @type {HTMLElement | null} */ (document.querySelector('.tn-settings-btn'))?.click() })),
+        state('the entry (this gallery: top of the sidebar foot)', button('Open settings', { icon: 'settings', onClick: () => /** @type {HTMLElement | null} */ (document.querySelector('.tn-settings-entry'))?.click() })),
         state('toolbarExtra: the board\'s own action', iconButton('plus', { label: 'New job', onClick: () => toast('New job') })))),
     notificationsDemo(),
     demo('Board identity: favicon() and language', `// Every board has its own favicon (SVG) and a descriptive title ("View · Board").

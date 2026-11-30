@@ -41,12 +41,8 @@
 @media (hover: hover) { .tn-brand-btn:hover > .tn-icon { color: var(--tn-text-2); } }
 .tn-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-sp-1); }   /* minmax: a long entry ends in … instead of widening the column (with a classic scrollbar the sidebar is narrower) */
 .tn-sidebar-foot { margin-top: auto; padding-top: var(--tn-s4); position: sticky; bottom: 0; background: inherit; }
-.tn-sidebar-foot:not(:has(> :not([hidden]))) { display: none; }   /* nothing to show (no install prompt, no notifications entry) */
-.tn-install, .tn-notif-entry { width: 100%; justify-content: flex-start; }
-/* last row of the sidebar (the phone's drawer): the install entry and, at the right, the settings entry (theme, density, language; 0.24) */
-.tn-sidebar-row { display: flex; align-items: center; gap: var(--tn-s1); }
-.tn-sidebar-row > .tn-install { flex: 1; width: auto; min-width: 0; }
-.tn-sidebar-row > .tn-settings-btn { flex: none; margin-left: auto; color: var(--tn-text-2); }
+.tn-sidebar-foot:not(:has(> :not([hidden]))) { display: none; }   /* never empty since 0.26 (the settings entry is always there); kept for a foot without it */
+.tn-settings-entry, .tn-notif-entry, .tn-install { width: 100%; justify-content: flex-start; }   /* foot entries, top to bottom: settings (always), notifications, install (0.26: settings is a normal entry, no gear button) */
 .tn-nav-group { padding: var(--tn-s3) var(--tn-s2) var(--tn-s1); font-size: var(--tn-fs-section); font-weight: var(--tn-fw-strong); color: var(--tn-text-3-tint); }
 .tn-nav-group:first-child { padding-top: var(--tn-s1); }
 /* collapsible group (navGroups[id].collapsible): the heading is a button, the chevron turns when folded */

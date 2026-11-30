@@ -1,5 +1,5 @@
 # gallery #/shell · phone 390×844 · dunkel
-div.tn-app @0,0 392x7108
+div.tn-app @0,0 392x7124
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -73,14 +73,14 @@ div.tn-app @0,0 392x7108
         svg.tn-icon @-268,932 16x16
         span.tn-ellipsis "Buy a switch" @-244,928 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x7108
+  div.tn-main @0,0 392x7124
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
       h1.tn-toolbar-title.tn-ellipsis "Shell and boards" @52,16 104x20
       div.tn-toolbar-spacer @160,24 176x0
       button.tn-fresh {expanded=false} "now" @344,4 40x40
-    main.tn-content @0,48 392x7060
+    main.tn-content @0,48 392x7076
       section.tn-card @12,148 368x2104
         header.tn-card-head @12,148 364x40
           div.tn-card-heading @24,160 340x20
@@ -173,203 +173,203 @@ div.tn-app @0,0 392x7108
                     span.tn-bicon.is-letter.tn-c-green @104,1884 44x44
                       span.tn-bicon-letter "O" @120,1896 16x20
                     span.tn-board-name.tn-clamp "Occupational safety regulation" @40,1936 176x16
-      section.tn-card @12,2268 368x380
+      section.tn-card @12,2268 368x396
         header.tn-card-head @12,2272 364x40
           div.tn-card-heading @24,2280 340x20
-            h3.tn-card-title "Settings: bottom right of the sidebar" @24,2280 340x20
-        div.tn-card-body @12,2312 364x336
+            h3.tn-card-title "Settings: a sidebar entry" @24,2280 340x20
+        div.tn-card-body @12,2312 364x352
           button.tn-btn.tn-btn-default @24,2324 128x40
             svg.tn-icon @40,2336 16x16
           button.tn-iconbtn "New job" @24,2396 40x40
             svg.tn-icon @36,2408 16x16
-      section.tn-card @12,2664 368x3100
-        header.tn-card-head @12,2668 364x40
-          div.tn-card-heading @24,2676 340x20
-            h3.tn-card-title "notifications() and the "Notifications" sheet" @24,2676 340x20
-        div.tn-card-body @12,2708 364x3056
-          section.tn-card @24,2720 340x164
-            div.tn-card-body @28,2720 340x164
-              div.tn-notif-panel @40,2732 316x140
-                div.tn-notif @40,2732 316x140
-                  p.tn-notif-title @40,2732 316x20
-                    span.tn-dotlabel @40,2732 136x20
-                      span.tn-dot.tn-s-off @40,2740 8x8
-                  p.tn-muted "Get a message on this device when something needs attention." @40,2764 316x56
-                  div.tn-toolrow @40,2828 316x40
-                    button.tn-btn.tn-btn-primary @40,2828 164x40
-                      svg.tn-icon @52,2840 16x16
-          section.tn-card @24,2920 340x144
-            div.tn-card-body @28,2920 340x144
-              div.tn-notif-panel @40,2932 316x120
-                div.tn-notif @40,2932 316x120
-                  p.tn-notif-title @40,2932 316x20
-                    span.tn-dotlabel @40,2936 136x20
-                      span.tn-dot.tn-s-ok @40,2940 8x8
-                  p.tn-muted "This device (Android, Chrome) gets messages. Send a test to " @40,2964 316x36
-                  div.tn-toolrow @40,3012 316x40
-                    button.tn-btn.tn-btn-default @40,3012 172x40
-                      svg.tn-icon @52,3024 16x16
-                    button.tn-btn.tn-btn-ghost @216,3012 92x40
-                      svg.tn-icon @228,3024 16x16
-          section.tn-card @24,3104 340x220
-            div.tn-card-body @28,3104 340x216
-              div.tn-notif-panel @40,3116 316x192
-                div.tn-notif @40,3116 316x192
-                  p.tn-notif-title @40,3116 316x20
-                    span.tn-dotlabel @40,3116 168x20
-                      span.tn-dot.tn-s-warn @40,3124 8x8
-                  p.tn-muted "This site is not allowed to show notifications. To allow the" @40,3148 316x108
-                  div.tn-toolrow @40,3268 316x40
-                    button.tn-btn.tn-btn-default @40,3268 120x40
-                      svg.tn-icon @52,3280 16x16
-          section.tn-card @24,3360 340x112
-            div.tn-card-body @28,3360 340x112
-              div.tn-notif-panel @40,3372 316x88
-                div.tn-notif @40,3372 316x88
-                  p.tn-notif-title @40,3372 316x20
-                    span.tn-dotlabel @40,3372 204x20
-                      span.tn-dot.tn-s-info @40,3380 8x8
-                  p.tn-muted "This browser cannot show notifications from a web page. Try " @40,3404 316x56
-          section.tn-card @24,3508 340x112
-            div.tn-card-body @28,3508 340x112
-              div.tn-notif-panel @40,3520 316x88
-                div.tn-notif @40,3520 316x88
-                  p.tn-notif-title @40,3520 316x20
-                    span.tn-dotlabel @40,3524 208x20
-                      span.tn-dot.tn-s-bad @40,3528 8x8
-                  p.tn-muted "Browsers only allow notifications on pages opened over https" @40,3552 316x56
-          section.tn-card @24,3660 340x244
-            div.tn-card-body @28,3660 340x244
-              div.tn-notif-panel @40,3672 316x220
-                div.tn-notif @40,3672 316x220
-                  p.tn-notif-title @40,3672 316x20
-                    span.tn-dotlabel @40,3672 248x20
-                      span.tn-dot.tn-s-info @40,3680 8x8
-                  p.tn-muted "On iPhone and iPad, notifications only reach an installed ap" @40,3704 316x56
-                  ol.tn-steps @40,3768 316x120
-                    svg.tn-icon @64,3768 16x16
-                    svg.tn-icon @64,3812 16x16
-          section.tn-card @24,3940 340x92
-            div.tn-card-body @28,3940 340x92
-              div.tn-notif-panel @40,3952 316x68
-                div.tn-notif @40,3952 316x68
-                  p.tn-notif-title @40,3952 316x20
-                    span.tn-dotlabel @40,3956 256x20
-                      span.tn-dot.tn-s-info @40,3960 8x8
-                  p.tn-muted "Notifications are not set up on the server side yet, so ther" @40,3984 316x36
-          section.tn-card @24,4072 340x144
-            div.tn-card-body @28,4072 340x144
-              div.tn-notif-panel @40,4084 316x120
-                div.tn-notif @40,4084 316x120
-                  p.tn-notif-title @40,4084 316x20
-                    span.tn-dotlabel @40,4088 144x20
-                      span.tn-dot.tn-s-bad @40,4092 8x8
-                  p.tn-muted "Notifications cannot be checked right now (HTTP 503). Check " @40,4116 316x36
-                  div.tn-toolrow @40,4164 316x40
-                    button.tn-btn.tn-btn-default @40,4164 120x40
-                      svg.tn-icon @52,4176 16x16
-          section.tn-card @24,4256 340x144
-            div.tn-card-body @28,4256 340x144
-              div.tn-notif-panel @40,4268 316x120
-                div.tn-notif @40,4268 316x120
-                  p.tn-notif-title @40,4268 316x20
-                    span.tn-dotlabel @40,4268 224x20
-                      span.tn-dot.tn-s-bad @40,4276 8x8
-                  p.tn-muted "The background service for notifications did not start (scri" @40,4300 316x36
-                  div.tn-toolrow @40,4348 316x40
-                    button.tn-btn.tn-btn-default @40,4348 120x40
-                      svg.tn-icon @52,4360 16x16
-          section.tn-card @24,4436 340x208
-            div.tn-card-body @28,4436 340x208
-              div.tn-notif-panel @40,4448 316x184
-                div.tn-notif @40,4448 316x120
-                  p.tn-notif-title @40,4448 316x20
-                    span.tn-dotlabel @40,4448 136x20
-                      span.tn-dot.tn-s-ok @40,4456 8x8
-                  p.tn-muted "This device (Android, Chrome) gets messages. Send a test to " @40,4480 316x36
-                  div.tn-toolrow @40,4528 316x40
-                    button.tn-btn.tn-btn-default @40,4528 172x40
-                      svg.tn-icon @52,4540 16x16
-                    button.tn-btn.tn-btn-ghost @216,4528 92x40
-                      svg.tn-icon @228,4540 16x16
-                div.tn-banner.tn-banner-ok [status] @40,4580 316x52
-                  svg.tn-icon @52,4588 16x16
-                  div.tn-banner-text "Turned on. Use “Send test notification” to see how a message" @76,4588 264x32
-          section.tn-card @24,4680 340x208
-            div.tn-card-body @28,4684 340x208
-              div.tn-notif-panel @40,4696 316x184
-                div.tn-notif @40,4696 316x120
-                  p.tn-notif-title @40,4696 316x20
-                    span.tn-dotlabel @40,4696 136x20
-                      span.tn-dot.tn-s-ok @40,4700 8x8
-                  p.tn-muted "This device (Android, Chrome) gets messages. Send a test to " @40,4728 316x36
-                  div.tn-toolrow @40,4776 316x40
-                    button.tn-btn.tn-btn-default @40,4776 172x40
-                      svg.tn-icon @52,4788 16x16
-                    button.tn-btn.tn-btn-ghost @216,4776 92x40
-                      svg.tn-icon @228,4788 16x16
-                div.tn-banner.tn-banner-bad [alert] @40,4828 316x52
-                  svg.tn-icon @52,4836 16x16
-                  div.tn-banner-text "The test could not be sent: push service answered 410" @76,4836 264x32
-          button.tn-btn.tn-btn-default.tn-btn-sm @24,4924 132x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @168,4924 72x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @252,4924 100x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @24,4972 136x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @172,4972 104x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @24,5020 200x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @24,5068 176x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @24,5116 176x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @24,5164 168x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @24,5232 172x36
-            svg.tn-icon @36,5244 16x16
-      section.tn-card @12,5780 368x508
-        header.tn-card-head @12,5780 364x40
-          div.tn-card-heading @24,5792 340x20
-            h3.tn-card-title "Board identity: favicon() and language" @24,5792 340x20
-        div.tn-card-body @12,5820 364x464
-          button.tn-btn.tn-btn-default.tn-btn-sm @248,5832 104x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @24,5900 104x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @156,5900 104x36
-          button.tn-btn.tn-btn-default.tn-btn-sm @24,5972 104x36
-      section.tn-card @12,6304 368x424
-        header.tn-card-head @12,6304 364x40
-          div.tn-card-heading @24,6312 340x20
-            h3.tn-card-title "Language and formats" @24,6312 340x20
-        div.tn-card-body @12,6344 364x380
-          dl.tn-kv @24,6356 340x244
-            dt "Number" @24,6356 96x20
-            dd "12,345.68" @140,6356 228x20
-            dt "Percent" @24,6380 96x20
-            dd "85.7%" @140,6380 228x20
-            dt "Bytes" @24,6400 96x20
-            dd "45 GB" @140,6400 228x20
-            dt "Duration" @24,6424 96x20
-            dd "49 min 10 s" @140,6424 228x20
-            dt "Age" @24,6448 96x20
-            dd "3 hr. ago" @140,6448 228x20
-            dt "Time of day" @24,6472 96x20
-            dd "10:00 AM" @140,6472 228x20
-            dt "Date" @24,6496 96x20
-            dd "11/09/2026" @140,6496 228x20
-            dt "Short date" @24,6516 96x20
-            dd "11/09" @140,6516 228x20
-            dt "Yesterday 22:10" @24,6540 96x20
-            dd "yesterday 10:00 AM" @140,6540 228x20
-            dt "Status" @24,6564 96x36
-            dd "OK · Warning · Error · Unknown · Pending · Note · Off" @140,6564 228x36
-      section.tn-card @12,6740 368x356
-        header.tn-card-head @12,6744 364x40
-          div.tn-card-heading @24,6752 340x20
-            h3.tn-card-title "dataSource()" @24,6752 340x20
-        div.tn-card-body @12,6784 364x312
-          dl.tn-kv @24,6796 340x112
-            dt "URL" @24,6796 96x20
-            dd "./fixture.json" @136,6796 228x20
-            dt "State" @24,6816 96x20
-            dd "ok" @136,6816 228x20
-            dt "Fetched" @24,6840 96x20
-            dd "10:00 AM" @136,6840 228x20
-            dt "Age" @24,6864 96x20
-            dd "now" @136,6864 228x20
-            dt "Stale after" @24,6888 96x20
-            dd "15 min" @136,6888 228x20
+      section.tn-card @12,2680 368x3100
+        header.tn-card-head @12,2684 364x40
+          div.tn-card-heading @24,2692 340x20
+            h3.tn-card-title "notifications() and the "Notifications" sheet" @24,2692 340x20
+        div.tn-card-body @12,2724 364x3056
+          section.tn-card @24,2736 340x164
+            div.tn-card-body @28,2736 340x164
+              div.tn-notif-panel @40,2748 316x140
+                div.tn-notif @40,2748 316x140
+                  p.tn-notif-title @40,2748 316x20
+                    span.tn-dotlabel @40,2748 136x20
+                      span.tn-dot.tn-s-off @40,2756 8x8
+                  p.tn-muted "Get a message on this device when something needs attention." @40,2780 316x56
+                  div.tn-toolrow @40,2844 316x40
+                    button.tn-btn.tn-btn-primary @40,2844 164x40
+                      svg.tn-icon @52,2856 16x16
+          section.tn-card @24,2936 340x144
+            div.tn-card-body @28,2936 340x144
+              div.tn-notif-panel @40,2948 316x120
+                div.tn-notif @40,2948 316x120
+                  p.tn-notif-title @40,2948 316x20
+                    span.tn-dotlabel @40,2952 136x20
+                      span.tn-dot.tn-s-ok @40,2956 8x8
+                  p.tn-muted "This device (Android, Chrome) gets messages. Send a test to " @40,2980 316x36
+                  div.tn-toolrow @40,3028 316x40
+                    button.tn-btn.tn-btn-default @40,3028 172x40
+                      svg.tn-icon @52,3040 16x16
+                    button.tn-btn.tn-btn-ghost @216,3028 92x40
+                      svg.tn-icon @228,3040 16x16
+          section.tn-card @24,3120 340x220
+            div.tn-card-body @28,3120 340x216
+              div.tn-notif-panel @40,3132 316x192
+                div.tn-notif @40,3132 316x192
+                  p.tn-notif-title @40,3132 316x20
+                    span.tn-dotlabel @40,3132 168x20
+                      span.tn-dot.tn-s-warn @40,3140 8x8
+                  p.tn-muted "This site is not allowed to show notifications. To allow the" @40,3164 316x108
+                  div.tn-toolrow @40,3284 316x40
+                    button.tn-btn.tn-btn-default @40,3284 120x40
+                      svg.tn-icon @52,3296 16x16
+          section.tn-card @24,3376 340x112
+            div.tn-card-body @28,3376 340x112
+              div.tn-notif-panel @40,3388 316x88
+                div.tn-notif @40,3388 316x88
+                  p.tn-notif-title @40,3388 316x20
+                    span.tn-dotlabel @40,3392 204x20
+                      span.tn-dot.tn-s-info @40,3396 8x8
+                  p.tn-muted "This browser cannot show notifications from a web page. Try " @40,3420 316x56
+          section.tn-card @24,3524 340x112
+            div.tn-card-body @28,3528 340x112
+              div.tn-notif-panel @40,3540 316x88
+                div.tn-notif @40,3540 316x88
+                  p.tn-notif-title @40,3540 316x20
+                    span.tn-dotlabel @40,3540 208x20
+                      span.tn-dot.tn-s-bad @40,3544 8x8
+                  p.tn-muted "Browsers only allow notifications on pages opened over https" @40,3568 316x56
+          section.tn-card @24,3676 340x244
+            div.tn-card-body @28,3676 340x244
+              div.tn-notif-panel @40,3688 316x220
+                div.tn-notif @40,3688 316x220
+                  p.tn-notif-title @40,3688 316x20
+                    span.tn-dotlabel @40,3688 248x20
+                      span.tn-dot.tn-s-info @40,3696 8x8
+                  p.tn-muted "On iPhone and iPad, notifications only reach an installed ap" @40,3720 316x56
+                  ol.tn-steps @40,3784 316x120
+                    svg.tn-icon @64,3784 16x16
+                    svg.tn-icon @64,3828 16x16
+          section.tn-card @24,3956 340x92
+            div.tn-card-body @28,3960 340x92
+              div.tn-notif-panel @40,3972 316x68
+                div.tn-notif @40,3972 316x68
+                  p.tn-notif-title @40,3972 316x20
+                    span.tn-dotlabel @40,3972 256x20
+                      span.tn-dot.tn-s-info @40,3976 8x8
+                  p.tn-muted "Notifications are not set up on the server side yet, so ther" @40,4000 316x36
+          section.tn-card @24,4088 340x144
+            div.tn-card-body @28,4088 340x144
+              div.tn-notif-panel @40,4100 316x120
+                div.tn-notif @40,4100 316x120
+                  p.tn-notif-title @40,4100 316x20
+                    span.tn-dotlabel @40,4104 144x20
+                      span.tn-dot.tn-s-bad @40,4108 8x8
+                  p.tn-muted "Notifications cannot be checked right now (HTTP 503). Check " @40,4132 316x36
+                  div.tn-toolrow @40,4180 316x40
+                    button.tn-btn.tn-btn-default @40,4180 120x40
+                      svg.tn-icon @52,4192 16x16
+          section.tn-card @24,4272 340x144
+            div.tn-card-body @28,4272 340x144
+              div.tn-notif-panel @40,4284 316x120
+                div.tn-notif @40,4284 316x120
+                  p.tn-notif-title @40,4284 316x20
+                    span.tn-dotlabel @40,4288 224x20
+                      span.tn-dot.tn-s-bad @40,4292 8x8
+                  p.tn-muted "The background service for notifications did not start (scri" @40,4316 316x36
+                  div.tn-toolrow @40,4364 316x40
+                    button.tn-btn.tn-btn-default @40,4364 120x40
+                      svg.tn-icon @52,4376 16x16
+          section.tn-card @24,4452 340x208
+            div.tn-card-body @28,4452 340x208
+              div.tn-notif-panel @40,4464 316x184
+                div.tn-notif @40,4464 316x120
+                  p.tn-notif-title @40,4464 316x20
+                    span.tn-dotlabel @40,4464 136x20
+                      span.tn-dot.tn-s-ok @40,4472 8x8
+                  p.tn-muted "This device (Android, Chrome) gets messages. Send a test to " @40,4496 316x36
+                  div.tn-toolrow @40,4544 316x40
+                    button.tn-btn.tn-btn-default @40,4544 172x40
+                      svg.tn-icon @52,4556 16x16
+                    button.tn-btn.tn-btn-ghost @216,4544 92x40
+                      svg.tn-icon @228,4556 16x16
+                div.tn-banner.tn-banner-ok [status] @40,4596 316x52
+                  svg.tn-icon @52,4608 16x16
+                  div.tn-banner-text "Turned on. Use “Send test notification” to see how a message" @76,4604 264x32
+          section.tn-card @24,4700 340x208
+            div.tn-card-body @28,4700 340x208
+              div.tn-notif-panel @40,4712 316x184
+                div.tn-notif @40,4712 316x120
+                  p.tn-notif-title @40,4712 316x20
+                    span.tn-dotlabel @40,4712 136x20
+                      span.tn-dot.tn-s-ok @40,4720 8x8
+                  p.tn-muted "This device (Android, Chrome) gets messages. Send a test to " @40,4744 316x36
+                  div.tn-toolrow @40,4792 316x40
+                    button.tn-btn.tn-btn-default @40,4792 172x40
+                      svg.tn-icon @52,4804 16x16
+                    button.tn-btn.tn-btn-ghost @216,4792 92x40
+                      svg.tn-icon @228,4804 16x16
+                div.tn-banner.tn-banner-bad [alert] @40,4844 316x52
+                  svg.tn-icon @52,4852 16x16
+                  div.tn-banner-text "The test could not be sent: push service answered 410" @76,4852 264x32
+          button.tn-btn.tn-btn-default.tn-btn-sm @24,4940 132x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @168,4940 72x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @252,4940 100x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @24,4988 136x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @172,4988 104x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @24,5036 200x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @24,5084 176x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @24,5132 176x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @24,5180 168x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @24,5252 172x36
+            svg.tn-icon @36,5260 16x16
+      section.tn-card @12,5796 368x508
+        header.tn-card-head @12,5796 364x40
+          div.tn-card-heading @24,5808 340x20
+            h3.tn-card-title "Board identity: favicon() and language" @24,5808 340x20
+        div.tn-card-body @12,5836 364x464
+          button.tn-btn.tn-btn-default.tn-btn-sm @248,5848 104x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @24,5920 104x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @156,5920 104x36
+          button.tn-btn.tn-btn-default.tn-btn-sm @24,5988 104x36
+      section.tn-card @12,6320 368x424
+        header.tn-card-head @12,6320 364x40
+          div.tn-card-heading @24,6328 340x20
+            h3.tn-card-title "Language and formats" @24,6328 340x20
+        div.tn-card-body @12,6360 364x380
+          dl.tn-kv @24,6372 340x244
+            dt "Number" @24,6372 96x20
+            dd "12,345.68" @140,6372 228x20
+            dt "Percent" @24,6396 96x20
+            dd "85.7%" @140,6396 228x20
+            dt "Bytes" @24,6416 96x20
+            dd "45 GB" @140,6416 228x20
+            dt "Duration" @24,6440 96x20
+            dd "49 min 10 s" @140,6440 228x20
+            dt "Age" @24,6464 96x20
+            dd "3 hr. ago" @140,6464 228x20
+            dt "Time of day" @24,6488 96x20
+            dd "10:00 AM" @140,6488 228x20
+            dt "Date" @24,6512 96x20
+            dd "11/09/2026" @140,6512 228x20
+            dt "Short date" @24,6532 96x20
+            dd "11/09" @140,6532 228x20
+            dt "Yesterday 22:10" @24,6556 96x20
+            dd "yesterday 10:00 AM" @140,6556 228x20
+            dt "Status" @24,6580 96x36
+            dd "OK · Warning · Error · Unknown · Pending · Note · Off" @140,6580 228x36
+      section.tn-card @12,6760 368x356
+        header.tn-card-head @12,6760 364x40
+          div.tn-card-heading @24,6768 340x20
+            h3.tn-card-title "dataSource()" @24,6768 340x20
+        div.tn-card-body @12,6800 364x312
+          dl.tn-kv @24,6812 340x112
+            dt "URL" @24,6812 96x20
+            dd "./fixture.json" @136,6812 228x20
+            dt "State" @24,6836 96x20
+            dd "ok" @136,6836 228x20
+            dt "Fetched" @24,6856 96x20
+            dd "10:00 AM" @136,6856 228x20
+            dt "Age" @24,6880 96x20
+            dd "now" @136,6880 228x20
+            dt "Stale after" @24,6904 96x20
+            dd "15 min" @136,6904 228x20

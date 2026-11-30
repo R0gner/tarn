@@ -178,12 +178,12 @@ div.tn-app @0,0 1424x3660
       section.tn-card @224,1268 1184x196
         header.tn-card-head @224,1268 1184x40
           div.tn-card-heading @236,1280 1160x20
-            h3.tn-card-title "Settings: bottom right of the sidebar" @236,1280 1160x20
+            h3.tn-card-title "Settings: a sidebar entry" @236,1280 1160x20
         div.tn-card-body @224,1308 1184x152
           button.tn-btn.tn-btn-default @236,1320 128x28
             svg.tn-icon @252,1328 16x16
-          button.tn-iconbtn "New job" @508,1320 28x28
-            svg.tn-icon @516,1328 16x16
+          button.tn-iconbtn "New job" @484,1320 28x28
+            svg.tn-icon @492,1328 16x16
       section.tn-card @224,1484 1184x1220
         header.tn-card-head @224,1484 1184x40
           div.tn-card-heading @236,1496 1160x20
