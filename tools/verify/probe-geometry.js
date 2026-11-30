@@ -130,6 +130,14 @@
     push(findings, { rule: 'trigger-chevron', sel: path(el), where: where(el), text: `dropdown trigger “${el.textContent.trim().slice(0, 30)}” has no chevron`, rect: R(el.getBoundingClientRect()) });
   }
 
+  /* ---- section-gap: a section that follows other content has more room above its heading than the heading has to its own content ---- */
+  for (const el of document.querySelectorAll('.tn-section')) {
+    const prev = el.previousElementSibling, head = el.querySelector(':scope > .tn-section-head');
+    if (!prev || !head || !visible(el) || !visible(prev)) continue;
+    const gap = head.getBoundingClientRect().top - prev.getBoundingClientRect().bottom, own = parseFloat(S(el).rowGap) || 0;
+    if (gap >= -1 && gap < own + 2) push(findings, { rule: 'section-gap', sel: `${desc(prev)} + ${desc(el)}`, where: where(el), px: Math.round(gap), text: `section heading “${head.textContent.trim().slice(0, 24)}” sits ${Math.round(gap)} px under the block above (its own heading-to-content gap is ${Math.round(own)} px)`, rect: R(head.getBoundingClientRect()), el });
+  }
+
   /* ---- identity: every board has a favicon and a meaningful title “View · Board” ---- */
   if (!document.head.querySelector('link[rel~="icon"][href]')) push(findings, { rule: 'identity', sel: 'head', where: '', text: 'no <link rel="icon"> (every board has its own favicon)' });
   if (!/\S.*·.*\S/.test(document.title)) push(findings, { rule: 'identity', sel: 'head > title', where: '', text: `title “${document.title}” is not “View · Board”` });

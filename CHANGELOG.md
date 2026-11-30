@@ -3,6 +3,14 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.26.1
+
+A section heading no longer sticks to the block above it (Homelab Board, round 16).
+
+### Fixed
+- **A section that follows other content has a gap above its heading.** `.tn-section` had no outer spacing: only grid parents (`stack()`, the view content) put a gap between sections, so in a plain wrapper div (the Update-Manager's findings list: “Zu prüfen”, “Zielversion installiert”, “Zurückgestellt”, “Erledigt” + its “Anzeigen” button) every heading sat 0 px under the table above. Now `* + .tn-section { margin-block-start: var(--tn-s4) }` (16 px, compact; the heading to its own list stays at `--tn-s2` 8 px), and 0 inside `.tn-stack`, `.tn-content`, `.tn-cols`, `.tn-section` and `.tn-section-fold` (their own gap applies, no doubling); none above the first section. Board: 0 → 16 px.
+  verify: new geometry rule `section-gap` (a section under other content has more room above its heading than between heading and content), mutant `section-gap-zero`. found by: board (Max, 30.11., Update-Manager desktop dark)
+
 ## 0.26.0
 
 Settings as a normal sidebar entry (Homelab Board, round 15).

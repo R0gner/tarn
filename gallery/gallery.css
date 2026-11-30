@@ -1,6 +1,7 @@
 /* Gallery only: demo frames and code hints. Do not use in boards. */
 .g-intro { color: var(--tn-text-2); max-width: 72ch; font-size: var(--tn-fs-body); }
 .g-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s3); }
+.g-demo > .tn-section, .g-grid2 > .tn-section { margin-block-start: 0; }   /* grid parents space their children themselves */
 .g-stage { display: flex; flex-wrap: wrap; gap: var(--tn-s3); align-items: center; }
 .g-stage-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s3); }
 .g-state { display: grid; gap: 6px; justify-items: start; }

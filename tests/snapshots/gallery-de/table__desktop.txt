@@ -1,5 +1,5 @@
 # gallery-de #/table · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x4344
+div.tn-app @0,0 1424x4360
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 192x44
       div.tn-brand @16,12 108x24
@@ -73,7 +73,7 @@ div.tn-app @0,0 1424x4344
         svg.tn-icon @16,696 16x16
         span.tn-ellipsis "Buy a switch" @40,696 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x4344
+  div.tn-main @208,0 1216x4360
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Seitenleiste umschalten" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -82,7 +82,7 @@ div.tn-app @0,0 1424x4344
       button.tn-fresh {expanded=false} "Stand jetzt" @1304,8 76x28
       button.tn-iconbtn.tn-hide-phone "Neu laden" @1384,8 28x28
         svg.tn-icon @1392,12 16x16
-    main.tn-content @208,44 1216x4300
+    main.tn-content @208,44 1216x4316
       div.tn-filterbar.is-main @224,144 1184x68
         div.tn-filter-row @224,152 1184x28
           label.tn-search @224,152 1100x28
@@ -746,7 +746,7 @@ div.tn-app @0,0 1424x4344
                   span.tn-num "21 min" @1324,3296 44x20
                 span.tn-go @1380,3300 16x16
                   svg.tn-icon @1380,3300 16x16
-      section.tn-section @224,3488 1184x504
+      section.tn-section @224,3488 1184x520
         header.tn-section-head @224,3488 1184x24
           h2.tn-section-title "Chips line: mobile: 'tags', filter checks" @228,3492 1180x16
         section.tn-card.tn-card-flush.tn-card-bleed @224,3520 1184x288
@@ -858,74 +858,74 @@ div.tn-app @0,0 1424x4344
                 td.tn-right "S 0 / L 0" @1232,3772 148x32
                 td.tn-td-go @1380,3772 28x32
                   svg.tn-icon @1380,3780 16x16
-        section.tn-section @224,3808 1184x184
-          header.tn-section-head @224,3808 1184x24
-            h2.tn-section-title "Sorted by size (whenSorted)" @228,3812 1180x16
-          section.tn-card.tn-card-flush @224,3840 1184x152
-            div.tn-card-body @224,3840 1184x152
-              div.tn-table-wrap @224,3840 1184x152
-                table.tn-table @224,3840 1184x152
-                  caption.tn-sr "Files sorted by size" @224,3872 0x0
-                  th.tn-td-status "Status" @224,3840 28x32
-                  th @252,3840 76x32
-                    button.tn-th-btn @264,3840 44x32
-                      span.tn-sort @300,3856 12x0
-                  th @328,3840 260x32
-                    button.tn-th-btn @340,3840 48x32
-                      span.tn-sort @376,3856 12x0
-                  th @588,3840 72x32
-                    button.tn-th-btn @600,3840 44x32
-                      span.tn-sort @628,3856 12x0
-                  th @660,3840 124x32
-                    button.tn-th-btn @672,3840 56x32
-                      span.tn-sort @716,3856 12x0
-                  th @780,3840 124x32
-                    button.tn-th-btn @792,3840 44x32
-                      span.tn-sort @824,3856 12x0
-                  th @904,3840 108x32
-                    button.tn-th-btn @916,3840 84x32
-                      span.tn-sort @988,3856 12x0
-                  th @1012,3840 92x32
-                    button.tn-th-btn @1024,3840 68x32
-                      span.tn-sort @1080,3856 12x0
-                  th.tn-right @1104,3840 88x32
-                    button.tn-th-btn @1124,3840 56x32
-                      span.tn-sort @1124,3856 12x0
-                  th.tn-right @1192,3840 68x32
-                    button.tn-th-btn @1204,3840 44x32
-                      span.tn-sort @1204,3856 12x0
-                  th.tn-right @1260,3840 148x32
-                    button.tn-th-btn @1272,3840 124x32
-                      span.tn-sort @1272,3856 12x0
-                  td.tn-td-status @224,3872 28x44
-                    span.tn-dot.tn-s-ok [img] "In Ordnung" @236,3892 8x8
-                  span.tn-t-ok "Sending" @264,3884 52x16
-                  td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @328,3872 260x44
-                  span.tn-tag.tn-tag-teal "Library" @600,3884 48x20
-                  span.tn-tag.tn-tag-orange "beta.example" @672,3884 84x20
-                  span.tn-tag.tn-tag-cyan "Cross-seed" @916,3884 76x20
-                  td.tn-right @1104,3872 88x44
-                    span.tn-t-ok "1,81 MB/s" @1116,3884 64x16
-                  td.tn-right "0,53" @1192,3872 68x44
-                  td.tn-right "S 12 / L 3" @1260,3872 148x44
-                  td.tn-td-status @224,3916 28x44
-                    span.tn-dot.tn-s-info [img] "Hinweis" @236,3936 8x8
-                  span.tn-t-info "Loading" @264,3928 48x16
-                  td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @328,3916 260x44
-                  span.tn-tag.tn-tag-magenta "Fund" @600,3928 40x20
-                  span.tn-tag.tn-tag-blue "alpha.example" @672,3928 88x20
-                  span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @1024,3928 40x20
-                  td.tn-right @1104,3916 88x44
-                    span.tn-t-ok "22,5 KB/s" @1120,3928 60x16
-                  td.tn-right "0,01" @1192,3916 68x44
-                  td.tn-right "S 4 / L 9" @1260,3916 148x44
-                  td.tn-td-status @224,3960 28x32
-                    span.tn-dot.tn-s-ok [img] "In Ordnung" @236,3972 8x8
-                  span.tn-t-ok "Idle" @264,3968 24x16
-                  td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @328,3960 260x32
-                  span.tn-tag.tn-tag-magenta "Fund" @600,3968 40x20
-                  span.tn-tag.tn-tag-purple "gamma.example" @672,3968 100x20
-                  span.tn-badge.tn-badge-warn "Hold until 28.11." @792,3968 100x20
-                  td.tn-right "–" @1104,3960 88x32
-                  td.tn-right "1,22" @1192,3960 68x32
-                  td.tn-right "S 31 / L 0" @1260,3960 148x32
+        section.tn-section @224,3824 1184x184
+          header.tn-section-head @224,3824 1184x24
+            h2.tn-section-title "Sorted by size (whenSorted)" @228,3828 1180x16
+          section.tn-card.tn-card-flush @224,3856 1184x152
+            div.tn-card-body @224,3856 1184x152
+              div.tn-table-wrap @224,3856 1184x152
+                table.tn-table @224,3856 1184x152
+                  caption.tn-sr "Files sorted by size" @224,3888 0x0
+                  th.tn-td-status "Status" @224,3856 28x32
+                  th @252,3856 76x32
+                    button.tn-th-btn @264,3856 44x32
+                      span.tn-sort @300,3872 12x0
+                  th @328,3856 260x32
+                    button.tn-th-btn @340,3856 48x32
+                      span.tn-sort @376,3872 12x0
+                  th @588,3856 72x32
+                    button.tn-th-btn @600,3856 44x32
+                      span.tn-sort @628,3872 12x0
+                  th @660,3856 124x32
+                    button.tn-th-btn @672,3856 56x32
+                      span.tn-sort @716,3872 12x0
+                  th @780,3856 124x32
+                    button.tn-th-btn @792,3856 44x32
+                      span.tn-sort @824,3872 12x0
+                  th @904,3856 108x32
+                    button.tn-th-btn @916,3856 84x32
+                      span.tn-sort @988,3872 12x0
+                  th @1012,3856 92x32
+                    button.tn-th-btn @1024,3856 68x32
+                      span.tn-sort @1080,3872 12x0
+                  th.tn-right @1104,3856 88x32
+                    button.tn-th-btn @1124,3856 56x32
+                      span.tn-sort @1124,3872 12x0
+                  th.tn-right @1192,3856 68x32
+                    button.tn-th-btn @1204,3856 44x32
+                      span.tn-sort @1204,3872 12x0
+                  th.tn-right @1260,3856 148x32
+                    button.tn-th-btn @1272,3856 124x32
+                      span.tn-sort @1272,3872 12x0
+                  td.tn-td-status @224,3888 28x44
+                    span.tn-dot.tn-s-ok [img] "In Ordnung" @236,3908 8x8
+                  span.tn-t-ok "Sending" @264,3900 52x16
+                  td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @328,3888 260x44
+                  span.tn-tag.tn-tag-teal "Library" @600,3900 48x20
+                  span.tn-tag.tn-tag-orange "beta.example" @672,3900 84x20
+                  span.tn-tag.tn-tag-cyan "Cross-seed" @916,3900 76x20
+                  td.tn-right @1104,3888 88x44
+                    span.tn-t-ok "1,81 MB/s" @1116,3900 64x16
+                  td.tn-right "0,53" @1192,3888 68x44
+                  td.tn-right "S 12 / L 3" @1260,3888 148x44
+                  td.tn-td-status @224,3932 28x44
+                    span.tn-dot.tn-s-info [img] "Hinweis" @236,3952 8x8
+                  span.tn-t-info "Loading" @264,3944 48x16
+                  td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @328,3932 260x44
+                  span.tn-tag.tn-tag-magenta "Fund" @600,3944 40x20
+                  span.tn-tag.tn-tag-blue "alpha.example" @672,3944 88x20
+                  span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @1024,3944 40x20
+                  td.tn-right @1104,3932 88x44
+                    span.tn-t-ok "22,5 KB/s" @1120,3944 60x16
+                  td.tn-right "0,01" @1192,3932 68x44
+                  td.tn-right "S 4 / L 9" @1260,3932 148x44
+                  td.tn-td-status @224,3976 28x32
+                    span.tn-dot.tn-s-ok [img] "In Ordnung" @236,3988 8x8
+                  span.tn-t-ok "Idle" @264,3984 24x16
+                  td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @328,3976 260x32
+                  span.tn-tag.tn-tag-magenta "Fund" @600,3984 40x20
+                  span.tn-tag.tn-tag-purple "gamma.example" @672,3984 100x20
+                  span.tn-badge.tn-badge-warn "Hold until 28.11." @792,3984 100x20
+                  td.tn-right "–" @1104,3976 88x32
+                  td.tn-right "1,22" @1192,3976 68x32
+                  td.tn-right "S 31 / L 0" @1260,3976 148x32

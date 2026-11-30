@@ -314,6 +314,12 @@ export const MUTANTS = [
       fix(); new MutationObserver(fix).observe(document.body, { subtree: true, childList: true }); return true; })()`,
   },
   {
+    // sections squeezed together again (an app's plain wrapper div before 0.26.1, or a grid without gap): the heading sticks to the block above
+    id: 'section-gap-zero',
+    page: 'gallery', views: ['cards', 'states'], sizes: ['phone', 'desktop'], expect: ['section-gap'],
+    css: '.tn-content, .tn-stack, .tn-section-fold { gap: 0 !important; row-gap: 0 !important; } .tn-section { row-gap: var(--tn-s2) !important; margin-block-start: 0 !important; }',
+  },
+  {
     // the settings entry back in the toolbar (before 0.24 on every phone screen): it takes the title's room for a rarely used choice
     id: 'settings-in-toolbar',
     check: 'overlay', scenarios: ['settings'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
