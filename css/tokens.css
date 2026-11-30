@@ -36,7 +36,7 @@
   /* Text */
   --tn-text:          light-dark(oklch(0.225 0.006 265), oklch(0.955 0.003 265));
   --tn-text-2:        light-dark(oklch(0.47 0.010 265),  oklch(0.72 0.008 265));   /* ≥ 4.5:1 also as the neutral badge in an active sidebar item */
-  --tn-text-3:        light-dark(oklch(0.52 0.008 265),  oklch(0.64 0.008 265));   /* ≥ 4.5:1 on page, card, input field and popover (0.25.1; dark was 3.3–4.0:1) */
+  --tn-text-3:        light-dark(oklch(0.52 0.008 265),  oklch(0.67 0.008 265));   /* ≥ 4.5:1 on page, card, input field and popover, dark also on a selected row on page/card (0.25.1; 0.25.2: dark 0.64 → 0.67, was 4.15:1 on a selected card row) */
   /* text-3 on tinted surfaces (page background, log, zebra): a little darker in light (also on the sunken background), dark = text-3 */
   --tn-text-3-tint:   light-dark(oklch(0.49 0.009 265),  var(--tn-text-3));
   /* placeholder text in input fields (card-2, popover): ≥ 4.5:1 in both modes; text-3 reaches only 3.4:1 on dark input fields */
@@ -85,11 +85,11 @@
   /* Status as text (badges, status text, danger button): ≥ 4.5:1 on its own badge surface over page, card, input field and popover (0.25.1: badges were
      3.8–4.1:1); darker in light, lighter in dark for bad/info/pending (ok and warn already pass there).
      Status dots, surfaces (--tn-*-bg) and chart colours keep the status values above. */
-  --tn-ok-text:       light-dark(oklch(0.47 0.13 152),  var(--tn-ok));
+  --tn-ok-text:       light-dark(oklch(0.47 0.13 152),  oklch(0.715 0.15 152));   /* dark: ≥ 4.5:1 also on a selected row (0.25.2) */
   --tn-warn-text:     light-dark(oklch(0.495 0.12 70), var(--tn-warn));
-  --tn-bad-text:      light-dark(oklch(0.495 0.19 25), oklch(0.725 0.17 25));
-  --tn-info-text:     light-dark(oklch(0.485 0.16 256), oklch(0.695 0.16 256));
-  --tn-pending-text:  light-dark(oklch(0.50 0.17 300), oklch(0.71 0.16 300));
+  --tn-bad-text:      light-dark(oklch(0.495 0.19 25), oklch(0.74 0.17 25));
+  --tn-info-text:     light-dark(oklch(0.485 0.16 256), oklch(0.72 0.16 256));
+  --tn-pending-text:  light-dark(oklch(0.50 0.17 300), oklch(0.73 0.16 300));
   /* Primary button background and filter count (white text): ≥ 4.5:1 in both modes (0.25.1: dark was the accent, 3.1:1) */
   --tn-primary:       light-dark(oklch(0.53 0.17 256), oklch(0.57 0.17 256));
   /* Status as surface (badges, banners): colour with low opacity */

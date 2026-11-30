@@ -74,6 +74,7 @@
 .tn-nav-item .tn-badge-warn { background: light-dark(color-mix(in oklch, var(--tn-warn) 14%, var(--tn-card)), var(--tn-warn-bg)); }
 .tn-nav-item .tn-badge-ok { background: light-dark(color-mix(in oklch, var(--tn-ok) 12%, var(--tn-card)), var(--tn-ok-bg)); }
 .tn-nav-item .tn-badge-info { background: light-dark(color-mix(in oklch, var(--tn-info) 12%, var(--tn-card)), var(--tn-info-bg)); }
+.tn-nav-item .tn-badge-pending { background: light-dark(color-mix(in oklch, var(--tn-pending) 12%, var(--tn-card)), var(--tn-pending-bg)); }
 
 .tn-main { min-width: 0; display: flex; flex-direction: column; }
 .tn-toolbar {

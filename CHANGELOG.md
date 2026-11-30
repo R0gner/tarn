@@ -3,6 +3,19 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.25.2
+
+The last two contrast warnings of the board check and a missing mouse hit area (Homelab Board, round 14).
+
+### Fixed
+- **Sidebar counters of every tone have an opaque surface.** `.tn-nav-item .tn-badge-pending` was the only status tone without one: in the light sidebar the purple counter sat on the page tint (4.25:1, ok/warn/bad/info were fine since 0.25.1).
+  tests/contrast.test.mjs (every tone has the nav surface). found by: board (`web/verify/run.sh`, contrast warning 1/2)
+- **Small text on a selected row (dark) reaches 4.5:1.** The selected tint (white 6.5 %) lies over the card and lowers the contrast of what sits on it: `--tn-text-3` dark `0.64` → `0.67` (4.15 → 4.67 on a selected card row),
+  dark status texts ok `0.70` → `0.715`, bad `0.725` → `0.74`, info `0.695` → `0.72`, pending `0.71` → `0.73` (ok/bad/info/pending 4.2–4.5 → ≥ 4.5 on page and card; warn was above). Light is unchanged (≥ 4.6 on a selected card row).
+  tests/contrast.test.mjs: new surface "selected row" (card; dark also page) for badges and muted text; red with the old tokens. found by: board (contrast warning 2/2, desktop containers?open=wiki, dark); also seen in the Markt-Scout
+- **The normal segmented switch got the 24 px mouse hit area as well.** 0.25.1 gave it only to `.tn-seg-sm`; the tabs of the board (“Befunde”, “Läufe”, “systemd-Timer”, “Crontab”, plain `.tn-seg`, drawn 22 px) had none.
+  `.tn-seg-btn::before` under `not (pointer: coarse)`, no visual change; test in tests/contrast.test.mjs. found by: board (ui-probe audit, desktop, round 14 sweep)
+
 ## 0.25.1
 
 Small text stronger, German days as "Tg.", and Tarn's compact tap-target size written down as a rule (Homelab Board, round 13).

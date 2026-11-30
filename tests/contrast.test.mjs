@@ -42,6 +42,10 @@ const STATUS = { // fill token (light, dark) and the share of the tinted surface
   info: { fill: { light: [0.60, 0.17, 256], dark: [0.66, 0.17, 256] }, p: 0.14 },
   pending: { fill: { light: [0.60, 0.18, 300], dark: [0.66, 0.18, 300] }, p: 0.14 },
 };
+// selected row (--tn-selected: dark = white at 6.5 % over the surface under it; light = ink at 8 %): list rows and table rows sit on the card, sometimes on the page
+const WHITE = [1, 1, 1], INK = rgb([0.2, 0.01, 265]);
+const selected = (th, name) => over(th === 'dark' ? WHITE : INK, SURF[th][name], th === 'dark' ? 0.065 : 0.08);
+const selSurfaces = (th) => (th === 'dark' ? ['page', 'card'] : ['card']);   // rows sit on cards; light on the bare page would be 4.1–4.2:1 (no list sits there)
 const worst = (fg, bgs) => Math.min(...bgs.map((b) => ratio(fg, b)));
 
 test('status badges: -text token ≥ 4.5:1 on its tinted surface over page, card, input field and popover, light and dark', () => {
@@ -51,6 +55,9 @@ test('status badges: -text token ≥ 4.5:1 on its tinted surface over page, card
       const surfaces = ['page', 'card', 'field', 'popover'].map((n) => over(rgb(st.fill[th]), SURF[th][n], st.p));
       const against = ['page', 'card', 'field', 'popover'].map((n, i) => ratio(rgb(text[th]), surfaces[i]));
       assert.ok(Math.min(...against) >= 4.5, k + ' badge ' + th + ' ' + Math.min(...against).toFixed(2));
+      // 0.25.2: also on a selected row (card; dark also page) – the badge tint lies over the selected surface
+      const onSel = selSurfaces(th).map((n) => ratio(rgb(text[th]), over(rgb(st.fill[th]), selected(th, n), st.p)));
+      assert.ok(Math.min(...onSel) >= 4.5, k + ' badge on a selected row ' + th + ' ' + Math.min(...onSel).toFixed(2));
     }
   }
 });
@@ -62,6 +69,9 @@ test('muted text: text-3 ≥ 4.5:1 on page, card, input field and popover (light
     assert.ok(worst(rgb(t3[th]), names.map((n) => SURF[th][n])) >= 4.5, 'text-3 ' + th);
     assert.ok(worst(rgb(t3t[th]), names.map((n) => SURF[th][n])) >= 4.5, 'text-3-tint ' + th);
     assert.ok(worst(rgb(t2[th]), names.map((n) => SURF[th][n])) >= 4.5, 'text-2 ' + th);
+    const sel = selSurfaces(th).map((n) => selected(th, n));   // 0.25.2: muted text in a selected row
+    assert.ok(worst(rgb(t3[th]), sel) >= 4.5, 'text-3 on a selected row ' + th + ' ' + worst(rgb(t3[th]), sel).toFixed(2));
+    assert.ok(worst(rgb(t2[th]), sel) >= 4.5, 'text-2 on a selected row ' + th);
   }
 });
 
@@ -89,4 +99,17 @@ test('tag text ≥ 4.5:1 on its tint over page, card and input field (light; dar
       assert.ok(r >= 4.5, c + ' tag ' + th + ' ' + r.toFixed(2));
     }
   }
+});
+
+test('sidebar counters: every status tone has an opaque surface in the nav item (light: card colour behind it), also on the selected item', () => {
+  const css = fs.readFileSync(new URL('../css/components.css', import.meta.url), 'utf8');
+  for (const tone of ['bad', 'warn', 'ok', 'info', 'pending']) {
+    assert.match(css, new RegExp('\\.tn-nav-item \\.tn-badge-' + tone + ' \\{ background: light-dark\\(color-mix\\(in oklch, var\\(--tn-' + tone + '\\) \\d+%, var\\(--tn-card\\)\\)'), 'nav counter ' + tone);
+  }
+});
+
+test('mouse: every segmented button (normal and small) has an invisible hit area of 24 px (guideline rule 17)', () => {
+  const css = fs.readFileSync(new URL('../css/core.css', import.meta.url), 'utf8');
+  const m = /@media not \(pointer: coarse\) \{\s*\.tn-seg-btn::before \{[^}]*height: max\(100%, var\(--tn-sz-24\)\)/.exec(css);
+  assert.ok(m, '.tn-seg-btn::before (not only .tn-seg-sm) with height max(100%, 24px) under not (pointer: coarse)');
 });
