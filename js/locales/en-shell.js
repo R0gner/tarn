@@ -182,4 +182,18 @@ export default {
   "images.prev": "Previous image",
   "images.next": "Next image",
   "images.failed": "The image could not be loaded",
+  "chat.label": "Chat",
+  "chat.input": "Message",
+  "chat.you": "You",
+  "chat.agent": "Agent",
+  "chat.error": "Error",
+  "chat.send": "Send",
+  "chat.placeholder": "Write a message …",
+  "chat.working": "Working …",
+  "chat.empty": "No messages yet",
+  "chat.sending": "Sending …",
+  "chat.sent": "Sent",
+  "chat.stale": "Not picked up yet",
+  "chat.failed": "Not sent",
+  "chat.retry": "Send again"
 };

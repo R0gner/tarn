@@ -346,6 +346,18 @@ export const MUTANTS = [
     css: '.st-header { flex-wrap: nowrap; } .st-header > .tn-seg { flex: 0 1 auto; min-width: 0; }',
   },
   {
+    // 0.27: sending leaves the text in the field (the person sends the same message twice by accident, Send stays on)
+    id: 'chat-send-keeps-draft',
+    check: 'overlay', scenarios: ['chat'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/chat-data.js', from: "setDraft('', 'send');", to: '' }],
+  },
+  {
+    // 0.27: the own message is not put into the history at once (it only shows when the board's list brings it back)
+    id: 'chat-own-message-late',
+    check: 'overlay', scenarios: ['chat'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/chat-data.js', from: 'messages: () => mergeMessages(server, local),', to: 'messages: () => mergeMessages(server, []),' }],
+  },
+  {
     // a second submit while the first one runs is not ignored: the action is sent twice
     id: 'double-submit',
     check: 'overlay', scenarios: ['form-submit'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],

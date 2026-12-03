@@ -794,6 +794,29 @@ dialog.tn-viewer::backdrop { background: var(--tn-scrim); }
   .tn-heat { position: relative; touch-action: pan-y; }
 }
 
+/* ============ Chat (js/chat.js): history, own messages with their send state, "working", input with send button ============ */
+.tn-chat { min-width: 0; }
+.tn-chat-log { display: grid; align-content: start; gap: var(--tn-s3); min-width: 0; max-height: var(--tn-sz-70dvh); overflow-y: auto; padding: var(--tn-s3); }
+@media (pointer: coarse) { .tn-chat-log { max-height: var(--tn-sz-45dvh); } }   /* the keyboard takes the rest of the screen */
+.tn-chat-log:focus-visible { outline: var(--tn-ring) solid var(--tn-focus); outline-offset: calc(-1 * var(--tn-sp-1)); }
+.tn-chat-msg { display: grid; gap: var(--tn-s1); min-width: 0; max-width: 100%; padding: var(--tn-s2) var(--tn-s3); border-radius: var(--tn-r); background: var(--tn-card-2); border: 1px solid var(--tn-border); }
+.tn-chat-msg.is-me { justify-self: end; width: fit-content; background: var(--tn-info-bg); border-color: transparent; }
+.tn-chat-msg.is-error { background: var(--tn-bad-bg); border-color: transparent; }
+.tn-chat-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--tn-s1) var(--tn-s2); min-width: 0; color: var(--tn-text-2); font-size: var(--tn-fs-label); }
+.tn-chat-who { font-weight: var(--tn-fw-strong); color: var(--tn-text); }
+.tn-chat-time { font-variant-numeric: tabular-nums; }
+.tn-chat-state { display: inline-flex; align-items: center; gap: var(--tn-s1); }
+.tn-chat-state.is-bad { color: var(--tn-bad-text); }
+.tn-chat-state.is-warn { color: var(--tn-warn-text); }
+.tn-chat-body { min-width: 0; font-size: var(--tn-fs-body); line-height: var(--tn-lh); }
+.tn-chat-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tn-chat-msg.is-error .tn-chat-who { display: inline-flex; align-items: center; gap: var(--tn-s1); color: var(--tn-bad-text); }
+.tn-chat-working { display: flex; align-items: center; gap: var(--tn-s2); color: var(--tn-text-2); font-size: var(--tn-fs-label); }
+.tn-chat-working .tn-spin, .tn-chat-state .tn-spin { margin: var(--tn-sp-3); }   /* room for the corners of the turning icon */
+.tn-chat-compose { display: grid; gap: var(--tn-s2); justify-items: end; padding: var(--tn-s3); border-top: 1px solid var(--tn-sep); }
+.tn-chat-compose .tn-inputbox { justify-self: stretch; }
+.tn-chat-compose .tn-input-el { field-sizing: content; max-height: var(--tn-sz-10em); }   /* grows with the text (3 lines at least), then scrolls */
+
 /* ============ Markdown (js/markdown.js): dense style, variant .tn-md-compact for sheets and the inspector ============ */
 .tn-md { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s3); min-width: 0; font-size: var(--tn-fs-body); line-height: var(--tn-lh); overflow-wrap: anywhere; }
 .tn-md-compact { gap: var(--tn-s2); font-size: var(--tn-fs-label); }

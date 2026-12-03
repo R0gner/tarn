@@ -50,6 +50,7 @@ the files. `logo.svg` is the Tarn logo (own drawing, not Lucide).
 | `refresh` | `refresh-cw.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/refresh-cw.svg | `2e10dd403c85a24f163d59fc6151aa21147fe9402e1305dfc8979208caee8944` |
 | `rocket` | `rocket.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/rocket.svg | `2b7887d9a5623f2e5e4a5d32716f93829d61b458e03b6eae33a6df648b9eb855` |
 | `search` | `search.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/search.svg | `283d371c2e433817bb9c0c8310caa6c77fa4177c0f4f1168d9c83b97af7389dc` |
+| `send` | `send.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/send.svg | `a489257f447b808ab6b258ae888fa49686885bbc30a7a2774d97a01f11f9cd5e` |
 | `server` | `server.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/server.svg | `f7bea54b609dc488f3b848995014041846b2443fd2a880653e9e583d7a034f61` |
 | `settings` | `settings.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/settings.svg | `0ae27fd0f81999229e3127ac96c5b32edfea448e291d509e76212b917551d66b` |
 | `share` | `share.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/share.svg | `be8870646f636f4db03fd2d1d5db4912a1ab03ce2cfcc5daacc15fa8e105dbc2` |

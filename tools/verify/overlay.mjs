@@ -1573,6 +1573,50 @@ export const SCENARIOS = [
       if (done.busy || done.label !== 'Send') left.push('the form does not return to its normal state');
       return left;
     } },
+  { id: 'chat', page: 'gallery', hash: 'chat', overlay: '.tn-chat', focus: false,
+    // 0.27: the chat. Typing fills the draft and enables Send (it is off for an empty field); Send (button, and Ctrl+Enter) puts the own message into the
+    // history at once, empties the field and shows “working” until the other side has answered; the answer arrives as Markdown (bold becomes <strong>);
+    // text set from outside (setDraft) is in the field and can be sent as it is
+    open: async (io) => {
+      await io.eval(`(() => { const all = [...document.querySelectorAll('.tn-chat')]; all.at(-1).dataset.vt = 'live'; all.at(-2).dataset.vt = 'filled'; all.at(-3).dataset.vt = 'plain'; return all.length; })()`);
+      await io.eval(`document.querySelector('[data-vt=live]').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+      await io.settle();
+    },
+    assert: async (io) => {
+      const left = [];
+      const live = (js) => io.eval(`(() => { const c = document.querySelector('[data-vt=live]'), ta = c.querySelector('textarea'), btn = c.querySelector('button[type=submit]'); return (${js}); })()`);
+      const filled = await io.eval(`(() => { const c = document.querySelector('[data-vt=filled]'); return { text: c.querySelector('textarea').value, off: c.querySelector('button[type=submit]').disabled }; })()`);
+      if (!/^Go ahead with:\n- Cache service/.test(filled.text)) left.push(`text set from outside is not in the field (“${filled.text.slice(0, 30)}”)`);
+      if (filled.off) left.push('Send is off although the field holds text set from outside');
+      const plain = await io.eval(`document.querySelector('[data-vt=plain]').querySelector('button[type=submit]').disabled`);
+      if (!plain) left.push('Send is on for an empty field');
+      const n0 = await live(`c.querySelectorAll('.tn-chat-msg').length`);
+      if ((await live(`btn.disabled`)) !== true) left.push('Send is on for an empty field (live chat)');
+      await io.press('[data-vt=live] textarea');
+      await io.typeText('Hello board'); await sleep(60);
+      if ((await live(`btn.disabled`)) !== false) left.push('typing does not turn Send on');
+      await io.press('[data-vt=live] button[type=submit]');
+      await io.until(`document.querySelectorAll('[data-vt=live] .tn-chat-msg').length > ${n0}`, 250);
+      const sent = await live(`({ n: c.querySelectorAll('.tn-chat-msg').length, own: [...c.querySelectorAll('.tn-chat-msg.is-me .tn-chat-text')].at(-1)?.textContent, field: ta.value, off: btn.disabled })`);
+      if (sent.n !== n0 + 1 || sent.own !== 'Hello board') left.push(`the own message is not in the history after sending (${sent.n} messages, last own “${sent.own}”)`);
+      if (sent.field !== '') left.push('the field is not empty after sending');
+      if (!sent.off) left.push('Send stays on after sending');
+      await io.until(`!!document.querySelector('[data-vt=live] .tn-chat-working')`, 1200);
+      if (!(await live(`!!c.querySelector('.tn-chat-working')`))) left.push('no “working” state while the other side prepares its answer');
+      await io.until(`!document.querySelector('[data-vt=live] .tn-chat-working') && !!document.querySelector('[data-vt=live] .tn-chat-msg.is-agent strong')`, 3500);
+      const answer = await live(`({ working: !!c.querySelector('.tn-chat-working'), strong: [...c.querySelectorAll('.tn-chat-msg.is-agent strong')].map((e) => e.textContent), last: c.querySelector('.tn-chat-msg:last-of-type')?.classList.contains('is-agent') })`);
+      if (answer.working) left.push('“working” does not go away when the answer is there');
+      if (!answer.strong.includes('Hello board')) left.push('the answer is not shown as Markdown (bold text expected)');
+      // Ctrl+Enter sends, too
+      await io.press('[data-vt=live] textarea');
+      await io.typeText('second'); await sleep(40);
+      await io.page.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, modifiers: 2 });
+      await io.page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, modifiers: 2 });
+      await io.until(`document.querySelector('[data-vt=live] textarea').value === ''`, 400);
+      if ((await live(`ta.value`)) !== '') left.push('Ctrl+Enter does not send');
+      await io.until(`!document.querySelector('[data-vt=live] .tn-chat-working')`, 3500);
+      return left;
+    } },
 ];
 
 /** Input/output helpers for a scenario. */

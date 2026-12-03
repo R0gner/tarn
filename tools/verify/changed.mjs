@@ -18,6 +18,7 @@ export const RULES = [
   // the gallery's own view files
   [/^gallery\/gallery-inputs\.js$/, G('inputs')],
   [/^gallery\/gallery-forms\.js$/, G('forms', 'actions')],
+  [/^gallery\/gallery-chat\.js$/, G('chat')],
   [/^gallery\/gallery2\.js$/, G('themes', 'controls', 'feedback', 'charts', 'shell')],
   [/^gallery\//, G()],
   // the starter page (core only)
@@ -31,6 +32,7 @@ export const RULES = [
   [/^js\/(table|filterbar|filters-data)\.js$/, join(G('table', 'cards', 'rows', 'states'), { board: ['jobs', 'hosts'], 'board-de': ['jobs', 'hosts'], 'board-fr': ['jobs', 'hosts'] })],
   [/^js\/(inputs|inputs-data|form|confirm|actionrun|actions-data)\.js$/, join(G('inputs', 'forms', 'actions', 'states', 'feedback'), { board: ['jobs', 'deploy'], 'board-de': ['jobs', 'deploy'], 'board-fr': ['jobs', 'deploy'], starter: null, 'starter-de': null })],
   [/^js\/markdown\.js$/, join(G('markdown', 'states'), { board: ['jobs'], 'board-de': ['jobs'], 'board-fr': ['jobs'] })],
+  [/^js\/chat(-data)?\.js$/, G('chat')],
   // snapshot files: exactly this page and view
   [/^tests\/snapshots\//, 'snapshot'],
   // everything else (tokens, css, shell, router, controls, components, i18n, locales, fonts, icons, tools/verify, …)

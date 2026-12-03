@@ -9,6 +9,7 @@ import {
 import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes, viewTabsInView } from './gallery2.js';
 import { viewInputs } from './gallery-inputs.js';
 import { viewForms, viewActions } from './gallery-forms.js';
+import { viewChat } from './gallery-chat.js';
 import { REPORT, SECURITY_CASES } from './markdown-sample.js';
 import { mockPush } from './mock-push.js';
 import { viewDataSources, dataSourcesSource, dataSourcesReady } from './gallery-data.js';
@@ -613,6 +614,7 @@ const app = createApp({
     { id: 'feedback', label: 'Menus and feedback', icon: 'info', render: viewFeedback },
     { id: 'charts', label: 'Charts', icon: 'chart', render: viewCharts },
     { id: 'markdown', label: 'Markdown', icon: 'list', render: viewMarkdown },
+    { id: 'chat', label: 'Chat', icon: 'send', render: () => viewChat(now()) },
     { id: 'states', label: 'States and sheets', icon: 'alert', render: viewStates },
     { id: 'datasources', label: 'Data sources', icon: 'database', render: viewDataSources, source: dataSourcesSource },
     { id: 'shell', group: 'Shell · App frame', label: 'Shell and boards', icon: 'sidebar', render: viewShell },

@@ -255,6 +255,31 @@ Do not open images with `<a target="_blank">` in a board: in an installed app th
 - `compact` is the dense variant for sheets and the inspector. From 20,000 characters the block sets `.is-long` (`content-visibility: auto`), so only
   the visible part is laid out; `node tools/tempo-markdown.mjs` measures a 50 KB report against a 50 ms budget at 4× CPU.
 
+## Chat
+
+`createChat({ send, maxlength, staleAfterSec, onDraft })` is the conversation with an agent or a service inside a board (0.27). The kit draws; **how messages
+travel is the board's job** (any backend: it only has to take a text and to deliver a list). Create the controller once for the page, as a module-level
+constant, so messages and input text survive a redraw of the view.
+
+```js
+const chat = createChat({ send: ({ id, text }) => post('/api/chat', { id, text }) });   // rejects → “Not sent” with “Send again”
+chat.setMessages(data.messages, { working: data.working });                             // on every fetch (polling is fine)
+const el = chat.view({ agentName: 'Assistant', title: 'Assistant' });                   // as often as the view is drawn
+chat.setDraft('Go ahead with:\n- …');                                                   // fill the input from outside
+```
+
+- **Messages** `{ id, role: 'agent' | 'me' | 'error', text, at }` (ms; `atMs` also works), oldest first. The other side's text is shown as Markdown
+  (`markdown()`, compact), own text as plain text, an `error` message (the board's own notice, e.g. “no answer”) in the bad tone.
+- **Sending**: Send button or Ctrl/Cmd+Enter; the field empties, the own message appears at once with “Sending …” → “Sent”. The same `id` comes back in the
+  board's list, which is how the kit knows the board has seen it (own copy is replaced by the board's). A message that stays missing for `staleAfterSec`
+  (120) shows “Not picked up yet”; a failed one shows “Not sent” and a button “Send again” (same `id`, so the board counts it once).
+- **Working**: `setMessages(list, { working: true })` or an own message on its way shows “Working …” under the last message.
+- **Input from outside**: `chat.setDraft(text)` / `chat.draft()`; `onDraft(text)` is called on every change (typing, `setDraft`, sending empties it). What
+  the text is made of (e.g. lines from ticked items) is the board's business, not the kit's.
+- `chat.view({ title, sub, actions, agentName, meName, placeholder, emptyText, workingLabel, sendLabel, className })` → a card; `.focus()` and
+  `.scrollToEnd()`. The log is `role="log"` (announced politely), scrolls inside the card (the page does not jump) and stays at the end while the reader is there.
+- Not yet (the data shape leaves room): older messages loaded on scroll, copy as Markdown, streaming, attachments, voice.
+
 ## Format and sort helpers
 
 `fmtNum(n, digits, min?)` (at most `digits`, at least `min` decimals: `fmtNum(9.9, 2, 2)` → “9.90”), `fmtPct(ratio, digits)`, `fmtBytes(b)` (binary), `fmtDuration(sec)`, `fmtAgo(sec)`, `fmtTime`, `fmtDate`, `fmtDay`, `fmtShort`, `fmtFull`
