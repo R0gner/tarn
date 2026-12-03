@@ -796,8 +796,8 @@ dialog.tn-viewer::backdrop { background: var(--tn-scrim); }
 
 /* ============ Chat (js/chat.js): history, own messages with their send state, "working", input with send button ============ */
 .tn-chat { min-width: 0; }
-.tn-chat-log { display: grid; align-content: start; gap: var(--tn-s3); min-width: 0; max-height: var(--tn-sz-70dvh); overflow-y: auto; padding: var(--tn-s3); }
-@media (pointer: coarse) { .tn-chat-log { max-height: var(--tn-sz-45dvh); } }   /* the keyboard takes the rest of the screen */
+.tn-chat-log { display: grid; align-content: start; gap: var(--tn-s3); min-width: 0; max-height: var(--tn-sz-45dvh); overflow-y: auto; padding: var(--tn-s3); }   /* the input and Send stay in the first screen */
+@media (pointer: coarse) { .tn-chat-log { max-height: var(--tn-sz-35dvh); } }   /* the keyboard takes the rest of the screen */
 .tn-chat-log:focus-visible { outline: var(--tn-ring) solid var(--tn-focus); outline-offset: calc(-1 * var(--tn-sp-1)); }
 .tn-chat-msg { display: grid; gap: var(--tn-s1); min-width: 0; max-width: 100%; padding: var(--tn-s2) var(--tn-s3); border-radius: var(--tn-r); background: var(--tn-card-2); border: 1px solid var(--tn-border); }
 .tn-chat-msg.is-me { justify-self: end; width: fit-content; background: var(--tn-info-bg); border-color: transparent; }

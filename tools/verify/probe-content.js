@@ -13,7 +13,7 @@
   const o = Object.assign({ words: 5, row: 120, tile: 40, card: 100, section: 60, info: 280, measure: false }, opts || {});
   const findings = [], runs = [];
   const LAYER = 'dialog, .tn-inspector, .tn-sidebar, .tn-toolbar, [popover], .tn-info, .tn-menu, .tn-toast, .tn-datacard, .tn-tooltip';
-  const DATA = 'table, .tn-table, .tn-log, pre, code, .tn-md, .tn-num, .tn-mono, .tn-kv, .tn-badge, .tn-chart, svg, .tn-heat, .tn-tl, .tn-field, .tn-form, '
+  const DATA = 'table, .tn-table, .tn-log, .tn-chat-log, pre, code, .tn-md, .tn-num, .tn-mono, .tn-kv, .tn-badge, .tn-chart, svg, .tn-heat, .tn-tl, .tn-field, .tn-form, '
     + 'input, textarea, select, label, button:not(.tn-row-btn):not(.tn-stat-btn), .tn-seg, .tn-tabs, .tn-filterbar, .tn-progress, .tn-usage, .g-code, .g-state-l, .g-swatch';
   const UNIT = '.tn-row, .tn-stat, .tn-card, .tn-section';
   const kindOf = (el) => (el.matches('.tn-row') ? 'row' : el.matches('.tn-stat') ? 'tile' : el.matches('.tn-card') ? 'card' : 'section');

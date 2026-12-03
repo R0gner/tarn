@@ -84,7 +84,7 @@ export const HARNESS = `(() => {
   tp.end = () => { tp.run = false; return { marks: tp.marks, samples: tp.samples, ev: tp.ev, loaf: tp.loaf, anims: tp.anims }; };
   tp.fps = () => new Promise((res) => { let n = 0; const t0 = performance.now(); const f = () => { n++; if (performance.now() - t0 < 300) requestAnimationFrame(f); else res({ fps: n / ((performance.now() - t0) / 1000), vis: document.visibilityState }); }; requestAnimationFrame(f); });
   tp.tokens = () => { const cs = getComputedStyle(document.documentElement); const ms = (v) => { v = v.trim(); return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000; };
-    return { open: ms(cs.getPropertyValue('--tn-t-open')), close: ms(cs.getPropertyValue('--tn-t-close')), pulse: ms(cs.getPropertyValue('--tn-t-loop-pulse')), indet: ms(cs.getPropertyValue('--tn-t-loop-indet')) }; };
+    return { open: ms(cs.getPropertyValue('--tn-t-open')), close: ms(cs.getPropertyValue('--tn-t-close')), pulse: ms(cs.getPropertyValue('--tn-t-loop-pulse')), indet: ms(cs.getPropertyValue('--tn-t-loop-indet')), spin: ms(cs.getPropertyValue('--tn-t-loop-spin')) }; };
   return true;
 })()`;
 

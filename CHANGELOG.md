@@ -9,6 +9,9 @@ A chat component (TN-25; first user: the Homelab Board, HL-60).
 
 ### Added
 - **`createChat({ send, maxlength, staleAfterSec, onDraft })`**: a conversation with an agent or service in a board. Message list (the other side as Markdown, own messages as text, time, send state “Sending … / Sent / Not picked up yet / Not sent + Send again”), “Working …” state, error messages, input with Send button (Ctrl/Cmd+Enter), `chat.setMessages(list, { working })`, `chat.setDraft(text)`. The transport is the board's (callbacks only), the kit knows nothing about the other side. Own copy of a sent message is replaced by the board's copy with the same `id`. Data shape and API leave room for loading older messages and per-message actions (not built). Icon `send`; texts `chat.*` in de/en/es/fr; gallery view “Chat” (history, working, failed + error message, empty, text set from outside, live simulation); docs/components.md “Chat”; `tests/chat.test.mjs`; verify scenario `chat` (typing, send, working, reply, draft from outside), mutants `chat-send-keeps-draft`, `chat-own-message-late`. found by: board (Max, 03.12.)
+- The chat history is at most 45 dvh high (35 dvh with touch, new token `--tn-sz-35dvh`), so the input and “Send” stay in the first screen next to a tab bar and a banner. found by: board UI check (Homelab Board chat, 03.12.)
+- Verify rule `prose` does not count the text of a chat (`.tn-chat-log`): messages are data, not explanations (own messages are plain text and counted before). found by: board verify (Homelab Board chat, 03.12.)
+- Animation inventory knows the spinner token: `--tn-t-loop-spin` (900 ms) counts as a token for endless animations of a static view (the chat's “Working …” spinner; before, only the skeleton and the indeterminate bar were known). found by: board verify (Homelab Board chat, 03.12.)
 
 ## 0.26.2
 

@@ -56,7 +56,7 @@ view, not in details, sheets or other overlay layers:
 
 | Rule | Fails when |
 |---|---|
-| `prose` | a card, section, tile or row holds more always-visible running text than its limit: card 100, section 60 (title and footer; its cards count on their own), tile 40, row 120 characters. A text run counts as prose from 5 words on; data does not count: values (`.tn-num`), table cells, logs, code, Markdown, key–value facts, form fields, buttons, badges, charts |
+| `prose` | a card, section, tile or row holds more always-visible running text than its limit: card 100, section 60 (title and footer; its cards count on their own), tile 40, row 120 characters. A text run counts as prose from 5 words on; data does not count: values (`.tn-num`), table cells, logs, chat messages, code, Markdown, key–value facts, form fields, buttons, badges, charts |
 | `go-symbol` | an element with `go: 'view'` (`data-go="view"`) does not show the visible link symbol or still shows the chevron; an element that stays in the view (`data-go="detail"`) shows the link symbol; a list row that opens a detail shows no chevron (also beside a toggle of its own, 0.25). Found by the icon's path. Whether a row's handler really stays in the view cannot be seen without running it; a board checks that in its own test (e.g. a list of allowed `app.go()` calls) |
 | `banner-info` | a banner with tone `info` or `off` sits on a view: a note that is there whatever the data says. Status banners (`warn`, `bad`) and the shell's data banners are not affected |
 | `info-length` | the text behind an “i” (`card({ info })`, `section(…, { info })`) is longer than `INFO_MAX` (280 characters) |
