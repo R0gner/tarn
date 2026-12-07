@@ -4,7 +4,7 @@ import { h, cls, nextId } from './dom.js';
 import { icon } from './icons.js';
 import { t } from './i18n.js';
 import { button } from './primitives.js';
-import { field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange } from './inputs.js';
+import { field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange, ratingField } from './inputs.js';
 import { validateFields } from './inputs-data.js';
 
 /** @typedef {import('./dom.js').Child} Child */
@@ -14,7 +14,7 @@ import { validateFields } from './inputs-data.js';
 /**
  * @typedef {{
  *   name: string,
- *   type?: 'text' | 'url' | 'email' | 'password' | 'tel' | 'search' | 'textarea' | 'number' | 'select' | 'combobox' | 'checkbox' | 'toggle' | 'date' | 'datetime' | 'dateRange',
+ *   type?: 'text' | 'url' | 'email' | 'password' | 'tel' | 'search' | 'textarea' | 'number' | 'select' | 'combobox' | 'checkbox' | 'toggle' | 'date' | 'datetime' | 'dateRange' | 'rating',
  *   label?: string, help?: string, required?: boolean, rules?: ValidationRules, value?: any, className?: string,
  *   control?: Control,
  * } & Record<string, any>} FormField One field. Further keys go to the input primitive of the type (options, unit, min, max, placeholder, …); `control` takes a ready-made input instead.
@@ -49,6 +49,7 @@ function controlOf(spec, initial) {
     case 'date': return dateField({ ...o, value: v });
     case 'datetime': return dateField({ ...o, time: true, value: v });
     case 'dateRange': return dateRange({ ...o, ...(v || {}) });
+    case 'rating': return ratingField({ ...o, value: v });
     default: return textField({ ...o, type: /** @type {'text'} */ (spec.type || 'text'), value: v ?? '' });
   }
 }
@@ -56,7 +57,7 @@ function controlOf(spec, initial) {
 /**
  * Form with validation and a submit state.
  * form({
- *   fields: [{ name, type?: 'text'|'url'|'email'|'password'|'textarea'|'number'|'select'|'combobox'|'checkbox'|'toggle'|'date'|'datetime'|'dateRange', label, help?, required?, rules?, value?,
+ *   fields: [{ name, type?: 'text'|'url'|'email'|'password'|'textarea'|'number'|'select'|'combobox'|'checkbox'|'toggle'|'date'|'datetime'|'dateRange'|'rating', label, help?, required?, rules?, value?,
  *             …options of the input (options, unit, min, max, …) } | { name, label, control: <element of an input primitive> }],
  *   value?: { name: initial value }, submitLabel?, runningLabel?, cancelLabel?, danger?,
  *   onSubmit(values) → Promise | any: may return { errors: { name: text }, error: text } to report server-side failures; a thrown error shows its message,

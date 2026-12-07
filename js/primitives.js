@@ -1,5 +1,5 @@
 // @ts-check
-// tarn · core primitives: statusDot, badge, button, iconButton. Status only via
+// tarn · core primitives: statusDot, badge, tag, button, iconButton, toggleButton. Status only via
 // 'ok' | 'warn' | 'bad' | 'unknown' | 'pending' | 'info' | 'off'.
 import { h, cls } from './dom.js';
 import { icon } from './icons.js';
@@ -21,6 +21,8 @@ export { CATEGORY_COLORS, categoryColor } from './category-data.js';
 /** @typedef {{ variant?: 'default' | 'primary' | 'ghost' | 'danger', icon?: string, iconAfter?: string, go?: 'view', onClick?: (e: MouseEvent) => void, disabled?: boolean, type?: 'button' | 'submit' | 'reset', title?: string, small?: boolean, className?: string }} ButtonOptions */
 /** @typedef {{ label: string, hint?: string, onClick?: (e: MouseEvent) => void, disabled?: boolean, pressed?: boolean | null, className?: string, onToggle?: (pressed: boolean, e: MouseEvent) => (void | boolean | Promise<unknown>), iconPressed?: string }} IconButtonOptions onToggle makes it a toggle that flips its own state (aria-pressed) and icon (iconPressed while pressed) on a click; returning false or a promise that rejects (or resolves to false) puts it back; inside a table row it does not open the row. */
 
+/** @typedef {{ icon: string, label: string, iconPressed?: string, iconMixed?: string, pressed?: boolean | 'mixed', onToggle?: (pressed: boolean, e: MouseEvent) => (void | boolean | Promise<unknown>), disabled?: boolean, className?: string }} ToggleButtonOptions toggleButton() (0.33): icon off, iconPressed on (default: icon), iconMixed partly on (default: icon); pressed true, false or 'mixed'. onToggle(pressed, e) gets the new state (a click on 'mixed' turns it on); false or a promise that rejects (or resolves to false) puts it back. */
+/** @typedef {HTMLButtonElement & { setPressed: (pressed: boolean | 'mixed') => void, readonly pressed: boolean | 'mixed' }} ToggleButtonElement setPressed() fires no onToggle (e.g. the same thing's other toggles after a save). */
 
 /** Status names in the active language (getters: always current, also after a language switch). */
 export const STATUS_TEXT = /** @type {Record<Status, string>} */ (Object.defineProperties({}, Object.fromEntries(['ok', 'warn', 'bad', 'unknown', 'pending', 'info', 'off'].map((k) => [k, { enumerable: true, get: () => t(`status.${k}`) }]))));
@@ -138,4 +140,42 @@ export function iconButton(name, { label, hint, onClick, disabled, pressed, clas
     'aria-pressed': pressed == null && !onToggle ? null : String(!!pressed), onclick: toggle || onClick || null,
   }, icon(pressed && iconPressed ? iconPressed : name)));
   return tooltip(b, hint || label);
+}
+
+/**
+ * Toggle with its name below the symbol (0.33): the switches of a thing's page – Watchlist, Seen, Favourite. A click flips `aria-pressed` and the
+ * symbol at once (iconPressed while on, e.g. 'heart' → 'heart-filled'); saving works as in iconButton({ onToggle }): onToggle returns false or a promise
+ * that rejects (or resolves to false) → back to the old state; while the promise runs the button is `aria-busy` and ignores further clicks.
+ * pressed: 'mixed' is “partly” (a season half seen): the symbol iconMixed in the accent; a click turns it on. “On” is the accent (the kit's one colour
+ * for a chosen state); the name stays the same in both states, it says what the switch is, not what it does. Inside a table({ onRow }) row it does not
+ * open the row. Without onToggle it only shows a state (`pressed`) and does nothing on a click.
+ * @param {ToggleButtonOptions} o
+ * @returns {ToggleButtonElement}
+ */
+export function toggleButton({ icon: name, label, iconPressed, iconMixed, pressed = false, onToggle, disabled, className }) {
+  /** @type {boolean | 'mixed'} */
+  let state = pressed === 'mixed' ? 'mixed' : !!pressed;
+  /** @param {boolean | 'mixed'} s */
+  const show = (s) => {
+    state = s;
+    b.setAttribute('aria-pressed', String(s));
+    b.firstElementChild?.replaceWith(icon(s === true ? iconPressed || name : s === 'mixed' ? iconMixed || name : name));
+  };
+  const flip = onToggle ? (/** @type {MouseEvent} */ e) => {
+    if (b.getAttribute('aria-busy') === 'true') return;   // the last change is still being saved
+    const old = state, on = state !== true;
+    show(on);
+    const kept = toggleKept(onToggle(on, e));
+    if (kept === false) { show(old); return; }
+    if (kept !== true) {
+      b.setAttribute('aria-busy', 'true');
+      kept.then((ok) => { b.removeAttribute('aria-busy'); if (!ok) show(old); });
+    }
+  } : null;
+  const b = /** @type {ToggleButtonElement} */ (h('button', {
+    class: cls('tn-togglebtn', className), type: 'button', disabled: !!disabled, 'aria-pressed': String(state), onclick: flip,
+  }, icon(state === true ? iconPressed || name : state === 'mixed' ? iconMixed || name : name), h('span', { class: 'tn-togglebtn-label tn-ellipsis' }, label)));
+  b.setPressed = (v) => show(v === 'mixed' ? 'mixed' : !!v);
+  Object.defineProperty(b, 'pressed', { get: () => state });
+  return b;
 }

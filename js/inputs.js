@@ -1,5 +1,5 @@
 // @ts-check
-// tarn · input primitives: textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange and the field() shell
+// tarn · input primitives: textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange, rangeSlider, ratingField and the field() shell
 // (label, help text, error text).
 //
 // Common contract of all controls (the root element returned):
@@ -18,7 +18,8 @@ import { t, getTimeZone } from './i18n.js';
 import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
 import { hideTooltip } from './controls.js';
 import { fmtNum } from './format.js';
-import { parseNumber, roundTo, validateValue, validationText, filterOptions, rangeFromPreset, presetOf, imeComposing, sliderStops, stopIndex, rangeOfStops, grabThumb } from './inputs-data.js';
+import { parseNumber, roundTo, validateValue, validationText, filterOptions, rangeFromPreset, presetOf, imeComposing, sliderStops, stopIndex, rangeOfStops, grabThumb, ratingScale, ratingValue, ratingAt, ratingStep, ratingIcons, toggleKept } from './inputs-data.js';
+import { iconButton } from './primitives.js';
 
 /**
  * @typedef {HTMLElement & {
@@ -39,6 +40,7 @@ import { parseNumber, roundTo, validateValue, validationText, filterOptions, ran
 /** @typedef {{ checked?: boolean, indeterminate?: boolean, label?: string, help?: string, disabled?: boolean, name?: string, onChange?: (checked: boolean) => void, className?: string }} TickOptions checkbox() and toggle(). */
 /** @typedef {ControlBase & { value?: string | null, min?: string, max?: string, time?: boolean, onChange?: (value: string | null) => void }} DateFieldOptions */
 /** @typedef {ControlBase & { min?: number, max?: number, step?: number, steps?: number[], value?: { min?: number, max?: number } | null, format?: (n: number) => string, unit?: string, onInput?: (v: { min?: number, max?: number }) => void, onChange?: (v: { min?: number, max?: number }) => void }} RangeSliderOptions rangeSlider(): stops from min/max/step or the list `steps` (for skewed data, e.g. 0, 1, 2, 5, 10, 20, 50 GB). onInput while dragging, onChange when the thumb is let go (keys: both). */
+/** @typedef {ControlBase & { max?: number, step?: number, value?: number | null, clearable?: boolean, readOnly?: boolean, showValue?: boolean, onInput?: (v: number | null) => void, onChange?: (v: number | null) => (void | boolean | Promise<unknown>) }} RatingFieldOptions ratingField() (0.33): max stars (5), step 0.5 (half stars) or 1. onInput while a finger or the mouse drags (the value under it), onChange when it is set (release, tap, key, clear); onChange may return false or a promise that rejects (or resolves to false): the stars go back to the old value (saving failed), like iconButton({ onToggle }). */
 /** @typedef {{ from: string | null, to: string | null }} DayRange Calendar days 'YYYY-MM-DD' (or null for open). */
 /** @typedef {{ from?: string | null, to?: string | null, presets?: string[], min?: string, max?: string, onChange?: (range: DayRange) => void, now?: () => number, className?: string }} DateRangeOptions */
 /** @typedef {ControlBase & { options?: Option[], value?: any, multiple?: boolean, placeholder?: string, searchPlaceholder?: string, search?: boolean, onChange?: (value: any) => void }} ComboboxOptions */
@@ -84,7 +86,9 @@ export function field({ label, help, error, required, rules, className } = {}, c
   const ctl = control.focusEl || control;
   if (!ctl.id) ctl.id = `${id}-c`;
   const all = () => ({ ...(control.rules || {}), ...(rules || {}), required: !!(required || rules?.required) });
-  const labelEl = label ? h('label', { class: 'tn-field-label', for: ctl.id }, h('span', null, label), required && h('span', { class: 'tn-field-req', 'aria-hidden': 'true' }, '*')) : null;
+  const labelEl = label ? h('label', { class: 'tn-field-label', id: `${id}-l`, for: ctl.id }, h('span', null, label), required && h('span', { class: 'tn-field-req', 'aria-hidden': 'true' }, '*')) : null;
+  // a control that is not a form element (the stars of ratingField: role slider) is named by the label through aria-labelledby; a click on the label focuses it
+  if (labelEl && !/^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(ctl.tagName)) { ctl.setAttribute('aria-labelledby', labelEl.id); labelEl.addEventListener('click', () => ctl.focus()); }
   const helpEl = h('div', { class: 'tn-field-help', id: `${id}-h` });
   const errEl = h('div', { class: 'tn-field-error', id: `${id}-e`, 'aria-live': 'polite' });
   const el = h('div', { class: cls('tn-field', className) }, labelEl, control, helpEl, errEl);
@@ -301,6 +305,108 @@ export function rangeSlider({ min, max, step = 1, steps, value, format, unit, la
   ctl.setInvalid = (on) => root.classList.toggle('is-invalid', !!on);
   ctl.setDisabled = (on) => { root.classList.toggle('is-disabled', !!on); for (const x of [ta, tb]) x.setAttribute('tabindex', on ? '-1' : '0'); };
   ctl.setDisabled(!!disabled);
+  paint();
+  return ctl;
+}
+
+/* ============================== ratingField (0.33) ============================== */
+/**
+ * Stars to rate a thing. ratingField({ max: 5, step: 0.5, value, clearable: true, readOnly, showValue: true, label, disabled, onInput(v), onChange(v) })
+ * → getValue() number | null (null: not rated). Usable in field() and form() (type 'rating').
+ * Pointer: a tap or click sets the step under it (left half of a star = the half, right half = the whole star, rounded up), a drag along the stars
+ * previews and sets on release; on touch a vertical drag scrolls the page and changes nothing; with a mouse the stars under the pointer are shown
+ * before the click. The same choice again changes nothing; the small × after the number clears (only with a rating, not with clearable: false).
+ * Keys on the stars: arrows one step, Page keys a whole star, Home/End one step/all stars, Delete or Backspace clears. readOnly: only shows the
+ * value (role img, no focus), e.g. a rating in a detail. Colour: the filled stars are the accent ("on" in the kit), the empty ones an outline.
+ * @param {RatingFieldOptions} [o]
+ * @returns {Control}
+ */
+export function ratingField({ max, step, value, clearable = true, readOnly, showValue = true, label, disabled, invalid, onInput, onChange, className } = {}) {
+  const scale = ratingScale({ max, step });
+  let cur = ratingValue(value, scale);
+  /** @type {number | null} */ let preview = null;
+  let pressed = false, busy = false, painted = '';
+  const glyphs = Array.from({ length: scale.max }, () => h('span', { class: 'tn-rating-star', 'aria-hidden': 'true' }));
+  const stars = h('div', {
+    class: 'tn-rating-stars', role: readOnly ? 'img' : 'slider', tabindex: readOnly ? null : '0',
+    'aria-valuemin': readOnly ? null : '0', 'aria-valuemax': readOnly ? null : String(scale.max), onkeydown: readOnly ? null : key,
+  }, glyphs);
+  const text = showValue ? h('span', { class: 'tn-rating-value tn-num', 'aria-hidden': 'true' }) : null;
+  const clear = clearable && !readOnly ? iconButton('x', { label: t('rating.clear'), className: 'tn-rating-clear', onClick: () => { set(null); stars.focus({ preventScroll: true }); } }) : null;
+  const root = h('div', { class: cls('tn-rating', readOnly && 'is-readonly', className) }, stars, text, clear);
+  const say = (/** @type {number | null} */ v) => (v == null ? t('rating.none') : t('rating.value', { value: fmtNum(v, 1), max: scale.max }));
+  function paint() {
+    const v = preview ?? cur;
+    const key = ratingIcons(v, scale).join();
+    if (key !== painted) { painted = key; ratingIcons(v, scale).forEach((n, i) => { glyphs[i].replaceChildren(icon(n, { size: 24 })); glyphs[i].classList.toggle('is-on', n !== 'star'); }); }
+    if (text) text.textContent = v == null ? '' : fmtNum(v, 1);
+    root.classList.toggle('is-preview', preview != null && preview !== cur);
+    root.classList.toggle('is-empty', cur == null);
+    if (readOnly) stars.setAttribute('aria-label', `${label || t('rating.label')}: ${say(cur)}`);
+    else {
+      if (label) stars.setAttribute('aria-label', label); else if (!stars.hasAttribute('aria-labelledby')) stars.setAttribute('aria-label', t('rating.label'));
+      stars.setAttribute('aria-valuenow', String(cur ?? 0));
+      stars.setAttribute('aria-valuetext', say(cur));
+    }
+  }
+  const inactive = () => readOnly || busy || root.classList.contains('is-disabled');
+  /** the value is set by the user: onChange, and back to the old one when saving fails @param {number | null} v */
+  function set(v) {
+    preview = null;
+    if (inactive() || v === cur) { paint(); return; }   // the same choice again changes nothing
+    const old = cur;
+    cur = v; paint(); fire(root, 'input');
+    const kept = toggleKept(onChange?.(v));
+    fire(root, 'change');
+    if (kept === false) { cur = old; paint(); return; }
+    if (kept !== true) {
+      busy = true; root.setAttribute('aria-busy', 'true');
+      kept.then((ok) => { busy = false; root.removeAttribute('aria-busy'); if (!ok) { cur = old; paint(); } });
+    }
+  }
+  /** @param {PointerEvent} e */
+  const at = (e) => { const r = stars.getBoundingClientRect(); return ratingAt(e.clientX - r.left, r.width, scale); };
+  /** @param {number | null} v */
+  const show = (v) => { if (v === preview) return; preview = v; paint(); if (pressed) onInput?.(v); };
+  if (!readOnly) {
+    stars.addEventListener('pointerdown', (e) => {
+      if (e.button > 0 || inactive()) return;
+      pressed = true;
+      try { stars.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
+      show(at(e));
+    });
+    stars.addEventListener('pointermove', (e) => { if (!inactive() && (pressed || e.pointerType === 'mouse')) show(at(e)); });
+    stars.addEventListener('pointerup', (e) => { if (!pressed) return; pressed = false; set(at(e)); });
+    // a vertical drag on touch belongs to the page (touch-action: pan-y): the browser takes the pointer, the value stays
+    stars.addEventListener('pointercancel', () => { pressed = false; show(null); });
+    stars.addEventListener('pointerleave', () => { if (!pressed) show(null); });
+  }
+  /** @param {KeyboardEvent} e */
+  function key(e) {
+    if (inactive()) return;
+    const page = Math.round(1 / scale.step);
+    const d = /** @type {Record<string, number>} */ ({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: page, PageDown: -page })[e.key];
+    let v;
+    if (d != null) v = ratingStep(cur, d, scale);
+    else if (e.key === 'Home') v = scale.step;
+    else if (e.key === 'End') v = scale.max;
+    else if ((e.key === 'Delete' || e.key === 'Backspace') && clearable) v = null;
+    else return;
+    e.preventDefault();
+    set(v);
+  }
+  const ctl = /** @type {Control} */ (/** @type {unknown} */ (root));
+  ctl.focusEl = stars;
+  ctl.getValue = () => cur;
+  ctl.setValue = (/** @type {unknown} */ v) => { cur = ratingValue(v, scale); preview = null; paint(); };
+  ctl.setInvalid = (on) => { root.classList.toggle('is-invalid', !!on); if (on) stars.setAttribute('aria-invalid', 'true'); else stars.removeAttribute('aria-invalid'); };
+  ctl.setDisabled = (on) => {
+    root.classList.toggle('is-disabled', !!on);
+    if (!readOnly) { stars.setAttribute('tabindex', on ? '-1' : '0'); if (on) stars.setAttribute('aria-disabled', 'true'); else stars.removeAttribute('aria-disabled'); }
+    if (clear) clear.disabled = !!on;
+  };
+  ctl.setDisabled(!!disabled);
+  ctl.setInvalid(!!invalid);
   paint();
   return ctl;
 }

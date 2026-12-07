@@ -167,6 +167,8 @@
   --tn-toggle-w: var(--tn-sz-28);
   --tn-toggle-h: var(--tn-sz-16);
   --tn-toggle-thumb: var(--tn-sz-10);   /* inset and travel are derived in css/core.css */
+  --tn-rating-star: var(--tn-sz-24);     /* one star of ratingField (0.33): its box, the symbol inside with a small margin; touch 32, comfortable 48 */
+  --tn-togglebtn-w: var(--tn-sz-72);     /* least width of a toggleButton (0.33): toggles in a row line up */
   --tn-media-w: var(--tn-sz-150);        /* base width of a media card: covers (2:3, 1:1) and 16:9 – the phone takes 64 % of it */
   --tn-media-w-wide: var(--tn-sz-260);
   --tn-target-min: 0px;          /* the least own box of a control drawn small on purpose (chip, column head, a toggle in a row or on a picture): compact keeps the
@@ -208,6 +210,7 @@
   --tn-sz-26: 26px;
   --tn-sz-28: 28px;
   --tn-sz-30: 30px;
+  --tn-sz-32: 32px;
   --tn-sz-34: 34px;
   --tn-sz-36: 36px;
   --tn-sz-40: 40px;
@@ -267,6 +270,7 @@
     --tn-toggle-w: var(--tn-sz-36);
     --tn-toggle-h: var(--tn-sz-22);
     --tn-toggle-thumb: var(--tn-sz-16);
+    --tn-rating-star: var(--tn-sz-32);
   }
 }
 
@@ -329,6 +333,8 @@
   --tn-toggle-h: var(--tn-sz-28);
   --tn-toggle-thumb: var(--tn-sz-20);
   --tn-target-min: var(--tn-sz-48);
+  --tn-rating-star: var(--tn-sz-48);
+  --tn-togglebtn-w: var(--tn-sz-96);
   --tn-media-w: var(--tn-sz-180);        /* larger type needs wider cards: two cover columns on a phone instead of three */
   --tn-media-w-wide: var(--tn-sz-320);
   /* High contrast: stronger secondary text, borders and separators */

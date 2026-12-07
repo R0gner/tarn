@@ -49,6 +49,25 @@
 /* touch: the target of an icon button is at least 44 px, also when it is drawn smaller (a toggle in a table row) */
 @media (pointer: coarse) { .tn-iconbtn::before { content: ''; position: absolute; inset: min(0px, calc(50% - var(--tn-sz-44) / 2)); } }
 
+/* toggleButton (0.33): a symbol with its name below (Watchlist, Seen, Favourite on a thing's page). "On" is the accent: the symbol in the accent on
+   the accent's tint, as a chosen pill; "mixed" (partly on) the symbol in the accent without the tint. The name is always visible: no hint. */
+.tn-togglebtn {
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--tn-sp-3);
+  min-width: var(--tn-togglebtn-w); max-width: 100%; min-height: max(var(--tn-hit), var(--tn-target-min)); padding: var(--tn-sp-6) var(--tn-s2);
+  border-radius: var(--tn-r); color: var(--tn-text-2); font-size: var(--tn-fs-label); font-weight: var(--tn-fw-label); line-height: var(--tn-lh);
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation;
+}
+.tn-togglebtn-label { max-width: 100%; }
+.tn-togglebtn.is-hover { background: var(--tn-hover); color: var(--tn-text); }
+@media (hover: hover) { .tn-togglebtn:hover { background: var(--tn-hover); color: var(--tn-text); } }
+.tn-togglebtn.is-down, .tn-togglebtn.is-pressed { background: var(--tn-press); }
+.tn-togglebtn[aria-pressed="true"] { background: var(--tn-info-bg); color: var(--tn-text); }
+@media (hover: hover) { .tn-togglebtn[aria-pressed="true"]:hover { background: color-mix(in oklch, var(--tn-info-bg), var(--tn-text) 6%); } }
+.tn-togglebtn[aria-pressed="true"].is-down { background: color-mix(in oklch, var(--tn-info-bg), var(--tn-text) 12%); }
+.tn-togglebtn[aria-pressed="true"] > .tn-icon, .tn-togglebtn[aria-pressed="mixed"] > .tn-icon { color: var(--tn-accent); }
+.tn-togglebtn[aria-busy="true"] { cursor: progress; }
+.tn-togglebtn:disabled { opacity: .45; pointer-events: none; }
+
 /* ============ Status, Badges ============ */
 .tn-dot { display: inline-block; flex: none; width: var(--tn-dot); height: var(--tn-dot); border-radius: 50%; background: var(--tn-unknown); }
 .tn-s-ok { background: var(--tn-ok); }
@@ -256,6 +275,25 @@ input[type="number"].tn-input-el { appearance: textfield; }
 .tn-tick-input:checked + .tn-toggle-track { background: var(--tn-primary); border-color: var(--tn-primary); }
 .tn-tick-input:checked + .tn-toggle-track > .tn-toggle-thumb { transform: translateX(var(--tn-tg-go)); background: var(--tn-text-on-accent); }
 .tn-tick-input:focus-visible + .tn-check-box, .tn-tick-input:focus-visible + .tn-toggle-track { outline: var(--tn-ring) solid var(--tn-focus); outline-offset: var(--tn-sp-1); }
+
+/* ratingField (0.33): one slider of stars (the whole row is the target, a vertical drag on touch belongs to the page), the value, a small clear
+   button that keeps its place while there is no rating (nothing moves when the first star is set). Filled stars are the accent, empty ones an outline. */
+.tn-rating { display: inline-flex; align-items: center; gap: var(--tn-s1); max-width: 100%; vertical-align: middle; }
+.tn-rating-stars {
+  display: inline-flex; flex: none; border-radius: var(--tn-r-sm); color: var(--tn-text-3); cursor: pointer;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.tn-rating-star { display: grid; place-items: center; width: var(--tn-rating-star); height: var(--tn-rating-star); }
+.tn-rating-star > .tn-icon { width: calc(var(--tn-rating-star) - 2 * var(--tn-sp-3)); height: calc(var(--tn-rating-star) - 2 * var(--tn-sp-3)); }
+.tn-rating-star.is-on { color: var(--tn-accent); }
+.tn-rating.is-preview .tn-rating-star.is-on { color: color-mix(in oklch, var(--tn-accent) 65%, var(--tn-text-3)); }   /* under the pointer, not set yet */
+.tn-rating-value { min-width: var(--tn-sz-3ch); font-size: var(--tn-fs-body); font-weight: var(--tn-fw-strong); color: var(--tn-text); }
+.tn-rating.is-empty .tn-rating-clear { visibility: hidden; }
+.tn-rating.is-invalid .tn-rating-star:not(.is-on) { color: var(--tn-bad); }
+.tn-rating[aria-busy="true"] .tn-rating-stars { cursor: progress; }
+.tn-rating.is-disabled { opacity: .45; }
+.tn-rating.is-disabled .tn-rating-stars, .tn-rating.is-readonly .tn-rating-stars { cursor: default; touch-action: auto; }
+.tn-rating.is-disabled .tn-rating-stars { pointer-events: none; }
 
 /* combobox */
 .tn-combobox { padding: 0 var(--tn-s2); }

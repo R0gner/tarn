@@ -12,6 +12,6 @@ export { t, setLocale, getLocale, setTimeZone, getTimeZone, addMessages, resolve
 export * from './format.js';
 export * from './primitives.js';
 export { segmented, tabs, progress, tooltip, hideTooltip } from './controls.js';
-export { field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange, rangeSlider } from './inputs.js';
-export { parseNumber, validateValue, filterOptions, rangeFromPreset, dayStart, isoDay, addDays } from './inputs-data.js';
+export { field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange, rangeSlider, ratingField } from './inputs.js';
+export { parseNumber, validateValue, filterOptions, rangeFromPreset, dayStart, isoDay, addDays, ratingValue, ratingIcons } from './inputs-data.js';
 export { form } from './form.js';
