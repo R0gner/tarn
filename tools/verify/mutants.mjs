@@ -3,6 +3,36 @@
 // Checked only on the named views, dark.
 export const MUTANTS = [
   {
+    // 0.29 rail: a group heading wraps in the narrow rail and pushes every icon below it down when the sidebar folds
+    id: 'rail-heading-grows',
+    check: 'overlay', scenarios: ['sidebar-rail'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-app[data-rail][data-sb="closed"] .tn-nav-group { white-space: normal; }',
+  },
+  {
+    // 0.29 rail: a long counter ("240 GB") keeps its text on the folded rail and sticks out of it (a dot expected)
+    id: 'rail-long-counter',
+    check: 'overlay', scenarios: ['sidebar-rail'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-app[data-rail][data-sb="closed"] .tn-nav-item .tn-badge-long { width: auto; min-width: var(--tn-sz-22); height: auto; padding: 0 var(--tn-s1); font-size: inherit; border-radius: var(--tn-r-sm); background: none; }',
+  },
+  {
+    // 0.29 rail: folded means hidden again (the state before 0.29) – no icons to tap
+    id: 'rail-hidden',
+    check: 'overlay', scenarios: ['sidebar-rail'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-app[data-rail][data-sb="closed"] .tn-sidebar { visibility: hidden; }',
+  },
+  {
+    // 0.29 About: the sheet names only the board, not the kit it runs on
+    id: 'about-without-kit',
+    check: 'overlay', scenarios: ['about'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/shell.js', from: "rows.push([t('shell.aboutKit'), `Tarn ${VERSION}`]);", to: '' }],
+  },
+  {
+    // 0.29 notifications({ events }): the switch moves, but the server never hears of the choice
+    id: 'notif-events-not-sent',
+    check: 'overlay', scenarios: ['notifications'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/notifications-data.js', from: 'await backend.events(sub.endpoint, chosen(model.events) || []);', to: '' }],
+  },
+  {
     id: 'tile-overlap',
     page: 'gallery', views: ['cards'], sizes: ['phone', 'desktop'], expect: ['overlap'],
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',

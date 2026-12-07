@@ -16,6 +16,7 @@ const n = notifications({ api: '/api/push', worker: '/sw.js', scope: '/', query:
 | `worker` | URL of the service worker file, default `sw.js` relative to the page |
 | `scope` | worker scope, default the folder of the worker |
 | `query` | parameters added to every server call (a token, say) |
+| `events` | kinds of message a device can choose (0.29): `[{ id, label, default? }]`; while on, the sheet shows one switch per event (`default: false` starts off) |
 | `env` | replaces every browser API; for tests and demos only |
 
 The sheet has one text for every state: *not supported by this browser* · *no https* · *iPhone/iPad, not installed yet* (Share → Add to Home Screen; iOS
@@ -34,6 +35,11 @@ JSON, same origin, with the page's cookies; `<api>` is the base URL.
 | `POST <api>/subscribe` | `{ "subscription": <PushSubscription.toJSON()>, "label": "Android, Chrome" }` | any 2xx |
 | `POST <api>/unsubscribe` | `{ "endpoint": "…" }` | any 2xx (the page ignores a failure) |
 | `POST <api>/test` | `{ "endpoint": "…" }` | `{ "ok": true }` or `{ "ok": false, "error": "…", "gone": true \| false }`, with any status; `gone: true` makes the page drop the subscription |
+| `POST <api>/events` | `{ "endpoint": "…", "events": ["failed", …] }` | any 2xx; only with `events` (0.29): the ids this device wants. A failure puts the switch back and says so |
+
+With `events` the subscribe body also carries `"events": [ids]` (the defaults, or the device's choice when it subscribes again), and the status answer
+may name the server's choice for this device as `{ "known": true, "events": [ids] }` – the sheet then shows that. The server sends a message of a
+kind only to the devices that chose it; the kit only collects the choice.
 
 An error answer is a non-2xx status, optionally `{ "error": "text" }` (shown to the user). The status call is a **POST** on purpose: the endpoint URL is a
 capability (whoever has it can push to the device) and does not belong in URLs and access logs.
@@ -53,7 +59,7 @@ capability (whoever has it can push to the device) and does not belong in URLs a
 
 ## What a board has to do
 
-1. Implement the five calls: VAPID keys, a table of subscriptions, a sender (`pywebpush`, `web-push` or similar).
+1. Implement the five calls (six with `events`): VAPID keys, a table of subscriptions, a sender (`pywebpush`, `web-push` or similar).
 2. Serve `push-sw.js` from the board's root.
 3. `createApp({ notifications: { api } })`.
 4. Send messages in the format above.

@@ -137,11 +137,13 @@ const NOTIF_STATES = [
   ['off', 'not asked yet'], ['on', 'on'], ['blocked', 'blocked'], ['unsupported', 'not supported'], ['insecure', 'no https'],
   ['ios-install', 'iPhone/iPad, not installed'], ['disabled', 'server does not push'], ['unreachable', 'server not reachable'], ['error', 'worker did not start'],
 ];
+/** Kinds of message a device can choose (0.29, notifications({ events })): the gallery's sidebar entry and the live sheets offer these. */
+export const NOTIF_EVENTS = [{ id: 'failed', label: 'Job failed' }, { id: 'attention', label: 'Job needs attention' }, { id: 'done', label: 'Download finished', default: false }];
 const notifModel = (kind, extra = {}) => ({ kind, busy: false, message: null, device: 'Android, Chrome', platform: { ios: false, safariMac: false, standalone: false }, detail: kind === 'error' ? 'script could not be loaded (404)' : 'HTTP 503', ...extra });
 function notificationsDemo() {
   const live = NOTIF_STATES.map(([kind, label]) => {
     // globalThis.__tnPushMock: the mock of the last sheet, for the overlay check (it counts the permission prompts and the server calls)
-    const b = button(`Open: ${label}`, { small: true, onClick: () => { const m = globalThis.__tnPushMock = mockPush(kind, { delay: 20 }); openNotifications({ api: './mock-push', env: m.env }); } });
+    const b = button(`Open: ${label}`, { small: true, onClick: () => { const m = globalThis.__tnPushMock = mockPush(kind, { delay: 20 }); openNotifications({ api: './mock-push', env: m.env, events: NOTIF_EVENTS }); } });
     b.dataset.notifState = kind;
     return b;
   });
@@ -149,14 +151,18 @@ function notificationsDemo() {
 openNotifications({ api: '/api/push' })                   // the same sheet on any page, without the shell
 const n = notifications({ api: '/api/push', worker: '/sw.js' })   // controller: n.model, n.refresh(), n.enable() (call it from a tap), n.disable(), n.test(), n.open()
 createNotifications({ api, env })                         // logic only; env = the browser (default) or mocked APIs, as in this gallery
-notificationsPanel(model, { onEnable, onDisable, onTest, onRetry })   // the content for one state
+notificationsPanel(model, { onEnable, onDisable, onTest, onRetry, onEvent, events })   // the content for one state
+notifications({ api, events: [{ id: 'failed', label: 'Job failed' }, { id: 'done', label: 'Download finished', default: false }] })
+// 0.29: while on, one switch per kind of message; the server gets the chosen ids (subscribe, POST events) and names them in status
 openInstallHint(manualInstall(platform))                 // iPhone/iPad/Safari: "Add to Home Screen" steps instead of an install prompt
 // Server: GET key · POST status, subscribe, unsubscribe, test (README "Notifications"). Service worker: js/push-sw.js, served from the board's own root.
 // Below: every state with mocked browser APIs; the buttons open the live sheet over a mock backend (no network).`,
     h('div', { class: 'g-grid2' }, NOTIF_STATES.map(([kind, label]) => state(label, card({}, notificationsPanel(notifModel(kind)))))),
     h('div', { class: 'g-grid2' },
       state('after turning on', card({}, notificationsPanel(notifModel('on', { message: { kind: 'ok', code: 'enabled' } })))),
-      state('test failed', card({}, notificationsPanel(notifModel('on', { message: { kind: 'bad', code: 'testFailed', detail: 'push service answered 410' } }))))),
+      state('test failed', card({}, notificationsPanel(notifModel('on', { message: { kind: 'bad', code: 'testFailed', detail: 'push service answered 410' } })))),
+      state('on, which messages (events)', card({}, notificationsPanel(notifModel('on', { events: { failed: true, attention: true, done: false } }), { events: NOTIF_EVENTS, onEvent: (id, on) => toast(`${id}: ${on ? 'on' : 'off'}`) }))),
+      state('choice not saved', card({}, notificationsPanel(notifModel('on', { events: { failed: true, attention: false, done: false }, message: { kind: 'bad', code: 'eventsFailed', detail: 'HTTP 503' } }), { events: NOTIF_EVENTS, onEvent: () => {} })))),
     stage(state('live sheets (mock backend)', h('div', { class: 'g-stage' }, live)),
       state('install hint (no prompt)', h('div', { class: 'g-stage' }, button('Add to Home Screen …', { small: true, icon: 'share', onClick: () => openInstallHint(manualInstall({ ios: true, safariMac: false, standalone: false })) })))));
 }
@@ -189,6 +195,14 @@ createApp({ toolbarExtra: iconButton('plus', { label: 'New job' }) })   // a boa
       stage(
         state('the entry (this gallery: top of the sidebar foot)', button('Open settings', { icon: 'settings', onClick: () => /** @type {HTMLElement | null} */ (document.querySelector('.tn-settings-entry'))?.click() })),
         state('toolbarExtra: the board\'s own action', iconButton('plus', { label: 'New job', onClick: () => toast('New job') })))),
+    demo('Sidebar rail and About', `createApp({ rail: true })                     // desktop: folded, the sidebar stays as a rail of icons; every icon keeps its place
+createApp({ rail: { motion: false } })        // the same without the slide (reduced motion turns it off anyway)
+createApp({ about: { text, version, links: [{ label, href, sub? }] } })   // the entry "About" at the foot: purpose, version (+ the kit's), links
+createApp({ router: 'board' }); app.show(view, { params, open })         // a board that keeps its own hash router while it moves onto the kit
+views: [{ id: 'problems', hidden: (ctx) => !ctx.data?.problems.length, … }]   // an entry that only shows while it has something`,
+      stage(
+        state('fold or unfold (desktop: this gallery has rail: true)', button('Toggle the sidebar', { icon: 'sidebar', onClick: () => /** @type {HTMLElement | null} */ (document.querySelector('.tn-sb-toggle'))?.click() })),
+        state('the About entry (sidebar foot)', button('Open About', { icon: 'info', onClick: () => /** @type {HTMLElement | null} */ (document.querySelector('.tn-about-entry'))?.click() })))),
     notificationsDemo(),
     demo('Board identity: favicon() and language', `// Every board has its own favicon (SVG) and a descriptive title ("View · Board").
 // With a file: <link rel="icon" type="image/svg+xml" href="favicon.svg">  (made by tools/brand.mjs; template: example/favicon.svg)

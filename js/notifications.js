@@ -11,6 +11,7 @@ import { icon } from './icons.js';
 import { t } from './i18n.js';
 import { button, statusDot } from './primitives.js';
 import { banner, toolbarRow } from './components.js';
+import { toggle } from './inputs.js';
 import { openSheet } from './sheet.js';
 import { createNotifications } from './notifications-data.js';
 
@@ -19,7 +20,7 @@ import { createNotifications } from './notifications-data.js';
 /** @typedef {import('./notifications-data.js').Notifications} Notifications */
 /** @typedef {import('./notifications-data.js').Platform} Platform */
 /** @typedef {import('./dom.js').Child} Child */
-/** @typedef {{ onEnable?: () => void, onDisable?: () => void, onTest?: () => void, onRetry?: () => void }} NotificationActions */
+/** @typedef {{ onEnable?: () => void, onDisable?: () => void, onTest?: () => void, onRetry?: () => void, onEvent?: (id: string, on: boolean) => void, events?: { id: string, label: string }[] | null }} NotificationActions events: the kinds of message the board offers (labels resolved); while on, one switch each (0.29) */
 
 /** @param {Child[]} steps @returns {HTMLElement} */
 const steps = (steps) => h('ol', { class: 'tn-steps' }, steps.map((s) => h('li', null, s)));
@@ -67,10 +68,25 @@ export function notificationsPanel(m, a = {}) {
     case 'blocked': body = block(t('notif.blocked.title'), t('notif.blocked.text'), [retry()]); break;
     case 'off': body = block(t('notif.off.title'), t('notif.off.text'), [toolbarRow(btn(t('notif.enable'), 'enable', a.onEnable, { variant: 'primary', icon: 'bell' }))]); break;
     default: body = block(t('notif.on.title'), t('notif.on.text', { device: m.device || t('notif.thisDevice') }), [
+      eventSwitches(m, a),
       toolbarRow(btn(t('notif.test'), 'test', a.onTest, { icon: 'bell' }), btn(t('notif.disable'), 'disable', a.onDisable, { variant: 'ghost', icon: 'bell-off' }))]);
   }
   const note = m.message ? banner(t(`notif.msg.${m.message.code}`, { detail: m.message.detail || t('common.unknownError') }), { tone: m.message.kind }) : null;
   return h('div', { class: 'tn-notif-panel' }, body, note);
+}
+
+/** The switches "which messages" (0.29, options.events): one per event, each takes effect at once. @param {NotificationModel} m @param {NotificationActions} a */
+function eventSwitches(m, a) {
+  if (!m.events || !a.events?.length) return null;
+  return h('div', { class: 'tn-notif-events', role: 'group', 'aria-label': t('notif.events') },
+    h('p', { class: 'tn-notif-events-title' }, t('notif.events')),
+    a.events.map((e) => {
+      const sw = toggle({ checked: !!m.events?.[e.id], label: e.label, disabled: m.busy || !a.onEvent, onChange: (on) => a.onEvent?.(e.id, on) });
+      sw.dataset.event = e.id;
+      const input = sw.querySelector('input');
+      if (input) input.dataset.act = `event-${e.id}`;
+      return sw;
+    }));
 }
 
 /**
@@ -86,7 +102,7 @@ export function notifications(o) {
     let sheet = null;
     const draw = () => {
       const focus = /** @type {HTMLElement | null} */ (holder.contains(document.activeElement) ? document.activeElement : null)?.dataset.act;
-      mount(holder, notificationsPanel(n.model, { onEnable: n.enable, onDisable: n.disable, onTest: n.test, onRetry: n.refresh }));
+      mount(holder, notificationsPanel(n.model, { onEnable: n.enable, onDisable: n.disable, onTest: n.test, onRetry: n.refresh, onEvent: n.setEvent, events: n.events() }));
       const again = focus && holder.querySelector(`[data-act="${focus}"]:not(:disabled)`);
       if (again instanceof HTMLElement && again !== document.activeElement) again.focus({ preventScroll: true });
     };

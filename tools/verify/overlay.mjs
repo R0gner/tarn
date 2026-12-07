@@ -1002,6 +1002,12 @@ export const SCENARIOS = [
           const a = await io.eval(`({ asked: globalThis.__tnPushMock.server.asked.count, sub: globalThis.__tnPushMock.server.calls.filter((c) => c.path === 'subscribe').length, msg: document.querySelectorAll('dialog.tn-sheet[open] .tn-banner-ok').length })`);
           if (a.asked !== 1 || a.sub !== 1) left.push(`enable: permission asked ${a.asked}×, subscribe sent ${a.sub}× (1 and 1 expected)`);
           if (!a.msg) left.push('enable: no confirmation message');
+          // 0.29 notifications({ events }): while on, one switch per kind of message; the subscription carried the default choice, a switch tells the server
+          const ev = await io.eval(`({ n: document.querySelectorAll('dialog.tn-sheet[open] .tn-notif-events [data-event]').length, sub: (globalThis.__tnPushMock.server.calls.find((c) => c.path === 'subscribe')?.body?.events || []).join(',') })`);
+          if (ev.n !== 3) left.push(`on: ${ev.n} event switches (3 expected)`);
+          if (ev.sub !== 'failed,attention') left.push(`enable: subscribe sent the events "${ev.sub}" (the defaults failed,attention expected)`);
+          await tap('event-attention');
+          if (!(await io.until(`(globalThis.__tnPushMock.server.calls.filter((c) => c.path === 'events').pop()?.body?.events || ['?']).join(',') === 'failed'`, 1500))) left.push('an event switch does not tell the server the new choice');
           await tap('test');
           if (!(await io.until(`document.querySelectorAll('dialog.tn-sheet[open] .tn-banner-ok').length === 1 && globalThis.__tnPushMock.server.calls.some((c) => c.path === 'test')`, 1500))) left.push('test: the server did not get the request');
           await tap('disable');
@@ -1067,6 +1073,77 @@ export const SCENARIOS = [
       await io.press('dialog.tn-sheet[open] .tn-seg-btn[data-value="comfortable"]'); await sleep(80);
       if ((await io.eval(`document.documentElement.getAttribute('data-density')`)) !== 'comfortable') left.push('the density choice does not apply');
       await io.eval(`(() => { localStorage.removeItem('tn-theme'); localStorage.removeItem('tn-density'); return true; })()`);
+      return left;
+    } },
+
+  // ---- 0.29: icon rail, About entry ----
+  { id: 'sidebar-rail', page: 'gallery', hash: 'foundations', overlay: '.tn-sidebar', focus: false, when: (sz) => sz.w >= 1000,
+    // createApp({ rail: true }) (the gallery has it): folded, the desktop sidebar is a rail of icons. Every icon – navigation, foot, board icon – keeps its
+    // place to the pixel in both states (group headings never move them), the rail stays usable (not inert, a tap on an icon navigates) and names an
+    // entry in the hint; unfolded again everything is where it was
+    open: async () => {},
+    assert: async (io) => {
+      const left = [];
+      const POS = `[...document.querySelectorAll('.tn-nav-item > .tn-icon, .tn-sidebar-foot > .tn-btn:not([hidden]) > .tn-icon, .tn-sidebar-head .tn-bicon, .tn-sidebar-head img')]
+        .map((el) => { const b = el.getBoundingClientRect(); return Math.round(b.left) + ',' + Math.round(b.top); }).join(' ')`;
+      // counters on the rail: a number and a long text (0.29: a text such as "240 GB" folds to a dot, nothing sticks out of the rail)
+      await io.eval(`(() => { window.tnApp.setCount('rows', 3, 'bad'); window.tnApp.setCount('charts', '240 GB', 'warn'); return true; })()`);
+      const before = await io.eval(POS);
+      await io.press('.tn-sb-toggle'); await sleep(400);
+      const badges = await io.eval(`(() => { const r = document.querySelector('.tn-sidebar').getBoundingClientRect();
+        return [...document.querySelectorAll('.tn-nav-item .tn-badge')].map((b) => { const x = b.getBoundingClientRect(); return { t: b.textContent, out: x.right > r.right + 0.5 || x.left < r.left - 0.5, w: Math.round(x.width), vis: x.width > 0 && getComputedStyle(b).visibility !== 'hidden' }; }); })()`);
+      for (const b of badges) {
+        if (b.out) left.push(`folded, the counter "${b.t}" sticks out of the rail`);
+        if (!b.vis) left.push(`folded, the counter "${b.t}" is not shown`);
+      }
+      if (badges.length < 2) left.push(`${badges.length} counters on the rail (the scenario sets 2)`);
+      const st = await io.eval(`(() => { const sb = document.querySelector('.tn-sidebar'), app = document.querySelector('.tn-app'), it = document.querySelector('.tn-nav-item[href="#/rows"]');
+        const ib = it.querySelector('.tn-icon').getBoundingClientRect(), hit = document.elementFromPoint(ib.left + ib.width / 2, ib.top + ib.height / 2);
+        return { sb: app.dataset.sb, w: Math.round(sb.getBoundingClientRect().width), main: Math.round(document.querySelector('.tn-main').getBoundingClientRect().left), inert: sb.inert,
+          vis: getComputedStyle(sb).visibility, op: getComputedStyle(it.querySelector('.tn-ellipsis')).opacity, hit: !!hit && it.contains(hit) }; })()`);
+      const after = await io.eval(POS);
+      if (st.sb !== 'closed') left.push('the toggle does not fold the sidebar');
+      if (st.vis !== 'visible' || st.inert || !st.hit) left.push(`folded, the rail is not usable (visibility ${st.vis}, inert ${st.inert}, icon reachable ${st.hit})`);
+      if (st.w > 80 || st.w < 32) left.push(`folded rail is ${st.w} px wide (a column of icons expected)`);
+      if (st.main > st.w + 1) left.push(`the content starts at ${st.main} px beside a ${st.w} px rail`);
+      if (Number(st.op) > 0.01) left.push('folded, the labels are still visible');
+      if (after !== before) {
+        const a = before.split(' '), b = after.split(' '), i = a.findIndex((p, k) => p !== b[k]);
+        left.push(`icons move when the sidebar folds (${a.length} icons; icon ${i}: ${a[i]} → ${b[i]})`);
+      }
+      await io.hover('.tn-nav-item[href="#/charts"]');
+      if (!(await io.until(`(document.querySelector('.tn-tooltip:not([hidden])')?.textContent || '').includes('240 GB')`, 1500))) left.push('folded, the hint of an entry with a long counter does not name the counter');
+      await io.hover('.tn-nav-item[href="#/rows"]');
+      if (!(await io.until(`/^Rows and facts/.test(document.querySelector('.tn-tooltip:not([hidden])')?.textContent || '')`, 1500))) left.push('folded, an icon does not name its entry in the hint');
+      await io.press('.tn-nav-item[href="#/rows"]');
+      if (!(await io.until(`location.hash.startsWith('#/rows')`, 1000))) left.push('folded, a tap on an icon does not navigate');
+      await io.press('.tn-sb-toggle'); await sleep(400);
+      if ((await io.eval(POS)) !== before) left.push('unfolded again, the icons are not where they were');
+      await io.eval(`(() => { localStorage.removeItem('tn-sb'); window.tnApp.setCount('rows', null); window.tnApp.setCount('charts', null); return true; })()`);
+      return left;
+    } },
+  { id: 'about', page: 'gallery', hash: 'foundations', overlay: 'dialog.tn-sheet[open]', focus: true,
+    // createApp({ about }): an entry "About" in the sidebar foot after Notifications (the phone's drawer) opens a sheet with the board's text, its version,
+    // the kit's version and the links; an internal link closes the sheet and shows its view
+    open: async (io) => {
+      if (io.size.w < 1000) { await io.press('.tn-sb-toggle'); await sleep(320); }
+      await io.press('.tn-about-entry');
+    },
+    assert: async (io) => {
+      const left = [];
+      const s = await io.eval(`(() => { const d = document.querySelector('dialog.tn-sheet[open]'), foot = document.querySelector('.tn-sidebar-foot');
+        const order = [...foot.children].filter((e) => !e.hidden).map((e) => (e.className.match(/tn-(settings-entry|notif-entry|about-entry|install)/) || ['?'])[0]);
+        return { text: d?.innerText || '', rows: d ? d.querySelectorAll('.tn-row-btn[data-go="view"]').length : 0, order, drawer: document.querySelector('.tn-app')?.dataset.drawer || '' }; })()`);
+      if (!/Tarn \d+\.\d+\.\d+/.test(s.text)) left.push('the About sheet does not name the kit version');
+      if (!/Gallery \d/.test(s.text) || !s.text.includes('building block')) left.push('the board text or version is missing in the About sheet');
+      if (s.rows !== 2) left.push(`${s.rows} link rows in the About sheet (2 expected)`);
+      const want = ['tn-settings-entry', 'tn-notif-entry', 'tn-about-entry'];
+      if (want.some((c, i) => s.order[i] !== c)) left.push(`foot order ${s.order.join(' > ')} (settings > notifications > about expected)`);
+      if (io.size.w < 1000 && s.drawer === 'open') left.push('the drawer stays open behind the About sheet');
+      await io.press('dialog.tn-sheet[open] .tn-row-btn', 'Shell and boards');
+      await io.gone('dialog.tn-sheet[open]', 800);
+      if (await io.count('dialog.tn-sheet[open]')) left.push('an internal link leaves the About sheet open');
+      if (!(await io.until(`location.hash.startsWith('#/shell')`, 1000))) left.push('an internal link does not show its view');
       return left;
     } },
 

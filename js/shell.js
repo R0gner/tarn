@@ -6,12 +6,13 @@
 //   < 700      burger → sidebar overlay, detail as bottom sheet (swipe down, background locked)
 // Detail state lives in the hash (#/view?open=id): the Back button closes the detail.
 import './locales/shell.js';   // shell texts
-import { h, cls, mount } from './dom.js';
+import { h, cls, mount, tokenMs } from './dom.js';
 import { icon } from './icons.js';
 import { iconButton, button, badge } from './primitives.js';
-import { segmented } from './controls.js';
+import { segmented, tooltip } from './controls.js';
 import { field, select } from './inputs.js';
-import { banner, empty, toolbarRow } from './components.js';
+import { banner, empty, toolbarRow, kv, list, metricRow, card } from './components.js';
+import { VERSION } from './version.js';
 import { openSheet, lockScroll, setBackHook } from './sheet.js';
 import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams } from './router.js';
 import { stackFor, withLayer, withoutLayer, backStep, plan } from './levels.js';
@@ -42,7 +43,8 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
 /** @typedef {{ app: App, view: string | undefined, params: Record<string, string>, open: string | null, src: DataState | null, data: any }} ViewContext Argument of render(), detail() and count(). */
 /** @typedef {{ key: string, label: string, params?: Record<string, string>, icon?: string, count?: number | string | CountSpec | null, active?: boolean }} NavEntry One navigation entry of a view with `entries` (e.g. one per order): links to the view with `params`; active when the view is shown and every param matches, or when `active` says so. */
 /** @typedef {{ label?: string | (() => string), collapsible?: boolean, collapsed?: boolean }} NavGroupDef A navigation group (`createApp({ navGroups: { id: … } })`, views refer to it with `group: id`): heading text, and whether a tap on the heading folds the group (the choice is kept per browser). */
-/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean, count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). */
+/** @typedef {{ text?: string, version?: string, links?: { label: string, href: string, sub?: string }[] }} AboutSpec What the "About" sheet shows (0.29): text = the board's purpose in one or two sentences, version = the board's own version or build, links = rows that lead elsewhere (`#/view` stays in the board, http(s) opens a new tab). The kit adds its own version. */
+/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). */
 /**
  * @typedef {{
  *   views: ViewDef[],
@@ -69,9 +71,12 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
  *   range?: string,   // id of the range at start (default: the first preset); the control only shows while a source follows the range
  *   exitHint?: boolean,   // installed app (display-mode standalone, minimal-ui, fullscreen) with back 'levels': Back on the default view first shows "Press back again to close" (default true)
  *   navGroups?: Record<string, NavGroupDef>,   // navigation groups by id (views: `group: id`): label, collapsible (0.11.0)
+ *   rail?: boolean | { motion?: boolean },   // desktop (≥ 1000 px): the collapsed sidebar stays as a rail of icons that keep their place (0.29); motion: the content slides when it folds (default true; reduced motion: none)
+ *   about?: AboutSpec | (() => AboutSpec),   // adds the entry "About" to the sidebar foot: the board's purpose, version and links in a sheet (0.29)
+ *   router?: 'hash' | 'board',   // 'board': the board keeps its own hash router and tells the shell what to show with app.show() (0.29; a board moving onto the kit view by view)
  * }} AppConfig Options of createApp(). title, boards, categories and view labels may be functions (evaluated after the locale is set).
  */
-/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void }} App Returned by createApp(). */
+/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null }) => void }} App Returned by createApp(). show(): only with router 'board' – the view (and detail) the board's router chose. */
 
 const DESKTOP = window.matchMedia('(min-width: 1000px)');
 const PHONE = window.matchMedia('(max-width: 599px)');
@@ -126,7 +131,10 @@ export function createApp(cfg0) {
   const views = new Map(cfg.views.map((v) => [v.id, v]));
   const defaultView = cfg.defaultView || cfg.views[0].id;
   const useInspector = cfg.inspector !== false;
-  const levels = cfg.back !== 'history';
+  const own = cfg.router === 'board';   // the board's router decides what is shown (app.show); the shell neither reads nor writes the URL
+  const levels = cfg.back !== 'history' && !own;
+  const rail = !!cfg.rail;
+  const railMotion = rail && !(typeof cfg.rail === 'object' && cfg.rail.motion === false);
   const counts = new Map();
   /** @type {{ view: string | null, params: Record<string, string>, open: string | null }} */
   const cur = { view: null, params: {}, open: null };
@@ -166,9 +174,17 @@ export function createApp(cfg0) {
      above Notifications and the install entry: icon + label like those, always there; the toolbar keeps the title, the freshness text and what the view needs (toolbarExtra). */
   const settingsBtn = button(t('shell.settings'), { variant: 'ghost', icon: 'settings', className: 'tn-settings-entry', onClick: () => { setDrawer(false); openSettings(); } });
   settingsBtn.setAttribute('aria-haspopup', 'dialog');
+  /* About (0.29): the board's purpose, version and links in a sheet; after Notifications, before the install entry */
+  const aboutBtn = cfg.about ? button(t('shell.about'), { variant: 'ghost', icon: 'info', className: 'tn-about-entry', onClick: () => { setDrawer(false); openAbout(); } }) : null;
+  aboutBtn?.setAttribute('aria-haspopup', 'dialog');
+  /* Rail (0.29): folded on a desktop, only the icons stay; each entry then names itself in the small hint */
+  const railed = () => rail && DESKTOP.matches && sbCollapsed;
+  /** @param {HTMLElement | null} el @param {() => string} label */
+  const railHint = (el, label) => { if (rail && el) tooltip(el, () => (railed() ? label() : null)); };
+  for (const b of [settingsBtn, notifBtn, aboutBtn, installBtn]) railHint(b, () => b?.textContent?.trim() || '');
   const sidebar = h('aside', { class: 'tn-sidebar', id: 'tn-sidebar' },
     h('div', { class: 'tn-sidebar-head' }, brand()), navEl,
-    h('div', { class: 'tn-sidebar-foot' }, settingsBtn, notifBtn, installBtn));
+    h('div', { class: 'tn-sidebar-foot' }, settingsBtn, notifBtn, aboutBtn, installBtn));
   const scrim = h('div', { class: 'tn-scrim', 'aria-hidden': 'true', onclick: () => setDrawer(false) });
   const sbBtn = iconButton('sidebar', { label: t('shell.toggleSidebar'), onClick: toggleSidebar, className: 'tn-sb-toggle' });
   const viewTitle = h('h1', { class: 'tn-toolbar-title tn-ellipsis' });
@@ -227,7 +243,9 @@ export function createApp(cfg0) {
   const inspector = h('aside', { class: 'tn-inspector', 'aria-label': t('shell.details'), hidden: true },
     h('header', { class: 'tn-sheet-head' }, h('div', { class: 'tn-sheet-heading' }, inspTitle, inspSub),
       iconButton('x', { label: t('shell.detailsClose'), onClick: () => closeDetail() })), inspBody);
-  const appEl = h('div', { class: 'tn-app' }, sidebar, scrim, h('div', { class: 'tn-main' }, toolbar, banners, content), inspector);
+  const mainEl = h('div', { class: 'tn-main' }, toolbar, banners, content);
+  const appEl = h('div', { class: 'tn-app' }, sidebar, scrim, mainEl, inspector);
+  if (rail) appEl.dataset.rail = '';
 
   let sbCollapsed = false;
   try { sbCollapsed = localStorage.getItem('tn-sb') === 'closed'; } catch {}
@@ -263,20 +281,27 @@ export function createApp(cfg0) {
       h('span', { class: 'tn-ellipsis' }, label), icon('chevron-down', { size: 14 }));
   }
   /** @param {any} c */
-  const countBadge = (c) => { const n = c && typeof c === 'object' ? c : { n: c }; return n.n != null && n.n !== '' ? badge(String(n.n), { tone: n.tone || 'neutral', count: true }) : null; };
+  const countValue = (c) => { const n = c && typeof c === 'object' ? c.n : c; return n != null && n !== '' ? String(n) : ''; };
+  /* a counter of three characters or more (a text such as "240 GB") is marked: folded to the rail it becomes a dot in its tone (0.29) */
+  const countBadge = (c) => { const n = c && typeof c === 'object' ? c : { n: c }; const s = countValue(c);
+    if (!s) return null; const b = badge(s, { tone: n.tone || 'neutral', count: true }); if (s.length > 2) b.classList.add('tn-badge-long'); return b; };
   /** @param {ViewDef & { label: string }} v @param {NavEntry} [e] */
   function navLink(v, e) {
     const params = e?.params || {};
     const active = e ? (e.active ?? (v.id === cur.view && Object.entries(params).every(([k, x]) => String(cur.params[k] ?? '') === String(x ?? '')))) : v.id === cur.view;
     const c = e ? e.count : (counts.get(v.id) ?? (typeof v.count === 'function' ? v.count(ctx(v)) : v.count));
     const ic = e ? e.icon : v.icon;
-    return h('a', { class: cls('tn-nav-item', active && 'is-active'), href: buildHash(v.id, params), 'aria-current': active ? 'page' : null, 'data-entry': e ? e.key : null },
-      ic && icon(ic), h('span', { class: 'tn-ellipsis' }, e ? e.label : v.label), countBadge(c));
+    const label = e ? e.label : v.label;
+    const a = h('a', { class: cls('tn-nav-item', active && 'is-active'), href: buildHash(v.id, params), 'aria-current': active ? 'page' : null, 'data-entry': e ? e.key : null },
+      ic && icon(ic), h('span', { class: 'tn-ellipsis' }, label), countBadge(c));
+    railHint(a, () => (countValue(c) ? `${label} · ${countValue(c)}` : label));   // folded, the hint also names the counter (a long one is only a dot there)
+    return a;
   }
   function renderNav() {
     /** @type {string | null | undefined} */
     let lastGroup = null;
-    mount(navEl, cfg.views.filter((v) => !v.hidden).flatMap((v) => {
+    /* hidden may be a function of the data (0.29): an entry that only shows while it has something, e.g. a problems view */
+    mount(navEl, cfg.views.filter((v) => !(typeof v.hidden === 'function' ? v.hidden(/** @type {ViewContext} */ (ctx(v))) : v.hidden)).flatMap((v) => {
       const head = v.group && v.group !== lastGroup ? groupHead(v.group) : null; // optional heading (view.group)
       lastGroup = v.group ?? lastGroup;
       if (lastGroup && groupFolded(lastGroup)) return [head];
@@ -304,15 +329,27 @@ export function createApp(cfg0) {
   }
   function toggleSidebar() {
     if (DESKTOP.matches) {
+      const x0 = railMotion ? mainEl.getBoundingClientRect().left : 0;
       sbCollapsed = !sbCollapsed;
       appEl.dataset.sb = sbCollapsed ? 'closed' : 'open';
       try { localStorage.setItem('tn-sb', sbCollapsed ? 'closed' : 'open'); } catch {}
       syncSidebarA11y();
+      if (railMotion) slideMain(x0);
     } else setDrawer(appEl.dataset.drawer !== 'open');
+  }
+  /* Rail motion (0.29): the columns change at once (the content reflows once, never per frame); the content then slides from where it was to its
+     new place (transform only, the motion tokens' duration; reduced motion makes them 0: no motion) while the labels fade (css). */
+  /** @param {number} x0 */
+  function slideMain(x0) {
+    const dx = x0 - mainEl.getBoundingClientRect().left;
+    const ms = tokenMs(sbCollapsed ? '--tn-t-close' : '--tn-t-open');
+    if (!dx || ms <= 0 || typeof mainEl.animate !== 'function') return;
+    const easing = getComputedStyle(document.documentElement).getPropertyValue('--tn-ease').trim() || 'ease-out';
+    mainEl.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: ms, easing });
   }
   function syncSidebarA11y() {
     const visible = DESKTOP.matches ? !sbCollapsed : appEl.dataset.drawer === 'open';
-    sidebar.toggleAttribute('inert', !visible);
+    sidebar.toggleAttribute('inert', !visible && !(rail && DESKTOP.matches));   // the rail stays usable while folded
     sbBtn.setAttribute('aria-expanded', String(visible));
     sbBtn.replaceChildren(icon(DESKTOP.matches ? 'sidebar' : 'menu'));
   }
@@ -373,6 +410,26 @@ export function createApp(cfg0) {
     if (langOn) rows.push(field({ label: t('shell.language') }, select({ label: t('shell.language'), value: stored && offered.includes(stored) ? stored : 'auto', onChange: (v) => chooseLocale(String(v)),
       options: [{ value: 'auto', label: t('shell.languageAuto') }, ...offered.map((l) => ({ value: l, label: LOCALE_NAMES[l] || l }))] })));
     openSheet({ title: t('shell.settings'), body: rows });
+  }
+
+  /* ---- About (0.29): purpose, version (the board's and the kit's), links ---- */
+  function openAbout() {
+    const a = /** @type {AboutSpec} */ (val(cfg.about) || {});
+    /** @type {[string, string][]} */
+    const rows = [];
+    if (a.version) rows.push([t('shell.aboutVersion'), a.version]);
+    rows.push([t('shell.aboutKit'), `Tarn ${VERSION}`]);
+    const links = (a.links || []).filter((l) => l && l.label && /^(#\/|https?:|\/)/.test(String(l.href || '')));
+    /** @param {{ label: string, href: string, sub?: string }} l */
+    const follow = (l) => {
+      if (l.href.startsWith('#/')) { sheet.close('api'); location.hash = l.href; return; }
+      if (/^https?:/.test(l.href)) window.open(l.href, '_blank', 'noopener'); else location.href = l.href;
+    };
+    const sheet = openSheet({ title: cfg.title || t('shell.about'), body: [
+      a.text ? h('p', { class: 'tn-about-text' }, a.text) : null,
+      kv(rows),
+      links.length ? card({ flush: true }, list(links, (l) => metricRow({ title: l.label, sub: l.sub, go: 'view', onClick: () => follow(l) }))) : null,
+    ] });
   }
 
   /* ---- Data status ---- */
@@ -668,7 +725,10 @@ export function createApp(cfg0) {
     infoBtn.setAttribute('aria-label', t('shell.viewInfoAbout', { title }));
     const field = keepField ? captureField() : null;
     const a = document.activeElement, row = keepField && a instanceof HTMLElement && content.contains(a) ? a.dataset.key ?? null : null;   // a focused row (metricRow, table row)
-    mount(content, v.render(/** @type {ViewContext} */ (ctx(v))));
+    const node = v.render(/** @type {ViewContext} */ (ctx(v)));
+    /* a view that keeps its own DOM returns the same node every time (0.29): it stays in place – no re-insert, so its scroll positions, frames
+       and focus survive a redraw */
+    if (!(node instanceof Node && content.childNodes.length === 1 && content.firstChild === node)) mount(content, node);
     restoreField(field);
     if (row != null) [.../** @type {NodeListOf<HTMLElement>} */ (content.querySelectorAll('[data-key]'))].find((el) => el.dataset.key === row)?.focus({ preventScroll: true });
     markSelected();
@@ -729,6 +789,7 @@ export function createApp(cfg0) {
   /* ---- Router ---- */
   /* back 'history' (before 0.6.0): every hash change is a history entry, the router follows hashchange. */
   function onRoute() {
+    if (own) { window.dispatchEvent(new HashChangeEvent('hashchange')); return; }   // the board's router reads the URL again
     const { view, params } = parseHash(location.hash, defaultView);
     if (!views.has(view)) { history.replaceState(null, '', buildHash(defaultView)); return onRoute(); }
     applyRoute({ view, params });
@@ -839,7 +900,7 @@ export function createApp(cfg0) {
       e.preventDefault();
       navigate(parseHash(a.getAttribute('href'), defaultView));
     });
-  } else window.addEventListener('hashchange', onRoute);
+  } else if (!own) window.addEventListener('hashchange', onRoute);
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('dialog:modal')) return; // Esc closes only the topmost layer: an open sheet first
     if (appEl.dataset.drawer === 'open') setDrawer(false);
@@ -878,6 +939,9 @@ export function createApp(cfg0) {
     },
     get isDesktop() { return DESKTOP.matches; },
     get range() { return range; },
+    show(view, { params = {}, open = null } = {}) {
+      applyRoute({ view: views.has(view) ? view : defaultView, params: { ...viewParams(params), ...(open ? { open } : {}) } });
+    },
     setRange(id) {
       const r = findRange(id, ranges, range.id);
       if (!cur.view || (r.id === range.id && cur.params.range === r.id)) return;
@@ -897,7 +961,8 @@ export function createApp(cfg0) {
     const st = history.state;
     if (typeof st?.tnp === 'number' && Array.isArray(st.tns) && st.tns.length) { phys = st.tnp; model = st.tns; }
     navigate(parseHash(location.hash, defaultView));
-  } else onRoute();
+  } else if (own) renderNav();   // the board shows the first view with app.show()
+  else onRoute();
   if (cfg.source || cfg.views.some((v) => v.source)) setInterval(() => { if (!activeSrc) return; srcState = activeSrc.state; renderFresh(); renderBanners(); }, 15_000);
   return api;
 }

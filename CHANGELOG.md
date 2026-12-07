@@ -3,6 +3,22 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.29.0
+
+The frame for a board that moves onto the kit view by view (Heimkino board, FUN-220): an icon rail, an About entry, a choice of messages, the board's own router.
+
+### Added
+- **Icon rail: `createApp({ rail: true })`.** On a desktop the folded sidebar stays as a rail of icons instead of disappearing. Every icon – navigation, foot entries, board icon – keeps its place to the pixel in both states: entries sit at the same left inset, a group heading keeps one line and its height and turns into a thin line (the board this came from moved its icons whenever headings came and went). Folded, labels fade out, every entry names itself in the hint, a counter sits on the icon's corner, a tap on an icon navigates. Phone and tablet keep the drawer. Docs: shell.md “Icon rail”; gallery has `rail: true` and a demo in “Shell and boards”; verify scenario `sidebar-rail`, mutants `rail-heading-grows`, `rail-hidden`. found by: board (Max, 07.12., FUN-217)
+- **Counters on the rail:** a counter sits on the icon's corner; one or two digits fit beside the icon, three characters and more (a text such as "240 GB") become a dot in its tone, the hint names it ("Torrents · 240 GB"). The `sidebar-rail` scenario sets a number and a text counter and checks that nothing sticks out of the rail, mutant `rail-long-counter`. found by: board (FUN-220, Torrents counter "240 GB" cut off on the rail)
+- **Motion when the rail folds** (default with `rail`, `rail: { motion: false }` turns it off): the columns change at once, the content slides from its old place (Web Animations, transform only, `--tn-t-open`/`--tn-t-close`), labels fade (opacity). Reduced motion: none. found by: board (Max, 07.12.)
+- **About entry: `createApp({ about: { text, version, links } })`.** An entry “About” (info icon) in the sidebar foot, order Settings · Notifications · About · Install; a sheet with the board's purpose, its version, the kit's version (always) and link rows (`#/view` closes the sheet and shows the view, http(s) opens a new tab). `about` may be a function. Texts `shell.about*` in de/en/es/fr. verify scenario `about`, mutant `about-without-kit`. found by: board (Max, 07.12.)
+- **Which messages: `notifications({ api, events: [{ id, label, default? }] })`.** While notifications are on, the sheet shows one switch per kind of message; the subscription carries the chosen ids, a switch sends `POST <api>/events { endpoint, events }` (a failure puts it back and says so), the status answer may name the server's choice (`{ known, events }`). Texts `notif.events`, `notif.msg.eventsFailed`; gallery states “on, which messages” and “choice not saved”; mock backend knows `events`; `tests/notifications.test.mjs`; the `notifications` scenario checks the switches and the server call, mutant `notif-events-not-sent`. found by: board (Max, 07.12., push events instead of one switch)
+- **The board's own router: `createApp({ router: 'board' })` + `app.show(view, { params, open })`.** The shell neither reads nor writes the URL; the board's router decides what is shown (nav mark, title, content, detail). For a board that keeps its deep links and sub-pages while its views move onto the kit one by one. docs/shell.md “Own router (migration)”. found by: board (FUN-220)
+- `views[].hidden` may be a function of the data: an entry that only shows while it has something (a problems view). found by: board (FUN-220, “Überzählig”)
+- A view whose `render()` returns the node it returned before keeps it in place: no re-insert, so inner scroll positions, frames and focus survive a redraw. found by: board (FUN-220)
+- `tooltip(el, text)` takes a function for `text`, asked when the hint shows (`null`: no hint).
+- Icons `compass`, `map`, `library` (library-big), `flask` (flask-conical), `arrow-down-up`, `radio-tower`, `bot`, `list-checks` (Lucide 1.70.0).
+
 ## 0.28.0
 
 The table head with its filters visible on a wide screen, and a layout switch (FUN-223, Heimkino board: Library, Torrents, Catalogue, Jobs).

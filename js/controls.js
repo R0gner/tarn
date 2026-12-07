@@ -158,21 +158,28 @@ const TIP_MOUSE_DELAY = 350, TIP_FOCUS_DELAY = 150, TIP_TOUCH_DELAY = 500; // de
 const TIP_TOUCH_HOLD = 1500;     // touch: stays visible this long after release; a tap elsewhere or scrolling closes it immediately
 /** @type {HTMLElement | null} */ let tipEl = null;
 /** @type {HTMLElement | null} */ let tipFor = null;
+/** @type {WeakMap<HTMLElement, () => string | null | undefined>} hints whose text is asked when they show (tooltip(el, fn)) */
+const tipFns = new WeakMap();
 /** @type {HTMLElement | null} */ let tipSuppress = null;
 let tipTimer = 0, tipHold = 0;
 
 /**
  * Small hint for mouse/keyboard (hover 350 ms, focus 150 ms) and touch (long press 500 ms, stays afterwards).
  * tooltip(element, 'text') → element. Only for icon-only buttons; aria-label stays the name.
+ * text may be a function (0.29): asked each time the hint would show; null shows none (an entry whose label is only sometimes hidden, e.g. the
+ * folded sidebar rail).
  * @template {HTMLElement} T
  * @param {T} target
- * @param {string | null | undefined} text
+ * @param {string | null | undefined | (() => string | null | undefined)} text
  * @returns {T}
  */
 export function tooltip(target, text) {
   if (!text) return target;
-  target.dataset.tip = text;
-  if (!target.getAttribute('aria-label') && !target.textContent.trim()) target.setAttribute('aria-label', text);
+  if (typeof text === 'function') tipFns.set(target, text);
+  else {
+    target.dataset.tip = text;
+    if (!target.getAttribute('aria-label') && !target.textContent.trim()) target.setAttribute('aria-label', text);
+  }
   target.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') schedule(target, TIP_MOUSE_DELAY); });
   target.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hideTooltip(); });
   target.addEventListener('focus', () => { if (target.matches(':focus-visible')) schedule(target, TIP_FOCUS_DELAY); });
@@ -196,7 +203,8 @@ function touchRelease(target) {
 /** @param {HTMLElement} target @param {string} [text] */
 function showTooltip(target, text) {
   if (!target.isConnected) return;
-  const t = text ?? target.dataset.tip;
+  const fn = tipFns.get(target);
+  const t = text ?? (fn ? fn() : target.dataset.tip);
   if (!t) return;
   if (!tipEl) tipEl = h('div', { class: 'tn-tooltip', role: 'tooltip', hidden: true });
   tipFor = target;

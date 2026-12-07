@@ -155,6 +155,33 @@
 .tn-scrim.is-on { opacity: var(--tn-drawer-p, 1); pointer-events: auto; visibility: visible; transition: opacity var(--tn-t-open) var(--tn-ease) var(--tn-t-lead); }
 .tn-app.is-drawer-drag .tn-scrim, .tn-app.is-drawer-drag .tn-sidebar { transition: none; }
 
+/* Icon rail (createApp({ rail: true }), 0.29, desktop only): folded, the sidebar keeps a column of icons. Every icon keeps its place in both
+   states – nav entries, foot entries and the board icon sit at the same left inset (sidebar padding + entry padding), group headings keep their
+   height and turn into a line, so nothing above an icon changes height. Labels and texts fade (opacity), the content slides (js/shell.js, transform). */
+.tn-app[data-rail] { overflow-x: clip; }   /* the content slides in from beyond the edge while the rail folds: no sideways scrollbar for that moment */
+@media (min-width: 1000px) {
+  .tn-app[data-rail] { --tn-rail-w: calc(4 * var(--tn-s2) + var(--tn-icon)); }
+  .tn-app[data-rail][data-sb="closed"] { grid-template-columns: var(--tn-rail-w) minmax(0, 1fr); }
+  .tn-app[data-rail][data-sb="closed"][data-inspector="open"] { grid-template-columns: var(--tn-rail-w) minmax(0, 1fr) var(--tn-inspector-w); }
+  .tn-app[data-rail][data-sb="closed"] .tn-sidebar { visibility: visible; overflow-x: hidden; scrollbar-width: none; }
+  .tn-app[data-rail] .tn-sidebar-foot > .tn-btn { padding-inline: var(--tn-s2); gap: var(--tn-s2); }   /* foot icons in line with the navigation's */
+  .tn-app[data-rail] :is(.tn-nav-item, .tn-sidebar-foot > .tn-btn, .tn-brand, .tn-nav-group-btn) > :not(.tn-icon, .tn-bicon, .tn-badge) { transition: opacity var(--tn-t-open) var(--tn-ease); }
+  .tn-app[data-rail][data-sb="closed"] :is(.tn-nav-item, .tn-sidebar-foot > .tn-btn, .tn-brand) > :not(.tn-icon, .tn-bicon, .tn-badge),
+  .tn-app[data-rail][data-sb="closed"] .tn-nav-group-btn > * { opacity: 0; }
+  .tn-app[data-rail] .tn-nav-group { position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* one line in both states: a heading never grows when the rail narrows */
+  .tn-app[data-rail][data-sb="closed"] .tn-nav-group { color: transparent; }
+  .tn-app[data-rail] .tn-nav-group::after {
+    content: ""; position: absolute; left: var(--tn-s2); right: var(--tn-s2); bottom: calc(var(--tn-s1) + var(--tn-sp-1)); height: var(--tn-sz-1);
+    background: var(--tn-sep); opacity: 0; transition: opacity var(--tn-t-open) var(--tn-ease); pointer-events: none;
+  }
+  .tn-app[data-rail][data-sb="closed"] .tn-nav-group::after { opacity: 1; }
+  .tn-app[data-rail] .tn-nav-item { position: relative; }
+  .tn-app[data-rail][data-sb="closed"] .tn-nav-item .tn-badge { position: absolute; left: calc(var(--tn-s2) + var(--tn-icon) - var(--tn-s1)); top: 0; margin: 0;
+    min-width: var(--tn-badge-h); padding: 0 var(--tn-sp-3); }   /* one or two digits fit between the icon and the rail's edge */
+  /* a longer counter (three characters and more, a text such as "240 GB") would stick out of the rail: folded it is a dot in its tone; the hint names the value */
+  .tn-app[data-rail][data-sb="closed"] .tn-nav-item .tn-badge-long { min-width: 0; width: var(--tn-s2); height: var(--tn-s2); padding: 0; font-size: 0; border-radius: 50%; top: var(--tn-s1); background: currentColor; }
+}
+
 /* Tablet and phone: sidebar as overlay */
 @media (max-width: 999px) {
   .tn-app, .tn-app[data-sb], .tn-app[data-inspector="open"] { grid-template-columns: minmax(0, 1fr); }
@@ -936,6 +963,10 @@ ol.tn-md-list { list-style: decimal; }
 .tn-notif-panel, .tn-notif { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s3); align-content: start; min-width: 0; }
 .tn-notif p { margin: 0; overflow-wrap: anywhere; }
 .tn-notif-title { font-weight: var(--tn-fw-strong); }
+/* which messages (0.29, notifications({ events })): one switch per kind of message, under the "on" text */
+.tn-notif-events { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s2); }
+.tn-notif-events-title { font-size: var(--tn-fs-label); font-weight: var(--tn-fw-label); color: var(--tn-text-2); }
+
 .tn-steps { list-style: decimal; padding-left: var(--tn-s5); margin: 0; display: grid; gap: var(--tn-s2); }
 .tn-steps li { padding-left: var(--tn-s1); }
 .tn-steps li > .tn-icon { vertical-align: middle; margin-right: var(--tn-s1); }

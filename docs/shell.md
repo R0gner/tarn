@@ -40,6 +40,9 @@ source.start();
 | `exitHint` | `false` turns off the "Press back again to close" hint of an installed app (default on; only with `back: 'levels'`) |
 | `inspector` | `false` shows details as a panel or sheet on every width instead of the inspector on wide screens |
 | `root` | element the app is built into (default `document.body`) |
+| `rail` | `true`: on a desktop the folded sidebar stays as a rail of icons, see [Icon rail](#icon-rail); `{ motion: false }` without the slide (0.29) |
+| `about` | `{ text, version, links }` or a function returning it: adds the entry “About” to the sidebar foot, see [About](#about) (0.29) |
+| `router` | `'board'`: the board keeps its own hash router and calls `app.show()`, see [Own router](#own-router-migration) (0.29) |
 
 `title`, `boards`, `categories`, view `label` and `group` may be functions: they run after the language is set, so they can call `t()`.
 
@@ -52,6 +55,11 @@ source.start();
 
 - `group` is a heading in the navigation; consecutive views with the same `group` share it. `hidden: true` keeps a view reachable (`app.go`) but out of
   the navigation.
+- `hidden` may also be a function `(ctx) => boolean` (0.29): the entry shows only while it has something, e.g. a problems view that disappears when
+  there are none. Like `count(ctx)` it is derived from the data, and it is asked whenever the navigation is drawn (every view render and `app.setCount()`).
+- A view whose `render(ctx)` returns **the node it returned before** keeps it in place (0.29): the shell does not re-insert it, so scroll positions
+  inside it, an iframe, a playing video and the focus survive a redraw. For a view that keeps its own DOM (a board moving onto the kit, see
+  [Own router](#own-router-migration)); a normal view builds a new node every time.
 - **Groups that fold** (0.11.0): `createApp({ navGroups: { orders: { label: () => t('nav.orders'), collapsible: true, collapsed?: false } } })` and
   `group: 'orders'` on the views. The heading becomes a button with a chevron; a tap folds the group, the choice is kept per browser
   (`localStorage` `tn-nav-<id>`). Without an entry in `navGroups` the group is the plain heading it always was (`group` is then its text).
@@ -90,6 +98,7 @@ source.start();
 | `app.detailOf(view, id, { link? })` | what another view's `detail()` returns, see [Detail in place](#detail-in-place) |
 | `app.range` | the current [time range](#time-range) `{ id, seconds, label? }` |
 | `app.setRange(id)` | sets the time range (as the toolbar control does) |
+| `app.show(view, { params?, open? })` | only with `router: 'board'`: shows this view (navigation entry, title, content, detail); see [Own router](#own-router-migration) |
 | `app.view`, `app.openId`, `app.isDesktop`, `app.el` | current view id, open detail id, wide layout, root element |
 
 ### Routing
@@ -159,7 +168,7 @@ The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.t
 
 | Width | Sidebar | Detail (`#/view?open=id`) | Tables |
 |---|---|---|---|
-| ≥ 1000 px | fixed, collapsible (remembered in `tn-sb`) | inspector on the right, not modal | table |
+| ≥ 1000 px | fixed, collapsible (remembered in `tn-sb`); with `rail: true` folded to a rail of icons | inspector on the right, not modal | table |
 | 700–999 px | overlay via burger | panel from the right over the list (modal, scrim; Back, Esc and swipe right close) | table, list in a narrow container |
 | < 700 px | overlay via burger, swipe left closes | bottom sheet, swipe down closes, background locked | two-line list |
 
@@ -176,8 +185,8 @@ The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.t
   reload button in it. It is not a reload button itself: a tap that seemed to do nothing was the complaint. Reload turns its icon for at least about
   half a second (reduced motion: no turning, the button is dimmed while busy).
 - **Settings** (0.24, a normal entry since 0.26): theme, density and language are one settings entry, icon + label “Settings”, the first entry of the
-  sidebar foot (on the phone the drawer): foot order top to bottom Settings · Notifications · Install, the last two drop out where a board does not use them
-  or the app is installed; same row style as they. The sidebar has no icon rail (closed = hidden), so there is no icon-only form. It opens one sheet. They are rarely changed, so they take no room in the toolbar on any width. A board's own toolbar action
+  sidebar foot (on the phone the drawer): foot order top to bottom Settings · Notifications · About · Install, the last two drop out where a board does not use them
+  or the app is installed; same row style as they. Folded to an [icon rail](#icon-rail) (`rail: true`) the foot entries keep their icons and name themselves in the hint; without it the folded sidebar is hidden. It opens one sheet. They are rarely changed, so they take no room in the toolbar on any width. A board's own toolbar action
   still goes in with `toolbarExtra`. verify scenario `settings`.
 - Phone toolbar (< 600 px): burger, view title, freshness text and what the view needs (search icon). There is no reload
   button in the phone toolbar: tap the freshness text, then “Reload” in the source list. The freshness text gives way
@@ -191,6 +200,40 @@ The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.t
   the title into a search field with the filter icon and ✕ beside it; ✕ or Escape clear and close it, leaving it empty closes it. The chips and the
   count (“3 of 7”) stay in the content. From 600 px the bar stays in the content, fixed under the toolbar. Phone layout: two fixed rows (toolbar,
   tab bar) instead of three. verify scenario `toolbar-search`.
+
+## Icon rail
+
+`createApp({ rail: true })` (0.29): on a desktop (≥ 1000 px) the toggle folds the sidebar to a rail of icons instead of hiding it.
+
+- **Every icon keeps its place.** Navigation entries, the foot entries (Settings, Notifications, About, Install) and the board icon sit at the same left inset
+  in both states, and a group heading keeps its height (one line, no wrapping) and turns into a thin line: nothing above an icon changes height, so no
+  icon moves when the rail folds or unfolds (verify scenario `sidebar-rail` compares every icon's position to the pixel).
+- Folded, the labels fade out; an entry names itself in the small hint (mouse, keyboard focus, long press); a counter sits on the icon's corner. A counter
+  of three characters or more (a text such as "240 GB") becomes a dot in its tone there, and the hint names it ("Torrents · 240 GB"). The rail
+  stays a normal navigation (not inert): a tap on an icon goes to the view.
+- **Motion:** the columns change at once (the content reflows once), the content slides from its old place to the new one (transform only, the
+  `--tn-t-open` / `--tn-t-close` tokens) and the labels fade. `rail: { motion: false }` turns the slide off; reduced motion turns it off anyway.
+- Phone and tablet keep the drawer with labels; the rail is a desktop form only. The choice is remembered in `tn-sb` as before.
+
+## About
+
+`createApp({ about: { text, version, links } })` (0.29) adds the entry “About” (info icon) to the sidebar foot: Settings · Notifications · About · Install.
+It opens a sheet with the board's title, `text` (its purpose in one or two sentences), `version` (the board's own version or build) next to the kit's
+version (“Tarn 0.29.0”, always), and `links` as rows: `{ label, href, sub? }`; `#/view` closes the sheet and shows the view, `http(s)` opens a new
+tab. `about` may be a function, asked each time the sheet opens (a build number that changes). verify scenario `about`.
+
+## Own router (migration)
+
+A board that moves onto the kit view by view may keep its own hash router for a while: `createApp({ router: 'board' })` (0.29).
+
+- The shell then neither reads nor writes the URL: no `hashchange` listener, no Back levels, no click interception. Navigation entries are still
+  links to `#/<view>`; the board's router follows the hash change and tells the shell what to show with `app.show(view, { params, open })` –
+  navigation mark, toolbar title, page title, content, detail. `app.go()`, `app.open()` and closing a detail set `location.hash`; the board's
+  router answers with `show()` again.
+- Until the first `show()` only the navigation is drawn. Back behaves like `back: 'history'` (one entry per hash the board sets).
+- The usual pairing: every old view is a kit view whose `render()` returns one container with the old DOM (the same node every time, see
+  [Views](#views)), `hidden(ctx)`/`count(ctx)` for the navigation, `app.setCount()` when the board's own data changes. When all views are kit views,
+  drop `router` and let the shell own the URL.
 
 ## Viewport check
 

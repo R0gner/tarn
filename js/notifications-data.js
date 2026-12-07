@@ -6,8 +6,9 @@
 //
 // Server interface (README "Notifications"), `<api>` is the base URL, e.g. '/api/push':
 //   GET  <api>/key          → { enabled: boolean, publicKey: string }          VAPID public key (base64url); enabled: false = the server does not push
-//   POST <api>/status       { endpoint }                    → { known: boolean }   does the server still know this subscription?
-//   POST <api>/subscribe    { subscription, label }         → any 2xx             subscription = PushSubscription.toJSON(), label = "Android, Chrome"
+//   POST <api>/status       { endpoint }                    → { known: boolean, events?: string[] }   does the server still know this subscription? (events: its choice)
+//   POST <api>/subscribe    { subscription, label, events? } → any 2xx            subscription = PushSubscription.toJSON(), label = "Android, Chrome"
+//   POST <api>/events       { endpoint, events }            → any 2xx             only with options.events: the ids this device wants (0.29)
 //   POST <api>/unsubscribe  { endpoint }                    → any 2xx
 //   POST <api>/test         { endpoint }                    → { ok: true } | { ok: false, error?: string, gone?: boolean }   (ok: false may come with any status, e.g. 404)
 // An error answer is a non-2xx status, optionally with { error: string }. Requests are same-origin, JSON, with the page's cookies.
@@ -25,8 +26,10 @@
  *   off          not asked yet, or switched off: a button asks (only after a tap)
  *   on           subscribed: send a test, turn off
  * @typedef {'loading' | 'unsupported' | 'insecure' | 'ios-install' | 'disabled' | 'unreachable' | 'error' | 'blocked' | 'off' | 'on'} NotificationKind
- * @typedef {{ kind: 'ok' | 'warn' | 'bad', code: 'enabled' | 'disabled' | 'testSent' | 'testFailed' | 'enableFailed' | 'disableFailed' | 'dismissed' | 'serverDown', detail?: string }} NotificationMessage
- * @typedef {{ kind: NotificationKind, busy: boolean, message: NotificationMessage | null, device: string, platform: Platform, detail: string }} NotificationModel
+ * @typedef {{ kind: 'ok' | 'warn' | 'bad', code: 'enabled' | 'disabled' | 'testSent' | 'testFailed' | 'enableFailed' | 'disableFailed' | 'dismissed' | 'serverDown' | 'eventsFailed', detail?: string }} NotificationMessage
+ * @typedef {{ id: string, label: string | (() => string), default?: boolean }} NotificationEvent One kind of message a device can choose (0.29): id for the server, label for the sheet, default: chosen when the device subscribes (default true).
+ * @typedef {{ kind: NotificationKind, busy: boolean, message: NotificationMessage | null, device: string, platform: Platform, detail: string, events: Record<string, boolean> | null }} NotificationModel
+ *   events: the choice of this device per event id (null: the board offers no choice)
  * @typedef {{ ios: boolean, safariMac: boolean, standalone: boolean }} Platform
  */
 
@@ -119,17 +122,19 @@ export function createBackend(api, fetchFn, query) {
   return {
     key: () => call('key'),
     status: (/** @type {string} */ endpoint) => call('status', { endpoint }),
-    subscribe: (/** @type {any} */ subscription, /** @type {string} */ label) => call('subscribe', { subscription, label }),
+    subscribe: (/** @type {any} */ subscription, /** @type {string} */ label, /** @type {string[] | undefined} */ events) => call('subscribe', events ? { subscription, label, events } : { subscription, label }),
+    events: (/** @type {string} */ endpoint, /** @type {string[]} */ events) => call('events', { endpoint, events }),
     unsubscribe: (/** @type {string} */ endpoint) => call('unsubscribe', { endpoint }),
     test: (/** @type {string} */ endpoint) => call('test', { endpoint }),
   };
 }
 
 /**
- * @typedef {{ api: string, env?: NotificationEnv, worker?: string, scope?: string, query?: Record<string, string> }} NotificationsOptions
+ * @typedef {{ api: string, env?: NotificationEnv, worker?: string, scope?: string, query?: Record<string, string>, events?: NotificationEvent[] }} NotificationsOptions
  *   api: base URL of the server interface · env: the browser (default browserEnv()) · worker: URL of the service worker file, default 'sw.js'
  *   (relative to the page: the board serves js/push-sw.js from its own root, README "Notifications") · scope: service worker scope (default: the worker's folder) ·
- *   query: parameters added to every server call
+ *   query: parameters added to every server call · events: the kinds of message a device can choose (0.29; the sheet shows a switch per event while
+ *   notifications are on, the server gets the chosen ids with subscribe and POST <api>/events, and names them in its status answer)
  * @typedef {ReturnType<typeof createNotifications>} Notifications
  */
 
@@ -139,8 +144,15 @@ export function createNotifications(o) {
   const env = o.env || browserEnv();
   const backend = createBackend(o.api, env.fetch, o.query);
   const workerUrl = o.worker || 'sw.js';
+  const offered = Array.isArray(o.events) && o.events.length ? o.events : null;
+  /** The choice a new subscription starts with. @returns {Record<string, boolean> | null} */
+  const defaults = () => (offered ? Object.fromEntries(offered.map((e) => [e.id, e.default !== false])) : null);
+  /** @param {Record<string, boolean> | null} choice */
+  const chosen = (choice) => (choice ? Object.keys(choice).filter((k) => choice[k]) : undefined);
+  /** The server's list → the model's choice (unknown ids dropped; no list: keep what is there). @param {any} list */
+  const fromServer = (list) => (offered && Array.isArray(list) ? Object.fromEntries(offered.map((e) => [e.id, list.includes(e.id)])) : model.events || defaults());
   /** @type {NotificationModel} */
-  const model = { kind: 'loading', busy: false, message: null, device: deviceLabel(env.userAgent), platform: detectPlatform(env), detail: '' };
+  const model = { kind: 'loading', busy: false, message: null, device: deviceLabel(env.userAgent), platform: detectPlatform(env), detail: '', events: defaults() };
   /** @type {Set<(m: NotificationModel) => void>} */
   const listeners = new Set();
   /** @type {string | null} */
@@ -178,8 +190,8 @@ export function createNotifications(o) {
     if (!sub) return set({ kind: env.permission() === 'denied' ? 'blocked' : 'off', message: null });
     try {   // subscribed here: does the server still know it? Otherwise renew quietly (after a 410, a new database)
       const s = await backend.status(sub.endpoint);
-      if (!s?.known) await backend.subscribe(sub.toJSON(), model.device);
-      set({ kind: 'on', message: null });
+      if (!s?.known) await backend.subscribe(sub.toJSON(), model.device, chosen(model.events));
+      set({ kind: 'on', message: null, events: s?.known ? fromServer(s.events) : model.events });
     } catch (e) { set({ kind: 'on', message: msg('warn', 'serverDown', errText(e)) }); }
   }
 
@@ -197,7 +209,7 @@ export function createNotifications(o) {
       if (!publicKey) throw new Error('no key');
       const reg = await register();
       const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(publicKey) }));
-      await backend.subscribe(sub.toJSON(), model.device);
+      await backend.subscribe(sub.toJSON(), model.device, chosen(model.events));
       set({ kind: 'on', message: msg('ok', 'enabled') });
     } catch (e) { set({ message: msg('bad', 'enableFailed', errText(e)) }); }
   });
@@ -229,8 +241,22 @@ export function createNotifications(o) {
     } catch (e) { set({ message: msg('bad', 'testFailed', errText(e)) }); }
   });
 
+  /** Choose whether this device gets one kind of message (only with options.events): the switch moves at once, a server error puts it back. */
+  async function setEvent(/** @type {string} */ id, /** @type {boolean} */ on) {
+    if (!model.events || !(id in model.events) || model.events[id] === on) return;
+    const before = model.events;
+    set({ events: { ...before, [id]: on }, message: null });
+    try {
+      const sub = await currentSub();
+      if (!sub) throw new Error('no subscription');
+      await backend.events(sub.endpoint, chosen(model.events) || []);
+    } catch (e) { set({ events: before, message: msg('bad', 'eventsFailed', errText(e)) }); }
+  }
+
   return {
-    model, refresh, enable, disable, test,
+    model, refresh, enable, disable, test, setEvent,
+    /** The events the board offers, labels resolved (null: no choice). @returns {{ id: string, label: string }[] | null} */
+    events: () => (offered ? offered.map((e) => ({ id: e.id, label: typeof e.label === 'function' ? e.label() : e.label })) : null),
     /** @param {(m: NotificationModel) => void} f @returns {() => void} */
     subscribe(f) { listeners.add(f); return () => listeners.delete(f); },
   };

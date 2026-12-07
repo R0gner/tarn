@@ -54,6 +54,40 @@ test('on: status asked, a subscription the server forgot is renewed quietly; sta
   assert.equal(n2.model.message?.code, 'serverDown');
 });
 
+test('events (0.29): defaults go with subscribe, the server\'s choice is shown, a switch posts the ids, a failure puts it back', async () => {
+  const EV = [{ id: 'failed', label: 'Failed' }, { id: 'attention', label: () => 'Attention' }, { id: 'done', label: 'Done', default: false }];
+  // without events nothing changes: no events in the model, none in subscribe
+  const plain = await run('off');
+  assert.equal(plain.n.model.events, null);
+  await plain.n.enable();
+  assert.equal(plain.m.server.calls.find((c) => c.path === 'subscribe').body.events, undefined);
+  // with events: defaults, labels resolved, subscribe carries the chosen ids
+  const m = mockPush('off');
+  const n = createNotifications({ api: '/api/push', env: m.env, events: EV });
+  await n.refresh();
+  assert.deepEqual(n.model.events, { failed: true, attention: true, done: false });
+  assert.deepEqual(n.events(), [{ id: 'failed', label: 'Failed' }, { id: 'attention', label: 'Attention' }, { id: 'done', label: 'Done' }]);
+  await n.enable();
+  assert.deepEqual(m.server.calls.find((c) => c.path === 'subscribe').body.events, ['failed', 'attention']);
+  // a switch: the model moves at once, the server gets the full list
+  await n.setEvent('done', true);
+  assert.deepEqual(n.model.events, { failed: true, attention: true, done: true });
+  assert.deepEqual(m.server.calls.filter((c) => c.path === 'events').pop().body, { endpoint: 'https://push.example/send/mock-device-1', events: ['failed', 'attention', 'done'] });
+  // unknown id and the same value again send nothing
+  const before = m.server.calls.length;
+  await n.setEvent('nope', true); await n.setEvent('done', true);
+  assert.equal(m.server.calls.length, before);
+  // the server's choice comes back with status (another device changed it, a reload)
+  m.server.chosen.set('https://push.example/send/mock-device-1', ['attention', 'unknown-id']);
+  await n.refresh();
+  assert.deepEqual(n.model.events, { failed: false, attention: true, done: false });
+  // a failure puts the switch back and says so
+  m.server.dead.value = true;
+  await n.setEvent('failed', true);
+  assert.deepEqual(n.model.events, { failed: false, attention: true, done: false });
+  assert.equal(n.model.message?.code, 'eventsFailed');
+});
+
 test('test and disable: the server hears about them; a gone subscription turns it off', async () => {
   const { m, n } = await run('on');
   await n.test();

@@ -35,7 +35,7 @@ There is no `innerHTML` anywhere; text is set as text.
 | `segmented({ options, value, onChange, label, small, pane?, swipe? })` | 2–5 options `{ value, label?, icon?, title?, count?, tone? }`; `count` shows a counter behind the label, coloured by `tone` as in the sidebar; an icon-only option needs `title`. `el.setValue(v)` (no `onChange`), `el.value`. With `pane: (value) => content` it returns the control with the content of the chosen option below it ([Swipe between parts](#swipe-between-parts)); `swipe: true` adds the touch gesture |
 | `tabs({ tabs, value, onChange })` | `tabs: [{ id, label, count?, tone?, render? }]`; sub-areas inside a detail. `el.setValue(id)` |
 | `progress({ value, tone, label, showValue })` | `value` 0–1, `null` = indeterminate |
-| `tooltip(el, text)` | the small hint, see [design language](design.md#hover-hints-and-overlays); `hideTooltip()` closes it |
+| `tooltip(el, text)` | the small hint, see [design language](design.md#hover-hints-and-overlays); `hideTooltip()` closes it. `text` may be a function asked when the hint shows (`null`: none; 0.29) |
 
 `STATUS_TEXT` (status names in the active language) and `STATUS_RANK` (sort order, worst first) are exported next to the formatters.
 

@@ -1,5 +1,5 @@
 # gallery-comfortable #/foundations · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x1932
+div.tn-app @0,0 1424x1948
   aside.tn-sidebar @0,0 280x900
     div.tn-sidebar-head @12,0 240x56
       div.tn-brand @24,16 136x24
@@ -76,7 +76,7 @@ div.tn-app @0,0 1424x1932
         svg.tn-icon @24,1168 20x20
         span.tn-ellipsis "Buy a switch" @56,1168 104x24
   div.tn-scrim @0,0 1424x900
-  div.tn-main @280,0 1144x1932
+  div.tn-main @280,0 1144x1948
     header.tn-toolbar @280,0 1144x56
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @292,4 48x48
         svg.tn-icon @308,16 20x20
@@ -85,7 +85,7 @@ div.tn-app @0,0 1424x1932
       button.tn-fresh {expanded=false} "Updated now" @1236,4 120x48
       button.tn-iconbtn.tn-hide-phone "Reload" @1360,4 48x48
         svg.tn-icon @1376,16 20x20
-    main.tn-content @280,56 1144x1876
+    main.tn-content @280,56 1144x1892
       section.tn-section @300,172 1104x164
         header.tn-section-head @300,172 1104x24
           h2.tn-section-title "Status" @304,176 1100x20
@@ -134,12 +134,12 @@ div.tn-app @0,0 1424x1932
             span.tn-stat-label "Label, subtitle" @452,1380 100x20
             span.tn-section-title "Section" @452,1416 936x20
             span.tn-mono "rsync exit 12 · 02:30:00" @452,1468 216x20
-      section.tn-section @300,1528 1104x364
+      section.tn-section @300,1528 1104x380
         header.tn-section-head @300,1528 1104x24
           h2.tn-section-title "Icons" @304,1532 1100x20
-            span.tn-section-count "52" @352,1532 20x20
-        section.tn-card @300,1564 1104x328
-          div.tn-card-body @300,1568 1104x324
+            span.tn-section-count "60" @352,1532 20x20
+        section.tn-card @300,1564 1104x344
+          div.tn-card-body @300,1568 1104x344
             svg.tn-icon @324,1596 20x20
             svg.tn-icon @432,1596 20x20
             svg.tn-icon @540,1596 20x20
@@ -160,26 +160,26 @@ div.tn-app @0,0 1424x1932
             svg.tn-icon @1076,1652 20x20
             svg.tn-icon @1184,1652 20x20
             svg.tn-icon @1292,1652 20x20
-            svg.tn-icon @324,1708 20x20
-            svg.tn-icon @432,1708 20x20
-            svg.tn-icon @540,1708 20x20
-            svg.tn-icon @648,1708 20x20
-            svg.tn-icon @752,1708 20x20
-            svg.tn-icon @860,1708 20x20
-            svg.tn-icon @968,1708 20x20
-            svg.tn-icon @1076,1708 20x20
-            svg.tn-icon @1184,1708 20x20
-            svg.tn-icon @1292,1708 20x20
-            svg.tn-icon @324,1756 20x20
-            svg.tn-icon @432,1756 20x20
-            svg.tn-icon @540,1756 20x20
-            svg.tn-icon @648,1756 20x20
-            svg.tn-icon @752,1756 20x20
-            svg.tn-icon @860,1756 20x20
-            svg.tn-icon @968,1756 20x20
-            svg.tn-icon @1076,1756 20x20
-            svg.tn-icon @1184,1756 20x20
-            svg.tn-icon @1292,1756 20x20
+            svg.tn-icon @324,1700 20x20
+            svg.tn-icon @432,1700 20x20
+            svg.tn-icon @540,1700 20x20
+            svg.tn-icon @648,1700 20x20
+            svg.tn-icon @752,1700 20x20
+            svg.tn-icon @860,1700 20x20
+            svg.tn-icon @968,1700 20x20
+            svg.tn-icon @1076,1700 20x20
+            svg.tn-icon @1184,1700 20x20
+            svg.tn-icon @1292,1700 20x20
+            svg.tn-icon @324,1748 20x20
+            svg.tn-icon @432,1748 20x20
+            svg.tn-icon @540,1748 20x20
+            svg.tn-icon @648,1748 20x20
+            svg.tn-icon @752,1748 20x20
+            svg.tn-icon @860,1748 20x20
+            svg.tn-icon @968,1748 20x20
+            svg.tn-icon @1076,1748 20x20
+            svg.tn-icon @1184,1748 20x20
+            svg.tn-icon @1292,1748 20x20
             svg.tn-icon @324,1800 20x20
             svg.tn-icon @432,1800 20x20
             svg.tn-icon @540,1800 20x20
@@ -190,5 +190,13 @@ div.tn-app @0,0 1424x1932
             svg.tn-icon @1076,1800 20x20
             svg.tn-icon @1184,1800 20x20
             svg.tn-icon @1292,1800 20x20
-            svg.tn-icon @324,1848 20x20
-            svg.tn-icon @432,1848 20x20
+            svg.tn-icon @324,1856 20x20
+            svg.tn-icon @432,1856 20x20
+            svg.tn-icon @540,1856 20x20
+            svg.tn-icon @648,1856 20x20
+            svg.tn-icon @752,1856 20x20
+            svg.tn-icon @860,1856 20x20
+            svg.tn-icon @968,1856 20x20
+            svg.tn-icon @1076,1856 20x20
+            svg.tn-icon @1184,1856 20x20
+            svg.tn-icon @1292,1856 20x20

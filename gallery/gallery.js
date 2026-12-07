@@ -6,7 +6,8 @@ import {
   metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
   cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
-import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes, viewTabsInView } from './gallery2.js';
+import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes, viewTabsInView, NOTIF_EVENTS } from './gallery2.js';
+import { VERSION } from '../js/version.js';
 import { viewInputs } from './gallery-inputs.js';
 import { viewForms, viewActions } from './gallery-forms.js';
 import { viewChat } from './gallery-chat.js';
@@ -661,7 +662,10 @@ function detailDemo() {
 const app = createApp({
   title: 'Tarn Gallery',
   densitySwitch: true,
-  notifications: { api: './mock-push', env: mockPush('off', { delay: 80 }).env },   // mocked browser APIs and a mock backend: the sidebar entry works without a server
+  notifications: { api: './mock-push', env: mockPush('off', { delay: 80 }).env, events: NOTIF_EVENTS },   // mocked browser APIs and a mock backend: the sidebar entry works without a server
+  rail: true,   // 0.29: folded on a desktop, the sidebar stays as a rail of icons
+  about: () => ({ text: 'Every building block of the kit in all its states, in the order of its levels.', version: `Gallery ${VERSION}`,
+    links: [{ label: 'Shell and boards', href: '#/shell' }, { label: 'Source code', href: 'https://github.com/R0gner/tarn' }] }),
   icon: './favicon.svg',
   locales: ['en', 'de'],
   source: src,
