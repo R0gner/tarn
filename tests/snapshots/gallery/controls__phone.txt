@@ -6,7 +6,7 @@ div.tn-app @0,0 392x2076
         span.tn-bicon @-268,12 24x24
           img.tn-bicon-img @-268,12 24x24
         span.tn-ellipsis "Tarn Gallery" @-236,16 76x20
-    nav.tn-nav "Views" @-276,48 264x992
+    nav.tn-nav "Views" @-276,48 264x1032
       div.tn-nav-group [presentation] "Core · Tokens" @-276,48 264x24
       a.tn-nav-item @-276,72 264x40
         svg.tn-icon @-268,84 16x16
@@ -73,11 +73,14 @@ div.tn-app @0,0 392x2076
         span.tn-ellipsis "Tabs in a view" @-244,928 88x20
       a.tn-nav-item @-276,960 264x40
         svg.tn-icon @-268,972 16x16
-        span.tn-ellipsis "NAS for the storeroom" @-244,972 140x20
-        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-44,972 24x20
+        span.tn-ellipsis "Density per view" @-244,972 104x20
       a.tn-nav-item @-276,1000 264x40
         svg.tn-icon @-268,1012 16x16
-        span.tn-ellipsis "Buy a switch" @-244,1012 80x20
+        span.tn-ellipsis "NAS for the storeroom" @-244,1012 140x20
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-44,1012 24x20
+      a.tn-nav-item @-276,1040 264x40
+        svg.tn-icon @-268,1052 16x16
+        span.tn-ellipsis "Buy a switch" @-244,1052 80x20
   div.tn-scrim @0,0 392x844
   div.tn-main @0,0 392x2076
     header.tn-toolbar @0,0 392x48

@@ -1,0 +1,209 @@
+# gallery-comfortable #/states · desktop 1440×900 · dunkel
+div.tn-app @0,0 1424x2404
+  aside.tn-sidebar @0,0 280x900
+    div.tn-sidebar-head @12,0 240x56
+      div.tn-brand @24,16 136x24
+        span.tn-bicon @24,16 24x24
+          img.tn-bicon-img @24,16 24x24
+        span.tn-ellipsis "Tarn Gallery" @60,16 100x24
+    nav.tn-nav "Views" @12,56 240x1244
+      div.tn-nav-group [presentation] "Core · Tokens" @12,56 240x32
+      a.tn-nav-item @12,88 240x48
+        svg.tn-icon @24,104 20x20
+        span.tn-ellipsis "Foundations" @56,100 100x24
+      a.tn-nav-item @12,140 240x48
+        svg.tn-icon @24,152 20x20
+        span.tn-ellipsis "Light and dark" @56,148 116x24
+      div.tn-nav-group [presentation] "Core · Primitives" @12,188 240x44
+      a.tn-nav-item @12,232 240x48
+        svg.tn-icon @24,244 20x20
+        span.tn-ellipsis "Buttons and status" @56,244 152x24
+      a.tn-nav-item @12,280 240x48
+        svg.tn-icon @24,292 20x20
+        span.tn-ellipsis "Controls" @56,292 68x24
+      a.tn-nav-item @12,328 240x48
+        svg.tn-icon @24,344 20x20
+        span.tn-ellipsis "Inputs" @56,340 52x24
+      a.tn-nav-item @12,376 240x48
+        svg.tn-icon @24,392 20x20
+        span.tn-ellipsis "Forms" @56,388 52x24
+      div.tn-nav-group [presentation] "Shell · Components" @12,428 240x44
+      a.tn-nav-item @12,468 240x48
+        svg.tn-icon @24,484 20x20
+        span.tn-ellipsis "Cards and tiles" @56,480 124x24
+      a.tn-nav-item @12,520 240x48
+        svg.tn-icon @24,532 20x20
+        span.tn-ellipsis "Rows and facts" @56,532 124x24
+      a.tn-nav-item @12,568 240x48
+        svg.tn-icon @24,580 20x20
+        span.tn-ellipsis "Cards with pictures" @56,580 160x24
+      a.tn-nav-item @12,616 240x48
+        svg.tn-icon @24,632 20x20
+        span.tn-ellipsis "Table and filter" @56,628 124x24
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @216,628 24x24
+      a.tn-nav-item @12,664 240x48
+        svg.tn-icon @24,680 20x20
+        span.tn-ellipsis "Confirm and actions" @56,676 168x24
+      a.tn-nav-item @12,716 240x48
+        svg.tn-icon @24,728 20x20
+        span.tn-ellipsis "Menus and feedback" @56,728 172x24
+      a.tn-nav-item @12,764 240x48
+        svg.tn-icon @24,776 20x20
+        span.tn-ellipsis "Charts" @56,776 56x24
+      a.tn-nav-item @12,812 240x48
+        svg.tn-icon @24,828 20x20
+        span.tn-ellipsis "Markdown" @56,824 88x24
+      a.tn-nav-item @12,860 240x48
+        svg.tn-icon @24,876 20x20
+        span.tn-ellipsis "Chat" @56,872 40x24
+      a.tn-nav-item.is-active {current=page} @12,912 240x48
+        svg.tn-icon @24,924 20x20
+        span.tn-ellipsis "States and sheets" @56,924 148x24
+      a.tn-nav-item @12,960 240x48
+        svg.tn-icon @24,972 20x20
+        span.tn-ellipsis "Data sources" @56,972 108x24
+      button.tn-nav-group.tn-nav-group-btn {expanded=true} @12,1008 240x48
+        span.tn-ellipsis "Shell · App frame" @24,1028 116x20
+        svg.tn-icon @228,1032 16x16
+      a.tn-nav-item @12,1056 240x48
+        svg.tn-icon @24,1072 20x20
+        span.tn-ellipsis "Shell and boards" @56,1068 136x24
+      a.tn-nav-item @12,1108 240x48
+        svg.tn-icon @24,1120 20x20
+        span.tn-ellipsis "Tabs in a view" @56,1120 116x24
+      a.tn-nav-item @12,1156 240x48
+        svg.tn-icon @24,1168 20x20
+        span.tn-ellipsis "Density per view" @56,1168 136x24
+      a.tn-nav-item @12,1204 240x48
+        svg.tn-icon @24,1220 20x20
+        span.tn-ellipsis "NAS for the storeroom" @56,1216 152x24
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @220,1216 24x24
+      a.tn-nav-item @12,1252 240x48
+        svg.tn-icon @24,1268 20x20
+        span.tn-ellipsis "Buy a switch" @56,1264 104x24
+  div.tn-scrim @0,0 1424x900
+  div.tn-main @280,0 1144x2404
+    header.tn-toolbar @280,0 1144x56
+      button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @292,4 48x48
+        svg.tn-icon @308,16 20x20
+      h1.tn-toolbar-title.tn-ellipsis "States and sheets" @352,16 148x24
+      div.tn-toolbar-spacer @504,28 724x0
+      button.tn-fresh {expanded=false} "Updated now" @1236,4 120x48
+      button.tn-iconbtn.tn-hide-phone "Reload" @1360,4 48x48
+        svg.tn-icon @1376,16 20x20
+    main.tn-content @280,56 1144x2348
+      section.tn-card @300,76 356x404
+        header.tn-card-head @300,76 352x48
+          div.tn-card-heading @316,88 320x24
+            h3.tn-card-title "empty()" @316,88 320x24
+        div.tn-card-body @300,128 352x352
+          section.tn-card @316,144 320x220
+            div.tn-card-body @320,144 320x216
+              div.tn-empty @336,160 288x184
+                span.tn-empty-icon @468,200 20x20
+                  svg.tn-icon @468,200 20x20
+                div.tn-empty-title "No problems" @424,228 104x24
+                div.tn-empty-text "All jobs ran without errors recently." @356,260 248x44
+      section.tn-card @676,76 356x448
+        header.tn-card-head @676,76 352x48
+          div.tn-card-heading @692,88 320x24
+            h3.tn-card-title "error()" @692,88 320x24
+        div.tn-card-body @676,128 352x396
+          section.tn-card @692,144 320x264
+            div.tn-card-body @692,144 320x264
+              div.tn-empty.tn-error [alert] @708,160 288x232
+                span.tn-empty-icon @844,200 20x20
+                  svg.tn-icon @844,200 20x20
+                div.tn-empty-title "Loading failed" @796,228 116x24
+                div.tn-empty-text.tn-mono "HTTP 502 · /api/snapshot" @744,260 216x20
+                button.tn-btn.tn-btn-default.tn-btn-sm @792,304 120x48
+                  svg.tn-icon @804,316 20x20
+      section.tn-card @1052,76 356x412
+        header.tn-card-head @1052,76 352x48
+          div.tn-card-heading @1068,88 320x24
+            h3.tn-card-title "loading()" @1068,88 320x24
+        div.tn-card-body @1052,128 352x360
+          section.tn-card.tn-card-flush @1068,144 320x228
+            div.tn-card-body @1068,144 320x224
+              div.tn-skel-rows "Loading …" @1068,144 320x224
+                div.tn-skel-row @1068,144 320x56
+                  span.tn-skel.tn-skel-dot @1084,168 12x12
+                  span.tn-skel @1112,168 176x12
+                  span.tn-skel.tn-skel-v @1324,168 48x12
+                div.tn-skel-row @1068,200 320x56
+                  span.tn-skel.tn-skel-dot @1084,224 12x12
+                  span.tn-skel @1112,224 136x12
+                  span.tn-skel.tn-skel-v @1324,224 48x12
+                div.tn-skel-row @1068,256 320x56
+                  span.tn-skel.tn-skel-dot @1084,280 8x12
+                  span.tn-skel @1108,280 196x12
+                  span.tn-skel.tn-skel-v @1324,280 48x12
+                div.tn-skel-row @1068,312 320x56
+                  span.tn-skel.tn-skel-dot @1084,336 12x12
+                  span.tn-skel @1112,336 156x12
+                  span.tn-skel.tn-skel-v @1324,336 48x12
+      section.tn-card @300,544 356x576
+        header.tn-card-head @300,544 352x48
+          div.tn-card-heading @316,556 320x24
+            h3.tn-card-title "banner()" @316,556 320x24
+        div.tn-card-body @300,596 352x524
+          div.tn-banner.tn-banner-bad [alert] @316,612 320x68
+            svg.tn-icon @336,624 20x20
+            div.tn-banner-text "Data is stale: updated 2 h ago. The collector is probably no" @368,624 256x44
+          div.tn-banner.tn-banner-warn [status] @316,696 320x68
+            svg.tn-icon @336,712 20x20
+            div.tn-banner-text "Update failed, showing the last data." @368,708 256x44
+          div.tn-banner.tn-banner-info [status] @316,784 320x68
+            svg.tn-icon @336,796 20x20
+            div.tn-banner-text "New data format, display may be incomplete." @368,796 256x44
+          div.tn-banner.tn-banner-warn [status] @316,868 320x136
+            svg.tn-icon @336,880 20x20
+            div.tn-banner-text "A very long notice with an-unbreakable-path/opt/stack/compos" @368,880 256x108
+      section.tn-card @300,1144 1104x728
+        header.tn-card-head @300,1144 1104x48
+          div.tn-card-heading @316,1156 1072x24
+            h3.tn-card-title "imageStrip() and openImageViewer()" @316,1156 1072x24
+        div.tn-card-body @300,1196 1104x676
+          ul.tn-imgstrip [list] "Images" @316,1212 836x104
+            li.tn-imgstrip-item @320,1216 128x96
+              button.tn-imgstrip-btn "Front view, image 1 of 6" @320,1216 128x96
+                img.tn-imgstrip-img @324,1216 128x96
+            li.tn-imgstrip-item @460,1216 128x96
+              button.tn-imgstrip-btn "Side view, image 2 of 6" @460,1216 128x96
+                img.tn-imgstrip-img @464,1216 128x96
+            li.tn-imgstrip-item @600,1216 128x96
+              button.tn-imgstrip-btn "Panorama, image 3 of 6" @600,1216 128x96
+                img.tn-imgstrip-img @604,1216 128x96
+            li.tn-imgstrip-item @740,1216 128x96
+              button.tn-imgstrip-btn "Image 4 of 6" @740,1216 128x96
+                img.tn-imgstrip-img @744,1216 128x96
+            li.tn-imgstrip-item @880,1216 128x96
+              button.tn-imgstrip-btn "Image 5 of 6" @880,1216 128x96
+                img.tn-imgstrip-img @884,1216 128x96
+            li.tn-imgstrip-item @1020,1216 128x96
+              button.tn-imgstrip-btn "Label with a long description that a screen reader reads in " @1020,1216 128x96
+                img.tn-imgstrip-img @1024,1216 128x96
+          ul.tn-imgstrip [list] "Images" @316,1356 136x104
+            li.tn-imgstrip-item @320,1360 128x96
+              button.tn-imgstrip-btn "Front view, image 1 of 1" @320,1360 128x96
+                img.tn-imgstrip-img @324,1360 128x96
+          ul.tn-imgstrip [list] "Images" @316,1500 276x104
+            li.tn-imgstrip-item @320,1504 128x96
+              button.tn-imgstrip-btn "Side view, image 1 of 2" @320,1504 128x96
+                img.tn-imgstrip-img @324,1504 128x96
+            li.tn-imgstrip-item @460,1504 128x96
+              button.tn-imgstrip-btn "Image 2 of 2" @460,1504 128x96
+                img.tn-imgstrip-img.is-broken @464,1504 128x96
+          button.tn-btn.tn-btn-default @316,1680 168x48
+      section.tn-card @300,1896 1104x252
+        header.tn-card-head @300,1896 1104x48
+          div.tn-card-heading @316,1908 1072x24
+            h3.tn-card-title "A detail with chips and key figures: openSheet({ sub: tags(…" @316,1908 1072x24
+        div.tn-card-body @300,1944 1104x200
+          button.tn-btn.tn-btn-default @316,1960 128x48
+      section.tn-card @300,2168 1104x192
+        header.tn-card-head @300,2172 1104x48
+          div.tn-card-heading @316,2184 1072x24
+            h3.tn-card-title "openSheet() directly" @316,2184 1072x24
+        div.tn-card-body @300,2220 1104x140
+          button.tn-btn.tn-btn-default @316,2236 116x48

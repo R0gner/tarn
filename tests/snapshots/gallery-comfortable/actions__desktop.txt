@@ -1,0 +1,302 @@
+# gallery-comfortable #/actions · desktop 1440×900 · dunkel
+div.tn-app @0,0 1424x2080
+  aside.tn-sidebar @0,0 280x900
+    div.tn-sidebar-head @12,0 240x56
+      div.tn-brand @24,16 136x24
+        span.tn-bicon @24,16 24x24
+          img.tn-bicon-img @24,16 24x24
+        span.tn-ellipsis "Tarn Gallery" @60,16 100x24
+    nav.tn-nav "Views" @12,56 240x1244
+      div.tn-nav-group [presentation] "Core · Tokens" @12,56 240x32
+      a.tn-nav-item @12,88 240x48
+        svg.tn-icon @24,104 20x20
+        span.tn-ellipsis "Foundations" @56,100 100x24
+      a.tn-nav-item @12,140 240x48
+        svg.tn-icon @24,152 20x20
+        span.tn-ellipsis "Light and dark" @56,148 116x24
+      div.tn-nav-group [presentation] "Core · Primitives" @12,188 240x44
+      a.tn-nav-item @12,232 240x48
+        svg.tn-icon @24,244 20x20
+        span.tn-ellipsis "Buttons and status" @56,244 152x24
+      a.tn-nav-item @12,280 240x48
+        svg.tn-icon @24,292 20x20
+        span.tn-ellipsis "Controls" @56,292 68x24
+      a.tn-nav-item @12,328 240x48
+        svg.tn-icon @24,344 20x20
+        span.tn-ellipsis "Inputs" @56,340 52x24
+      a.tn-nav-item @12,376 240x48
+        svg.tn-icon @24,392 20x20
+        span.tn-ellipsis "Forms" @56,388 52x24
+      div.tn-nav-group [presentation] "Shell · Components" @12,428 240x44
+      a.tn-nav-item @12,468 240x48
+        svg.tn-icon @24,484 20x20
+        span.tn-ellipsis "Cards and tiles" @56,480 124x24
+      a.tn-nav-item @12,520 240x48
+        svg.tn-icon @24,532 20x20
+        span.tn-ellipsis "Rows and facts" @56,532 124x24
+      a.tn-nav-item @12,568 240x48
+        svg.tn-icon @24,580 20x20
+        span.tn-ellipsis "Cards with pictures" @56,580 160x24
+      a.tn-nav-item @12,616 240x48
+        svg.tn-icon @24,632 20x20
+        span.tn-ellipsis "Table and filter" @56,628 124x24
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @216,628 24x24
+      a.tn-nav-item.is-active {current=page} @12,664 240x48
+        svg.tn-icon @24,680 20x20
+        span.tn-ellipsis "Confirm and actions" @56,676 168x24
+      a.tn-nav-item @12,716 240x48
+        svg.tn-icon @24,728 20x20
+        span.tn-ellipsis "Menus and feedback" @56,728 172x24
+      a.tn-nav-item @12,764 240x48
+        svg.tn-icon @24,776 20x20
+        span.tn-ellipsis "Charts" @56,776 56x24
+      a.tn-nav-item @12,812 240x48
+        svg.tn-icon @24,828 20x20
+        span.tn-ellipsis "Markdown" @56,824 88x24
+      a.tn-nav-item @12,860 240x48
+        svg.tn-icon @24,876 20x20
+        span.tn-ellipsis "Chat" @56,872 40x24
+      a.tn-nav-item @12,912 240x48
+        svg.tn-icon @24,924 20x20
+        span.tn-ellipsis "States and sheets" @56,924 148x24
+      a.tn-nav-item @12,960 240x48
+        svg.tn-icon @24,972 20x20
+        span.tn-ellipsis "Data sources" @56,972 108x24
+      button.tn-nav-group.tn-nav-group-btn {expanded=true} @12,1008 240x48
+        span.tn-ellipsis "Shell · App frame" @24,1028 116x20
+        svg.tn-icon @228,1032 16x16
+      a.tn-nav-item @12,1056 240x48
+        svg.tn-icon @24,1072 20x20
+        span.tn-ellipsis "Shell and boards" @56,1068 136x24
+      a.tn-nav-item @12,1108 240x48
+        svg.tn-icon @24,1120 20x20
+        span.tn-ellipsis "Tabs in a view" @56,1120 116x24
+      a.tn-nav-item @12,1156 240x48
+        svg.tn-icon @24,1168 20x20
+        span.tn-ellipsis "Density per view" @56,1168 136x24
+      a.tn-nav-item @12,1204 240x48
+        svg.tn-icon @24,1220 20x20
+        span.tn-ellipsis "NAS for the storeroom" @56,1216 152x24
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @220,1216 24x24
+      a.tn-nav-item @12,1252 240x48
+        svg.tn-icon @24,1268 20x20
+        span.tn-ellipsis "Buy a switch" @56,1264 104x24
+  div.tn-scrim @0,0 1424x900
+  div.tn-main @280,0 1144x2080
+    header.tn-toolbar @280,0 1144x56
+      button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @292,4 48x48
+        svg.tn-icon @308,16 20x20
+      h1.tn-toolbar-title.tn-ellipsis "Confirm and actions" @352,16 168x24
+      div.tn-toolbar-spacer @524,28 708x0
+      button.tn-fresh {expanded=false} "Updated now" @1236,4 120x48
+      button.tn-iconbtn.tn-hide-phone "Reload" @1360,4 48x48
+        svg.tn-icon @1376,16 20x20
+    main.tn-content @280,56 1144x2024
+      section.tn-card @300,148 1104x340
+        header.tn-card-head @300,152 1104x48
+          div.tn-card-heading @316,164 1072x24
+            h3.tn-card-title "confirm()" @316,164 1072x24
+        div.tn-card-body @300,200 1104x288
+          button.tn-btn.tn-btn-danger @316,216 1072x48
+          button.tn-btn.tn-btn-default @316,280 1072x48
+          button.tn-btn.tn-btn-default @316,344 1072x48
+      section.tn-section @300,512 1104x1524
+        header.tn-section-head @300,512 1104x24
+          h2.tn-section-title "actionRun()" @304,516 1100x20
+        section.tn-card @300,548 544x472
+          header.tn-card-head @300,552 540x48
+            div.tn-card-heading @316,564 508x24
+              h3.tn-card-title "Running, progress known" @316,564 508x24
+          div.tn-card-body @300,600 540x420
+            div.tn-run @316,616 508x288
+              div.tn-run-head @316,616 508x48
+                div.tn-run-status @316,628 168x24
+                  span.tn-run-dot @316,636 12x12
+                    span.tn-dot.tn-s-info [img] "Note" @316,636 12x12
+                  span.tn-run-state @340,628 68x24
+                    span.tn-badge.tn-badge-info "Running" @340,628 68x24
+                  span.tn-run-time.tn-num "2 min 5 s" @420,628 64x20
+                div.tn-run-title.tn-ellipsis "Deploy app 2.4.1 → delta" @496,628 212x24
+                button.tn-btn.tn-btn-default.tn-btn-sm @720,616 104x48
+              div.tn-run-bar @316,676 508x36
+                div.tn-progress-wrap @316,676 508x36
+                  div.tn-progress-head @316,676 508x20
+                    span.tn-num "40%" @316,676 36x20
+                  div.tn-progress [progressbar] @316,708 508x8
+                    span.tn-progress-fill @316,708 204x8
+              div.tn-run-log "Log" @316,724 508x180
+                div.tn-log.tn-log-wrap [log] @316,724 508x180
+                  div.tn-log-line.tn-log-info @320,732 508x24
+                    span.tn-log-t "09:57 AM" @336,732 72x24
+                    span.tn-log-lv "INF" @420,732 28x24
+                    span.tn-log-msg "Connecting to delta …" @456,732 188x24
+                  div.tn-log-line.tn-log-info @320,756 508x48
+                    span.tn-log-t "09:57 AM" @336,756 72x44
+                    span.tn-log-lv "INF" @420,756 28x44
+                    span.tn-log-msg "Pulling image registry.example.com/app:2.4.1" @456,756 340x44
+                  div.tn-log-line.tn-log-ok @320,804 508x24
+                    span.tn-log-t "09:57 AM" @336,804 72x24
+                    span.tn-log-lv "OK" @420,804 28x24
+                    span.tn-log-msg "Image pulled (212 MB)" @456,804 188x24
+                  div.tn-log-line.tn-log-warn @320,828 508x48
+                    span.tn-log-t "09:57 AM" @336,828 72x44
+                    span.tn-log-lv "WRN" @420,828 28x44
+                    span.tn-log-msg "Container app-1 still has open connections" @456,828 340x44
+                  div.tn-log-line.tn-log-info @320,876 508x24
+                    span.tn-log-t "09:57 AM" @336,876 72x24
+                    span.tn-log-lv "INF" @420,876 28x24
+                    span.tn-log-msg "Restarting app-1" @456,876 144x24
+        section.tn-card @864,548 544x288
+          header.tn-card-head @864,552 540x48
+            div.tn-card-heading @880,564 508x24
+              h3.tn-card-title "Running, progress unknown" @880,564 508x24
+          div.tn-card-body @864,600 540x236
+            div.tn-run @880,616 508x140
+              div.tn-run-head @880,616 508x24
+                div.tn-run-status @880,616 168x24
+                  span.tn-run-dot @880,624 12x12
+                    span.tn-dot.tn-s-info [img] "Note" @880,624 12x12
+                  span.tn-run-state @900,616 68x24
+                    span.tn-badge.tn-badge-info "Running" @900,620 68x24
+                  span.tn-run-time.tn-num "2 min 5 s" @980,620 64x20
+                div.tn-run-title.tn-ellipsis "Index rebuild" @1060,616 328x24
+              div.tn-run-bar @880,656 508x8
+                div.tn-progress.is-indeterminate [progressbar] @880,656 508x8
+                  span.tn-progress-fill @372,656 152x8
+              div.tn-run-log "Log" @880,672 508x84
+                div.tn-log.tn-log-wrap [log] @880,672 508x84
+                  div.tn-log-line.tn-log-info @880,680 508x24
+                    span.tn-log-t "09:57 AM" @896,680 72x24
+                    span.tn-log-lv "INF" @980,680 28x24
+                    span.tn-log-msg "Connecting to delta …" @1020,680 188x24
+                  div.tn-log-line.tn-log-info @880,704 508x48
+                    span.tn-log-t "09:57 AM" @896,704 72x44
+                    span.tn-log-lv "INF" @980,704 28x44
+                    span.tn-log-msg "Pulling image registry.example.com/app:2.4.1" @1020,704 340x44
+        section.tn-card @300,1044 544x328
+          header.tn-card-head @300,1044 540x48
+            div.tn-card-heading @316,1056 508x24
+              h3.tn-card-title "Done" @316,1056 508x24
+          div.tn-card-body @300,1092 540x276
+            div.tn-run @316,1108 508x244
+              div.tn-run-head @316,1108 508x24
+                div.tn-run-status @316,1108 124x24
+                  span.tn-run-dot @316,1116 12x12
+                    span.tn-dot.tn-s-ok [img] "OK" @316,1116 12x12
+                  span.tn-run-state @340,1108 48x24
+                    span.tn-badge.tn-badge-ok "Done" @340,1112 48x24
+                  span.tn-run-time.tn-num "2 min" @400,1112 40x20
+                div.tn-run-title.tn-ellipsis "Deploy app 2.4.1 → delta" @452,1112 376x24
+              div.tn-run-log "Log" @316,1148 508x208
+                div.tn-log.tn-log-wrap [log] @316,1148 508x208
+                  div.tn-log-line.tn-log-info @320,1156 508x24
+                    span.tn-log-t "09:57 AM" @336,1156 72x24
+                    span.tn-log-lv "INF" @420,1156 28x24
+                    span.tn-log-msg "Connecting to delta …" @456,1156 188x24
+                  div.tn-log-line.tn-log-info @320,1180 508x48
+                    span.tn-log-t "09:57 AM" @336,1180 72x44
+                    span.tn-log-lv "INF" @420,1180 28x44
+                    span.tn-log-msg "Pulling image registry.example.com/app:2.4.1" @456,1180 340x44
+                  div.tn-log-line.tn-log-ok @320,1224 508x24
+                    span.tn-log-t "09:57 AM" @336,1228 72x24
+                    span.tn-log-lv "OK" @420,1228 28x24
+                    span.tn-log-msg "Image pulled (212 MB)" @456,1228 188x24
+                  div.tn-log-line.tn-log-warn @320,1252 508x48
+                    span.tn-log-t "09:57 AM" @336,1252 72x44
+                    span.tn-log-lv "WRN" @420,1252 28x44
+                    span.tn-log-msg "Container app-1 still has open connections" @456,1252 340x44
+                  div.tn-log-line.tn-log-info @320,1296 508x24
+                    span.tn-log-t "09:57 AM" @336,1300 72x24
+                    span.tn-log-lv "INF" @420,1300 28x24
+                    span.tn-log-msg "Restarting app-1" @456,1300 144x24
+                  div.tn-log-line.tn-log-ok @320,1320 508x24
+                    span.tn-log-t "09:57 AM" @336,1324 72x24
+                    span.tn-log-lv "OK" @420,1324 28x24
+                    span.tn-log-msg "Health check passed" @456,1324 172x24
+        section.tn-card @864,1044 544x292
+          header.tn-card-head @864,1044 540x48
+            div.tn-card-heading @880,1056 508x24
+              h3.tn-card-title "Failed" @880,1056 508x24
+          div.tn-card-body @864,1092 540x240
+            div.tn-run @880,1108 508x208
+              div.tn-run-head @880,1108 508x24
+                div.tn-run-status @880,1108 128x24
+                  span.tn-run-dot @880,1116 12x12
+                    span.tn-dot.tn-s-bad [img] "Error" @880,1116 12x12
+                  span.tn-run-state @900,1108 52x24
+                    span.tn-badge.tn-badge-bad "Failed" @900,1112 52x24
+                  span.tn-run-time.tn-num "2 min" @968,1112 40x20
+                div.tn-run-title.tn-ellipsis "Deploy app 2.4.2 → delta" @1020,1112 368x24
+              div.tn-run-msg "Health check failed after 60 s; rolled back." @880,1148 508x24
+              div.tn-run-log "Log" @880,1184 508x136
+                div.tn-log.tn-log-wrap [log] @880,1184 508x136
+                  div.tn-log-line.tn-log-info @880,1192 508x24
+                    span.tn-log-t "09:57 AM" @896,1192 72x24
+                    span.tn-log-lv "INF" @980,1192 28x24
+                    span.tn-log-msg "Connecting to delta …" @1020,1192 188x24
+                  div.tn-log-line.tn-log-info @880,1216 508x48
+                    span.tn-log-t "09:57 AM" @896,1216 72x44
+                    span.tn-log-lv "INF" @980,1216 28x44
+                    span.tn-log-msg "Pulling image registry.example.com/app:2.4.1" @1020,1216 340x44
+                  div.tn-log-line.tn-log-ok @880,1264 508x24
+                    span.tn-log-t "09:57 AM" @896,1264 72x24
+                    span.tn-log-lv "OK" @980,1264 28x24
+                    span.tn-log-msg "Image pulled (212 MB)" @1020,1264 188x24
+                  div.tn-log-line.tn-log-bad @880,1288 508x24
+                    span.tn-log-t "09:57 AM" @896,1288 72x24
+                    span.tn-log-lv "ERR" @980,1288 28x24
+                    span.tn-log-msg "Health check failed: HTTP 503" @1020,1288 260x24
+        section.tn-card @300,1392 544x208
+          header.tn-card-head @300,1392 540x48
+            div.tn-card-heading @316,1404 508x24
+              h3.tn-card-title "Cancelled" @316,1404 508x24
+          div.tn-card-body @300,1440 540x156
+            div.tn-run @316,1456 508x124
+              div.tn-run-head @316,1456 508x24
+                div.tn-run-status @316,1456 152x24
+                  span.tn-run-dot @316,1464 12x12
+                    span.tn-dot.tn-s-warn [img] "Warning" @316,1464 12x12
+                  span.tn-run-state @340,1456 80x24
+                    span.tn-badge.tn-badge-warn "Cancelled" @340,1460 80x24
+                  span.tn-run-time.tn-num "2 min" @428,1460 40x20
+                div.tn-run-title.tn-ellipsis "Media scan" @480,1456 344x24
+              div.tn-run-log "Log" @316,1496 508x84
+                div.tn-log.tn-log-wrap [log] @316,1496 508x84
+                  div.tn-log-line.tn-log-info @320,1500 508x24
+                    span.tn-log-t "09:57 AM" @336,1504 72x24
+                    span.tn-log-lv "INF" @420,1504 28x24
+                    span.tn-log-msg "Connecting to delta …" @456,1504 188x24
+                  div.tn-log-line.tn-log-info @320,1528 508x48
+                    span.tn-log-t "09:57 AM" @336,1528 72x44
+                    span.tn-log-lv "INF" @420,1528 28x44
+                    span.tn-log-msg "Pulling image registry.example.com/app:2.4.1" @456,1528 340x44
+        section.tn-card @864,1392 544x196
+          header.tn-card-head @864,1392 540x48
+            div.tn-card-heading @880,1404 508x24
+              h3.tn-card-title "Waiting and empty log" @880,1404 508x24
+          div.tn-card-body @864,1440 540x144
+            div.tn-run @880,1456 508x112
+              div.tn-run-head @880,1456 508x24
+                div.tn-run-status @880,1456 84x24
+                  span.tn-run-dot @880,1464 12x12
+                    span.tn-dot.tn-s-pending [img] "Pending" @880,1464 12x12
+                  span.tn-run-state @900,1456 64x24
+                    span.tn-badge.tn-badge-pending "Waiting" @900,1460 64x24
+                div.tn-run-title.tn-ellipsis "Nightly backup" @976,1456 412x24
+              div.tn-run-bar @880,1496 508x8
+                div.tn-progress [progressbar] @880,1496 508x8
+                  span.tn-progress-fill @880,1496 0x8
+              div.tn-run-log "Log" @880,1512 508x56
+                div.tn-log.tn-log-empty "No output yet" @880,1512 508x56
+        section.tn-card @300,1616 1104x208
+          header.tn-card-head @300,1620 1104x48
+            div.tn-card-heading @316,1632 1072x24
+              h3.tn-card-title "Live (simulated)" @316,1632 1072x24
+          div.tn-card-body @300,1668 1104x156
+            button.tn-btn.tn-btn-primary @316,1684 140x48
+        section.tn-card @300,1848 1104x192
+          header.tn-card-head @300,1848 1104x48
+            div.tn-card-heading @316,1860 1072x24
+              h3.tn-card-title "In a sheet" @316,1860 1072x24
+          div.tn-card-body @300,1896 1104x140
+            button.tn-btn.tn-btn-default @316,1912 272x48
