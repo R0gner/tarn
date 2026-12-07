@@ -8,7 +8,7 @@
 import './locales/shell.js';   // shell texts
 import { h, cls } from './dom.js';
 import { icon } from './icons.js';
-import { statusDot, button, iconButton, GO_ICONS } from './primitives.js';
+import { statusDot, button, iconButton, GO_ICONS, goOf } from './primitives.js';
 import { empty } from './components.js';
 import { menu } from './widgets.js';
 import { listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, metricLayout, metricTemplate, metricNeed, isBlankValue, keepOrder, sortedShown } from './table-data.js';
@@ -198,7 +198,7 @@ export function table(opts) {
     const onRow = opts.onRow;
     const tr = h('tr', {
       class: cls(k != null && k === selected && 'is-selected'),
-      tabindex: opts.onRow ? '0' : null, 'data-key': k ?? null, 'data-go': opts.onRow ? (opts.go === 'view' ? 'view' : 'detail') : null,
+      tabindex: opts.onRow ? '0' : null, 'data-key': k ?? null, 'data-go': opts.onRow ? goOf(opts.go) : null,
       onclick: onRow ? (/** @type {MouseEvent} */ e) => { if (opensRow(/** @type {any} */ (e.target), e.currentTarget, /** @type {any[]} */ (e.composedPath()))) onRow(r); } : null,
       onkeydown: onRow ? (/** @type {KeyboardEvent} */ e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRow(r); } } : null,
     },
@@ -212,7 +212,7 @@ export function table(opts) {
     metrics.length ? h('td', { class: 'tn-td-metrics', 'data-m': 'metrics', 'aria-hidden': 'true' }, metrics.map((c) => metricCell(c, r))) : null,
     tagCols.length ? h('td', { class: 'tn-td-tags', 'data-m': 'tagline', 'aria-hidden': 'true' }, tagCells) : null,
     h('td', { class: 'tn-td-m', 'data-m': 'subline', 'aria-hidden': 'true' }, subs.flatMap((x, i) => (i ? [h('span', { class: 'tn-sep-dot' }, ' · '), x] : [x]))),
-    opts.onRow && h('td', { class: 'tn-td-go', 'aria-hidden': 'true' }, icon(GO_ICONS[opts.go === 'view' ? 'view' : 'detail'])));
+    opts.onRow && h('td', { class: 'tn-td-go', 'aria-hidden': 'true' }, icon(GO_ICONS[goOf(opts.go)])));
     return tr;
   }
   function drawMore() {

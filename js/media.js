@@ -5,7 +5,7 @@
 import './locales/shell.js';   // shell texts
 import { h, cls, tokenMs } from './dom.js';
 import { t } from './i18n.js';
-import { goMark, iconButton } from './primitives.js';
+import { goMark, goOf, iconButton } from './primitives.js';
 import { section, empty } from './components.js';
 import { growInto } from './growlist.js';
 import { MEDIA_STEP, mediaRatio, mediaImage, gridColumns, gridMove, railTarget, railEnds } from './media-data.js';
@@ -70,7 +70,7 @@ export function mediaCard({ image, ratio, round, title, lines = [], badge, corne
   const body = h(tag, {
     class: cls('tn-mcard-body', onClick && 'tn-mcard-btn', selected && 'is-selected'), type: onClick ? 'button' : null, onclick: onClick || null,
     'data-key': key ?? null, 'aria-label': label || null, 'aria-current': selected ? 'true' : null,
-    'data-go': onClick ? (go === 'view' ? 'view' : 'detail') : null,
+    'data-go': onClick ? goOf(go) : null,
   },
   media,
   h('span', { class: 'tn-mcard-cap' },
@@ -167,8 +167,8 @@ export function mediaRail(items, card, o = {}) {
   const name = o.label || plain(title) || t('media.rail');
   const list = items || [];
   const heading = onTitle
-    ? h('button', { class: 'tn-mrail-more', type: 'button', onclick: onTitle, 'data-go': go === 'view' ? 'view' : 'detail' },
-      h('span', { class: 'tn-ellipsis' }, title), goMark(go === 'view' ? 'view' : 'detail'))
+    ? h('button', { class: 'tn-mrail-more', type: 'button', onclick: onTitle, 'data-go': goOf(go) },
+      h('span', { class: 'tn-ellipsis' }, title), goMark(goOf(go)))
     : title;
   if (!list.length) {
     return section(heading, { count, info, className: cls('tn-mrail', className) }, empty({ title: o.empty ?? t('common.noEntries'), compact: true }));

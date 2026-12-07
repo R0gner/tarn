@@ -4,7 +4,7 @@
 import './locales/shell.js';   // shell texts
 import { h, cls, nextId } from './dom.js';
 import { icon } from './icons.js';
-import { statusDot, button, goMark } from './primitives.js';
+import { statusDot, button, goMark, goOf } from './primitives.js';
 import { t } from './i18n.js';
 import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
 import { hideTooltip } from './controls.js';
@@ -150,7 +150,7 @@ export function statTile({ label, value, unit, sub, status, onClick, go = 'detai
     sub && h('div', { class: cls('tn-stat-sub', status && status !== 'ok' && `tn-t-${status}`) }, sub),
   ];
   return onClick
-    ? h('button', { class: cls('tn-stat tn-stat-btn', className), type: 'button', onclick: onClick, 'data-go': go }, inner, goMark(go))
+    ? h('button', { class: cls('tn-stat tn-stat-btn', className), type: 'button', onclick: onClick, 'data-go': goOf(go) }, inner, goMark(goOf(go)))
     : h('div', { class: cls('tn-stat', className) }, inner);
 }
 
@@ -185,10 +185,10 @@ export function keyFigures({ lead, items = [], label, className } = {}) {
  */
 export function metricRow({ title, sub, value, valueSub, status, onClick, go, chevron, mono, label, selected, key, wrapSub, wrapTitle, className } = {}) {
   const tag = onClick ? 'button' : 'div';
-  const mark = go === 'view' ? 'view' : (chevron ?? !!onClick) ? 'detail' : null;
+  const mark = go === 'view' || go === 'sub' ? go : (chevron ?? !!onClick) ? 'detail' : null;
   return h(tag, {
     class: cls('tn-row', onClick && 'tn-row-btn', selected && 'is-selected', className), type: onClick ? 'button' : null, 'data-key': key ?? null,
-    onclick: onClick || null, 'aria-label': label || null, 'aria-current': selected ? 'true' : null, 'data-go': onClick ? (go === 'view' ? 'view' : 'detail') : null,
+    onclick: onClick || null, 'aria-label': label || null, 'aria-current': selected ? 'true' : null, 'data-go': onClick ? goOf(go) : null,
   },
   status && h('span', { class: 'tn-row-status' }, statusDot(status)),
   h('span', { class: 'tn-row-main' },
@@ -230,7 +230,7 @@ export function mediaRow({ media, title, lines = [], onClick, go, label, selecte
   const tag = onClick ? 'button' : 'div';
   return h(tag, {
     class: cls('tn-row', 'tn-mrow', onClick && 'tn-row-btn', selected && 'is-selected', className), type: onClick ? 'button' : null, 'data-key': key ?? null,
-    onclick: onClick || null, 'aria-label': label || null, 'aria-current': selected ? 'true' : null, 'data-go': onClick ? (go === 'view' ? 'view' : 'detail') : null,
+    onclick: onClick || null, 'aria-label': label || null, 'aria-current': selected ? 'true' : null, 'data-go': onClick ? goOf(go) : null,
   },
   h('span', { class: 'tn-mrow-media', 'aria-hidden': 'true' }, media),
   h('span', { class: 'tn-mrow-main' },

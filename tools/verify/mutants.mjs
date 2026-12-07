@@ -690,7 +690,13 @@ export const MUTANTS = [
     // TN-22/HL-72: a row, tile or button marked go: 'view' shows the chevron again – the jump into another view is no longer visible beforehand
     id: 'go-view-chevron',
     page: 'gallery', views: ['rows'], sizes: ['phone', 'desktop'], expect: ['go-symbol'],
-    patch: [{ file: 'js/primitives.js', from: "view: 'arrow-up-right' })", to: "view: 'chevron-right' })" }],
+    patch: [{ file: 'js/primitives.js', from: "view: 'arrow-up-right', sub:", to: "view: 'chevron-right', sub:" }],
+  },
+  {
+    // K3 (0.31): the way onto a subpage shows the chevron – it looks like a detail that opens in place, the page change comes as a surprise
+    id: 'go-sub-chevron',
+    page: 'gallery', views: ['rows'], sizes: ['phone', 'desktop'], expect: ['go-symbol'],
+    patch: [{ file: 'js/primitives.js', from: "sub: 'arrow-right' })", to: "sub: 'chevron-right' })" }],
   },
   {
     // round 12b: a phone row with measurements and a watch toggle opens a detail but hides its chevron again (as up to 0.24)
