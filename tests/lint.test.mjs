@@ -32,6 +32,18 @@ test('CSS: data-density only in tokens (comfortable is token values, no per-comp
   assert.deepEqual(out.filter((f) => f.rule === 'density'), [], 'tokens.css is the one place');
 });
 
+test('JS: code never sets or reads data-density (a view says ViewDef.density, the kit passes it on)', () => {
+  const r = run(lintJs, 'x.js', `// setAttribute('data-density') in a comment
+el.setAttribute('data-density', 'comfortable'); if (el.closest('[data-density="comfortable"]')) x(); el.dataset.density = 'comfortable';
+const sample = '<html data-density="comfortable">';`);
+  assert.deepEqual(r, ["density setAttribute('data-density: a view gets its density from ViewDef.density, never from code", 'density [data-density: a view gets its density from ViewDef.density, never from code', 'density dataset.density: a view gets its density from ViewDef.density, never from code']);
+  for (const kit of ['../js/density.js', '../js/theme-init.js', '../js/shell.js', '../js/overlay.js']) {
+    const out = [];
+    lintJs(fileURLToPath(new URL(kit, import.meta.url)), (f) => out.push(f));
+    assert.deepEqual(out.filter((f) => f.rule === 'density'), [], `${kit}: the kit passes the density on through density.js`);
+  }
+});
+
 test('JS: innerHTML, timer literals, emoji', () => {
   const r = run(lintJs, 'x.js', `// innerHTML in a comment does not count
 el.innerHTML = s; setTimeout(done, 200); setTimeout(done, ms); const t = 'Fertig ✅';`);

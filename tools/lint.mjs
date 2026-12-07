@@ -139,6 +139,11 @@ export function lintJs(file, add, { timers = true, i18n = false, root = ROOT } =
   const code = stripComments(src);
   const f = rel2(root, file);
   for (const m of code.matchAll(/\b(innerHTML|outerHTML|insertAdjacentHTML)\b/g)) add({ rule: 'html', file: f, line: lineOf(code, m.index), text: m[1] });
+  // density (0.31): code never sets or asks for the density attribute itself – a view says ViewDef.density, the kit passes it on (js/density.js);
+  // theme-init.js applies the stored choice before the first paint
+  if (!/^js\/(density|theme-init)\.js$/.test(f)) {
+    for (const m of code.matchAll(/(?:(?:set|remove|has|get|toggle)Attribute\(\s*['"`]data-density|dataset\.density|\[data-density)/g)) add({ rule: 'density', file: f, line: lineOf(code, m.index), text: `${m[0]}: a view gets its density from ViewDef.density, never from code` });
+  }
   if (timers) for (const m of code.matchAll(/\b(setTimeout|setInterval)\s*\(/g)) {
     // find the last argument inside the parentheses
     let depth = 0, i = m.index + m[0].length - 1, lastComma = -1;
