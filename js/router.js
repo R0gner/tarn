@@ -59,7 +59,9 @@ export function matchPath(rules, path) {
  */
 export function pathFor(rules, view, params) {
   const has = (/** @type {string} */ k) => params[k] != null && params[k] !== '';
-  let best = null, size = -1;
+  /** @type {{ r: PathRule, keys: string[] } | null} */
+  let best = null;
+  let size = -1;
   for (const r of rules) {
     if (r.view !== view) continue;
     const keys = r.segs.filter((g) => g.key).map((g) => /** @type {string} */ (g.key));
