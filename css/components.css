@@ -82,6 +82,7 @@
 }
 .tn-toolbar-title { font-size: var(--tn-fs-body); font-weight: var(--tn-fw-strong); margin-left: var(--tn-s1); }
 .tn-toolbar-info { flex: none; color: var(--tn-text-3); }   /* ⓘ next to the title (view.info) */
+.tn-toolbar-back { flex: none; }   /* Back on a subpage (0.31) */
 .tn-toolbar-spacer { flex: 1; }
 .tn-fresh {
   font-size: var(--tn-fs-label); color: var(--tn-text-2); font-variant-numeric: tabular-nums;
@@ -206,6 +207,7 @@
   .tn-banners { padding: var(--tn-s2) var(--tn-s3) 0; }
   .tn-toolbar { padding-left: max(var(--tn-s1), env(safe-area-inset-left)); padding-right: max(var(--tn-s2), env(safe-area-inset-right)); }
   .tn-toolbar > .tn-tsearch-btn { display: inline-grid; }   /* the filter icon sits in the open field's row (.tn-tsearch) */
+  .tn-app[data-sub] .tn-toolbar > .tn-sb-toggle { display: none; }   /* a subpage: Back takes the burger's place (the drawer is one Back away) */
   .tn-toolbar.is-search > :not(.tn-tsearch) { display: none; }
   .tn-toolbar.is-search > .tn-tsearch { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--tn-s1); }
   .tn-content .tn-filterbar.is-main { position: static; z-index: auto; margin: 0; padding: 0; background: none; }   /* z-index also applies to a static grid item */

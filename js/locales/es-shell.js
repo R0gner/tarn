@@ -181,6 +181,7 @@ export default {
   "notif.install.intro.mac": "Safari no tiene botón de instalación. Añade la app a tu Dock:",
   "shell.openInView": "Abrir en {view}",
   "shell.backAgain": "Pulsa atrás otra vez para cerrar",
+  "shell.back": "Atrás",
   "images.strip": "Imágenes",
   "images.item": "Imagen {n} de {m}",
   "images.itemAlt": "{alt}, imagen {n} de {m}",

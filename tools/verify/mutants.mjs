@@ -446,7 +446,7 @@ export const MUTANTS = [
     // the old history: every view change adds an entry, so Back walks through everything the user visited instead of going to the default view
     id: 'view-change-pushes',
     check: 'overlay', scenarios: ['back-views'], sizes: ['desktop'], expect: ['overlay-behaviour'],
-    patch: [{ file: 'js/shell.js', from: 'model = stackFor(route, defaultView, model[0]);', to: 'model = [...model.filter((e) => e.layer == null), ...stackFor(route, defaultView, model[0]).slice(-1)];' }],
+    patch: [{ file: 'js/shell.js', from: '} else model = stackFor(route, defaultView, model[0], hashFns);', to: '} else model = [...model.filter((e) => e.layer == null), ...stackFor(route, defaultView, model[0], hashFns).slice(-1)];' }],
   },
   {
     // a deep link that adds its lower entries at load, before any user activation: Chrome's back button skips them, so Back leaves the board

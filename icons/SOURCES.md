@@ -11,6 +11,8 @@ the files. `logo.svg` is the Tarn logo (own drawing, not Lucide).
 | `archive` | `archive.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/archive.svg | `78c732e34e232db63af06a2330b4448045cfdf49b48b59f2d31922df54c7bb17` |
 | `arrow-down` | `arrow-down.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/arrow-down.svg | `2b641c7a59d39450edfed72067fcc9940a1a316a737346af23b4b9103c0689f2` |
 | `arrow-down-up` | `arrow-down-up.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/arrow-down-up.svg | `36118b38f0c1dfe84b91da00de91ab9e99c070e30e853d661deb580cf171ab32` |
+| `arrow-left` | `arrow-left.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/arrow-left.svg | `c5f4b88076108eb1a0d95336e1aa7e7bb1419a3a92af96f6247d88cd3456f933` |
+| `arrow-right` | `arrow-right.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/arrow-right.svg | `288397fdb73bb4f783cf9eabb726ff47357df1d4e3f1201dd748090579f108b9` |
 | `arrow-up` | `arrow-up.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/arrow-up.svg | `8c22c25874c80bb062bef985d207d8f1d4a4d7847237d0a8cf720a3235968518` |
 | `arrow-up-right` | `arrow-up-right.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/arrow-up-right.svg | `50b2503b9d11881142255466b7e3461d022b919735841c321d72003ac9959fe1` |
 | `bell` | `bell.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/bell.svg | `394889e9631fe3a9a63be9a479a95b451b708e432d895978d21d9130b5ee5dbe` |

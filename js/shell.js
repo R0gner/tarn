@@ -14,8 +14,8 @@ import { field, select } from './inputs.js';
 import { banner, empty, toolbarRow, kv, list, metricRow, card } from './components.js';
 import { VERSION } from './version.js';
 import { openSheet, lockScroll, setBackHook } from './sheet.js';
-import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams } from './router.js';
-import { stackFor, withLayer, withoutLayer, backStep, plan } from './levels.js';
+import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams, compilePaths } from './router.js';
+import { stackFor, subStackFor, originOf, pageBack, withLayer, withoutLayer, backStep, plan } from './levels.js';
 import { fmtAgo, fmtFull, fmtDuration } from './format.js';
 import { favicon } from './favicon.js';
 import { getDensity, setDensity, setViewDensity, scopeDensity } from './density.js';
@@ -44,7 +44,7 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
 /** @typedef {{ key: string, label: string, params?: Record<string, string>, icon?: string, count?: number | string | CountSpec | null, active?: boolean }} NavEntry One navigation entry of a view with `entries` (e.g. one per order): links to the view with `params`; active when the view is shown and every param matches, or when `active` says so. */
 /** @typedef {{ label?: string | (() => string), collapsible?: boolean, collapsed?: boolean }} NavGroupDef A navigation group (`createApp({ navGroups: { id: … } })`, views refer to it with `group: id`): heading text, and whether a tap on the heading folds the group (the choice is kept per browser). */
 /** @typedef {{ text?: string, version?: string, links?: { label: string, href: string, sub?: string }[] }} AboutSpec What the "About" sheet shows (0.29): text = the board's purpose in one or two sentences, version = the board's own version or build, links = rows that lead elsewhere (`#/view` stays in the board, http(s) opens a new tab). The kit adds its own version. */
-/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string, density?: 'compact' | 'comfortable' }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). `density` (0.31): 'comfortable' gives this view the comfortable density inside a compact page – its content, inspector, detail sheet and the overlays opened from it; the frame stays as it is, a comfortable page stays comfortable everywhere (docs/shell.md “Density per view”). */
+/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string, sub?: boolean, parent?: string | ((ctx: ViewContext) => string | null | undefined), density?: 'compact' | 'comfortable' }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). `sub` (0.32): a subpage – a page of one thing (too big for a detail) one level above the page it was opened from: not in the navigation, the navigation marks its origin, the toolbar shows Back, Back returns to the origin where it was left. `parent`: the view assumed as a subpage's origin when it is opened directly (deep link; default the default view), a function may ask the data. `density` (0.31): 'comfortable' gives this view the comfortable density inside a compact page – its content, inspector, detail sheet and the overlays opened from it; the frame stays as it is, a comfortable page stays comfortable everywhere (docs/shell.md “Density per view”). */
 /**
  * @typedef {{
  *   views: ViewDef[],
@@ -74,9 +74,11 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
  *   rail?: boolean | { motion?: boolean },   // desktop (≥ 1000 px): the collapsed sidebar stays as a rail of icons that keep their place (0.29); motion: the content slides when it folds (default true; reduced motion: none)
  *   about?: AboutSpec | (() => AboutSpec),   // adds the entry "About" to the sidebar foot: the board's purpose, version and links in a sheet (0.29)
  *   router?: 'hash' | 'board',   // 'board': the board keeps its own hash router and tells the shell what to show with app.show() (0.29; a board moving onto the kit view by view)
+ *   paths?: import('./router.js').PathDef[],   // addresses with paths (0.31): [{ path: 'catalog/item/:id', view: 'item', params? }] – read and built (app.go writes the path)
+ *   redirect?: (hash: string) => string | null | undefined,   // the board's old addresses (0.31): asked before the router reads a hash; a hash in return replaces it
  * }} AppConfig Options of createApp(). title, boards, categories and view labels may be functions (evaluated after the locale is set).
  */
-/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null }) => void }} App Returned by createApp(). show(): only with router 'board' – the view (and detail) the board's router chose. */
+/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null }) => void }} App Returned by createApp(). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent). */
 
 const DESKTOP = window.matchMedia('(min-width: 1000px)');
 const PHONE = window.matchMedia('(max-width: 599px)');
@@ -130,6 +132,33 @@ export function createApp(cfg0) {
 
   const views = new Map(cfg.views.map((v) => [v.id, v]));
   const defaultView = cfg.defaultView || cfg.views[0].id;
+  /* Paths (0.31): hashes are read and written through the board's paths; redirect() turns an old address into its new one before reading */
+  const rules = compilePaths(cfg.paths);
+  /** @param {string | null | undefined} view @param {Record<string, string | number | boolean | null | undefined>} [params] */
+  const hashOf = (view, params = {}) => buildHash(view, params, rules);
+  /** A hash the shell wrote itself (an entry of the model). @param {string | null | undefined} hash */
+  const parseOwn = (hash) => parseHash(hash, defaultView, rules);
+  /** A hash from outside (address bar, link, notification): the board's redirect first. @param {string | null | undefined} hash */
+  const readHash = (hash) => {
+    /** @type {string | null | undefined} */
+    let moved = null;
+    try { moved = cfg.redirect?.(String(hash || '')); } catch (e) { console.warn('tarn redirect:', e); }
+    return parseOwn(moved || hash);
+  };
+  const hashFns = { build: hashOf, parse: parseOwn };
+  /** @param {string | null | undefined} id */
+  const isSub = (id) => !!(id && views.get(id)?.sub);
+  /** The view a subpage opened directly stands on: its parent (a function may ask the data), a normal view, else the default view.
+   * @param {import('./levels.js').Route} route @returns {string} */
+  const parentOf = (route) => {
+    const v = views.get(route.view);
+    /** @type {string | null | undefined} */
+    let id = null;
+    try { id = typeof v?.parent === 'function' ? v.parent({ ...ctx(v), params: viewParams(route.params), open: null }) : v?.parent; } catch (e) { console.warn('tarn parent:', e); }
+    return id && views.has(id) && !isSub(id) ? id : defaultView;
+  };
+  /** @type {string | null} */
+  let showOrigin = null;   // router 'board': the origin the board named in app.show()
   const useInspector = cfg.inspector !== false;
   const own = cfg.router === 'board';   // the board's router decides what is shown (app.show); the shell neither reads nor writes the URL
   const levels = cfg.back !== 'history' && !own;
@@ -187,6 +216,9 @@ export function createApp(cfg0) {
     h('div', { class: 'tn-sidebar-foot' }, settingsBtn, notifBtn, aboutBtn, installBtn));
   const scrim = h('div', { class: 'tn-scrim', 'aria-hidden': 'true', onclick: () => setDrawer(false) });
   const sbBtn = iconButton('sidebar', { label: t('shell.toggleSidebar'), onClick: toggleSidebar, className: 'tn-sb-toggle' });
+  /* Back on a subpage (0.31): one page down – the page it was opened from, as it was left. The phone shows it in place of the burger. */
+  const backBtn = iconButton('arrow-left', { label: t('shell.back'), onClick: () => backPage(), className: 'tn-toolbar-back' });
+  backBtn.hidden = true;
   const viewTitle = h('h1', { class: 'tn-toolbar-title tn-ellipsis' });
   /* ⓘ next to the title (view.info): opens what the view says, e.g. a sheet with the details of the thing the view shows */
   let infoAction = /** @type {(() => void) | null} */ (null);
@@ -234,7 +266,7 @@ export function createApp(cfg0) {
   tsBox.addEventListener('pointerdown', () => { tsHeld = true; });
   for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, () => { if (tsHeld) requestAnimationFrame(() => { tsHeld = false; }); }, true);
   searchBtn.hidden = true; filterTb.hidden = true;
-  const toolbar = h('header', { class: 'tn-toolbar' }, sbBtn, viewTitle, infoBtn, tsBox, h('div', { class: 'tn-toolbar-spacer' }), cfg.toolbarExtra || null, rangeSlot, fresh, reloadBtn, searchBtn);
+  const toolbar = h('header', { class: 'tn-toolbar' }, sbBtn, backBtn, viewTitle, infoBtn, tsBox, h('div', { class: 'tn-toolbar-spacer' }), cfg.toolbarExtra || null, rangeSlot, fresh, reloadBtn, searchBtn);
   const banners = h('div', { class: 'tn-banners' });
   const content = h('main', { class: 'tn-content', id: 'tn-content', tabindex: '-1' });
   const inspTitle = h('h2', { class: 'tn-sheet-title' });
@@ -288,20 +320,29 @@ export function createApp(cfg0) {
   /** @param {ViewDef & { label: string }} v @param {NavEntry} [e] */
   function navLink(v, e) {
     const params = e?.params || {};
-    const active = e ? (e.active ?? (v.id === cur.view && Object.entries(params).every(([k, x]) => String(cur.params[k] ?? '') === String(x ?? '')))) : v.id === cur.view;
+    const shown = navView();   // a subpage marks the view it was opened from
+    const active = e ? (e.active ?? (v.id === shown && Object.entries(params).every(([k, x]) => String(cur.params[k] ?? '') === String(x ?? '')))) : v.id === shown;
     const c = e ? e.count : (counts.get(v.id) ?? (typeof v.count === 'function' ? v.count(ctx(v)) : v.count));
     const ic = e ? e.icon : v.icon;
     const label = e ? e.label : v.label;
-    const a = h('a', { class: cls('tn-nav-item', active && 'is-active'), href: buildHash(v.id, params), 'aria-current': active ? 'page' : null, 'data-entry': e ? e.key : null },
+    const a = h('a', { class: cls('tn-nav-item', active && 'is-active'), href: hashOf(v.id, params), 'aria-current': active ? 'page' : null, 'data-entry': e ? e.key : null },
       ic && icon(ic), h('span', { class: 'tn-ellipsis' }, label), countBadge(c));
     railHint(a, () => (countValue(c) ? `${label} · ${countValue(c)}` : label));   // folded, the hint also names the counter (a long one is only a dot there)
     return a;
+  }
+  /** The view the navigation marks: the one shown, on a subpage the page it stands on (levels: the entry below it; else the origin show() named
+   * or its parent). @returns {string | null} */
+  function navView() {
+    if (!isSub(cur.view)) return cur.view;
+    if (levels) { const o = originOf(model); return o ? parseOwn(o.hash).view : defaultView; }
+    return showOrigin && views.has(showOrigin) ? showOrigin : parentOf({ view: /** @type {string} */ (cur.view), params: cur.params });
   }
   function renderNav() {
     /** @type {string | null | undefined} */
     let lastGroup = null;
     /* hidden may be a function of the data (0.29): an entry that only shows while it has something, e.g. a problems view */
-    mount(navEl, cfg.views.filter((v) => !(typeof v.hidden === 'function' ? v.hidden(/** @type {ViewContext} */ (ctx(v))) : v.hidden)).flatMap((v) => {
+    /* a subpage (0.31) is never an entry: its origin is marked */
+    mount(navEl, cfg.views.filter((v) => !v.sub && !(typeof v.hidden === 'function' ? v.hidden(/** @type {ViewContext} */ (ctx(v))) : v.hidden)).flatMap((v) => {
       const head = v.group && v.group !== lastGroup ? groupHead(v.group) : null; // optional heading (view.group)
       lastGroup = v.group ?? lastGroup;
       if (lastGroup && groupFolded(lastGroup)) return [head];
@@ -713,6 +754,9 @@ export function createApp(cfg0) {
     const v = /** @type {NonNullable<ReturnType<typeof views.get>>} */ (views.get(/** @type {string} */ (cur.view)));
     const vc = /** @type {ViewContext} */ (ctx(v));
     const title = (v.title && v.title(vc)) || v.label;
+    backBtn.hidden = !v.sub;
+    appEl.toggleAttribute('data-sub', !!v.sub);
+    if (v.sub && levels) regraft();
     viewTitle.textContent = title;
     /* a title from the data (an order's name) may be long: on the phone it ends in … (the ⓘ sheet shows it in full); verify's toolbar-title rule
        only holds the board's own labels to the full width */
@@ -788,21 +832,29 @@ export function createApp(cfg0) {
     if (!cur.open) { hideDetail(); return; }
     if (levels) { const { open: _o, ...rest } = cur.params; navigate({ view: /** @type {string} */ (cur.view), params: rest }); return; }
     if (pushedOpen) { pushedOpen = false; history.back(); }
-    else { history.replaceState(history.state, '', buildHash(cur.view, { ...cur.params, open: null })); onRoute(); }
+    else { history.replaceState(history.state, '', hashOf(cur.view, { ...cur.params, open: null })); onRoute(); }
   }
 
   /* ---- Router ---- */
   /* back 'history' (before 0.6.0): every hash change is a history entry, the router follows hashchange. */
   function onRoute() {
     if (own) { window.dispatchEvent(new HashChangeEvent('hashchange')); return; }   // the board's router reads the URL again
-    const { view, params } = parseHash(location.hash, defaultView);
-    if (!views.has(view)) { history.replaceState(null, '', buildHash(defaultView)); return onRoute(); }
+    const { view, params } = readHash(location.hash);
+    if (!views.has(view)) { history.replaceState(null, '', hashOf(defaultView)); return onRoute(); }
+    const canon = hashOf(view, params);   // an old address (redirect) or ?open= where a path exists: the address the board writes
+    if (canon !== location.hash) history.replaceState(history.state, '', canon);
     applyRoute({ view, params });
   }
-  /** Show a route (view, detail); the URL is the caller's business. @param {import('./levels.js').Route} route */
-  function applyRoute({ view, params }) {
+  /** Which page a route shows: the view, for a subpage also its path (another thing of the same view is another page). @param {string} view @param {Record<string, string>} params */
+  const pageKey = (view, params) => (isSub(view) ? hashOf(view, viewParams(params)).split('?')[0] : view);
+  let curKey = '';
+  /** Show a route (view, detail); the URL is the caller's business. `y`: the scroll position to return to when the page changes (Back from a
+   * subpage), else the top. @param {import('./levels.js').Route} route @param {{ y?: number }} [o] */
+  function applyRoute({ view, params }, { y } = {}) {
     const open = params.open || null;
-    const viewChanged = view !== cur.view;
+    const key = pageKey(view, params);
+    const viewChanged = key !== curKey;
+    curKey = key;
     const paramsChanged = !viewChanged && viewParamsDiffer(cur.params, params);   // filter, tab, sort, range of the same view: redraw it
     cur.params = params;
     if (viewChanged) cur.view = view;
@@ -811,7 +863,9 @@ export function createApp(cfg0) {
       cur.open = null; hideDetail(); closePop(false);
       renderView();
       if (!DESKTOP.matches) setDrawer(false);
-      window.scrollTo(0, 0);
+      window.scrollTo(0, y || 0);
+      /* the page below a subpage comes back where it was left; once more after layout (pictures with a fixed ratio, fonts) */
+      if (y) requestAnimationFrame(() => { if (curKey === key && Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y); });
     }
     const openChanged = open !== cur.open || viewChanged;
     if (openChanged) {
@@ -840,9 +894,37 @@ export function createApp(cfg0) {
   function navigate(route) {
     if (!views.has(route.view)) route = { view: defaultView, params: {} };
     const dropped = model.filter((e) => e.layer != null);   // a route change closes sheets, dialogs and the drawer
-    model = stackFor(route, defaultView, model[0]);
+    if (isSub(route.view)) {
+      /* a subpage sits on the page shown (0.31): that page keeps where it was scrolled to, Back returns there */
+      const here = model.filter((e) => e.layer == null).at(-1);
+      if (here && cur.view && pageKey(route.view, route.params) !== curKey) here.y = Math.round(window.scrollY);
+      model = subStackFor(route, defaultView, model, { ...hashFns, parent: parentOf(route) });
+    } else model = stackFor(route, defaultView, model[0], hashFns);
     for (const e of dropped) closeLayer(e.layer);
     applyRoute(route);
+    schedule();
+  }
+  /** The toolbar's Back on a subpage: one page down, as it was left. Levels: the model's page below (the browser goes back there); otherwise the origin. */
+  function backPage() {
+    if (!levels) { const o = navView(); if (own) location.hash = hashOf(o); else api.go(o || defaultView); return; }
+    const next = pageBack(model, parseOwn);
+    if (!next) return;
+    const dropped = model.filter((e) => e.layer != null);
+    model = next;
+    for (const e of dropped) closeLayer(e.layer);
+    const top = /** @type {import('./levels.js').Entry} */ (model.at(-1));
+    applyRoute(parseOwn(top.hash), { y: top.y });
+    schedule();
+  }
+  /** A subpage opened directly stands on its assumed parent; when the data arrives the parent may say better (a thing in a list the data names):
+   * the entries below it follow, as long as nothing was opened from it. */
+  function regraft() {
+    const pages = model.filter((e) => e.layer == null);
+    const i = model.indexOf(/** @type {import('./levels.js').Entry} */ (pages.find((e) => e.from)));
+    if (i < 0 || model.slice(i + 1).some((e) => e.layer == null && !e.sub)) return;
+    const r = parseOwn(model[i].hash), np = parentOf(r);
+    if (np === model[i].from) return;
+    model = [...subStackFor(r, defaultView, [], { ...hashFns, parent: np }), ...model.slice(i + 1)];
     schedule();
   }
   /** @param {number | undefined} id */
@@ -875,14 +957,15 @@ export function createApp(cfg0) {
       /* an entry the browser added (typed URL, location.hash, a link we did not catch) or Forward: folded into the model without a traversal (a
          history.go() here races with the next fragment navigation); entries below it that the model does not need stay as they are */
       phys = ours ? st.tnp : location.hash === model[model.length - 1]?.hash ? phys : phys + 1;   // the same URL again replaces the entry, it adds none
-      navigate(parseHash(location.hash, defaultView));
+      navigate(readHash(location.hash));
       phys = Math.min(phys, want());
       return;
     }
     const step = backStep(model, Math.max(1, phys - st.tnp));   // the same position again: an entry folded in above, one step back as well
     model = step.stack;
     for (const e of step.closed) if (e.layer != null) closeLayer(e.layer);
-    applyRoute(parseHash(model[model.length - 1].hash, defaultView));
+    const top = model[model.length - 1];
+    applyRoute(parseOwn(top.hash), { y: top.layer == null ? top.y : undefined });   // back from a subpage: where the page below was left
     phys = Math.min(st.tnp, want());
     if (step.exit && guard()) {   // installed app, Back on the default view: the hint; a second Back within EXIT_MS leaves, after that the guard is back
       exitUntil = Date.now() + EXIT_MS;
@@ -903,7 +986,7 @@ export function createApp(cfg0) {
       const a = /** @type {Element} */ (e.target).closest?.('a[href^="#/"]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.getAttribute('target')) return;
       e.preventDefault();
-      navigate(parseHash(a.getAttribute('href'), defaultView));
+      navigate(readHash(a.getAttribute('href')));
     });
   } else if (!own) window.addEventListener('hashchange', onRoute);
   document.addEventListener('keydown', (e) => {
@@ -923,13 +1006,13 @@ export function createApp(cfg0) {
       // back 'levels': the history follows the levels (js/levels.js); same view with other params replaces
       if (levels) { if (!open && view === cur.view && !params) return; navigate({ view, params: { ...params, ...(open ? { open } : {}) } }); return; }
       // back 'history': one history entry per call; with open, “Back” only closes the detail and does not stay in the new view
-      if (open) { location.hash = buildHash(view, { ...params, open }); pushedOpen = view === cur.view; }
-      else if (view !== cur.view) location.hash = buildHash(view, params);
-      else if (params) { history.replaceState(history.state, '', buildHash(view, params)); onRoute(); }   // same view, other params: replace
+      if (open) { location.hash = hashOf(view, { ...params, open }); pushedOpen = view === cur.view; }
+      else if (view !== cur.view) location.hash = hashOf(view, params);
+      else if (params) { history.replaceState(history.state, '', hashOf(view, params)); onRoute(); }   // same view, other params: replace
     },
     open(id) {
       if (levels) { navigate({ view: /** @type {string} */ (cur.view), params: { ...cur.params, open: id } }); return; }
-      location.hash = buildHash(cur.view, { ...cur.params, open: id }); pushedOpen = true;
+      location.hash = hashOf(cur.view, { ...cur.params, open: id }); pushedOpen = true;
     },
     closeDetail,
     /** Redraw the view (and open detail), e.g. after new data. */
@@ -944,7 +1027,8 @@ export function createApp(cfg0) {
     },
     get isDesktop() { return DESKTOP.matches; },
     get range() { return range; },
-    show(view, { params = {}, open = null } = {}) {
+    show(view, { params = {}, open = null, origin = null } = {}) {
+      showOrigin = origin;
       applyRoute({ view: views.has(view) ? view : defaultView, params: { ...viewParams(params), ...(open ? { open } : {}) } });
     },
     setRange(id) {
@@ -952,7 +1036,7 @@ export function createApp(cfg0) {
       if (!cur.view || (r.id === range.id && cur.params.range === r.id)) return;
       const params = { ...cur.params, range: r.id };
       if (levels) { navigate({ view: cur.view, params }); return; }
-      history.replaceState(history.state, '', buildHash(cur.view, params)); onRoute();
+      history.replaceState(history.state, '', hashOf(cur.view, params)); onRoute();
     },
   };
 
@@ -965,7 +1049,7 @@ export function createApp(cfg0) {
        with the one entry the browser has – the missing lower entries follow with the first touch (all at once; docs/shell.md "Back") */
     const st = history.state;
     if (typeof st?.tnp === 'number' && Array.isArray(st.tns) && st.tns.length) { phys = st.tnp; model = st.tns; }
-    navigate(parseHash(location.hash, defaultView));
+    navigate(readHash(location.hash));
   } else if (own) renderNav();   // the board shows the first view with app.show()
   else onRoute();
   if (cfg.source || cfg.views.some((v) => v.source)) setInterval(() => { if (!activeSrc) return; srcState = activeSrc.state; renderFresh(); renderBanners(); }, 15_000);
