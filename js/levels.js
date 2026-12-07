@@ -3,15 +3,18 @@
 // to them and which history operations bring the browser there. js/shell.js applies the result (createApp({ back: 'levels' }), the default).
 //
 // Levels: 0 = the default view; 1 = any other view; 2 = an open layer (detail via ?open=, sheet, dialog, phone drawer).
+// A subpage (ViewDef sub, 0.31) is a page one level above the page it was opened from (its origin): Back returns there. A subpage opened from a
+// subpage sits on that one; a page already in the stack is returned to instead of added again, so the stack holds each page at most once.
 // The history never grows with use: it holds at most the base entry (default view), one entry for another view and one per open layer.
 //   default → A        adds one entry          A → B             replaces it
 //   A → default        back to the base entry  filter/sort/tab   replace (same view, other parameters)
 //   detail from A      sits on top of A        Back              closes the topmost layer only, then goes to the default view, then leaves
 // Non-URL layers (sheet, dialog, drawer) are entries with the hash of the entry below and a `layer` id.
-import { parseHash, buildHash } from './router.js';
+import { parseHash, buildHash, viewParams } from './router.js';
 
 /** @typedef {{ view: string, params: Record<string, string> }} Route */
-/** @typedef {{ hash: string, layer?: number }} Entry One history entry of the model; `layer` marks a sheet, dialog or drawer on top of the entry below. */
+/** @typedef {{ hash: string, layer?: number, sub?: boolean, y?: number, from?: string }} Entry One history entry of the model; `layer` marks a sheet, dialog or drawer on top of the entry below; `sub` a subpage (or its open detail); `y` the scroll position the page was left at for a subpage above it (Back returns there); `from` on a subpage opened directly (deep link): the view assumed as its origin. */
+/** @typedef {{ build?: (view: string, params: Record<string, string>) => string, parse?: (hash: string) => Route }} HashFns How the shell writes and reads hashes (its paths, 0.31); default: buildHash/parseHash without paths. */
 /** @typedef {{ go?: number, push: number, replace: boolean }} Plan What the shell does to the browser history: go(n) back, or replace the current entry and push `push` entries. */
 
 /**
@@ -31,15 +34,67 @@ export function levelOf(route, defaultView) {
  * @param {Route} route
  * @param {string} defaultView
  * @param {Entry} [base]
+ * @param {HashFns} [fns]
  * @returns {Entry[]}
  */
-export function stackFor(route, defaultView, base) {
+export function stackFor(route, defaultView, base, { build = buildHash, parse = (h) => parseHash(h, defaultView) } = {}) {
   const { open, ...rest } = route.params;
-  const b = base && !base.layer ? parseHash(base.hash, defaultView) : null;
-  const baseHash = b && b.view === defaultView && !b.params.open ? buildHash(b.view, b.params) : buildHash(defaultView);
-  const own = { hash: buildHash(route.view, rest) };
+  const b = base && !base.layer ? parse(base.hash) : null;
+  const baseHash = b && b.view === defaultView && !b.params.open ? build(b.view, b.params) : build(defaultView, {});
+  const own = { hash: build(route.view, rest) };
   const under = route.view === defaultView ? [own] : [{ hash: baseHash }, own];
-  return open ? [...under, { hash: buildHash(route.view, route.params) }] : under;
+  return open ? [...under, { hash: build(route.view, route.params) }] : under;
+}
+
+/**
+ * The entries for a subpage. It sits on what the history holds now (`prev`, the model; its layers close): the page it was opened from, a detail
+ * open there included, stays below it. The same page already in the stack (same path, other query: a tab of it, or a link back to it) is returned
+ * to – the entries above it go. With nothing below (a deep link, a reload without state) the origin is `parent` (default: the default view),
+ * marked `from` so the shell may correct it once the data says better.
+ * @param {Route} route
+ * @param {string} defaultView
+ * @param {Entry[]} prev
+ * @param {HashFns & { parent?: string }} [o]
+ * @returns {Entry[]}
+ */
+export function subStackFor(route, defaultView, prev, { parent = defaultView, build = buildHash, parse = (h) => parseHash(h, defaultView) } = {}) {
+  const { open, ...rest } = route.params;
+  /** @type {Entry} */
+  const own = { hash: build(route.view, rest), sub: true };
+  const page = (/** @type {string} */ hash) => { const r = parse(hash); return build(r.view, viewParams(r.params)).split('?')[0]; };
+  const below = prev.filter((e) => e.layer == null);
+  const at = below.findIndex((e) => e.sub && page(e.hash) === page(own.hash));
+  let under = at >= 0 ? below.slice(0, at) : below;
+  if (!under.length) { under = stackFor({ view: parent, params: {} }, defaultView, undefined, { build, parse }); own.from = parent; }
+  return open ? [...under, own, { hash: build(route.view, route.params), sub: true }] : [...under, own];
+}
+
+/**
+ * The page a subpage stands on: the topmost entry that is neither a layer nor part of a subpage (its hash; a detail open there included), or null
+ * when the top is no subpage. The navigation marks that page's view.
+ * @param {Entry[]} stack
+ * @returns {Entry | null}
+ */
+export function originOf(stack) {
+  const pages = stack.filter((e) => e.layer == null);
+  if (!pages.at(-1)?.sub) return null;
+  for (let i = pages.length - 1; i >= 0; i--) if (!pages[i].sub) return pages[i];
+  return null;
+}
+
+/**
+ * The toolbar's Back on a subpage: the stack without its layers and without the top subpage (and its open detail): the page below, as it was
+ * left. null when the top is no subpage.
+ * @param {Entry[]} stack
+ * @param {(hash: string) => Route} [parse]
+ * @returns {Entry[] | null}
+ */
+export function pageBack(stack, parse = (h) => parseHash(h)) {
+  const pages = stack.filter((e) => e.layer == null);
+  if (!pages.at(-1)?.sub) return null;
+  if (parse(/** @type {Entry} */ (pages.at(-1)).hash).params.open && pages.at(-2)?.sub) pages.pop();   // its detail first goes with it
+  pages.pop();
+  return pages.length ? pages : null;
 }
 
 /**
