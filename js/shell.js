@@ -74,8 +74,8 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
  *   rail?: boolean | { motion?: boolean },   // desktop (≥ 1000 px): the collapsed sidebar stays as a rail of icons that keep their place (0.29); motion: the content slides when it folds (default true; reduced motion: none)
  *   about?: AboutSpec | (() => AboutSpec),   // adds the entry "About" to the sidebar foot: the board's purpose, version and links in a sheet (0.29)
  *   router?: 'hash' | 'board',   // 'board': the board keeps its own hash router and tells the shell what to show with app.show() (0.29; a board moving onto the kit view by view)
- *   paths?: import('./router.js').PathDef[],   // addresses with paths (0.31): [{ path: 'catalog/item/:id', view: 'item', params? }] – read and built (app.go writes the path)
- *   redirect?: (hash: string) => string | null | undefined,   // the board's old addresses (0.31): asked before the router reads a hash; a hash in return replaces it
+ *   paths?: import('./router.js').PathDef[],   // addresses with paths (0.32): [{ path: 'catalog/item/:id', view: 'item', params? }] – read and built (app.go writes the path)
+ *   redirect?: (hash: string) => string | null | undefined,   // the board's old addresses (0.32): asked before the router reads a hash; a hash in return replaces it
  * }} AppConfig Options of createApp(). title, boards, categories and view labels may be functions (evaluated after the locale is set).
  */
 /** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null }) => void }} App Returned by createApp(). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent). */
@@ -132,7 +132,7 @@ export function createApp(cfg0) {
 
   const views = new Map(cfg.views.map((v) => [v.id, v]));
   const defaultView = cfg.defaultView || cfg.views[0].id;
-  /* Paths (0.31): hashes are read and written through the board's paths; redirect() turns an old address into its new one before reading */
+  /* Paths (0.32): hashes are read and written through the board's paths; redirect() turns an old address into its new one before reading */
   const rules = compilePaths(cfg.paths);
   /** @param {string | null | undefined} view @param {Record<string, string | number | boolean | null | undefined>} [params] */
   const hashOf = (view, params = {}) => buildHash(view, params, rules);
@@ -216,7 +216,7 @@ export function createApp(cfg0) {
     h('div', { class: 'tn-sidebar-foot' }, settingsBtn, notifBtn, aboutBtn, installBtn));
   const scrim = h('div', { class: 'tn-scrim', 'aria-hidden': 'true', onclick: () => setDrawer(false) });
   const sbBtn = iconButton('sidebar', { label: t('shell.toggleSidebar'), onClick: toggleSidebar, className: 'tn-sb-toggle' });
-  /* Back on a subpage (0.31): one page down – the page it was opened from, as it was left. The phone shows it in place of the burger. */
+  /* Back on a subpage (0.32): one page down – the page it was opened from, as it was left. The phone shows it in place of the burger. */
   const backBtn = iconButton('arrow-left', { label: t('shell.back'), onClick: () => backPage(), className: 'tn-toolbar-back' });
   backBtn.hidden = true;
   const viewTitle = h('h1', { class: 'tn-toolbar-title tn-ellipsis' });
@@ -341,7 +341,7 @@ export function createApp(cfg0) {
     /** @type {string | null | undefined} */
     let lastGroup = null;
     /* hidden may be a function of the data (0.29): an entry that only shows while it has something, e.g. a problems view */
-    /* a subpage (0.31) is never an entry: its origin is marked */
+    /* a subpage (0.32) is never an entry: its origin is marked */
     mount(navEl, cfg.views.filter((v) => !v.sub && !(typeof v.hidden === 'function' ? v.hidden(/** @type {ViewContext} */ (ctx(v))) : v.hidden)).flatMap((v) => {
       const head = v.group && v.group !== lastGroup ? groupHead(v.group) : null; // optional heading (view.group)
       lastGroup = v.group ?? lastGroup;
@@ -895,7 +895,7 @@ export function createApp(cfg0) {
     if (!views.has(route.view)) route = { view: defaultView, params: {} };
     const dropped = model.filter((e) => e.layer != null);   // a route change closes sheets, dialogs and the drawer
     if (isSub(route.view)) {
-      /* a subpage sits on the page shown (0.31): that page keeps where it was scrolled to, Back returns there */
+      /* a subpage sits on the page shown (0.32): that page keeps where it was scrolled to, Back returns there */
       const here = model.filter((e) => e.layer == null).at(-1);
       if (here && cur.view && pageKey(route.view, route.params) !== curKey) here.y = Math.round(window.scrollY);
       model = subStackFor(route, defaultView, model, { ...hashFns, parent: parentOf(route) });
@@ -947,7 +947,7 @@ export function createApp(cfg0) {
     if (p.go) { expected++; phys += p.go; history.go(p.go); return; }
     /* the entry the pushes start from is stamped first: a page that loads with a user activation already (navigated by a tap elsewhere, by a
        test driver) pushes at once, and its own entry would otherwise keep a null state – Back onto it was taken for a foreign entry and went
-       nowhere (found while measuring the subpage Back table, 0.31) */
+       nowhere (found while measuring the subpage Back table, 0.32) */
     if (p.push && typeof history.state?.tnp !== 'number') history.replaceState(state(), '', location.hash || top);
     for (let i = 0; i < p.push; i++) { phys++; history.pushState(state(), '', top); }
     if (p.push) return;

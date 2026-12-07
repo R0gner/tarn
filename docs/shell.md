@@ -43,8 +43,8 @@ source.start();
 | `rail` | `true`: on a desktop the folded sidebar stays as a rail of icons, see [Icon rail](#icon-rail); `{ motion: false }` without the slide (0.29) |
 | `about` | `{ text, version, links }` or a function returning it: adds the entry “About” to the sidebar foot, see [About](#about) (0.29) |
 | `router` | `'board'`: the board keeps its own hash router and calls `app.show()`, see [Own router](#own-router-migration) (0.29) |
-| `paths` | addresses with paths: `[{ path: 'catalog/item/:id', view: 'item', params? }]`, read and written, see [Paths](#paths) (0.31) |
-| `redirect` | `(hash) => newHash \| null`: the board's old addresses, asked before a hash is read, see [Paths](#paths) (0.31) |
+| `paths` | addresses with paths: `[{ path: 'catalog/item/:id', view: 'item', params? }]`, read and written, see [Paths](#paths) (0.32) |
+| `redirect` | `(hash) => newHash \| null`: the board's old addresses, asked before a hash is read, see [Paths](#paths) (0.32) |
 
 `title`, `boards`, `categories`, view `label` and `group` may be functions: they run after the language is set, so they can call `t()`.
 
@@ -56,7 +56,7 @@ source.start();
   sub?: true, parent?: viewId | (ctx) → viewId }
 ```
 
-- `sub: true` (0.31) makes the view a [subpage](#subpages): the page of one thing, one level above the page it was opened from; `parent` is the view
+- `sub: true` (0.32) makes the view a [subpage](#subpages): the page of one thing, one level above the page it was opened from; `parent` is the view
   it stands on when it is opened directly.
 - `group` is a heading in the navigation; consecutive views with the same `group` share it. `hidden: true` keeps a view reachable (`app.go`) but out of
   the navigation.
@@ -123,7 +123,7 @@ the board and redraw themselves.
 
 ### Paths
 
-`createApp({ paths, redirect })` (0.31) gives views addresses with paths, the kind that sit in notifications, bookmarks and messages:
+`createApp({ paths, redirect })` (0.32) gives views addresses with paths, the kind that sit in notifications, bookmarks and messages:
 
 ```js
 createApp({
@@ -165,7 +165,7 @@ the user visited:
 | 0 | the default view (`defaultView`, else the first view) |
 | 1 | any other view |
 | 2 | an open layer: a detail (`?open=`), a sheet or panel (`openSheet`), a `confirm()` dialog, the image viewer (`openImageViewer`), the phone/tablet drawer |
-| +1 | a [subpage](#subpages) (0.31): one level above the page it was opened from, with its own detail and layers on top |
+| +1 | a [subpage](#subpages) (0.32): one level above the page it was opened from, with its own detail and layers on top |
 
 - Back with an open layer closes the topmost layer only and changes nothing else (a `confirm()` answers `false`). Back on another view goes to
   the default view. Back on the default view leaves the page.
@@ -319,7 +319,7 @@ link, a command). The sample board's overview and history follow the pattern; ov
 
 ## Subpages
 
-A thing whose page is too big for a detail (a film with its cast and pictures, a host with its charts and jobs) gets a **subpage** (0.31): a view with
+A thing whose page is too big for a detail (a film with its cast and pictures, a host with its charts and jobs) gets a **subpage** (0.32): a view with
 `sub: true`, usually with a path for its id.
 
 ```js

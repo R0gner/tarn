@@ -1,5 +1,5 @@
 // @ts-check
-// tarn · Hash router, pure functions (no DOM). Format: #/view?open=id&more=values, or a path a board declares (createApp({ paths }), 0.31):
+// tarn · Hash router, pure functions (no DOM). Format: #/view?open=id&more=values, or a path a board declares (createApp({ paths }), 0.32):
 // #/catalog/item/42 → view 'item', params { id: '42' }. Paths are read and built from the same rules, so app.go() writes the path back.
 
 /** @typedef {{ path: string, view: string, params?: Record<string, string> }} PathDef One path of createApp({ paths }): `path` is segments joined by '/', a segment `:name` takes one value into params[name] (`:open` is the detail); `params` are fixed values the path stands for (read: added, build: the path is used only when they match). */

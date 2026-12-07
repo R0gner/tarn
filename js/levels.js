@@ -3,7 +3,7 @@
 // to them and which history operations bring the browser there. js/shell.js applies the result (createApp({ back: 'levels' }), the default).
 //
 // Levels: 0 = the default view; 1 = any other view; 2 = an open layer (detail via ?open=, sheet, dialog, phone drawer).
-// A subpage (ViewDef sub, 0.31) is a page one level above the page it was opened from (its origin): Back returns there. A subpage opened from a
+// A subpage (ViewDef sub, 0.32) is a page one level above the page it was opened from (its origin): Back returns there. A subpage opened from a
 // subpage sits on that one; a page already in the stack is returned to instead of added again, so the stack holds each page at most once.
 // The history never grows with use: it holds at most the base entry (default view), one entry for another view and one per open layer.
 //   default → A        adds one entry          A → B             replaces it
@@ -14,7 +14,7 @@ import { parseHash, buildHash, viewParams } from './router.js';
 
 /** @typedef {{ view: string, params: Record<string, string> }} Route */
 /** @typedef {{ hash: string, layer?: number, sub?: boolean, y?: number, from?: string }} Entry One history entry of the model; `layer` marks a sheet, dialog or drawer on top of the entry below; `sub` a subpage (or its open detail); `y` the scroll position the page was left at for a subpage above it (Back returns there); `from` on a subpage opened directly (deep link): the view assumed as its origin. */
-/** @typedef {{ build?: (view: string, params: Record<string, string>) => string, parse?: (hash: string) => Route }} HashFns How the shell writes and reads hashes (its paths, 0.31); default: buildHash/parseHash without paths. */
+/** @typedef {{ build?: (view: string, params: Record<string, string>) => string, parse?: (hash: string) => Route }} HashFns How the shell writes and reads hashes (its paths, 0.32); default: buildHash/parseHash without paths. */
 /** @typedef {{ go?: number, push: number, replace: boolean }} Plan What the shell does to the browser history: go(n) back, or replace the current entry and push `push` entries. */
 
 /**

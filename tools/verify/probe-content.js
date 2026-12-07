@@ -7,7 +7,7 @@
 //   info-length  the text behind an "i" (card/section info) is longer than INFO_MAX characters
 //   go-symbol    an element marked as a jump into another view (data-go="view": metricRow/statTile/mediaRow/table/button with go: 'view') does
 //                not show the visible link symbol (arrow-up-right) or still shows the chevron; an element that stays in the view
-//                (data-go="detail") shows the link symbol; one that opens a subpage (data-go="sub", 0.31) shows the chevron or the link symbol,
+//                (data-go="detail") shows the link symbol; one that opens a subpage (data-go="sub", 0.32) shows the chevron or the link symbol,
 //                or – unless it is a picture (mediaRow, mediaCard) – no arrow. Symbols are found by their path, not by a class the same code sets
 // Limits (opts): words, row, tile, card, section, info; measured on the gallery and the sample board (docs/checks.md "Content").
 (function tnContent(opts) {

@@ -17,7 +17,7 @@ export { CATEGORY_COLORS, categoryColor } from './category-data.js';
 /** @typedef {{ tone?: Tone, count?: boolean }} BadgeOptions */
 /** @typedef {import('./category-data.js').CategoryColor} CategoryColor */
 /** @typedef {{ color?: CategoryColor | string, label?: string, progress?: number | null }} TagOptions color: a category colour name (unknown names fall back to the neutral tag); label: the full name for assistive technology when the text is an abbreviation ('CZ' for 'CZTeam'); progress: 0..1 fills the chip from the left in a stronger tint (a download's “51 %” is its own bar). */
-/** @typedef {'detail' | 'view' | 'sub'} Go Where a tap leads: 'detail' = the detail opens in the view you are in (chevron), 'view' = into another view (link symbol), 'sub' = a subpage one level deeper (0.31, arrow). */
+/** @typedef {'detail' | 'view' | 'sub'} Go Where a tap leads: 'detail' = the detail opens in the view you are in (chevron), 'view' = into another view (link symbol), 'sub' = a subpage one level deeper (0.32, arrow). */
 /** @typedef {{ variant?: 'default' | 'primary' | 'ghost' | 'danger', icon?: string, iconAfter?: string, go?: 'view', onClick?: (e: MouseEvent) => void, disabled?: boolean, type?: 'button' | 'submit' | 'reset', title?: string, small?: boolean, className?: string }} ButtonOptions */
 /** @typedef {{ label: string, hint?: string, onClick?: (e: MouseEvent) => void, disabled?: boolean, pressed?: boolean | null, className?: string, onToggle?: (pressed: boolean, e: MouseEvent) => (void | boolean | Promise<unknown>), iconPressed?: string }} IconButtonOptions onToggle makes it a toggle that flips its own state (aria-pressed) and icon (iconPressed while pressed) on a click; returning false or a promise that rejects (or resolves to false) puts it back; inside a table row it does not open the row. */
 
@@ -73,7 +73,7 @@ export function tags(...chips) {
 }
 
 /** The symbol per Go: the chevron stays in the view, the arrow up-right leads into another one (not `external`: that is a website outside the
- * board), the arrow right one level deeper onto a subpage (0.31; its Back is the arrow left in the toolbar). */
+ * board), the arrow right one level deeper onto a subpage (0.32; its Back is the arrow left in the toolbar). */
 export const GO_ICONS = Object.freeze({ detail: 'chevron-right', view: 'arrow-up-right', sub: 'arrow-right' });
 
 /**

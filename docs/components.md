@@ -382,7 +382,7 @@ A tap on a row or tile opens the detail **in the view you are in**: the chevron 
 **into another view** shows the link symbol (`arrow-up-right`) instead: `go: 'view'` on `metricRow`, `statTile`, `mediaRow`, `mediaCard`, the title of `mediaRail`, `table` (all
 rows) and `button` (after the text, e.g. “Open in Jobs” at the bottom of a detail; `detailOf(…, { link: true })` sets it by itself). `go` is
 never guessed from `onClick`; set it where the handler calls `app.go()`. A tap that opens a **[subpage](shell.md#subpages)** – the page of one thing,
-one level deeper, Back returns here – shows the arrow (`arrow-right`): `go: 'sub'` on the same elements (0.31; the toolbar's Back on the subpage is the
+one level deeper, Back returns here – shows the arrow (`arrow-right`): `go: 'sub'` on the same elements (0.32; the toolbar's Back on the subpage is the
 arrow pointing the other way). A picture says by itself that it opens: `mediaRow` and `mediaCard` show no symbol for `'detail'` and `'sub'`, only
 the link symbol for `'view'`. The element carries `data-go`; verify (`go-symbol`) checks that a `go: 'view'` element shows the link symbol and no
 chevron, a `'sub'` one the arrow (a picture none) and neither of the others, and that a `detail` one shows no link symbol. `GO_ICONS` names the

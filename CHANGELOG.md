@@ -3,6 +3,28 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.32.0
+
+Paths and subpages: addresses such as `#/hosts/nas-b` and pages of one thing that lie on top of the page they were opened from (FUN-225, Heimkino board move; K3).
+
+### Added
+- **`createApp({ paths })`**: addresses with paths, `[{ path: 'catalog/item/:id', view: 'item', params? }]`. A segment `:name` takes one value (`:open` is the detail), `params` are fixed values the path stands for. The same rules read and **write** the address: `app.go('item', { params: { id: 42 } })` → `#/catalog/item/42`; the navigation, the Back levels and a deep link `#/jobs?open=157` are written as the path (`#/jobs/157`); `#/view?open=` keeps working. A pattern that cannot work throws in `createApp()`. Pure functions `compilePaths`, `matchPath`, `pathFor` in `js/router.js`; `parseHash`/`buildHash` take the rules as a third argument.
+- **`createApp({ redirect })`**: `(hash) => newHash | null`, the board's old addresses, asked before every hash from outside is read (typed, linked, from a notification); the address bar shows the new one.
+- **Subpages: `ViewDef.sub: true`** (+ `parent`): the page of one thing that is too big for a detail. It lies one level above the page it was opened from – a view, a view with its detail open, another subpage: that page's navigation entry stays marked (a subpage is never an entry), the toolbar shows the subpage's `title(ctx)` and an arrow Back in front of it (on the phone in place of the burger), and Back – the browser's, the phone's or the toolbar's – returns to the page below **where it was left** (scroll position, open detail). Opened directly it stands on `parent` (a view or a function of `ctx`; default the default view), asked again when data arrives while nothing was opened from it. Another thing of the same subpage (another path) stacks, a page already in the stack is returned to (never twice), a query parameter replaces. Its own detail and sheets sit on it as layers. With `back: 'history'` and `router: 'board'` the navigation marks `parent` or the new `app.show(view, { origin })`.
+- Pure level functions `subStackFor`, `originOf`, `pageBack` in `js/levels.js`; `stackFor` takes the shell's hash functions.
+- **`go: 'sub'`**: a row, tile, table or button that opens a subpage shows the arrow (`GO_ICONS.sub` = `arrow-right`; `metricRow`, `statTile`, `table`, `button`, the `mediaRail` title); `mediaRow` and `mediaCard` carry `data-go="sub"` without a symbol, like their detail case. `goOf(go)` names the value an element stands for.
+- Icons `arrow-left`, `arrow-right` (Lucide 1.70.0); text `shell.back` (en, de, es, fr).
+- Sample board: a host is a subpage (`#/hosts/<id>`, parent Hosts; its jobs open their detail on it); host problem rows of the overview and the storage tile lead there (`go: 'sub'`); a job's detail has a path (`#/jobs/<id>`); an old address `#/servers/…` is redirected. Gallery rows: “opens a subpage” and a button with `go: 'sub'`.
+- verify: overlay scenarios `back-sub`, `sub-back-button`, `sub-deeplink`, `path-deeplink`, `back-unstamped`; the `go-symbol` rule knows `'sub'`; mutants `sub-forgets-origin`, `sub-nav-unmarked`, `sub-scroll-lost`, `sub-back-button-dead`, `paths-not-built`, `redirect-ignored`, `push-unstamped`, `go-sub-chevron`; tests `tests/router.test.mjs`, subpage cases in `tests/levels.test.mjs`.
+- Docs: shell.md “Paths”, “Subpages”, Back levels with a measured table for subpages and paths; components.md “Where a tap leads”; checks.md; AGENTS.md (principle 2, block table).
+
+### Changed
+- Sample board: the host detail is gone (a host is a page now); verify's board states `hosts?open=nas-b` and `overview?open=nas-b` are replaced by `hosts/nas-b` and `hosts/app-2?open=db-dump`. The scenario `detail-in-place` accepts the owning view's path (`#/jobs/<id>`) as well as `?open=`; mutants `view-change-pushes`, `go-view-chevron` and `row-leaves-view` follow the changed source.
+- Snapshots gallery, gallery-de and gallery-comfortable (foundations: two new icons; rows: the new go states) and the new board states rewritten (intended).
+
+### Fixed
+- Back by levels: a page that loads with a user activation already (opened by a tap elsewhere, by a test driver) pushed its missing entries at once, before it had stamped its own entry; Back onto that entry was taken for a foreign one and stayed where it was. The entry is stamped before the first push. found by: review (measuring the subpage Back table; scenario `back-unstamped` and mutant `push-unstamped` added)
+
 ## 0.31.0
 
 Density per view: one board, two densities – a view can be comfortable while the frame and the other views stay compact (FUN-226, Heimkino board move; K4).

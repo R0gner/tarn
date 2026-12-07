@@ -75,7 +75,7 @@ test('plan: push the missing entries once the user touched the page, go back whe
   assert.deepEqual(plan({ phys: 1, stack: stackFor(r(D), D), guard: 1 }), { push: 0, replace: true });
 });
 
-/* ---- subpages (0.31) ---- */
+/* ---- subpages (0.32) ---- */
 const P = compilePaths([{ path: 'hosts/:id', view: 'host' }, { path: 'jobs/:open', view: 'jobs' }]);
 const fns = { build: (v, p) => buildHash(v, p, P), parse: (h) => parseHash(h, D, P) };
 const sub = (route, prev, parent) => subStackFor(route, D, prev, { ...fns, parent });

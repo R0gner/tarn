@@ -82,7 +82,7 @@
 }
 .tn-toolbar-title { font-size: var(--tn-fs-body); font-weight: var(--tn-fw-strong); margin-left: var(--tn-s1); }
 .tn-toolbar-info { flex: none; color: var(--tn-text-3); }   /* ⓘ next to the title (view.info) */
-.tn-toolbar-back { flex: none; }   /* Back on a subpage (0.31) */
+.tn-toolbar-back { flex: none; }   /* Back on a subpage (0.32) */
 .tn-toolbar-spacer { flex: 1; }
 .tn-fresh {
   font-size: var(--tn-fs-label); color: var(--tn-text-2); font-variant-numeric: tabular-nums;

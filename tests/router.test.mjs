@@ -1,4 +1,4 @@
-// tarn · paths of createApp({ paths }) (js/router.js, 0.31): read and build from the same rules.
+// tarn · paths of createApp({ paths }) (js/router.js, 0.32): read and build from the same rules.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compilePaths, matchPath, pathFor, parseHash, buildHash } from '../js/router.js';

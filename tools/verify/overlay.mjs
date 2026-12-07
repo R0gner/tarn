@@ -314,7 +314,7 @@ export const SCENARIOS = [
       if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`second Back shows ${await io.eval('location.hash')} instead of the default view`);
       return left;
     } },
-  // ---- subpages and paths (0.31, K3): a host's page in the sample board (#/hosts/<id>), a job's detail as a path (#/jobs/<id>) ----
+  // ---- subpages and paths (0.32, K3): a host's page in the sample board (#/hosts/<id>), a job's detail as a path (#/jobs/<id>) ----
   { id: 'back-sub', page: 'board', hash: 'overview', overlay: '.tn-toolbar-back', focus: false,
     // a subpage opened from a row of the overview: the overview stays marked, Back in the toolbar (the phone: in place of the burger), the page
     // at its top; the browser's Back returns to the overview where it was left (scroll position) and the toolbar loses Back
@@ -1647,7 +1647,7 @@ export const SCENARIOS = [
       await io.press('dialog.tn-sheet[open] .tn-btn, .tn-inspector:not([hidden]) .tn-btn', 'Open in');
       await sleep(250);
       const h2 = await io.eval('location.hash');
-      // the owning view with the thing open: #/jobs?open=<id>, or its path where the board declares one (the sample board: #/jobs/<id>, 0.31)
+      // the owning view with the thing open: #/jobs?open=<id>, or its path where the board declares one (the sample board: #/jobs/<id>, 0.32)
       if (!/^#\/(jobs|hosts)(\?open=|\/[^/?]+$)/.test(h2)) left.push(`the link inside the detail leads to ${h2} (the owning view with the thing open expected)`);
       return left;
     } },
