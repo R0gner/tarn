@@ -161,7 +161,7 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
         btns.push(b);   // a disabled item stays reachable with the arrow keys and is read with its reason (`hint`)
         return b;
       }));
-    showOverlay(el);
+    showOverlay(el, undefined, anchor);
     placeOverlay(el, anchor.getBoundingClientRect(), { align });
     anchor.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;

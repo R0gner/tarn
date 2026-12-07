@@ -629,7 +629,7 @@ export const MUTANTS = [
     // the explanation hangs on the body instead of in the sheet and is not lifted into the top layer → under the sheet, inert
     id: 'info-below-sheet',
     check: 'overlay', scenarios: ['sheet-info'], sizes: ['phone', 'desktop'], expect: ['overlay-missing', 'overlay-top', 'overlay-inert', 'overlay-behaviour'],
-    patch: [{ file: 'js/components.js', from: "    showOverlay(el);\n    placeOverlay(el, btn.getBoundingClientRect());", to: "    document.body.append(el);\n    placeOverlay(el, btn.getBoundingClientRect());" }],
+    patch: [{ file: 'js/components.js', from: "    showOverlay(el, undefined, btn);\n    placeOverlay(el, btn.getBoundingClientRect());", to: "    document.body.append(el);\n    placeOverlay(el, btn.getBoundingClientRect());" }],
   },
   {
     // an explanation under a list on the overview (docs/dashboard-guidelines.md rule 2): always-visible running text beyond the section limit

@@ -31,6 +31,32 @@ test('watchDensity: called on every change of data-density, by whoever changes i
   assert.throws(() => setDensity('huge'), /unknown density/);
 });
 
+test('density per view: an overlay takes the density of the element it opens from, else the shown view\'s; compact removes the attribute', async () => {
+  stubDom();
+  const { setViewDensity, viewDensity, densityFrom, scopeDensity } = await import(`../js/density.js?${Math.random()}`);
+  /** a stub element: attributes, and closest() for the one selector density.js asks for (an ancestor that is comfortable) */
+  const el = (inComfortable = false) => {
+    const a = new Map();
+    return { a, setAttribute: (k, v) => a.set(k, v), removeAttribute: (k) => a.delete(k), closest: (sel) => (sel === '[data-density="comfortable"]' && inComfortable ? {} : null) };
+  };
+  assert.equal(viewDensity(), 'compact', 'before the shell says anything: compact');
+  assert.equal(densityFrom(), 'compact');
+  setViewDensity('comfortable');
+  assert.equal(densityFrom(), 'comfortable', 'nothing given: the shown view');
+  assert.equal(densityFrom(el(false)), 'compact', 'a menu from the sidebar stays compact in a comfortable view');
+  assert.equal(densityFrom(el(true)), 'comfortable');
+  assert.equal(densityFrom('compact'), 'compact', 'a density named outright');
+  const sheet = el(false);
+  scopeDensity(sheet);
+  assert.equal(sheet.a.get('data-density'), 'comfortable');
+  scopeDensity(sheet, el(false));
+  assert.equal(sheet.a.has('data-density'), false, 'compact = no attribute: the page\'s own density applies (a comfortable page wins)');
+  setViewDensity(undefined);
+  assert.equal(viewDensity(), 'compact', 'a view without density is compact');
+  setViewDensity('huge');
+  assert.equal(viewDensity(), 'compact', 'only comfortable makes a view more comfortable; there is no third density');
+});
+
 test('own headless Chrome: no D-Bus session address (an unanswered one blocks every HTTP navigation)', async () => {
   process.env.DBUS_SESSION_BUS_ADDRESS = 'unix:path=/nonexistent';
   const { chromeEnv } = await import('../tools/lib/cdp.mjs');

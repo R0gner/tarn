@@ -7,6 +7,8 @@
 // Solution: overlays are attached to the topmost open modal dialog (otherwise to body) and are lifted into the
 // top layer themselves via the Popover API (popover="manual"). That puts them above the sheet, not inert, and
 // relative to the viewport. Without the Popover API it stays with position: fixed on the host.
+import { scopeDensity } from './density.js';
+
 const POPOVER = typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype;
 
 /**
@@ -20,10 +22,14 @@ export function overlayHost() {
 
 /**
  * Show an overlay: attach it to the host (if needed) and lift it into the top layer. Takes effect in the same frame.
+ * `from`: the element it opens from (menu button, hovered cell); the overlay takes that element's density, without one the shown view's (0.31,
+ * density per view: a menu from a comfortable view is comfortable, one from the sidebar stays compact).
  * @param {HTMLElement} el
  * @param {HTMLElement} [host]
+ * @param {Element | null} [from]
  */
-export function showOverlay(el, host = overlayHost()) {
+export function showOverlay(el, host = overlayHost(), from = null) {
+  scopeDensity(el, from);
   if (el.parentNode !== host) host.append(el);
   el.hidden = false;
   if (!POPOVER) return el;

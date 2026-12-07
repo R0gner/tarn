@@ -18,7 +18,7 @@ import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams } from
 import { stackFor, withLayer, withoutLayer, backStep, plan } from './levels.js';
 import { fmtAgo, fmtFull, fmtDuration } from './format.js';
 import { favicon } from './favicon.js';
-import { getDensity, setDensity } from './density.js';
+import { getDensity, setDensity, setViewDensity, scopeDensity } from './density.js';
 import { menu, toast } from './widgets.js';
 import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
 import { t, setLocale, setTimeZone, addMessages, resolveLocale, KIT_LOCALES, LOCALE_NAMES } from './i18n.js';
@@ -44,7 +44,7 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
 /** @typedef {{ key: string, label: string, params?: Record<string, string>, icon?: string, count?: number | string | CountSpec | null, active?: boolean }} NavEntry One navigation entry of a view with `entries` (e.g. one per order): links to the view with `params`; active when the view is shown and every param matches, or when `active` says so. */
 /** @typedef {{ label?: string | (() => string), collapsible?: boolean, collapsed?: boolean }} NavGroupDef A navigation group (`createApp({ navGroups: { id: … } })`, views refer to it with `group: id`): heading text, and whether a tap on the heading folds the group (the choice is kept per browser). */
 /** @typedef {{ text?: string, version?: string, links?: { label: string, href: string, sub?: string }[] }} AboutSpec What the "About" sheet shows (0.29): text = the board's purpose in one or two sentences, version = the board's own version or build, links = rows that lead elsewhere (`#/view` stays in the board, http(s) opens a new tab). The kit adds its own version. */
-/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). */
+/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string, density?: 'compact' | 'comfortable' }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). `density` (0.31): 'comfortable' gives this view the comfortable density inside a compact page – its content, inspector, detail sheet and the overlays opened from it; the frame stays as it is, a comfortable page stays comfortable everywhere (docs/shell.md “Density per view”). */
 /**
  * @typedef {{
  *   views: ViewDef[],
@@ -409,7 +409,7 @@ export function createApp(cfg0) {
       { value: 'compact', label: t('shell.optCompact') }, { value: 'comfortable', label: t('shell.optComfortable') }] })));
     if (langOn) rows.push(field({ label: t('shell.language') }, select({ label: t('shell.language'), value: stored && offered.includes(stored) ? stored : 'auto', onChange: (v) => chooseLocale(String(v)),
       options: [{ value: 'auto', label: t('shell.languageAuto') }, ...offered.map((l) => ({ value: l, label: LOCALE_NAMES[l] || l }))] })));
-    openSheet({ title: t('shell.settings'), body: rows });
+    openSheet({ title: t('shell.settings'), body: rows, from: settingsBtn });   // frame sheets take the page's density, not the view's
   }
 
   /* ---- About (0.29): purpose, version (the board's and the kit's), links ---- */
@@ -425,7 +425,7 @@ export function createApp(cfg0) {
       if (l.href.startsWith('#/')) { sheet.close('api'); location.hash = l.href; return; }
       if (/^https?:/.test(l.href)) window.open(l.href, '_blank', 'noopener'); else location.href = l.href;
     };
-    const sheet = openSheet({ title: cfg.title || t('shell.about'), body: [
+    const sheet = openSheet({ title: cfg.title || t('shell.about'), from: document.body, body: [
       a.text ? h('p', { class: 'tn-about-text' }, a.text) : null,
       kv(rows),
       links.length ? card({ flush: true }, list(links, (l) => metricRow({ title: l.label, sub: l.sub, go: 'view', onClick: () => follow(l) }))) : null,
@@ -524,7 +524,7 @@ export function createApp(cfg0) {
     if (pop || !activeSrc) return;
     pop = h('div', { class: 'tn-pop', role: 'dialog', 'aria-label': t('shell.sources') }, h('div', { class: 'tn-pop-title' }, t('shell.sources')), popRows, popReload);
     renderPop();
-    showOverlay(pop);
+    showOverlay(pop, undefined, fresh);
     placeOverlay(pop, fresh.getBoundingClientRect(), { align: 'end' });
     fresh.setAttribute('aria-expanded', 'true');
     popW = document.documentElement.clientWidth;
@@ -725,6 +725,8 @@ export function createApp(cfg0) {
     infoBtn.setAttribute('aria-label', t('shell.viewInfoAbout', { title }));
     const field = keepField ? captureField() : null;
     const a = document.activeElement, row = keepField && a instanceof HTMLElement && content.contains(a) ? a.dataset.key ?? null : null;   // a focused row (metricRow, table row)
+    setViewDensity(v.density);   // density per view (0.31): the content and what opens from the view take it
+    scopeDensity(content, v.density === 'comfortable' ? 'comfortable' : 'compact');
     const node = v.render(/** @type {ViewContext} */ (ctx(v)));
     /* a view that keeps its own DOM returns the same node every time (0.29): it stays in place – no re-insert, so its scroll positions, frames
        and focus survive a redraw */
@@ -759,6 +761,9 @@ export function createApp(cfg0) {
   }
   function showDetail(id, { keepScroll = false } = {}) {
     const d = detailContent(id);
+    const dens = views.get(/** @type {string} */ (cur.view))?.density === 'comfortable' ? 'comfortable' : 'compact';
+    setViewDensity(dens);
+    scopeDensity(inspector, dens);
     if (inspectorMode()) {
       if (sheet) { closing = true; sheet.close('api'); closing = false; sheet = null; }
       inspTitle.textContent = d.title || '';
@@ -768,8 +773,8 @@ export function createApp(cfg0) {
       inspector.hidden = false; appEl.dataset.inspector = 'open';
     } else {
       hideInspector();
-      if (sheet) sheet.update({ title: d.title, sub: d.sub, body: d.body, keepScroll });
-      else sheet = openSheet({ title: d.title, sub: d.sub, body: d.body, kind: 'detail', back: false, onClose: () => { sheet = null; if (!closing) closeDetail(); } });
+      if (sheet) { sheet.update({ title: d.title, sub: d.sub, body: d.body, keepScroll }); scopeDensity(sheet.el, dens); }
+      else sheet = openSheet({ title: d.title, sub: d.sub, body: d.body, kind: 'detail', back: false, from: dens, onClose: () => { sheet = null; if (!closing) closeDetail(); } });
     }
     markSelected();
   }

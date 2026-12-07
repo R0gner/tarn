@@ -164,11 +164,11 @@ export function boardSwitcher(anchor, opts) {
     body = h('div', { class: 'tn-boards-content' });
     body.append(content());
     if (PHONE.matches) {
-      sheet = openSheet({ title: t('boards.title'), body, onClose: (reason) => { sheet = null; anchor.setAttribute('aria-expanded', 'false'); if (reason !== 'api') setTimeout(() => anchor.focus({ preventScroll: true }), tokenMs('--tn-t-close') + 60); } }); // only once the sheet is closed (before that the title is inert)
+      sheet = openSheet({ title: t('boards.title'), body, from: anchor, onClose: (reason) => { sheet = null; anchor.setAttribute('aria-expanded', 'false'); if (reason !== 'api') setTimeout(() => anchor.focus({ preventScroll: true }), tokenMs('--tn-t-close') + 60); } }); // only once the sheet is closed (before that the title is inert)
       if (byKeyboard) focusFirst();
     } else {
       el = h('div', { class: 'tn-boards', role: 'dialog', 'aria-label': t('boards.title') }, body);
-      showOverlay(el);
+      showOverlay(el, undefined, anchor);
       place();
       width0 = document.documentElement.clientWidth;
       document.addEventListener('pointerdown', outside, true);

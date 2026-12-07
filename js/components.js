@@ -68,7 +68,7 @@ export function infoButton(text) {
     hideTooltip();
     el = h('div', { class: 'tn-info', role: 'dialog', id: pid, 'aria-label': t('common.info'), tabindex: '-1' },
       typeof text === 'string' ? h('p', { class: 'tn-info-text' }, text) : text);
-    showOverlay(el);
+    showOverlay(el, undefined, btn);
     placeOverlay(el, btn.getBoundingClientRect());
     btn.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;

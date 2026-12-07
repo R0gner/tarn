@@ -38,6 +38,7 @@ export function openInstallHint(how) {
   return openSheet({
     title: t(`notif.install.title.${how}`),
     body: [h('p', null, t(`notif.install.intro.${how}`)), installSteps(how)],
+    from: document.body,   // a frame sheet: the page's density, not the view's
   });
 }
 
@@ -108,7 +109,7 @@ export function notifications(o) {
     };
     const off = n.subscribe(draw);
     draw();
-    sheet = openSheet({ title: t('notif.title'), body: holder, onClose: () => off() });
+    sheet = openSheet({ title: t('notif.title'), body: holder, from: document.body, onClose: () => off() });   // a frame sheet: the page's density
     n.refresh();
     return sheet;
   };

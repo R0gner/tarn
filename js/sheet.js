@@ -9,9 +9,10 @@ import { h, mount, tokenMs } from './dom.js';
 import { icon } from './icons.js';
 import { t } from './i18n.js';
 import { edgeBlocked } from './swipe-data.js';
+import { scopeDensity } from './density.js';
 
 /** @typedef {import('./dom.js').Child} Child */
-/** @typedef {{ title?: string, sub?: Child, body?: Child, footer?: Child | null, kind?: string, back?: boolean, onClose?: (reason: 'x' | 'esc' | 'scrim' | 'swipe' | 'api' | 'back') => void }} SheetOptions kind goes to data-kind (styling hook). back: false = the sheet takes no history entry (the shell's detail sheet lives in the URL). sub: a text or (0.22) a node – the chips of the thing under its title, `tags(statusDot(…), tag(…))`, the same as in its list row. */
+/** @typedef {{ title?: string, sub?: Child, body?: Child, footer?: Child | null, kind?: string, back?: boolean, onClose?: (reason: 'x' | 'esc' | 'scrim' | 'swipe' | 'api' | 'back') => void, from?: Element | 'compact' | 'comfortable' }} SheetOptions kind goes to data-kind (styling hook). from (0.31): the element the sheet opens from – the sheet takes its density (density per view); default the shown view's. back: false = the sheet takes no history entry (the shell's detail sheet lives in the URL). sub: a text or (0.22) a node – the chips of the thing under its title, `tags(statusDot(…), tag(…))`, the same as in its list row. */
 /** @typedef {{ title?: string, sub?: Child, body?: Child, footer?: Child | null, keepScroll?: boolean }} SheetUpdate Only the keys that are present change; keepScroll keeps the body scroll position when the body is replaced. */
 /** @typedef {{ el: HTMLDialogElement, body: HTMLElement, update: (o?: SheetUpdate) => void, close: (reason?: string) => void }} Sheet */
 
@@ -89,6 +90,7 @@ export function openSheet(opts = {}) {
     h('header', { class: 'tn-sheet-head' }, h('div', { class: 'tn-sheet-heading' }, titleEl, subEl), closeBtn),
     bodyEl, footEl);
   if (opts.kind) d.dataset.kind = opts.kind;
+  scopeDensity(d, opts.from);
 
   let closed = false;
   /** @param {SheetUpdate} [o] */

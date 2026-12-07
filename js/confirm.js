@@ -9,6 +9,7 @@ import { lockScroll, backLayer } from './sheet.js';
 import { field, textField } from './inputs.js';
 import { confirmMatches } from './actions-data.js';
 import { imeComposing } from './inputs-data.js';
+import { scopeDensity } from './density.js';
 
 /** @typedef {import('./dom.js').Child} Child */
 /** @typedef {{ title: string, text?: Child, confirmLabel?: string, cancelLabel?: string, danger?: boolean, typeToConfirm?: string }} ConfirmOptions */
@@ -36,6 +37,7 @@ export function confirm({ title, text, confirmLabel, cancelLabel, danger, typeTo
       text && h('div', { class: 'tn-confirm-text', id: `${id}-d` }, text),
       typed && field({ label: t('confirm.type', { text: String(typeToConfirm) }) }, typed),
       h('div', { class: 'tn-confirm-actions' }, no, ok));
+    scopeDensity(d);   // the shown view's density (0.31)
     typed?.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !imeComposing(e)) { e.preventDefault(); if (!ok.disabled) done(true); } });
     d.addEventListener('click', (e) => { if (e.target === d && !typed) done(false); });   // with a typed text a tap beside it does not throw the text away
     d.addEventListener('close', () => { lockScroll(false); release(); d.remove(); resolve(answer); });

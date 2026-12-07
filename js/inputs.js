@@ -474,7 +474,7 @@ export function combobox({ options = [], value, multiple, placeholder, searchPla
       multiple && h('div', { class: 'tn-combo-foot' },
         h('button', { class: 'tn-btn tn-btn-ghost tn-btn-sm', type: 'button', onclick: () => { sel.clear(); paint(); renderList(); changed(); } }, t('common.reset')),
         h('button', { class: 'tn-btn tn-btn-default tn-btn-sm', type: 'button', onclick: () => close(true) }, t('common.done'))));
-    showOverlay(pop);
+    showOverlay(pop, undefined, btn);
     renderList();
     const r = btn.getBoundingClientRect();
     pop.style.setProperty('min-width', `${Math.round(r.width)}px`);

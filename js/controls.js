@@ -209,7 +209,7 @@ function showTooltip(target, text) {
   if (!tipEl) tipEl = h('div', { class: 'tn-tooltip', role: 'tooltip', hidden: true });
   tipFor = target;
   tipEl.textContent = t;
-  showOverlay(tipEl);
+  showOverlay(tipEl, undefined, target);
   placeAbove(tipEl, target.getBoundingClientRect());
 }
 export function hideTooltip() { clearTimeout(tipTimer); clearTimeout(tipHold); if (tipEl) hideOverlay(tipEl); tipFor = null; }

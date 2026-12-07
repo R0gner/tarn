@@ -268,8 +268,11 @@
 
 /* Comfortable density (car touchscreen, big targets, high contrast): the same tokens with other values.
    <html data-density="comfortable"> (setDensity() in js/density.js). Independent of the pointer: a car screen may report a fine pointer.
-   Every interactive control is ≥ 48 px (verify rule touch48). Compact is the default and stays as above. */
-:root[data-density="comfortable"] {
+   Every interactive control is ≥ 48 px (verify rule touch48). Compact is the default and stays as above.
+   Per view (0.31): the same block on a container – the shell sets data-density on a comfortable view's content, inspector and detail sheet and on
+   the overlays opened from it (ViewDef.density, js/density.js scopeDensity()); everything inside takes these values, the frame stays as it is. */
+:root[data-density="comfortable"],
+[data-density="comfortable"] {
   /* Type */
   --tn-fs-xs: 13px;
   --tn-fs-section: 14px;
@@ -335,6 +338,20 @@
   --tn-info-text:     light-dark(oklch(0.46 0.16 256), oklch(0.80 0.12 256));
   --tn-pending-text:  light-dark(oklch(0.46 0.17 300), oklch(0.80 0.13 300));
   --tn-primary:       oklch(0.50 0.17 256);   /* white text ≥ 6:1 in both modes */
+}
+/* A comfortable container inside a page: what the page took from :root and <body> before the container existed (body type, the page edge, both
+   computed there) is set again here. The frame's own sizes are the frame's: toolbar height (sticky offsets inside the view), sidebar and inspector
+   width stay what the page around the container has. */
+[data-density="comfortable"]:not(:root) {
+  font-size: var(--tn-fs-body);
+  line-height: var(--tn-lh);
+  --tn-page-x: var(--tn-s4);
+  --tn-toolbar-h: inherit;
+  --tn-sidebar-w: inherit;
+  --tn-inspector-w: inherit;
+}
+@media (max-width: 599px) {
+  [data-density="comfortable"]:not(:root) { --tn-page-x: var(--tn-s3); }
 }
 
 @media (prefers-color-scheme: light) {

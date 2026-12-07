@@ -327,7 +327,7 @@ export function filterButtons(defs, state, emit) {
       onfocusout: (/** @type {FocusEvent} */ e) => { const to = /** @type {Node | null} */ (e.relatedTarget); if (pop && to && !pop.contains(to) && !popFor?.contains(to)) close(false); },
     }, g.el);
     popFor = b; popRun = g.run;
-    showOverlay(pop);
+    showOverlay(pop, undefined, b);
     placeOverlay(pop, b.getBoundingClientRect(), { align: 'start' });
     b.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;

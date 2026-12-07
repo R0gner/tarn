@@ -84,7 +84,7 @@ export function showCard(el) {
   if (!r) return;
   const c = ensureCard();
   c.replaceChildren(.../** @type {(Node | string)[]} */ ([r.content()].flat().filter(Boolean)));
-  showOverlay(c);
+  showOverlay(c, undefined, el);
   current = el;
   placeAbove(c, el.getBoundingClientRect(), 8);
 }

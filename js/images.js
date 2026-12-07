@@ -14,6 +14,7 @@ import { fmtNum } from './format.js';
 import { iconButton } from './primitives.js';
 import { icon } from './icons.js';
 import { backLayer, lockScroll } from './sheet.js';
+import { scopeDensity } from './density.js';
 import {
   normalizeImages, clampIndex, stepIndex, neighbours, swipeResult, nextZoomStep, clampScale, panLimits, clampPan, zoomAt, panHandoff, isDoubleTap,
   trackOffset, releaseVelocity, flingStart, flingStep, ZOOM_EPS, DOUBLE_TAP_MS, FLING_WINDOW,
@@ -119,6 +120,7 @@ export function openImageViewer(images, opts = {}) {
   const x = iconButton('x', { label: t('common.close'), onClick: () => close('x'), className: 'tn-viewer-x' });
   const d = h('dialog', { class: 'tn-viewer', 'aria-label': opts.label || t('images.viewer') },
     stage, h('header', { class: 'tn-viewer-head' }, badge, x), prev, next);
+  scopeDensity(d);   // the shown view's density (0.31)
 
   /** an element animates to its next transform with the closing duration (0 with reduced motion), then the class goes again */
   const settle = (/** @type {HTMLElement} */ el, /** @type {string} */ tr) => {
