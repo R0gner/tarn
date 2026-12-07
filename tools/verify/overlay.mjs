@@ -1259,6 +1259,48 @@ export const SCENARIOS = [
       return left;
     } },
 
+  // ---- 0.31: density per view ----
+  { id: 'density-view', page: 'gallery', hash: 'density', overlay: '.tn-menu', focus: true,
+    // a view with density: 'comfortable' in the compact gallery: its content, the menu, toast and detail opened from it take the comfortable tokens;
+    // the frame (sidebar, toolbar, the toolbar's sources pop-up) stays compact; sticky offsets inside the view use the frame's toolbar height; the
+    // search field's icon leaves the text start free at the view's icon size; the next view is compact again
+    open: (io) => io.press('.tn-content button[aria-label="Actions"]'),
+    assert: async (io) => {
+      const left = [];
+      const hit = (sel) => `(() => { const e = [...document.querySelectorAll(${JSON.stringify(sel)})].filter((x) => x.checkVisibility()).pop(); return e ? getComputedStyle(e).getPropertyValue('--tn-hit').trim() : 'missing'; })()`;
+      const m = await io.eval(hit('.tn-menu'));
+      if (m !== '48px') left.push(`menu opened from the view: --tn-hit ${m} (48px: an overlay takes the density of the element it opens from)`);
+      await io.key('Escape'); await io.gone('.tn-menu', 500);
+      const st = await io.eval(`(() => { const c = document.querySelector('.tn-content'), tb = document.querySelector('.tn-toolbar'), nav = document.querySelector('.tn-nav-item');
+        return { fs: getComputedStyle(c).fontSize, navFs: getComputedStyle(nav).fontSize, tbH: Math.round(tb.getBoundingClientRect().height), tbTok: parseFloat(getComputedStyle(c).getPropertyValue('--tn-toolbar-h')) || 0,
+          sbHit: getComputedStyle(document.querySelector('.tn-sidebar')).getPropertyValue('--tn-hit').trim() }; })()`);
+      if (st.fs !== '17px') left.push(`content of the comfortable view: ${st.fs} (17px expected)`);
+      if (st.navFs === '17px' || st.sbHit === '48px') left.push('the sidebar took the view\'s density (the frame stays the page\'s)');
+      if (Math.abs(st.tbTok - st.tbH) > 1) left.push(`sticky offsets inside the view count a ${st.tbTok} px toolbar, the toolbar is ${st.tbH} px`);
+      const s = await io.eval(`(() => { const f = [...document.querySelectorAll('.tn-content .tn-search')].find((x) => x.checkVisibility()); if (!f) return null; const i = f.querySelector('.tn-icon').getBoundingClientRect(), inp = f.querySelector('.tn-input'), r = inp.getBoundingClientRect(); return { icon: Math.round(i.right), text: Math.round(r.left + parseFloat(getComputedStyle(inp).paddingLeft)) }; })()`);
+      if (s && s.icon > s.text) left.push(`search field: the icon ends at ${s.icon}, the text starts at ${s.text} (the icon covers the placeholder)`);
+      await io.press('.tn-content .tn-btn', 'Show toast');
+      await io.until(`!!document.querySelector('.tn-toast')`, 800);
+      const tt = await io.eval(hit('.tn-toast'));
+      if (tt !== '48px') left.push(`toast from the view: --tn-hit ${tt} (48px expected)`);
+      if (await io.count('.tn-fresh')) {
+        await io.press('.tn-fresh');
+        await io.until(`!!document.querySelector('.tn-pop')`, 800);
+        const pop = await io.eval(hit('.tn-pop'));
+        if (pop === '48px') left.push('the sources pop-up of the toolbar took the view\'s density (it belongs to the frame)');
+        await io.key('Escape'); await io.gone('.tn-pop', 500);
+      }
+      await io.press('.g-dens-jobs tbody tr');
+      await io.until(`!!document.querySelector('dialog.tn-sheet[open], .tn-inspector:not([hidden])')`, 1000);
+      const d = await io.eval(`(() => { const e = document.querySelector('dialog.tn-sheet[open]') || document.querySelector('.tn-inspector:not([hidden])'); return e ? getComputedStyle(e).getPropertyValue('--tn-hit').trim() + ' ' + getComputedStyle(e).fontSize : 'missing'; })()`);
+      if (d !== '48px 17px') left.push(`detail of the comfortable view: ${d} (48px 17px expected)`);
+      await io.eval(`(location.hash = '#/foundations', true)`);
+      await io.until(`location.hash.startsWith('#/foundations') && !document.querySelector('.tn-content').hasAttribute('data-density')`, 1000);
+      const after = await io.eval(`(() => { const c = document.querySelector('.tn-content'); return getComputedStyle(c).fontSize + ' ' + getComputedStyle(c).getPropertyValue('--tn-hit').trim(); })()`);
+      if (after === '17px 48px') left.push('the next view (compact) keeps the comfortable density');
+      return left;
+    } },
+
   // ---- Gb: a filter bar survives a data refresh ----
   { id: 'filter-refresh', page: 'board', hash: 'jobs', overlay: '.tn-filterbar input[type="search"]', focus: true, when: (sz) => !sz.mobile,   // phone: toolbar-search
     // the sample board rebuilds its filter bar on every redraw (app.refresh() after new data): the search field keeps focus, caret and text, and typing goes on

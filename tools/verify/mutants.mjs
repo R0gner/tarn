@@ -178,6 +178,43 @@ export const MUTANTS = [
     patch: [{ file: 'js/tablehead.js', from: 'onChange: (v) => { layoutValue = v; opts.layout?.onChange?.(v); paintSort(); },', to: 'onChange: (v) => { layoutValue = v; paintSort(); },' }],
   },
   {
+    // 0.31 density per view: overlays no longer take the density of what they open from – a menu from a comfortable view is compact (small targets)
+    id: 'density-overlay-unscoped',
+    check: 'overlay', scenarios: ['density-view'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/overlay.js', from: '  scopeDensity(el, from);\n', to: '' }],
+  },
+  {
+    // 0.31: the shell forgets the view's density on its content – the comfortable view looks compact
+    id: 'density-view-unscoped',
+    check: 'overlay', scenarios: ['density-view'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/shell.js', from: "    scopeDensity(content, v.density === 'comfortable' ? 'comfortable' : 'compact');\n", to: '' }],
+  },
+  {
+    // 0.31: a comfortable container takes the comfortable toolbar height for its sticky offsets while the frame's toolbar stays compact (a sticky table
+    // head inside the view hangs 12 px below the toolbar)
+    id: 'density-frame-toolbar',
+    check: 'overlay', scenarios: ['density-view'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'css/tokens.css', from: '  --tn-toolbar-h: inherit;\n', to: '' }],
+  },
+  {
+    // 0.31 search field: the text starts at a fixed 30 px while the icon grows with the density (comfortable: the icon covers the placeholder)
+    id: 'search-icon-over-text',
+    check: 'overlay', scenarios: ['density-view'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-search > .tn-input { padding-left: 30px; }',
+  },
+  {
+    // 0.31: the controls of a comfortable view in a compact page shrink back to their compact size: touch48 also holds inside such a view
+    id: 'density-view-small-targets',
+    page: 'gallery', views: ['density'], sizes: ['phone', 'desktop'], expect: ['touch48'],
+    css: '[data-density="comfortable"]:not(:root) { --tn-target-min: 0px; --tn-hit: 28px; }',
+  },
+  {
+    // 0.31 (found in FUN-223): chips, column-head sort buttons and toggles in rows kept their compact size in the comfortable density (34, 31, 28 px)
+    id: 'comfortable-target-min-lost',
+    page: 'gallery-comfortable', views: ['table', 'media'], sizes: ['phone', 'desktop'], expect: ['touch48'],
+    css: ':root[data-density="comfortable"] { --tn-target-min: 0px; }',
+  },
+  {
     // comfortable density: one kind of icon button shrinks below 48 px (e.g. a local override of the size)
     id: 'comfortable-target-shrunk',
     page: 'gallery-comfortable', views: ['buttons'], sizes: ['phone', 'desktop'], expect: ['touch48'],
