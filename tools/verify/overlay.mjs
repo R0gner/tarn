@@ -1525,6 +1525,11 @@ export const SCENARIOS = [
       if (esc.open) left.push('Escape does not close the popover');
       if (!esc.focus) left.push('the focus does not go back to the filter button');
       await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-fbtn[data-key="status"]'); await sleep(120);
+      await io.eval(`(() => { const o = [...document.querySelectorAll('.tn-fpop button')].filter((b) => b.offsetParent); o[o.length - 1].focus(); return o[o.length - 1].className; })()`);
+      await io.key('Tab', 9); await sleep(120);
+      const tab = await io.eval(`({ open: !!document.querySelector('.tn-fpop'), on: document.activeElement?.closest?.('.tn-thead-filters') ? document.activeElement.dataset.key : (document.activeElement?.className || 'body') })`);
+      if (tab.open || tab.on !== 'host') left.push(`Tab past the last value does not close the popover and move on to the next filter (focus: ${tab.on})`);
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-fbtn[data-key="status"]'); await sleep(120);
       if (!(await io.count('.tn-fpop .tn-fpop-foot:not([hidden]) .tn-fgroup-clear'))) left.push('the popover of an active filter has no “Clear”');
       else { await io.press('.tn-fpop .tn-fgroup-clear'); await sleep(120); }
       if ((await n()) !== all) left.push('“Clear” does not bring all rows back');

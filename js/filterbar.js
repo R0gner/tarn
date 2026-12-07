@@ -317,6 +317,13 @@ export function filterButtons(defs, state, emit) {
     g.run();
     pop = h('div', {
       class: 'tn-fpop', role: 'dialog', 'aria-label': def.label || def.key, tabindex: '-1',
+      /* Tab past the last control (Shift+Tab before the first) closes it: the focus goes back to the button and the Tab moves on from there */
+      onkeydown: (/** @type {KeyboardEvent} */ e) => {
+        if (e.key !== 'Tab' || !pop) return;
+        const all = [...pop.querySelectorAll('button, input, [tabindex="0"]')].filter((x) => x instanceof HTMLElement && !x.hidden && x.offsetParent !== null && !(/** @type {HTMLButtonElement} */ (x).disabled));
+        const edge = e.shiftKey ? all[0] : all[all.length - 1];
+        if (!all.length || document.activeElement === edge || document.activeElement === pop) close(true);
+      },
       onfocusout: (/** @type {FocusEvent} */ e) => { const to = /** @type {Node | null} */ (e.relatedTarget); if (pop && to && !pop.contains(to) && !popFor?.contains(to)) close(false); },
     }, g.el);
     popFor = b; popRun = g.run;
