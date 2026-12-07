@@ -20,6 +20,8 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
    timeline) opens that thing's detail in place: `onClick: () => ctx.app.open(id)` and in the view `detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true })`; the
    “Open in …” link inside the detail is the explicit way to the owning view (docs/shell.md “Detail in place”). Do not `app.go()` away from the overview on a row tap.
    **A tap that leads into another view shows the link symbol**: `go: 'view'` on the tile, row, table or button (never the chevron; verify `go-symbol`, docs/components.md “Where a tap leads”).
+   **A thing too big for a detail gets a subpage** (`ViewDef.sub`, docs/shell.md “Subpages”): it lies on top of the page it was opened from, which stays marked;
+   Back returns there. The way onto it shows the arrow (`go: 'sub'`). Addresses with paths (`#/hosts/nas-b`) come from `createApp({ paths })`, old ones from `redirect`.
 3. **Detail layout:** `banner()` for error/notice on top → what matters now: `keyFigures()` (with its chart) → `facts('Status', kv(…))` → history (`heatRow`, chart) →
    `facts('Events', log(…))` → `facts('Technical', kv(…, { mono: true }))` → actions (`toolbarRow`, `menu`).
 4. **Status only through status tokens** (`ok warn bad unknown pending info off`): `statusDot`, `badge({ tone })`,
@@ -146,6 +148,7 @@ settings entry at the bottom of the sidebar (the phone's drawer); do not add too
 | a list's head in one line: count, sort, search, filter (phone first, sticky) | `tableHead({ table, filters, count, info })` above `table({ sortBar: false })` in one card; live values without jumping rows `table({ order: 'keep' })` |
 | the same head with the filters visible on a wide screen, a switch between grid and table | `tableHead({ search: 'field', filtersShown: 'auto', layout: { value, options, onChange } })`: search left, filter buttons in the line, count right where it has room, the phone line where not (docs/components.md “The wide head”) |
 | facts in the detail | `facts('Title', kv([[k, v, class?], …]))` |
+| the page of one thing (too big for a detail: cast, pictures, charts), its own address | a view with `sub: true, parent` and a path `createApp({ paths: [{ path: 'hosts/:id', view: 'host' }] })`; rows to it `go: 'sub'`, `app.go('host', { params: { id } })` (docs/shell.md “Subpages”) |
 | a switch of 2–5 options | `segmented()`; sub-areas in the detail `tabs()` |
 | secondary actions | `menu(iconButton('more', { label }), items)` |
 | feedback after an action | `toast(text, { tone, action })` |

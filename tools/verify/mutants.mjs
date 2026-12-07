@@ -729,6 +729,12 @@ export const MUTANTS = [
     patch: [{ file: 'js/shell.js', from: 'try { moved = cfg.redirect?.(String(hash', to: 'try { moved = null && cfg.redirect?.(String(hash' }],
   },
   {
+    // 0.31: the entry the pushes start from keeps a null state – Back onto it is taken for a foreign entry and stays where it is
+    id: 'push-unstamped',
+    check: 'overlay', scenarios: ['back-unstamped'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/shell.js', from: "if (p.push && typeof history.state?.tnp !== 'number') history.replaceState(state(), '', location.hash || top);", to: '' }],
+  },
+  {
     // K3 (0.31): the way onto a subpage shows the chevron – it looks like a detail that opens in place, the page change comes as a surprise
     id: 'go-sub-chevron',
     page: 'gallery', views: ['rows'], sizes: ['phone', 'desktop'], expect: ['go-symbol'],

@@ -945,6 +945,10 @@ export function createApp(cfg0) {
     const p = plan({ phys, stack: model, guard: guard(), canPush: ua ? ua.hasBeenActive : touched });
     const top = model[model.length - 1].hash;
     if (p.go) { expected++; phys += p.go; history.go(p.go); return; }
+    /* the entry the pushes start from is stamped first: a page that loads with a user activation already (navigated by a tap elsewhere, by a
+       test driver) pushes at once, and its own entry would otherwise keep a null state – Back onto it was taken for a foreign entry and went
+       nowhere (found while measuring the subpage Back table, 0.31) */
+    if (p.push && typeof history.state?.tnp !== 'number') history.replaceState(state(), '', location.hash || top);
     for (let i = 0; i < p.push; i++) { phys++; history.pushState(state(), '', top); }
     if (p.push) return;
     history.replaceState(state(), '', top);

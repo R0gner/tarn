@@ -381,9 +381,12 @@ Pure parts (axis, rubber band, release, marker, sideways scrollers) in `js/swipe
 A tap on a row or tile opens the detail **in the view you are in**: the chevron (`go: 'detail'`, the default with `onClick`). A tap that leads
 **into another view** shows the link symbol (`arrow-up-right`) instead: `go: 'view'` on `metricRow`, `statTile`, `mediaRow`, `mediaCard`, the title of `mediaRail`, `table` (all
 rows) and `button` (after the text, e.g. “Open in Jobs” at the bottom of a detail; `detailOf(…, { link: true })` sets it by itself). `go` is
-never guessed from `onClick`; set it where the handler calls `app.go()`. The element carries `data-go`; verify (`go-symbol`) checks that a
-`go: 'view'` element shows the link symbol and no chevron, and that a `detail` one shows no link symbol. `GO_ICONS` names the symbols,
-`goMark(go)` draws one for a row of your own. A later third value (a subpage, one level deeper) gets its own symbol.
+never guessed from `onClick`; set it where the handler calls `app.go()`. A tap that opens a **[subpage](shell.md#subpages)** – the page of one thing,
+one level deeper, Back returns here – shows the arrow (`arrow-right`): `go: 'sub'` on the same elements (0.31; the toolbar's Back on the subpage is the
+arrow pointing the other way). A picture says by itself that it opens: `mediaRow` and `mediaCard` show no symbol for `'detail'` and `'sub'`, only
+the link symbol for `'view'`. The element carries `data-go`; verify (`go-symbol`) checks that a `go: 'view'` element shows the link symbol and no
+chevron, a `'sub'` one the arrow (a picture none) and neither of the others, and that a `detail` one shows no link symbol. `GO_ICONS` names the
+symbols, `goMark(go)` draws one for a row of your own, `goOf(go)` is the value an element stands for.
 
 A row that opens its detail here **and** offers a jump keeps the row tap in the view; the jump is a labelled button in the detail
 (`button(t('…'), { go: 'view' })`, or the shell's “Open in …” from `detailOf`), not a second button on the row: the row is one `<button>`

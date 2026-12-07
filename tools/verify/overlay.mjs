@@ -381,6 +381,16 @@ export const SCENARIOS = [
       if (steps.join(' ') !== '#/hosts/nas-b #/hosts #/overview') left.push(`Back, Back, Back from the detail on the subpage show ${steps.join(', ')} instead of #/hosts/nas-b, #/hosts, #/overview`);
       return left;
     } },
+  { id: 'back-unstamped', page: 'board', hash: 'hosts/nas-b', overlay: '.tn-toolbar-back', focus: false,
+    // the page's own entry without the shell's state when the missing entries are pushed (a page that loads with a user activation pushes at once,
+    // before it ever stamped its entry): Back onto that entry must still walk down instead of being taken for a foreign entry
+    setup: (io) => io.eval('(() => { history.replaceState(null, "", location.hash); return true; })()'),
+    open: async (io) => { await io.press('.tn-toolbar-title'); await sleep(60); },
+    assert: async (io) => {
+      const steps = [];
+      for (const want of ['#/hosts', '#/overview']) { await browserBack(io); await io.until(`location.hash === ${JSON.stringify(want)}`, 1000); steps.push(await io.eval('location.hash')); }
+      return steps.join(' ') === '#/hosts #/overview' ? [] : [`Back, Back from a deep link whose entry had no state show ${steps.join(', ')} instead of #/hosts, #/overview`];
+    } },
   { id: 'path-deeplink', page: 'board', hash: 'jobs/offsite-sync', overlay: 'dialog.tn-sheet[open], .tn-inspector:not([hidden])', focus: false,
     // a detail addressed by a path (#/jobs/<id>): it opens; a touch, then Back closes it (#/jobs), Back again the default view
     open: async (io) => { await io.press('dialog.tn-sheet[open] .tn-sheet-title, .tn-inspector:not([hidden]) .tn-sheet-title'); await sleep(60); },

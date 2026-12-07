@@ -43,6 +43,8 @@ source.start();
 | `rail` | `true`: on a desktop the folded sidebar stays as a rail of icons, see [Icon rail](#icon-rail); `{ motion: false }` without the slide (0.29) |
 | `about` | `{ text, version, links }` or a function returning it: adds the entry “About” to the sidebar foot, see [About](#about) (0.29) |
 | `router` | `'board'`: the board keeps its own hash router and calls `app.show()`, see [Own router](#own-router-migration) (0.29) |
+| `paths` | addresses with paths: `[{ path: 'catalog/item/:id', view: 'item', params? }]`, read and written, see [Paths](#paths) (0.31) |
+| `redirect` | `(hash) => newHash \| null`: the board's old addresses, asked before a hash is read, see [Paths](#paths) (0.31) |
 
 `title`, `boards`, `categories`, view `label` and `group` may be functions: they run after the language is set, so they can call `t()`.
 
@@ -50,9 +52,12 @@ source.start();
 
 ```js
 { id, label, group?, icon?, hidden?, count?(ctx), render(ctx) → Node, detail?(id, ctx) → { title, sub?, body? } | null, source?,
-  entries?(ctx) → [{ key, label, params?, icon?, count?, active? }], title?(ctx) → string, info?(ctx) → (() => void) | null }
+  entries?(ctx) → [{ key, label, params?, icon?, count?, active? }], title?(ctx) → string, info?(ctx) → (() => void) | null,
+  sub?: true, parent?: viewId | (ctx) → viewId }
 ```
 
+- `sub: true` (0.31) makes the view a [subpage](#subpages): the page of one thing, one level above the page it was opened from; `parent` is the view
+  it stands on when it is opened directly.
 - `group` is a heading in the navigation; consecutive views with the same `group` share it. `hidden: true` keeps a view reachable (`app.go`) but out of
   the navigation.
 - `hidden` may also be a function `(ctx) => boolean` (0.29): the entry shows only while it has something, e.g. a problems view that disappears when
@@ -100,7 +105,7 @@ source.start();
 | `app.detailOf(view, id, { link? })` | what another view's `detail()` returns, see [Detail in place](#detail-in-place) |
 | `app.range` | the current [time range](#time-range) `{ id, seconds, label? }` |
 | `app.setRange(id)` | sets the time range (as the toolbar control does) |
-| `app.show(view, { params?, open? })` | only with `router: 'board'`: shows this view (navigation entry, title, content, detail); see [Own router](#own-router-migration) |
+| `app.show(view, { params?, open?, origin? })` | only with `router: 'board'`: shows this view (navigation entry, title, content, detail; `origin`: the entry a subpage marks); see [Own router](#own-router-migration) |
 | `app.view`, `app.openId`, `app.isDesktop`, `app.el` | current view id, open detail id, wide layout, root element |
 
 ### Routing
@@ -115,6 +120,32 @@ focus and caret, the scroll position stays, an open detail is redrawn in place. 
 draws only the detail, a range change draws the view once. `app.go()` replaces the parameters it is given (`open` included): pass
 `{ ...ctx.params, tab: v }` to keep the others. `ctx.params` never holds `open` (the detail is `ctx.open`), and `go()` opens a detail only through its `open` option – a copy of the params of a view drawn while a detail was open does not reopen it (0.9.1). Kit controls (`filterBar`, `tabs`, table sorting) do not write parameters; they keep their state in
 the board and redraw themselves.
+
+### Paths
+
+`createApp({ paths, redirect })` (0.31) gives views addresses with paths, the kind that sit in notifications, bookmarks and messages:
+
+```js
+createApp({
+  paths: [
+    { path: 'catalog/item/:id', view: 'item' },                  // #/catalog/item/42 → view 'item', params { id: '42' }
+    { path: 'catalog/item/:id/part/:n', view: 'part' },
+    { path: 'jobs/:open', view: 'jobs' },                        // a detail by path: #/jobs/157 = #/jobs?open=157
+    { path: 'seen/gallery', view: 'library', params: { tab: 'seen' } },   // a fixed parameter the path stands for
+  ],
+  redirect: (hash) => (hash.startsWith('#/journal') ? hash.replace('#/journal', '#/seen') : null),   // old addresses
+});
+```
+
+- A segment `:name` takes one value into `params.name` (`:open` is the detail); other segments must match as written. The first matching path
+  wins; the query adds parameters (the path's win). A hash no path matches is read as before (`#/view?…`), so `#/view?open=id` keeps working.
+- The same rules **write** the address: `app.go('item', { params: { id: 42, tab: 'cast' } })` → `#/catalog/item/42?tab=cast`. Of a view's paths the
+  one whose names are all given (and whose fixed `params` match) and which takes the most of them is used; none fits → `#/item?id=42`. Links in the
+  navigation, the Back levels and a deep link opened as `#/jobs?open=157` are written as the path (`#/jobs/157`).
+- `redirect(hash)` is asked before every hash from outside is read (a typed or opened address, a link, a notification); a hash in return is read
+  instead and the address bar shows the new one. It stays the board's own list of old addresses; the kit has none.
+- A pattern that cannot work (empty segment, a name twice, no view) throws in `createApp()`. The pure functions are in `js/router.js`
+  (`compilePaths`, `matchPath`, `pathFor`; `parseHash(hash, fallback, rules)`, `buildHash(view, params, rules)`), tests in `tests/router.test.mjs`.
 
 ### Time range
 
@@ -134,6 +165,7 @@ the user visited:
 | 0 | the default view (`defaultView`, else the first view) |
 | 1 | any other view |
 | 2 | an open layer: a detail (`?open=`), a sheet or panel (`openSheet`), a `confirm()` dialog, the image viewer (`openImageViewer`), the phone/tablet drawer |
+| +1 | a [subpage](#subpages) (0.31): one level above the page it was opened from, with its own detail and layers on top |
 
 - Back with an open layer closes the topmost layer only and changes nothing else (a `confirm()` answers `false`). Back on another view goes to
   the default view. Back on the default view leaves the page.
@@ -157,6 +189,23 @@ the user visited:
   | `#/overview` → `jobs` → `hosts` → `deploy` (taps) | – | `#/overview`, page before |
   | control: a script pushes `#/jobs` without activation | – | page before (`#/overview` skipped) |
 
+- A subpage sits on the page it was opened from (with that page's detail, if one was open); Back returns there, where it was scrolled to. A subpage opened
+  from a subpage sits on that one; one already in the stack (the same path) is returned to instead of added again, so a page is there at most once and
+  the history does not grow with links that go round in a circle. Measured with the browser's Back (Alt+Left) in headless Chrome at phone size on the
+  sample board, the page opened by the test driver (which counts as a user activation, so the lower entries are there at once):
+
+  | Start | Then | Back, Back, Back |
+  |---|---|---|
+  | `#/overview` | tap a host row (`#/hosts/app-2`) | `#/overview` (where it was left), page before |
+  | `#/hosts` | tap a host row | `#/hosts`, `#/overview`, page before |
+  | `#/hosts` | tap `nas-b`, then a job on its page (`#/hosts/nas-b?open=offsite-sync`) | `#/hosts/nas-b`, `#/hosts`, `#/overview` |
+  | `#/hosts` | tap a host row, then the toolbar's Back | `#/overview`, page before |
+  | `#/hosts/nas-b` (deep link) | – | `#/hosts` (its parent), `#/overview`, page before |
+  | `#/servers/nas-b` (old address, redirect) | – | `#/hosts`, `#/overview`, page before (opened as `#/hosts/nas-b`) |
+  | `#/jobs/offsite-sync` (detail by path) | – | `#/jobs`, `#/overview`, page before |
+
+  Without any user activation a deep link leaves on the first Back, as in the table above.
+
 - A reload keeps the levels (they are stored in `history.state`); open sheets and dialogs are not restored. Forward is not broken, but nothing more
   is promised for it.
 - Sheets and dialogs take a history entry only inside a `createApp()` page; on a plain page (core only) they take none. `openSheet({ back: false })`
@@ -164,7 +213,8 @@ the user visited:
 - `back: 'history'` keeps the behaviour before 0.6.0: every view change and every detail is its own entry.
 
 The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.test.mjs`); verify drives the real history in its overlay scenarios
-`back-views`, `back-detail`, `back-deeplink`, `back-sheet`, `back-confirm`, `back-viewer` (image viewer over a detail), `back-drawer` and `exit-hint` (see [checks](checks.md)).
+`back-views`, `back-detail`, `back-deeplink`, `back-sheet`, `back-confirm`, `back-viewer` (image viewer over a detail), `back-drawer` and `exit-hint`, for subpages and
+paths `back-sub`, `sub-back-button`, `sub-deeplink`, `path-deeplink` and `back-unstamped` (see [checks](checks.md)).
 
 ## Layout behaviour
 
@@ -233,6 +283,8 @@ A board that moves onto the kit view by view may keep its own hash router for a 
   navigation mark, toolbar title, page title, content, detail. `app.go()`, `app.open()` and closing a detail set `location.hash`; the board's
   router answers with `show()` again.
 - Until the first `show()` only the navigation is drawn. Back behaves like `back: 'history'` (one entry per hash the board sets).
+- A subpage (`sub: true`) shown with `app.show(view, { params, origin })` marks `origin` (default its `parent`) in the navigation; its toolbar Back
+  sets `#/<origin>`. Paths and `redirect` are the board's business here; they take effect once the shell owns the URL.
 - The usual pairing: every old view is a kit view whose `render()` returns one container with the old DOM (the same node every time, see
   [Views](#views)), `hidden(ctx)`/`count(ctx)` for the navigation, `app.setCount()` when the board's own data changes. When all views are kit views,
   drop `router` and let the shell own the URL.
@@ -264,6 +316,38 @@ views: [
 `app.detailOf(view, id, { link })` returns what that view's `detail(id, ctx)` returns (`null` when the view has no detail or does not know the id).
 `link: true` adds the button “Open in <view>” (`app.go(view, { open: id })`) under the detail. `app.go(view, { open })` stays for an explicit jump (a
 link, a command). The sample board's overview and history follow the pattern; overlay scenario `detail-in-place` checks it.
+
+## Subpages
+
+A thing whose page is too big for a detail (a film with its cast and pictures, a host with its charts and jobs) gets a **subpage** (0.31): a view with
+`sub: true`, usually with a path for its id.
+
+```js
+createApp({
+  paths: [{ path: 'hosts/:id', view: 'host' }],
+  views: [
+    { id: 'hosts', label: …, render: viewHosts },
+    { id: 'host', sub: true, parent: 'hosts', label: () => t('board.host'), title: (ctx) => hostOf(ctx)?.name, render: viewHost,
+      detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) },
+  ],
+});
+// a row that opens it: metricRow({ …, go: 'sub', onClick: () => ctx.app.go('host', { params: { id: x.id } }) })
+```
+
+- **It lies on top of the page it was opened from** – Hosts, the overview, another subpage, a detail. That page's entry stays marked in the navigation
+  (the subpage is never an entry of its own), the toolbar shows the subpage's `title(ctx)` from the data, and Back – the browser's, the phone's, or the
+  arrow the toolbar shows in front of the title (on the phone in place of the burger) – returns to that page **where it was left**: its scroll position,
+  its open detail. Lists that should come back at their length use `growList({ id })` / `mediaGrid({ id })`.
+- **Opened directly** (deep link, notification, reload without state) it stands on `parent` (a view id, or a function of `ctx` – `ctx.params` are the
+  subpage's, `ctx.data` may still be empty; default the default view). While nothing has been opened from it, the shell asks `parent` again when
+  new data arrives, so a thing the data places in another list moves under that one.
+- **Another thing of the same subpage is another page**: the path decides (`#/hosts/a` → `#/hosts/b` stacks, Back returns to `a`); a query
+  parameter (a tab) replaces like on a view. Without a path a subpage is one page whatever its query.
+- A new subpage starts at its top. Its own detail (`?open=`) and sheets sit on it as layers and close first. `#/view?open=` and details are
+  unchanged; a subpage is for what a detail cannot hold, not instead of one.
+- **Where a tap leads:** a row, tile or button that opens a subpage says so with the arrow (`go: 'sub'`, see [components](components.md#where-a-tap-leads-go)).
+- `back: 'history'` and `router: 'board'` show subpages as well; there the navigation marks `parent` (or the `origin` of `app.show()`) and the
+  toolbar's Back goes to that view. The level logic is `subStackFor`, `originOf` and `pageBack` in `js/levels.js` (tests in `tests/levels.test.mjs`).
 
 ## Languages and time zones
 
