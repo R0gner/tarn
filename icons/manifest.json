@@ -37,6 +37,13 @@
     "flask": "flask-conical",
     "grid": "layout-grid",
     "hard-drive": "hard-drive",
+    "heart": "heart",
+    "heart-filled": [
+      {
+        "lucide": "heart",
+        "fill": true
+      }
+    ],
     "home": "house",
     "info": "info",
     "languages": "languages",
@@ -61,6 +68,22 @@
     "sidebar": "panel-left",
     "spinner": "loader-circle",
     "square-plus": "square-plus",
+    "star": "star",
+    "star-filled": [
+      {
+        "lucide": "star",
+        "fill": true
+      }
+    ],
+    "star-half": [
+      {
+        "lucide": "star"
+      },
+      {
+        "lucide": "star-half",
+        "fill": true
+      }
+    ],
     "sun": "sun",
     "x": "x"
   }

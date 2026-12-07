@@ -3,7 +3,8 @@
 [Lucide](https://github.com/lucide-icons/lucide) **1.70.0** (ISC licence, some icons MIT/Feather: `LICENSE.txt`). Only the used symbols
 are in the repo. Fetch a new symbol: `node tools/icons.mjs add <lucide-name> [--as <kit-name>]` (uses the fixed version
 `1.70.0`, lists it here and rebuilds `js/icons-data.js`). `node tools/icons.mjs check` verifies that both match
-the files. `logo.svg` is the Tarn logo (own drawing, not Lucide).
+the files. A symbol of several rows is drawn from those files in order; *(filled)* = that layer is filled in the current colour (0.33:
+`star-filled`, `star-half`, `heart-filled`). `logo.svg` is the Tarn logo (own drawing, not Lucide).
 
 | Kit name | File | Source | sha256 |
 |---|---|---|---|
@@ -43,6 +44,8 @@ the files. `logo.svg` is the Tarn logo (own drawing, not Lucide).
 | `flask` | `flask-conical.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/flask-conical.svg | `a2ce857c159bef4c128a6d9f0b6dcbd6504ecf1a2a670ee220efd14fd032b561` |
 | `grid` | `layout-grid.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/layout-grid.svg | `b8903f61d09b1d75e55c71158277d26570962f69c2099446a251871e0a2d6678` |
 | `hard-drive` | `hard-drive.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/hard-drive.svg | `324363c40f54e4ca843de0ad1d023b063b70a26a83bb2e0a9e9f4aad9af37378` |
+| `heart` | `heart.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/heart.svg | `70af5f30be9fcb500b852556b38dcdf8c04a4ba81fd262534fb0336bd39b3b52` |
+| `heart-filled` | `heart.svg` (filled) | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/heart.svg | `70af5f30be9fcb500b852556b38dcdf8c04a4ba81fd262534fb0336bd39b3b52` |
 | `home` | `house.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/house.svg | `28216c479005731ef5e382e7d8627eda2b129b019eb1f3d9de9f5915576d448e` |
 | `info` | `info.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/info.svg | `bc977a64eb96f3e9c1041ffd09a3fceb70e3e65c02b571f76064062ed31f3cb9` |
 | `languages` | `languages.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/languages.svg | `ae9048feb2c7b19855da9a8f5414f68125573039777a89b9c253cceed5dc5075` |
@@ -67,5 +70,9 @@ the files. `logo.svg` is the Tarn logo (own drawing, not Lucide).
 | `sidebar` | `panel-left.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/panel-left.svg | `029f67b9e3eeb7ddf7c7c499b174c50388725e8ea50d4ea59ed7dbaf8d61cb82` |
 | `spinner` | `loader-circle.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/loader-circle.svg | `043021bb903919668804bdb6fee0342072e4ffea5f03fbd857774c440179ad3b` |
 | `square-plus` | `square-plus.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/square-plus.svg | `c0856053827b2796170556f874a3017f7cb8d5b7a53bbb00f95600891fc76cc1` |
+| `star` | `star.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/star.svg | `c59da86b889569387db28e69ad00a89f96af22863ad9eea9aa12c4876a14338c` |
+| `star-filled` | `star.svg` (filled) | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/star.svg | `c59da86b889569387db28e69ad00a89f96af22863ad9eea9aa12c4876a14338c` |
+| `star-half` | `star.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/star.svg | `c59da86b889569387db28e69ad00a89f96af22863ad9eea9aa12c4876a14338c` |
+| `star-half` | `star-half.svg` (filled) | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/star-half.svg | `183ecfc569ae94182894fef14e961578001a98ae216ae46861cea7994cc8df57` |
 | `sun` | `sun.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/sun.svg | `a3955c8b0425fcc5c9ba12d2bdd77fe53b2cd5dd05e7742a56f342e996fb2ef8` |
 | `x` | `x.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/x.svg | `4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117` |
