@@ -82,6 +82,8 @@ rows.filter((row) => matchFilters(row, state.f, (row, key) => ({ failing: row.fa
   filter. `matchQuery(text, query)` does the search words.
 - A table with its own head uses `tableHead({ table, filters, … })` instead of `filterBar` (one line with count, sort, search and filter; the same sheet,
   see [components](components.md#table-head)).
+- On a wide screen the same filters can stand in the head as buttons (`tableHead({ filtersShown: 'auto' })`, 0.28): a yes/no filter is a toggle, every other type opens
+  its control from the sheet in a popover under its button; where the line has no room it is the filter icon with the sheet ([components](components.md#table-head)).
 - `filterBar({ count })` is a function `(state) => string` for a result counter next to the bar. The element has `state`, `set(partial)` and `refresh()`.
 - The filter sheet has one calm group per filter with its own *Clear*. Its controls are built once and only synchronised afterwards, so the focus stays
   where the user is. When a view is redrawn for new data the filter bar is built again from the board's state (`filterBar({ value: state })`): the shell

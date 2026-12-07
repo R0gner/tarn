@@ -136,6 +136,18 @@ export const MUTANTS = [
     patch: [{ file: 'js/filterbar.js', from: "onclick: () => toggle(def, o.value) },", to: "onclick: (e) => { toggle(def, o.value); const b = e.currentTarget; b.replaceWith(b.cloneNode(true)); } }," }],
   },
   {
+    // 0.28 (FUN-223): a tap on a value in a filter button's popover does nothing (the list is drawn, the choice never reaches the state)
+    id: 'thead-fpop-dead',
+    check: 'overlay', scenarios: ['thead-wide'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/filterbar.js', from: 'onclick: () => { toggle(def, o.value); if (def.single && onPick) onPick(); },', to: 'onclick: () => { if (def.single && onPick) onPick(); },' }],
+  },
+  {
+    // 0.28: the layout switch of the head changes its mark but the board is never told: the rows stay a table
+    id: 'thead-layout-dead',
+    check: 'overlay', scenarios: ['thead-wide'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/tablehead.js', from: 'onChange: (v) => { layoutValue = v; opts.layout?.onChange?.(v); paintSort(); },', to: 'onChange: (v) => { layoutValue = v; paintSort(); },' }],
+  },
+  {
     // comfortable density: one kind of icon button shrinks below 48 px (e.g. a local override of the size)
     id: 'comfortable-target-shrunk',
     page: 'gallery-comfortable', views: ['buttons'], sizes: ['phone', 'desktop'], expect: ['touch48'],

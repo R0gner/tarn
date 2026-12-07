@@ -1485,6 +1485,96 @@ export const SCENARIOS = [
       if (await io.count('dialog.tn-sheet[open]:not([data-kind]), .tn-inspector:not([hidden])')) left.push('a tap on the backdrop opens the row behind it');
       return left;
     } },
+  { id: 'thead-wide', page: 'gallery', hash: 'table', overlay: '.tn-fpop', focus: true, when: (sz) => sz.w >= 1400,
+    // 0.28 (FUN-223): the wide head. Where the line has room: the search field on the left, the filters as buttons in the line, the count on the right, no
+    // filter icon. A filter button opens its popover (on top, focus inside); a tap on a value filters the rows at once, the popover stays open, the button
+    // names the choice (one value) or counts it (several); Escape closes it and gives the focus back; a yes/no filter is a toggle; “Clear” brings all rows
+    // back. Choosing never flips the line. The layout switch draws the same rows as a grid and back. The same head in a narrow box is the phone line.
+    open: async (io) => {
+      await io.eval(`document.querySelector('.g-whead').scrollIntoView({ block: 'start', behavior: 'instant' })`);
+      await io.settle();
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-fbtn[data-key="status"]'); await sleep(120);
+    },
+    assert: async (io) => {
+      const left = [];
+      const C = `document.querySelector('.g-whead-demos > .tn-card:first-child')`;
+      const keys = () => io.eval(`[...${C}.querySelectorAll('tbody tr[data-key]')].map((r) => r.dataset.key).join(',')`);
+      const head = () => io.eval(`(() => { const c = ${C}, h = c.querySelector('.tn-thead'), r = h.querySelector('.tn-thead-row').getBoundingClientRect(), f = h.querySelector('.tn-thead-field')?.getBoundingClientRect(), n = h.querySelector('.tn-thead-count')?.getBoundingClientRect();
+        return { wide: h.classList.contains('is-wide'), filterIcon: !!h.querySelector('.tn-thead-filterbtn'), buttons: h.querySelectorAll('.tn-thead-fbtn').length, fieldLeft: f ? Math.round(f.left - r.left) : null, countRight: n ? Math.round(r.right - n.right) : null }; })()`);
+      const h0 = await head();
+      if (!h0.wide) { left.push('the head with room is not wide (search field, filter buttons)'); return left; }
+      if (h0.filterIcon) left.push('the wide head still shows the filter icon');
+      if (h0.buttons !== 5) left.push(`${h0.buttons} filter buttons instead of 5`);
+      if (h0.fieldLeft == null || h0.fieldLeft > 24) left.push('the search field is not on the left of the line');
+      if (h0.countRight == null || h0.countRight > 24) left.push('the count is not on the right of the line');
+      const all = await io.eval(`${C}.querySelectorAll('tbody tr[data-key]').length`);
+      const n = async () => ((await keys()) || '').split(',').filter(Boolean).length;
+      await io.press('.tn-fpop .tn-fopt', 'Error'); await sleep(120);
+      const s1 = await io.eval(`(() => { const b = ${C}.querySelector('.tn-thead-fbtn[data-key="status"]'), v = b.querySelector('.tn-thead-fval'), a = document.activeElement; return { open: !!document.querySelector('.tn-fpop'), on: b.classList.contains('is-on'), val: v && !v.hidden ? v.textContent : '', focus: !!a?.matches('.tn-fpop .tn-fopt') && a.textContent.includes('Error'), pressed: a?.getAttribute('aria-pressed') }; })()`);
+      const n1 = await n();
+      if (!n1 || n1 >= all) left.push('choosing a value does not filter the rows at once');
+      if (!s1.open) left.push('the popover closes after a choice (several values can be chosen)');
+      if (!s1.on || s1.val !== 'Error') left.push(`the button does not name the choice (“${s1.val}”)`);
+      if (!s1.focus || s1.pressed !== 'true') left.push('the focus leaves the chosen value, or it is not marked as chosen');
+      await io.press('.tn-fpop .tn-fopt', 'Warning'); await sleep(120);
+      const n2 = await io.eval(`(() => { const x = ${C}.querySelector('.tn-thead-fbtn[data-key="status"] .tn-thead-fn'); return x && !x.hidden ? x.textContent : ''; })()`);
+      if (n2 !== '2') left.push(`two values are not counted on the button (“${n2}”)`);
+      if (!(await head()).wide) left.push('choosing filters flips the head into the narrow line');
+      await io.key('Escape'); await sleep(120);
+      const esc = await io.eval(`({ open: !!document.querySelector('.tn-fpop'), focus: !!document.activeElement?.matches('.tn-thead-fbtn[data-key="status"]') })`);
+      if (esc.open) left.push('Escape does not close the popover');
+      if (!esc.focus) left.push('the focus does not go back to the filter button');
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-fbtn[data-key="status"]'); await sleep(120);
+      if (!(await io.count('.tn-fpop .tn-fpop-foot:not([hidden]) .tn-fgroup-clear'))) left.push('the popover of an active filter has no “Clear”');
+      else { await io.press('.tn-fpop .tn-fgroup-clear'); await sleep(120); }
+      if ((await n()) !== all) left.push('“Clear” does not bring all rows back');
+      await io.key('Escape'); await sleep(80);
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-fbtn[data-key="failing"]'); await sleep(120);
+      const t1 = await io.eval(`${C}.querySelector('.tn-thead-fbtn[data-key="failing"]').getAttribute('aria-pressed')`);
+      const nf = await n();
+      if (t1 !== 'true' || nf >= all) left.push('the yes/no toggle does not filter');
+      if (await io.count('.tn-fpop')) left.push('the yes/no toggle opens a popover');
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-fbtn[data-key="failing"]'); await sleep(120);
+      if ((await n()) !== all) left.push('a second tap on the toggle does not stop the filter');
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-fbtn[data-key="duration"]'); await sleep(120);
+      if ((await io.count('.tn-fpop [role="slider"]')) !== 2) left.push('the range filter opens no slider with two thumbs');
+      await io.key('Escape'); await sleep(80);
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-field input'); await io.typeText('backup'); await sleep(120);
+      const nq = await n();
+      if (!nq || nq >= all) left.push('typing in the search field does not filter the rows at once');
+      await io.key('Escape'); await sleep(80);
+      const q0 = await io.eval(`${C}.querySelector('.tn-thead-field input').value`);
+      if (q0 || (await n()) !== all) left.push('Escape does not clear the search field');
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-layout .tn-seg-btn[data-value="grid"]'); await sleep(150);
+      const g = await io.eval(`({ tiles: ${C}.querySelectorAll('.tn-tiles > *').length, rows: ${C}.querySelectorAll('tbody tr[data-key]').length, sort: !${C}.querySelector('.tn-thead-sort').hidden })`);
+      if (g.tiles !== all || g.rows) left.push(`the layout switch does not draw the rows as a grid (${g.tiles} tiles, ${g.rows} rows)`);
+      if (!g.sort) left.push('the grid has no sort button (the table headers are gone)');
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-layout .tn-seg-btn[data-value="table"]'); await sleep(150);
+      if ((await n()) !== all) left.push('switching back does not draw the table');
+      const nb = await io.eval(`(() => { const h = document.querySelector('.g-whead-narrow .tn-thead'); return { wide: h.classList.contains('is-wide'), icon: !!h.querySelector('.tn-thead-filterbtn'), buttons: h.querySelectorAll('.tn-thead-fbtn').length }; })()`);
+      if (nb.wide || !nb.icon || nb.buttons) left.push('the head in a narrow box is not the phone line (filter icon, no buttons)');
+      return left;
+    } },
+  { id: 'thead-narrow', page: 'gallery', hash: 'table', overlay: 'dialog.tn-sheet[open]', focus: true, when: (sz) => sz.w < 600,
+    // 0.28: on a phone the wide head is the phone line: the filter icon opens the sheet with all filters, a choice there filters the rows and shows a chip
+    open: async (io) => {
+      await io.eval(`document.querySelector('.g-whead').scrollIntoView({ block: 'start', behavior: 'instant' })`);
+      await io.settle();
+      await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-filterbtn'); await sleep(300);
+    },
+    assert: async (io) => {
+      const left = [];
+      const C = `document.querySelector('.g-whead-demos > .tn-card:first-child')`;
+      if (await io.eval(`${C}.querySelector('.tn-thead').classList.contains('is-wide')`)) left.push('the head is wide on a phone');
+      const groups = await io.eval(`document.querySelectorAll('dialog.tn-sheet[open] .tn-fgroup').length`);
+      if (groups !== 5) left.push(`${groups} filter groups in the sheet instead of 5`);
+      const n0 = await io.eval(`${C}.querySelectorAll('tbody tr[data-key]').length`);
+      await io.press('dialog.tn-sheet[open] .tn-pill', 'Error'); await sleep(150);
+      const st = await io.eval(`({ rows: ${C}.querySelectorAll('tbody tr[data-key]').length, chips: [...${C}.querySelectorAll('.tn-thead-chips .tn-chip')].map((c) => c.textContent.trim()).join('|') })`);
+      if (st.rows >= n0) left.push('a choice in the sheet does not filter the rows');
+      if (!/Error/.test(st.chips)) left.push('no chip for the choice in the phone line');
+      return left;
+    } },
   { id: 'filter-checks', page: 'gallery', hash: 'table', overlay: 'dialog.tn-sheet[open]', focus: false, when: (sz) => sz.w < 600,
     // 0.21 (FUN-151 round 4): a checkbox that stands for a set of values of one group (“Only active” = Sending + Loading) shows the same state as the chips – ticking
     // chooses exactly those values, choosing another one unticks it, ticking again brings back exactly the set; a yes/no filter placed `into` a group has no

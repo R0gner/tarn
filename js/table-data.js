@@ -192,3 +192,16 @@ export function sortedShown(columns, sort) {
   const c = (columns || []).find((x) => x.key === sort.key);
   return c && c.whenSorted && (c.hidden || c.mobile === 'hide') ? c : null;
 }
+
+/**
+ * The width a line of parts needs at least: their widths, the gaps between them and the padding of the line (the wide line of tableHead, 0.28).
+ * Parts without width (hidden) do not count, and neither does their gap.
+ * @param {number[]} widths
+ * @param {number} [gap]
+ * @param {number} [pad] left + right padding
+ * @returns {number}
+ */
+export function headNeed(widths, gap = 0, pad = 0) {
+  const w = widths.filter((x) => x > 0);
+  return Math.ceil(w.reduce((a, b) => a + b, 0) + gap * Math.max(0, w.length - 1) + pad);
+}

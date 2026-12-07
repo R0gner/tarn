@@ -3,6 +3,36 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.28.0
+
+The table head with its filters visible on a wide screen, and a layout switch (FUN-223, Heimkino board: Library, Torrents, Catalogue, Jobs).
+
+### Added
+- **`tableHead({ search: 'field', filtersShown: 'auto', layout })`, the wide head.** Where the line has room (the head's own measured width, not a
+  breakpoint): the search field on the left, the filters as buttons in the line, sort, layout switch and count on the right. A yes/no filter is a toggle;
+  every other type opens a popover under its button with the control of the filter sheet (`options` a list with ticks, several at once, a search above
+  8 values or with `combo`; `range` the slider; `time` the presets; `tri` the segment; checkboxes placed `into` it and `checks` below; “Clear”). The
+  popover is a kit overlay (above sheets); Escape, a tap outside, Tab out of it and a width change close it, the focus goes back to its button. An active
+  button names its choice (one value) or counts it (several); the chips line and the filter icon are left out. Where the line has no room the head is
+  the phone line of 0.20 (count, sort, search icon, filter icon with the sheet of all filters, chips). The measurement leaves out the values of active
+  filters (they shorten with “…”), so a choice never flips the head, only a width change does; `tn-thead-mode` (detail `{ wide }`) and `head.isWide()`.
+- **`layout: { value, options: [{ value, icon, label }], onChange }`**: an icon switch between layouts of the same rows (a grid and a table) in the same
+  head, `head.getLayout()`, `head.setLayout(v)`. With a table and a layout switch the sort button stays while the table is not on the page (no column
+  headers to sort by).
+- Without the new options nothing changes (`filtersShown` defaults to `'sheet'`, `search` to the icon).
+- Gallery (Table and filter): “Wide head” with all five filter types and a grid/table switch, two filters with choices made, the same head in a narrow
+  box. Text `thead.layout` (de, en, es, fr). Docs: components.md “The wide head”, inputs-and-actions.md, AGENTS.md (choosing building blocks).
+- verify: overlay scenarios `thead-wide` (desktop: field left, count right, popover on top with the focus inside, a value filters at once and is named or
+  counted on the button, Escape gives the focus back, toggle, slider, Clear, search field, grid and back, narrow box = phone line, no flip on a choice) and
+  `thead-narrow` (phone: sheet with all five filters, chip); mutants `thead-fpop-dead`, `thead-layout-dead`. Pure parts with tests: `headNeed`
+  (js/table-data.js), `topDefs` (js/filters-data.js).
+
+### Changed
+- The filter sheet's controls are built by `filterControls(defs, state, emit)` (js/filterbar.js, internal), shared by the sheet and the head's filter
+  buttons; the sheet itself is unchanged.
+- Snapshots gallery and gallery-de, view table (phone, desktop, open detail): the new section “Wide head” below “A list with a sort”; everything else
+  only moves down.
+
 ## 0.27.0
 
 A chat component (TN-25; first user: the Homelab Board, HL-60).

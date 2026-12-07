@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { metricLayout, metricTemplate, metricNeed, isBlankValue, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, keepOrder, firstDir, sortedShown } from '../js/table-data.js';
+import { metricLayout, metricTemplate, metricNeed, isBlankValue, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, keepOrder, firstDir, sortedShown, headNeed } from '../js/table-data.js';
 
 test('list places: defaults of 0.10 stay (title, last right-aligned value, rest sub)', () => {
   assert.deepEqual(listPlaces([{}, {}, { align: 'right' }, { align: 'right' }]), ['title', 'sub', 'sub', 'value']);
@@ -123,4 +123,11 @@ test('whenSorted (0.22): the sorted value shows in the list row only when the ro
   assert.equal(sortedShown(cols, { key: 'up', dir: 'desc' }), null);               // without whenSorted: nothing extra
   assert.equal(sortedShown(cols, null), null);
   assert.equal(sortedShown(cols, { key: 'gone', dir: 'asc' }), null);
+});
+
+test('headNeed: the wide head needs its parts, the gaps between them and its padding (0.28)', () => {
+  assert.equal(headNeed([180, 300, 120], 8, 24), 180 + 300 + 120 + 2 * 8 + 24);
+  assert.equal(headNeed([180, 0, 120], 8, 0), 308);   // a hidden part takes no room and no gap
+  assert.equal(headNeed([100.2, 50.3], 0, 0), 151);   // rounded up: a fraction too little would cut the last part
+  assert.equal(headNeed([], 8, 24), 24);
 });

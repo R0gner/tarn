@@ -399,6 +399,19 @@ const head = tableHead({ search: false, count: () => '12 jobs', sort: {
   value: { key: 'name', dir: 'asc' },
   onChange: (s) => draw(sortRows(jobs, GET[s.key], s.dir)) } })   // a tap sorts (first direction), a tap on the current one turns it
 card({ flush: true }, head, rows)`),
+    section('Wide head: visible filters, layout switch', { className: 'g-whead' }, wideHeadDemo(ctx, base)),
+    code(`// where the line has room (measured): search field left, the filters as buttons in the line, sort, layout and count right;
+// where it has none: the phone line (search icon, filter icon with the sheet). Choosing a filter never flips it, only a width change.
+const head = tableHead({ table: tbl, search: 'field', filtersShown: 'auto', placeholder: 'Search jobs', filters: [
+  { key: 'status', label: 'Status', options },                          // a list with ticks in a popover, several at once
+  { key: 'host', label: 'Host', options: hosts },                       // more than 8 values: a search above the list
+  { key: 'failing', label: 'Failing', type: 'bool' },                   // a toggle in the line
+  { key: 'duration', label: 'Duration', type: 'range', unit: 'min', steps },   // the slider in a popover
+  { key: 'last', label: 'Last run', type: 'time' },                     // the presets in a popover
+], layout: { value: 'table', options: [{ value: 'grid', icon: 'grid', label: 'Grid' }, { value: 'table', icon: 'list', label: 'Table' }],
+  onChange: (v) => body.replaceChildren(v === 'grid' ? grid() : tbl) },
+  count: (s) => '12 of 20 jobs', onChange: (s) => { … } })
+card({ flush: true, bleed: true }, head, body)`),
     section('Chips line: mobile: \'tags\', filter checks', { className: 'g-chips' }, chipsDemo()),
     code(`// chips below the measurements (phone list): every column with mobile: 'tags' and a value, side by side, no separator, wrapping
 table({ status: (r) => r.status, columns: [
@@ -467,6 +480,58 @@ function chipsDemo() {
   const bySize = table({ columns: fileColumns(), rows: FILES.slice(0, 3), status: (r) => r.status, rowKey: (r) => r.id, sort: { key: 'size', dir: 'desc' }, sortBar: false, caption: 'Files sorted by size' });
   return h("div", {}, card({ flush: true, bleed: true }, head, tbl),
     section('Sorted by size (whenSorted)', {}, card({ flush: true }, bySize)));
+}
+
+/* tableHead({ search: 'field', filtersShown: 'auto', layout }) (0.28): the wide head – search field left, the filters as buttons in the line,
+   sort, layout and count right – where the line has room; the same head in a narrow box falls back to the phone line (filter icon, sheet).
+   Three states: all filter types with a layout switch, two filters with choices made, the same head in a narrow box. */
+const WIDE_HOSTS = ['nas-a', 'nas-b', 'web-01', 'web-02', 'db-01', 'db-02', 'edge-1', 'edge-2', 'build', 'backup'];
+function wideHeadDemo(ctx, jobs) {
+  const rowValue = (j, k) => ({ failing: j.fails7 > 0, duration: j.durationSec == null ? null : j.durationSec / 60, last: lastAt(j) })[k] ?? j[k];
+  const count = (k, v) => jobs.filter((j) => j[k] === v).length;
+  const hosts = [...new Set([...jobs.map((j) => j.host), ...WIDE_HOSTS])].sort().map((k) => ({ value: k, label: k, count: count('host', k) }));
+  const statusOpts = ['bad', 'warn', 'pending', 'unknown', 'ok', 'off'].map((k) => ({ value: k, label: STATUS_TEXT[k], count: count('status', k) }));
+  const all = [
+    { key: 'status', label: 'Status', options: statusOpts },
+    { key: 'host', label: 'Host', options: hosts },
+    { key: 'failing', label: 'Failing', type: 'bool' },
+    { key: 'duration', label: 'Duration', type: 'range', unit: 'min', steps: [0, 1, 2, 5, 10, 15, 30, 60, 120] },
+    { key: 'last', label: 'Last run', type: 'time', presets: ['1h', '24h', '7d'] },
+  ];
+  /* one head over a table and a grid of the same rows */
+  function demo({ filters, value = { q: '', f: {} }, layout = true, label }) {
+    const st = structuredClone(value);
+    let view = 'table';
+    const rows = () => jobs.filter((j) => matchQuery(`${j.name} ${j.host} ${j.kind}`, st.q) && matchFilters(j, st.f, rowValue));
+    const tbl = table({
+      columns: jobColumns(), rows: rows(), status: (j) => j.status, rowKey: (j) => j.id, onRow: (j) => ctx.app.open(j.id),
+      sort: { key: 'name', dir: 'asc' }, sortBar: false, empty: 'No matches', caption: label,
+    });
+    const grid = () => {
+      const s = tbl.getSort();
+      const get = (j) => rowValue(j, s?.key ?? 'name');
+      const r = s ? sortRows(rows(), get, s.dir) : rows();
+      return r.length ? tiles(...r.map((j) => statTile({ label: j.name, value: j.durationSec != null ? fmtDuration(j.durationSec) : '–', sub: j.host, status: j.status, onClick: () => ctx.app.open(j.id) })))
+        : empty({ title: 'No matches', compact: true });
+    };
+    const body = h('div', { class: 'g-whead-body' }, tbl);
+    const draw = () => { if (view === 'grid') body.replaceChildren(grid()); };
+    tbl.addEventListener('tn-table-sort', draw);
+    const head = tableHead({
+      table: tbl, search: 'field', filtersShown: 'auto', placeholder: 'Search jobs', label, filters, value,
+      layout: layout ? { value: view, options: [{ value: 'grid', icon: 'grid', label: 'Grid' }, { value: 'table', icon: 'list', label: 'Table' }],
+        onChange: (v) => { view = v; body.replaceChildren(v === 'grid' ? grid() : tbl); } } : undefined,
+      count: () => { const n = rows().length; return n === jobs.length ? `${n} jobs` : `${n} of ${jobs.length} jobs`; },
+      onChange: (s) => { st.q = s.q; st.f = s.f; tbl.update({ rows: rows(), resort: true }); draw(); head.refresh(); },
+    });
+    return card({ flush: true }, head, body);
+  }
+  return h('div', { class: 'g-whead-demos' },
+    demo({ filters: all, label: 'Jobs: wide head' }),
+    section('Choices made (one value, several values)', { className: 'g-whead-active' },
+      demo({ filters: all.slice(0, 2), layout: false, value: { q: '', f: { status: ['ok', 'warn'], host: ['nas-a'] } }, label: 'Jobs: chosen filters' })),
+    section('Narrow box: the phone line', { className: 'g-whead-narrow' },
+      h('div', { class: 'g-narrow' }, demo({ filters: all, label: 'Jobs: narrow head' }))));
 }
 
 /* tableHead({ sort }) (0.23): a list without a table – sort button and sheet like a table's, the list sorts itself */

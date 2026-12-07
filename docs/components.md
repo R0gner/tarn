@@ -180,6 +180,43 @@ scroll away). Built for the phone: no search field, no filter bar, no tiles abov
 - `head.state` is `{ q, f }` as in `filterBar`; `head.set(state)`, `head.refresh()` (after new rows: count, info, chips), `head.openSearch()`, `head.closeSearch()`.
 - Inside the shell the head sticks under the toolbar; the shell's toolbar search belongs to `filterBar` – a view uses one of the two.
 
+**The wide head** (0.28): `tableHead({ search: 'field', filtersShown: 'auto', layout })` for a view whose filters a reader should see at a glance on a
+wide screen (a library, a big list with five or more filters). Where the line has room, it reads from left to right:
+
+```
+[ (search) Search films     ]  [Genre ▾] [Rating ▾] [✓ Favourite] [Added ▾]          [Added ↓]  [▦|☰]   1,204 films
+```
+
+- **Search field on the left** (`search: 'field'`): always open, typing filters at once, Escape clears it. Where the line has no room it is the search icon
+  of the phone line.
+- **Filters in the line** (`filtersShown: 'auto'`): one button per filter in the order of the definitions. A yes/no filter is a toggle (a tap filters, a
+  second tap stops it). Every other type opens a popover under its button with the control of the filter sheet: `options` a list with ticks (several
+  at once, `single` closes after the choice; above 8 values or with `combo` a search above the list), `range` the slider, `time` the presets, `tri`
+  the segment; the checkboxes placed `into` it and `checks` stand below, “Clear” at the bottom. The popover is a kit overlay (above sheets); Escape, a
+  tap outside, Tab out of it and a width change close it, the focus goes back to the button. An active button is marked and names its choice (one
+  value: “Genre: Drama”; several: their number). The chips line is left out (the buttons show the same), the filter icon too.
+- **Sort, layout and count on the right.** The count may shorten with “…” before anything else does.
+- **Where it has no room** (measured: the head's own width, not a breakpoint, so a head in a narrow card is narrow on a desktop) it is the phone line:
+  count, sort, layout, search icon, filter icon with the sheet of all filters, chips. The measurement leaves out the values of active filters (they shorten
+  with “…” instead), so a choice in the head never flips it; only a width change does. The head fires `tn-thead-mode` (detail `{ wide }`) when it flips,
+  `head.isWide()` reads it.
+- **Layout switch** (`layout: { value, options: [{ value, icon, label }], onChange(value) }`): two to five layouts of the same rows (a grid of covers and a
+  table) as an icon switch (the label is its name for a screen reader and the hint). The board draws the rows in `onChange`; `head.getLayout()`,
+  `head.setLayout(v)` (no onChange). With a table and a layout switch, the sort button stays visible while the table is not on the page (another layout
+  has no column headers): it sorts the table (`tn-table-sort`), and the board orders its grid by `tbl.getSort()`.
+- Without these options nothing changes: `filtersShown` defaults to `'sheet'` (only the filter icon), `search` to the icon.
+
+```js
+const head = tableHead({
+  table: tbl, search: 'field', filtersShown: 'auto', placeholder: t('films.search'), filters,
+  layout: { value: 'grid', options: [{ value: 'grid', icon: 'grid', label: t('films.grid') }, { value: 'table', icon: 'list', label: t('films.table') }],
+    onChange: (v) => body.replaceChildren(v === 'grid' ? grid() : tbl) },
+  count: (s) => t('films.count', { n: rows(s).length }),
+  onChange: (s) => { tbl.update({ rows: rows(s), resort: true }); head.refresh(); },
+});
+card({ flush: true, bleed: true }, head, body);
+```
+
 ## Feedback and overlays
 
 | Function | Options |

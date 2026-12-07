@@ -96,7 +96,7 @@ const CHEVRON = 'svg path[d="m6 9 6 6 6-6"]';
 /** How long after a touch that closed a menu its click is eaten (ms; not an animation). */
 const SWALLOW_MS = 600;
 /** Eat the one click that follows a touch which closed a menu (capture phase, at most SWALLOW_MS). */
-function swallowClick() {
+export function swallowClick() {
   const eat = (/** @type {Event} */ e) => { e.preventDefault(); e.stopPropagation(); done(); };
   const done = () => { document.removeEventListener('click', eat, true); clearTimeout(timer); };
   const timer = setTimeout(done, SWALLOW_MS);

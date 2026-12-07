@@ -14,11 +14,14 @@ import './locales/shell.js';   // shell texts
 import { h, nextId } from './dom.js';
 import { icon } from './icons.js';
 import { button } from './primitives.js';
-import { segmented } from './controls.js';
+import { segmented, hideTooltip } from './controls.js';
 import { openSheet } from './sheet.js';
 import { numberField, combobox, dateRange, checkbox, rangeSlider } from './inputs.js';
 import { t } from './i18n.js';
-import { kindOf, chipsOf, withoutChip, matchFilters, cleanValue, presetOn } from './filters-data.js';
+import { matchQuery } from './format.js';
+import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
+import { swallowClick } from './widgets.js';
+import { kindOf, chipsOf, withoutChip, matchFilters, cleanValue, presetOn, topDefs } from './filters-data.js';
 
 /** @typedef {import('./filters-data.js').FilterState} FilterState */
 /** @typedef {{ value: any, label: string, count?: number }} FilterOption */
@@ -40,22 +43,53 @@ const PILLS_MAX = 8;
  * @returns {{ open: () => void, sync: () => void, isOpen: () => boolean }}
  */
 export function filterSheet(defs, state, emit) {
+  const { groupOf } = filterControls(defs, state, emit);
   /** @type {import('./sheet.js').Sheet | null} */
   let sheet = null;
   /** @type {Array<() => void>} */
   let syncers = [];
+  function open() {
+    const groups = topDefs(defs).map((d) => groupOf(d));
+    syncers = groups.map((g) => g.run);
+    syncers.forEach((f) => f());
+    sheet = openSheet({
+      title: t('filter.title'), kind: 'filter', body: h('div', { class: 'tn-fgroups' }, groups.map((g) => g.el)),
+      footer: [button(t('common.reset'), { variant: 'ghost', onClick: () => { state.f = {}; emit(); } }), button(t('common.done'), { variant: 'primary', onClick: () => sheet?.close('api') })],
+      onClose: () => { sheet = null; syncers = []; },
+    });
+  }
+  return { open, sync: () => syncers.forEach((f) => f()), isOpen: () => !!sheet };
+}
+
+/**
+ * The controls of the filters, bound to one state: groupOf(def) draws the group of one filter (its control, the checkboxes placed into it, a
+ * “Clear”) and returns { el, run } – run() brings the controls in line with the state (call it after every change). Shared by the filter sheet and
+ * the filter buttons of a table head (0.28): `pop: true` draws the group for a popover – no heading (the button names it), an options filter as a
+ * list with ticks instead of pills, “Clear” at the bottom; `onPick` is called after a choice in a single-choice list (the popover closes).
+ * @param {FilterDef[]} defs
+ * @param {FilterState} state changed in place
+ * @param {() => void} emit called after every change
+ */
+export function filterControls(defs, state, emit) {
   const setValue = (key, v) => { const c = cleanValue(v); if (c === undefined) delete state.f[key]; else state.f[key] = c; };
   function toggle(def, v) {
     const cur = state.f[def.key] || [];
     setValue(def.key, cur.includes(v) ? cur.filter((x) => x !== v) : def.single ? [v] : [...cur, v]);
     emit();
   }
-  function groupOf(def) {
+  /**
+   * @param {FilterDef} def
+   * @param {{ pop?: boolean, onPick?: () => void }} [o]
+   * @returns {{ el: HTMLElement, run: () => void }}
+   */
+  function groupOf(def, { pop = false, onPick } = {}) {
+    /** @type {Array<() => void>} */
     const sync = [];
     let body;
     if (def.type === 'bool') body = def.tri ? boolControl(def, sync) : checkControl(def, sync);
     else if (def.type === 'range') body = (def.steps?.length || (Number.isFinite(def.min) && Number.isFinite(def.max))) ? sliderControl(def, sync) : rangeControl(def, sync);
     else if (def.type === 'time') body = timeControl(def, sync);
+    else if (pop) body = tickList(def, sync, onPick);
     else body = def.combo && (def.options || []).length > (def.pills ?? PILLS_MAX) ? comboControl(def, sync) : pillsControl(def, sync);
     /* checkboxes inside this group (0.21): other bool filters placed `into` it and presets of its own values */
     const inside = defs.filter((d) => d.into === def.key && d.type === 'bool');
@@ -63,6 +97,12 @@ export function filterSheet(defs, state, emit) {
     if (extras.length) body = h('div', { class: 'tn-fgroup-stack' }, body, ...extras);
     const keys = [def.key, ...inside.map((d) => d.key)];
     const clear = h('button', { class: 'tn-fgroup-clear', type: 'button', hidden: true, onclick: () => { keys.forEach((k) => delete state.f[k]); emit(); } }, t('filter.clear'));
+    if (pop) {
+      const foot = h('div', { class: 'tn-fpop-foot', hidden: true }, clear);
+      const el = h('div', { class: 'tn-fgroup tn-fpop-group', 'data-type': def.type }, body, foot);
+      const run = () => { const on = keys.some((k) => kindOf(state.f[k])); clear.hidden = !on; foot.hidden = !on; sync.forEach((f) => f()); };
+      return { el, run };
+    }
     const titleId = nextId('fgroup');
     const el = h('div', { class: 'tn-fgroup', role: 'group', 'aria-labelledby': titleId, 'data-type': def.type },
       h('div', { class: 'tn-fgroup-head' }, h('div', { class: 'tn-fgroup-title', id: titleId }, def.label || def.key), clear), body);
@@ -94,6 +134,36 @@ export function filterSheet(defs, state, emit) {
       }
     });
     return h('div', { class: 'tn-pills' }, pills.map((x) => x.p), more);
+  }
+  /* The list of a filter button's popover (0.28): one row per value with a tick, like a menu; several at once unless `single` (a choice in a
+     single list calls onPick: the popover closes). More values than `pills` (default 8) or `combo: true`: a search field above the rows. Up and Down
+     move between the rows (from the search field into the list). */
+  function tickList(def, sync, onPick) {
+    const opts = def.options || [];
+    const rows = opts.map((o) => ({ o, b: h('button', {
+      class: 'tn-menu-item tn-fopt', type: 'button', 'aria-pressed': 'false', disabled: o.disabled || null,
+      onclick: () => { toggle(def, o.value); if (def.single && onPick) onPick(); },
+    }, h('span', { class: 'tn-menu-ic' }, icon('check')), h('span', { class: 'tn-ellipsis' }, o.label), o.count != null && h('span', { class: 'tn-menu-hint tn-num' }, o.count)) }));
+    const list = h('div', { class: 'tn-fopts', role: 'group', 'aria-label': def.label || def.key }, rows.map((r) => r.b));
+    const shown = () => rows.filter((r) => !r.b.hidden && !r.b.disabled).map((r) => r.b);
+    list.addEventListener('keydown', (e) => {
+      const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const all = shown(), i = all.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement));
+      if (d < 0 && i <= 0 && q) { q.focus(); return; }
+      all[Math.max(0, Math.min(all.length - 1, i + d))]?.focus();
+    });
+    const q = def.combo || opts.length > (def.pills ?? PILLS_MAX) ? h('input', {
+      class: 'tn-combo-q', type: 'search', placeholder: t('input.search'), 'aria-label': `${def.label || def.key}: ${t('input.search')}`, autocomplete: 'off', spellcheck: 'false',
+      oninput: () => { rows.forEach((r) => { r.b.hidden = !matchQuery(r.o.label, q?.value || ''); }); },
+      onkeydown: (/** @type {KeyboardEvent} */ e) => { if (e.key === 'ArrowDown') { e.preventDefault(); shown()[0]?.focus(); } },
+    }) : null;
+    sync.push(() => {
+      const on = state.f[def.key] || [];
+      rows.forEach(({ o, b }) => { const sel = on.includes(o.value); b.setAttribute('aria-pressed', String(sel)); b.classList.toggle('is-on', sel); });
+    });
+    return h('div', { class: 'tn-fpop-list' }, q && h('label', { class: 'tn-combo-search' }, icon('search'), q), list);
   }
   function comboControl(def, sync) {
     const options = (def.options || []).map((o) => ({ value: o.value, label: o.label, hint: o.count != null ? String(o.count) : o.hint, disabled: o.disabled }));
@@ -176,17 +246,111 @@ export function filterSheet(defs, state, emit) {
     });
     return h('div', { class: 'tn-fgroup-time' }, h('div', { class: 'tn-pills' }, pills, customPill), rangeBox);
   }
-  function open() {
-    const groups = defs.filter((d) => !(d.into && defs.some((x) => x.key === d.into && x !== d))).map(groupOf);
-    syncers = groups.map((g) => g.run);
-    syncers.forEach((f) => f());
-    sheet = openSheet({
-      title: t('filter.title'), kind: 'filter', body: h('div', { class: 'tn-fgroups' }, groups.map((g) => g.el)),
-      footer: [button(t('common.reset'), { variant: 'ghost', onClick: () => { state.f = {}; emit(); } }), button(t('common.done'), { variant: 'primary', onClick: () => sheet?.close('api') })],
-      onClose: () => { sheet = null; syncers = []; },
-    });
+  return { groupOf };
+}
+
+/** @typedef {HTMLElement & { sync: () => void, close: () => void }} FilterButtonsElement */
+
+/**
+ * The filters as buttons in one line (0.28, the wide head of tableHead({ filtersShown: 'auto' })): one button per filter, in the order of the
+ * definitions. A yes/no filter is a toggle (a tap filters, a second tap stops it); every other filter opens a popover under its button with the
+ * control of the filter sheet (options: a list with ticks, several at once, a search above more than 8 values; range: the slider; time: the presets;
+ * a yes/no filter with `tri` the segment), the checkboxes placed `into` it and “Clear”. The popover is a kit overlay (above sheets); Escape, a tap
+ * outside, Tab out of it and a width change close it, the focus goes back to the button. An active filter's button is marked and names the choice
+ * (one value: its text; several: their number). `state` is changed in place, `emit()` after every change; sync() after a change from outside.
+ * @param {FilterDef[]} defs
+ * @param {FilterState} state
+ * @param {() => void} emit
+ * @returns {FilterButtonsElement}
+ */
+export function filterButtons(defs, state, emit) {
+  const { groupOf } = filterControls(defs, state, emit);
+  /** @type {{ def: FilterDef, b: HTMLButtonElement, val: HTMLElement, n: HTMLElement, keys: string[] }[]} */
+  const items = topDefs(defs).map((def) => {
+    const keys = [def.key, ...defs.filter((d) => d.into === def.key && d.type === 'bool').map((d) => d.key)];
+    const toggle = def.type === 'bool' && !def.tri && keys.length === 1;
+    const val = h('span', { class: 'tn-thead-fval tn-ellipsis', hidden: true });
+    const n = h('span', { class: 'tn-thead-fn tn-num', hidden: true });
+    const b = /** @type {HTMLButtonElement} */ (h('button', {
+      class: 'tn-pill tn-thead-fbtn', type: 'button', 'data-key': def.key, 'aria-pressed': toggle ? 'false' : null,
+      'aria-haspopup': toggle ? null : 'dialog', 'aria-expanded': toggle ? null : 'false',
+      onclick: () => {
+        if (toggle) { if (state.f[def.key] === true) delete state.f[def.key]; else state.f[def.key] = true; emit(); return; }
+        if (pop && popFor === b) close(false); else open(def, b);
+      },
+    }, toggle ? icon('check', { size: 12 }) : null, h('span', { class: 'tn-thead-flabel' }, def.label || def.key), val, n, toggle ? null : icon('chevron-down', { size: 14 })));
+    return { def, b, val, n, keys };
+  });
+  const el = h('div', { class: 'tn-thead-filters', role: 'group', 'aria-label': t('filter.title') }, items.map((x) => x.b));
+
+  /** @type {HTMLElement | null} */ let pop = null;
+  /** @type {HTMLButtonElement | null} */ let popFor = null;
+  /** @type {(() => void) | null} */ let popRun = null;
+  let width0 = 0;
+  /** @param {boolean} refocus */
+  function close(refocus) {
+    if (!pop) return;
+    removeOverlay(pop);
+    const b = popFor;
+    pop = null; popFor = null; popRun = null;
+    b?.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('pointerdown', outside, true);
+    document.removeEventListener('keydown', esc, true);
+    window.removeEventListener('resize', onResize);
+    if (refocus && b?.isConnected) b.focus({ preventScroll: true });
   }
-  return { open, sync: () => syncers.forEach((f) => f()), isOpen: () => !!sheet };
+  /** @param {Event} e */
+  const outside = (e) => {
+    const tgt = /** @type {Node} */ (e.target);
+    if (!pop || pop.contains(tgt) || popFor?.contains(tgt)) return;
+    close(false);
+    if (/** @type {PointerEvent} */ (e).pointerType && /** @type {PointerEvent} */ (e).pointerType !== 'mouse') swallowClick();   // the tap only closes
+  };
+  /** @param {KeyboardEvent} e */
+  const esc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); } };
+  const onResize = () => { if (Math.abs(document.documentElement.clientWidth - width0) >= 1) close(false); };
+  /** @param {FilterDef} def @param {HTMLButtonElement} b */
+  function open(def, b) {
+    close(false);
+    hideTooltip();
+    const g = groupOf(def, { pop: true, onPick: () => close(true) });
+    g.run();
+    pop = h('div', {
+      class: 'tn-fpop', role: 'dialog', 'aria-label': def.label || def.key, tabindex: '-1',
+      onfocusout: (/** @type {FocusEvent} */ e) => { const to = /** @type {Node | null} */ (e.relatedTarget); if (pop && to && !pop.contains(to) && !popFor?.contains(to)) close(false); },
+    }, g.el);
+    popFor = b; popRun = g.run;
+    showOverlay(pop);
+    placeOverlay(pop, b.getBoundingClientRect(), { align: 'start' });
+    b.setAttribute('aria-expanded', 'true');
+    width0 = document.documentElement.clientWidth;
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('keydown', esc, true);
+    window.addEventListener('resize', onResize);
+    const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+    /** @type {HTMLElement | null} */
+    const first = pop.querySelector(coarse ? '.tn-fopt.is-on, .tn-fopt, [role=slider], button, input' : 'input[type=search], .tn-fopt.is-on, .tn-fopt, [role=slider], button, input');
+    (first || pop).focus({ preventScroll: true });
+  }
+  function sync() {
+    const chips = chipsOf(defs, state.f);
+    for (const x of items) {
+      const mine = chips.filter((c) => x.keys.includes(c.key));
+      const on = mine.length > 0;
+      x.b.classList.toggle('is-on', on);
+      if (x.b.hasAttribute('aria-pressed')) x.b.setAttribute('aria-pressed', String(on));
+      const one = mine.length === 1 && x.def.type !== 'bool' ? mine[0] : null;
+      x.val.textContent = one ? one.text : '';
+      x.val.hidden = !one;
+      x.n.textContent = mine.length > 1 ? String(mine.length) : '';
+      x.n.hidden = mine.length < 2;
+      const name = x.def.label || x.def.key;
+      x.b.setAttribute('aria-label', on && !x.b.hasAttribute('aria-pressed') ? `${name}: ${mine.map((c) => (c.key === x.def.key ? c.text : `${c.group} ${c.text}`)).join(', ')}` : name);
+    }
+    popRun?.();
+  }
+  sync();
+  return /** @type {FilterButtonsElement} */ (Object.assign(el, { sync, close: () => close(false) }));
 }
 
 /**

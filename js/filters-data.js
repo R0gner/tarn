@@ -140,3 +140,14 @@ export function withoutChip(f, chip) {
   } else delete next[chip.key];
   return next;
 }
+
+/**
+ * The filters that have a group in the sheet (or a button in a table head, 0.28) of their own: every filter except a yes/no filter placed `into`
+ * another one that exists (it is drawn inside that group).
+ * @template {{ key: string, into?: string }} D
+ * @param {D[]} defs
+ * @returns {D[]}
+ */
+export function topDefs(defs) {
+  return defs.filter((d) => !(d.into && defs.some((x) => x.key === d.into && x !== d)));
+}

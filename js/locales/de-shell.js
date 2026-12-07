@@ -12,6 +12,7 @@ export default {
   "table.desc": "Absteigend",
   "thead.label": "Kopf der Liste: Suche, Sortierung, Filter",
   "thead.search": "In der Liste suchen",
+  "thead.layout": "Darstellung",
   "thead.sortedBy": "Sortiert nach {col}, {dir} – ändern",
   "filter.showAll": {"one": "Alle {count} zeigen", "other": "Alle {count} zeigen"},
   "filter.showFewer": "Weniger zeigen",

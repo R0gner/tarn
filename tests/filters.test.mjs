@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setLocale, setTimeZone } from '../js/i18n.js';
-import { matchFilters, chipsOf, withoutChip, kindOf, presetMs, timeBounds, toMs, presetOn } from '../js/filters-data.js';
+import { matchFilters, chipsOf, withoutChip, kindOf, presetMs, timeBounds, toMs, presetOn, topDefs } from '../js/filters-data.js';
 
 setTimeZone('Europe/Berlin');
 const NOW = Date.UTC(2026, 10, 10, 12, 0);                // 10 Nov 2026, 13:00 in Berlin
@@ -116,4 +116,10 @@ test('presetOn: a checkbox that stands for a set of values is ticked only while 
   assert.equal(presetOn(['seeding', 'stopped'], active), false);
   assert.equal(presetOn([], active), false); assert.equal(presetOn(undefined, active), false); assert.equal(presetOn(true, active), false);
   assert.equal(presetOn(['seeding'], []), false);
+});
+
+test('topDefs: a yes/no filter placed into another one has no group or head button of its own (0.28)', () => {
+  const defs = [{ key: 'state' }, { key: 'site' }, { key: 'hold', type: 'bool', into: 'site' }, { key: 'lost', type: 'bool', into: 'gone' }];
+  assert.deepEqual(topDefs(defs).map((d) => d.key), ['state', 'site', 'lost']);   // into a filter that does not exist: stays on its own
+  assert.deepEqual(topDefs([]), []);
 });

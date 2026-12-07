@@ -620,6 +620,46 @@ th.is-sorted { color: var(--tn-text); }
 .tn-content .tn-thead ~ .tn-table-wrap .tn-table th { top: calc(var(--tn-toolbar-h) + var(--tn-stick, 0px) + var(--tn-thead-h, 0px)); }
 .tn-card .tn-thead ~ .tn-table-wrap .tn-table thead th { border-radius: 0; }
 
+/* The wide head (0.28, tableHead({ search: 'field', filtersShown: 'auto' }) where the line has room): the search field on the left, the filters as
+   buttons in the line, sort, layout switch and count on the right. .is-measure is only set for one synchronous measurement (no frame is drawn with it):
+   the values of active filters off and the flexible parts at their smallest, so a choice in the head never decides between wide and narrow. */
+.tn-thead.is-wide > .tn-thead-row { gap: var(--tn-s2); padding-left: var(--tn-s3); padding-right: var(--tn-s3); }
+.tn-thead-field { flex: 0 1 var(--tn-sz-260); min-width: var(--tn-sz-180); }
+.tn-thead-filters { display: flex; align-items: center; gap: var(--tn-sp-6); flex: 0 1 auto; min-width: 0; }
+.tn-thead-fbtn { flex: 0 1 auto; min-width: 0; max-width: var(--tn-sz-280); white-space: nowrap; }
+.tn-thead-fbtn[aria-haspopup] > .tn-icon { display: block; color: var(--tn-text-3); }   /* the chevron; a toggle keeps the pill's tick (only when on) */
+.tn-thead-fbtn.is-on { color: var(--tn-text); }
+.tn-thead-flabel { flex: none; }
+.tn-thead-flabel:has(+ .tn-thead-fval:not([hidden]))::after { content: ":"; }
+.tn-thead-fval { flex: 0 1 auto; min-width: 0; max-width: var(--tn-sz-150); color: var(--tn-text); }
+.tn-thead-fn { flex: none; min-width: var(--tn-s4); height: var(--tn-s4); padding: 0 var(--tn-s1); border-radius: var(--tn-r-sm); display: inline-grid; place-items: center; background: var(--tn-primary); color: var(--tn-text-on-accent); font-size: var(--tn-fs-xs); }
+.tn-thead-fval[hidden], .tn-thead-fn[hidden] { display: none; }
+.tn-thead-tail { display: flex; align-items: center; gap: var(--tn-s1); flex: 0 1 auto; min-width: 0; margin-left: auto; }
+.tn-thead.is-wide .tn-thead-text { flex: 0 1 auto; min-width: var(--tn-sz-72); text-align: right; }
+.tn-thead-layout { flex: none; }
+.tn-thead.is-measure .tn-thead-fval, .tn-thead.is-measure .tn-thead-fn { display: none; }
+.tn-thead.is-measure :is(.tn-thead-filters, .tn-thead-fbtn, .tn-thead-tail, .tn-thead-sort) { flex-shrink: 0; }
+.tn-thead.is-measure .tn-thead-field { flex: 0 0 var(--tn-sz-180); }
+.tn-thead.is-measure .tn-thead-text { flex: 0 0 var(--tn-sz-120); }
+/* the popover of a filter button: a floating layer like the menu; options as a list with ticks, the other types with the sheet's control */
+.tn-fpop {
+  position: fixed; inset: 0 auto auto 0; z-index: var(--tn-z-toast); margin: 0; width: max-content; height: auto; overflow: visible;
+  min-width: var(--tn-sz-180); max-width: min(var(--tn-sz-320), calc(100vw - var(--tn-s2)));
+  padding: var(--tn-s1); border-radius: var(--tn-r); background: var(--tn-popover); border: 1px solid var(--tn-border); color: var(--tn-text);
+  box-shadow: var(--tn-shadow-menu);
+}
+.tn-fpop:focus { outline: none; }
+.tn-fpop > .tn-fpop-group { padding: 0; gap: var(--tn-s1); }
+.tn-fpop > .tn-fpop-group:not([data-type="options"]) { min-width: var(--tn-sz-260); padding: var(--tn-s2) var(--tn-s2) var(--tn-s1); }
+.tn-fpop-list { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.tn-fopts { display: grid; grid-template-columns: minmax(0, 1fr); overflow-y: auto; overscroll-behavior: contain; max-height: min(var(--tn-sz-280), var(--tn-sz-45dvh)); }
+.tn-fopt[hidden] { display: none; }
+.tn-fopt:not(.is-on) > .tn-menu-ic > .tn-icon { visibility: hidden; }
+.tn-fopt.is-on > .tn-menu-ic { color: var(--tn-accent); }
+.tn-fpop .tn-combo-search { margin-bottom: var(--tn-s1); }
+.tn-fpop-foot { display: flex; justify-content: flex-end; padding: var(--tn-s2) var(--tn-s1) var(--tn-s1); border-top: 1px solid var(--tn-sep); margin-top: var(--tn-s1); }
+.tn-fpop-foot[hidden] { display: none; }
+
 /* sort sheet: every sortable column, the current one with its direction */
 .tn-sortlist { display: grid; margin: calc(-1 * var(--tn-s2)) calc(-1 * var(--tn-s4)); }
 .tn-sortopt { display: flex; align-items: center; justify-content: space-between; gap: var(--tn-s3); min-height: var(--tn-sz-44); padding: var(--tn-s2) var(--tn-s4); text-align: left; font-size: var(--tn-fs-body); color: var(--tn-text); }
