@@ -244,3 +244,70 @@ export function grabThumb(i, lo, hi) {
   if (lo === hi) return null;
   return i - lo <= hi - i ? 'lo' : 'hi';
 }
+
+/* ============================== ratingField: values (no DOM, 0.33) ============================== */
+
+/** @typedef {{ max?: number, step?: number }} RatingScale max stars (default 5) and the step: 0.5 (half stars, default) or 1. */
+
+/**
+ * The scale of a rating with its defaults: max a whole number ≥ 1 (default 5), step 0.5 or 1 (anything else: 1).
+ * @param {RatingScale} [o]
+ * @returns {{ max: number, step: number }}
+ */
+export function ratingScale({ max = 5, step = 0.5 } = {}) {
+  return { max: Math.max(1, Math.round(Number(max) || 5)), step: step === 0.5 ? 0.5 : 1 };
+}
+
+/**
+ * A value as the rating holds it: snapped to the step and at most max; nothing, 0 or less, or not a number → null (not rated).
+ * @param {unknown} v
+ * @param {RatingScale} [o]
+ * @returns {number | null}
+ */
+export function ratingValue(v, o) {
+  const { max, step } = ratingScale(o);
+  const n = typeof v === 'number' ? v : v == null || v === '' ? NaN : Number(v);
+  if (!Number.isFinite(n)) return null;
+  const snapped = roundTo(Math.round(n / step) * step, step);
+  return snapped <= 0 ? null : Math.min(max, snapped);
+}
+
+/**
+ * The rating a pointer at x (px from the left edge of the stars) chooses on stars `width` px wide: the step under the pointer, rounded up –
+ * the left half of the third star is 2.5, its right half 3. At least one step (a touch at the very left edge rates, it never clears).
+ * @param {number} x
+ * @param {number} width
+ * @param {RatingScale} [o]
+ * @returns {number}
+ */
+export function ratingAt(x, width, o) {
+  const { max, step } = ratingScale(o);
+  if (!(width > 0)) return step;
+  const units = Math.ceil(Math.max(0, Math.min(1, x / width)) * (max / step) - 1e-9);
+  return roundTo(Math.max(1, units) * step, step);
+}
+
+/**
+ * The next rating by keys: dir ±1 steps, from no rating up starts at one step; down stops at one step (only Delete clears) and does nothing
+ * without a rating.
+ * @param {number | null} cur
+ * @param {number} dir
+ * @param {RatingScale} [o]
+ * @returns {number | null}
+ */
+export function ratingStep(cur, dir, o) {
+  const { max, step } = ratingScale(o);
+  if (cur == null) return dir > 0 ? Math.min(max, roundTo(step * Math.round(dir), step)) : null;
+  return Math.max(step, Math.min(max, roundTo(cur + dir * step, step)));
+}
+
+/**
+ * The symbol of every star for a value: 'star-filled' (whole), 'star-half', 'star' (empty).
+ * @param {number | null} v
+ * @param {RatingScale} [o]
+ * @returns {Array<'star' | 'star-half' | 'star-filled'>}
+ */
+export function ratingIcons(v, o) {
+  const { max } = ratingScale(o);
+  return Array.from({ length: max }, (_, k) => (v == null ? 'star' : v >= k + 1 ? 'star-filled' : v >= k + 0.5 ? 'star-half' : 'star'));
+}

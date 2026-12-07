@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setLocale } from '../js/i18n.js';
-import { parseNumber, roundTo, validateValue, validationText, filterOptions, isoDay, addDays, rangeFromPreset, presetOf, dayStart, imeComposing, toggleKept, sliderStops, stopIndex, rangeOfStops, grabThumb, SLIDER_STOPS_MAX } from '../js/inputs-data.js';
+import { parseNumber, roundTo, validateValue, validationText, filterOptions, isoDay, addDays, rangeFromPreset, presetOf, dayStart, imeComposing, toggleKept, sliderStops, stopIndex, rangeOfStops, grabThumb, SLIDER_STOPS_MAX, ratingScale, ratingValue, ratingAt, ratingStep, ratingIcons } from '../js/inputs-data.js';
 
 test('parseNumber: decimal comma and point, empty, junk', () => {
   assert.equal(parseNumber('1,5'), 1.5);
@@ -115,4 +115,45 @@ test('grabThumb: outside the range the nearer end, inside the nearer thumb, both
   assert.equal(grabThumb(3, 2, 5), 'lo');
   assert.equal(grabThumb(4, 2, 5), 'hi');
   assert.equal(grabThumb(3, 3, 3), null);
+});
+
+test('rating (0.33): scale, value, pointer position, keys and the symbol of every star', () => {
+  assert.deepEqual(ratingScale(), { max: 5, step: 0.5 });
+  assert.deepEqual(ratingScale({ max: 10, step: 1 }), { max: 10, step: 1 });
+  assert.deepEqual(ratingScale({ step: 0.25 }), { max: 5, step: 1 });   // only halves or wholes
+  // value: snapped to the step, at most max; nothing or 0 = not rated
+  assert.equal(ratingValue(3.5), 3.5);
+  assert.equal(ratingValue(3.3), 3.5);
+  assert.equal(ratingValue(3.2), 3);
+  assert.equal(ratingValue(3.5, { step: 1 }), 4);
+  assert.equal(ratingValue(7), 5);
+  assert.equal(ratingValue('4'), 4);
+  for (const v of [null, undefined, '', 0, -1, 0.2, NaN, 'x']) assert.equal(ratingValue(v), null, String(v));
+  // pointer: five stars of 20 px = 100 px; the left half of a star is the half, the right half the whole star
+  assert.equal(ratingAt(0, 100), 0.5);     // the very left edge rates one step, never 0
+  assert.equal(ratingAt(9, 100), 0.5);
+  assert.equal(ratingAt(11, 100), 1);
+  assert.equal(ratingAt(45, 100), 2.5);
+  assert.equal(ratingAt(50, 100), 2.5);
+  assert.equal(ratingAt(51, 100), 3);
+  assert.equal(ratingAt(100, 100), 5);
+  assert.equal(ratingAt(140, 100), 5);     // dragged beyond the right end
+  assert.equal(ratingAt(-30, 100), 0.5);   // and beyond the left one
+  assert.equal(ratingAt(41, 100, { step: 1 }), 3);
+  assert.equal(ratingAt(10, 0), 0.5);
+  // keys
+  assert.equal(ratingStep(3, 1), 3.5);
+  assert.equal(ratingStep(3, -1), 2.5);
+  assert.equal(ratingStep(5, 1), 5);
+  assert.equal(ratingStep(0.5, -1), 0.5);  // down stops at one step: only Delete clears
+  assert.equal(ratingStep(null, 1), 0.5);
+  assert.equal(ratingStep(null, -1), null);
+  assert.equal(ratingStep(3, 2), 4);       // PageUp: a whole star
+  assert.equal(ratingStep(null, 2), 1);
+  assert.equal(ratingStep(4, 1, { step: 1 }), 5);
+  // symbols
+  assert.deepEqual(ratingIcons(3.5), ['star-filled', 'star-filled', 'star-filled', 'star-half', 'star']);
+  assert.deepEqual(ratingIcons(null), ['star', 'star', 'star', 'star', 'star']);
+  assert.deepEqual(ratingIcons(5), Array(5).fill('star-filled'));
+  assert.deepEqual(ratingIcons(2, { max: 3 }), ['star-filled', 'star-filled', 'star']);
 });
