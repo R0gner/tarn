@@ -76,6 +76,38 @@ Never a disclaimer or a method note ([what goes on a view](dashboard-guidelines.
 Detail layout, top to bottom: `banner()` → (0.22) what matters now, `keyFigures()` with its chart → `facts('Status', kv(…))` → history (`heatRow`, chart) → `facts('Events', log(…))` → `facts('Technical', kv(…, { mono: true }))` →
 actions (`toolbarRow`, `menu`).
 
+## Cards with pictures
+
+Things that are recognised by their picture – a book, a film, a device, a person – as upright cards: in a **grid** that grows while the reader scrolls, or
+in a **row** that scrolls sideways. A list row with a small picture beside a long title stays `mediaRow()` (listings, search hits).
+
+```js
+const card = (b) => mediaCard({
+  image: b.cover, title: b.title, lines: [String(b.year)], key: b.id, onClick: () => app.open(b.id),
+  badge: b.loan ? badge(t('books.onLoan'), { tone: 'warn' }) : null,       // one state on the picture, top left
+  corner: rating(b),                                                       // one small value, bottom left
+  action: iconButton('bookmark', { label: t('books.mark', { title: b.title }), pressed: b.marked, onToggle }),   // one toggle, top right
+});
+card({ flush: true, bleed: true }, head, mediaGrid(rows, card, { id: 'books', key: (b) => b.id, label: t('books.title') }));   // under a table head
+mediaRail(rows.slice(0, 20), card, { title: t('books.new'), count: rows.length, onTitle: () => app.go('books'), go: 'view', bleed: true });
+```
+
+| Function | Options |
+|---|---|
+| `mediaCard({ image, ratio, round, title, lines, badge, corner, action, onClick, go, key, selected, label, titleLines })` | one thing upright: the picture in a fixed aspect ratio (`ratio` `'2:3'` cover, the default · `'16:9'` a still, an episode, a device · `'1:1'` a portrait, a logo; `round: true` draws a 1:1 picture as a circle), below it the title (`titleLines` 1–3, default 2, then “…”) and the board's `lines` (one line each: a year, a reason). `image`: a URL or `{ src, alt }` (`alt` is data; default empty, the title says it). On the picture at most `badge` (top left, a `badge(text, { tone })` for a state), `corner` (bottom left, a short value) and `action` (top right, one control such as a toggle; it does not open the card) – both marks sit on the media veil, so a tone stays readable on any picture; “on” of the action is the accent. With `onClick` the whole card is the button; no chevron (a picture says that it opens), `go: 'view'` puts the link symbol after the title. `MEDIA_RATIOS` lists the ratios |
+| `mediaGrid(items, card, { min, key, id, load, more, step, empty, label })` | cards in columns of at least `min` px (default 150, a 16:9 grid 260; a phone takes 64 % of it, so covers stand three abreast at 390 px), the columns share the rest. Never cut, like `growList()`: 24 cards at first and per step while the reader scrolls (`step`), `load(offset)` + `more` ask the board for the rest, `key` drops doubles, `id` keeps the drawn cards across redraws (the scroll position stays). Arrow keys move between the cards (Up/Down by a row), Home/End to the first and last drawn card. Inside a `card({ flush })` it keeps the card's padding |
+| `mediaRail(items, card, { title, count, info, onTitle, go, label, width, bleed, empty })` | a titled row of cards that scrolls sideways and snaps to a card; heading as `section()` (`onTitle` makes the title a button, e.g. to the whole catalog, `go: 'view'` when it leaves the view). With a mouse two arrow buttons beside the title page through it (hidden when everything fits, disabled at an end); on touch the finger does it. Left/Right/Home/End move the focus. `width`: the card width (default 150, 16:9 260; a phone 64 %). `bleed: true` at page level reaches the phone's screen edges like `card({ bleed })`. All its cards are drawn; their pictures load when they come near the visible part of the row |
+
+- **No jump:** the picture box has its size before the picture arrives (aspect ratio); no picture or a broken one leaves the calm surface with the title on it.
+- **Pictures load late:** every picture is `loading="lazy"`; in a row a picture gets its source only when its card comes within half a row width of the
+  visible part (the browser alone would fetch about two screens of a row at once).
+- **The head:** a grid and a table of the same things share one `tableHead({ table, search: 'field', filtersShown: 'auto', layout })` (the layout switch
+  grid/table); the board draws the grid in the table's order (`tbl.getSort()`, `tn-table-sort`). Gallery: “Cards with pictures”.
+- **Detail:** a card opens its thing's detail in the view (`app.open(id)`, `key` marks it as selected); a thing big enough for a page of its own is a
+  later kit topic (subpages).
+- Pure parts (`mediaRatio`, `mediaImage`, `gridColumns`, `gridMove`, `railTarget`, `railEnds`, `MEDIA_STEP`) in `js/media-data.js`, unit tests
+  `tests/media.test.mjs`; overlay scenarios `media-grid` and `media-rail`; tempo case `media-filter-1000`.
+
 ## Table
 
 ```js
@@ -347,7 +379,7 @@ Pure parts (axis, rubber band, release, marker, sideways scrollers) in `js/swipe
 ## Where a tap leads (`go`)
 
 A tap on a row or tile opens the detail **in the view you are in**: the chevron (`go: 'detail'`, the default with `onClick`). A tap that leads
-**into another view** shows the link symbol (`arrow-up-right`) instead: `go: 'view'` on `metricRow`, `statTile`, `mediaRow`, `table` (all
+**into another view** shows the link symbol (`arrow-up-right`) instead: `go: 'view'` on `metricRow`, `statTile`, `mediaRow`, `mediaCard`, the title of `mediaRail`, `table` (all
 rows) and `button` (after the text, e.g. “Open in Jobs” at the bottom of a detail; `detailOf(…, { link: true })` sets it by itself). `go` is
 never guessed from `onClick`; set it where the handler calls `app.go()`. The element carries `data-go`; verify (`go-symbol`) checks that a
 `go: 'view'` element shows the link symbol and no chevron, and that a `detail` one shows no link symbol. `GO_ICONS` names the symbols,

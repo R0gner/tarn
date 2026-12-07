@@ -14,15 +14,16 @@
   const findings = [], runs = [];
   const LAYER = 'dialog, .tn-inspector, .tn-sidebar, .tn-toolbar, [popover], .tn-info, .tn-menu, .tn-toast, .tn-datacard, .tn-tooltip';
   const DATA = 'table, .tn-table, .tn-log, .tn-chat-log, pre, code, .tn-md, .tn-num, .tn-mono, .tn-kv, .tn-badge, .tn-chart, svg, .tn-heat, .tn-tl, .tn-field, .tn-form, '
-    + 'input, textarea, select, label, button:not(.tn-row-btn):not(.tn-stat-btn), .tn-seg, .tn-tabs, .tn-filterbar, .tn-progress, .tn-usage, .g-code, .g-state-l, .g-swatch';
-  const UNIT = '.tn-row, .tn-stat, .tn-card, .tn-section';
-  const kindOf = (el) => (el.matches('.tn-row') ? 'row' : el.matches('.tn-stat') ? 'tile' : el.matches('.tn-card') ? 'card' : 'section');
+    + 'input, textarea, select, label, button:not(.tn-row-btn):not(.tn-stat-btn):not(.tn-mcard-btn), .tn-seg, .tn-tabs, .tn-filterbar, .tn-progress, .tn-usage, .g-code, .g-state-l, .g-swatch';
+  /* a media card (0.30) counts like a row: its title and lines are the thing's text, 120 characters at most */
+  const UNIT = '.tn-row, .tn-mcard, .tn-stat, .tn-card, .tn-section';
+  const kindOf = (el) => (el.matches('.tn-row, .tn-mcard') ? 'row' : el.matches('.tn-stat') ? 'tile' : el.matches('.tn-card') ? 'card' : 'section');
   const ignored = (el) => !!el.closest('[inert], [data-verify-ignore]');
   const visible = (el) => (el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : !!el.getClientRects().length);
   const words = (s) => (s.match(/\p{L}[\p{L}'’-]+/gu) || []).length;
   const norm = (s) => s.replace(/\s+/g, ' ').trim();
   const desc = (el) => el.tagName.toLowerCase() + [...el.classList].filter((c) => /^(tn|g)-/.test(c)).slice(0, 2).map((c) => '.' + c).join('');
-  const where = (el) => norm(el.querySelector('.tn-card-title, .tn-section-title, .tn-stat-label, .tn-row-title')?.textContent || '').slice(0, 40) || desc(el);
+  const where = (el) => norm(el.querySelector('.tn-card-title, .tn-section-title, .tn-stat-label, .tn-row-title, .tn-mcard-title')?.textContent || '').slice(0, 40) || desc(el);
   const blockOf = (n) => {
     let el = n.parentElement;
     while (el && getComputedStyle(el).display.startsWith('inline') && !el.matches(UNIT)) el = el.parentElement;

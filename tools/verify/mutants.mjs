@@ -537,6 +537,49 @@ export const MUTANTS = [
     patch: [{ file: 'js/swipe.js', from: "const still = () => tokenMs('--tn-t-close') <= 0;", to: 'const still = () => false;' }],
   },
   {
+    // 0.30 mediaGrid(): a grid that draws every card at once (no steps) – 1,000 covers in one go
+    id: 'media-grid-draws-all',
+    check: 'overlay', scenarios: ['media-grid'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/media.js', from: 'items, draw, { ...o, step });', to: 'items, draw, { ...o, step: 0 });' }],
+  },
+  {
+    // 0.30 mediaCard(): a picture box without its aspect ratio waits for the image (and jumps when it loads; a lazy image has no height at all)
+    id: 'media-image-jumps',
+    check: 'overlay', scenarios: ['media-grid'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-mcard-media, .tn-mcard[data-ratio] .tn-mcard-media { aspect-ratio: auto !important; }',
+  },
+  {
+    // 0.30 mediaGrid(): the arrow keys ignore the columns – Down moves to the neighbour instead of the card below
+    id: 'media-grid-keys',
+    check: 'overlay', scenarios: ['media-grid'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/media.js', from: 'gridMove(i, e.key, gridColumns(tops), list.length)', to: 'gridMove(i, e.key, 1, list.length)' }],
+  },
+  {
+    // 0.30 mediaRail(): the browser's lazy loading alone fetches about two screens of a row at once
+    id: 'media-rail-loads-all',
+    check: 'overlay', scenarios: ['media-rail'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/media.js', from: '  lazyAlong(track);\n', to: '' }],
+  },
+  {
+    // 0.30 mediaRail(): overflow-x auto alone makes overflow-y auto; a card a few px taller than the row's box (here a negative margin) then lets a
+    // vertical swipe on the row move the row instead of the page
+    id: 'media-rail-scrolls-vertically',
+    page: 'gallery', views: ['media'], sizes: ['phone'], expect: ['scroll-y'],
+    css: '.tn-mrail-track { overflow-y: auto !important; } .tn-mrail-track > .tn-mcard { margin-block-end: calc(-1 * var(--tn-s1)); }',
+  },
+  {
+    // 0.30 mediaRail({ bleed }): the row reaches the phone's screen edge by the page edge, not further
+    id: 'rail-bleed-too-far',
+    page: 'gallery', views: ['media'], sizes: ['phone'], expect: ['overflow'],
+    css: '.tn-mrail-bleed .tn-mrail-track { margin-inline: calc(-2 * var(--tn-page-x)) !important; }',
+  },
+  {
+    // 0.30 mediaRail({ bleed }): only on a phone – on a desktop a bleeding row sticks out of the content
+    id: 'rail-bleed-desktop',
+    page: 'gallery', views: ['media'], sizes: ['desktop'], expect: ['overflow'],
+    css: '.tn-mrail-bleed .tn-mrail-track { margin-inline: calc(-1 * var(--tn-page-x)); }',
+  },
+  {
     // earlier timeline fault: overflow-x auto alone makes overflow-y auto; the bars' hit area sticks out a few px below the grid, so a vertical
     // swipe on the timeline scrolled the timeline by about a millimetre and the page did not move
     id: 'timeline-scrolls-vertically',

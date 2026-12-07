@@ -371,6 +371,88 @@
 .tn-go { display: inline-grid; place-items: center; flex: none; color: var(--tn-text-3); }
 @media (hover: hover) { .tn-row-btn:hover .tn-go, .tn-stat-btn:hover .tn-go { color: var(--tn-text-2); } }
 
+/* ============ Media (media.js): card, grid, rail ============
+   A card is one thing upright: the picture in a fixed aspect ratio (no jump while it loads; no picture or a broken one = the calm surface with
+   the title), the title (2 lines, then "…") and the board's lines below. On the picture only the kit's marks: a badge top left, a corner value
+   bottom left (both on the media veil; color-scheme dark keeps tone colours readable on it) and one action top right. Hover, press, selection
+   and focus are drawn on the picture (the focus ring inside it, so a rail's scroller never cuts it). The width comes from the grid or the rail:
+   desktop 150 px for covers, 260 px for 16:9, a phone 64 % of that (three cover columns at 390 px); the density does not change it. */
+.tn-mcard { position: relative; min-width: 0; display: grid; }
+.tn-mcard-body {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: var(--tn-s2) var(--tn-s1); min-width: 0;
+  padding: 0; text-align: left; color: inherit; border-radius: var(--tn-r);
+}
+.tn-mcard-btn { position: relative; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tn-mcard-btn:focus-visible { outline: none; }
+.tn-mcard-media {
+  grid-column: 1 / -1; position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden;
+  border: 1px solid var(--tn-border); border-radius: var(--tn-r); background: var(--tn-card-2);
+}
+.tn-mcard[data-ratio="16:9"] .tn-mcard-media { aspect-ratio: 16 / 9; }
+.tn-mcard[data-ratio="1:1"] .tn-mcard-media { aspect-ratio: 1; }
+.tn-mcard-round .tn-mcard-media { border-radius: 50%; }
+.tn-mcard-media::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.tn-mcard-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.tn-mcard-media.is-empty .tn-mcard-ph {
+  position: absolute; inset: var(--tn-s2); display: -webkit-box; align-self: center; margin: auto; height: fit-content;
+  text-align: center; font-size: var(--tn-fs-label); line-height: var(--tn-lh); color: var(--tn-text-2); hyphens: auto;
+}
+.tn-mcard-round .tn-mcard-media.is-empty .tn-mcard-ph { inset: var(--tn-s4); }
+.tn-mcard-badge, .tn-mcard-corner, .tn-mcard-action { position: absolute; display: flex; max-width: calc(100% - var(--tn-s2)); color-scheme: dark; }
+.tn-mcard-badge { top: var(--tn-s1); left: var(--tn-s1); border-radius: var(--tn-r-sm); background: var(--tn-media-veil-hover); }   /* the stronger veil: a tone text stays 4.5:1 also over a light picture */
+.tn-mcard-badge .tn-badge { min-width: 0; overflow: hidden; text-overflow: ellipsis; background: none; }   /* the veil is its surface: the tone's text on it */
+.tn-mcard-corner {
+  left: var(--tn-s1); bottom: var(--tn-s1); align-items: center; gap: var(--tn-s1); height: var(--tn-badge-h); padding: 0 var(--tn-sp-6);
+  border-radius: var(--tn-r-sm); background: var(--tn-media-veil); color: var(--tn-text-on-media);
+  font-size: var(--tn-fs-xs); font-weight: var(--tn-fw-strong); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden;
+}
+.tn-mcard-action { top: var(--tn-s1); right: var(--tn-s1); border-radius: var(--tn-r); background: var(--tn-media-veil); }
+.tn-mcard-action .tn-iconbtn { width: var(--tn-sz-28); height: var(--tn-sz-28); color: var(--tn-text-on-media); }
+.tn-mcard-action .tn-iconbtn[aria-pressed="true"] { background: var(--tn-accent); color: var(--tn-text-on-accent); }   /* "on" is the accent, readable on any picture */
+.tn-mcard-cap { display: grid; gap: var(--tn-sp-2); min-width: 0; align-content: start; }
+.tn-mcard-title { font-size: var(--tn-fs-body); font-weight: var(--tn-fw-label); line-height: var(--tn-lh); color: var(--tn-text); hyphens: auto; }
+.tn-mcard-line { font-size: var(--tn-fs-label); color: var(--tn-text-2); font-variant-numeric: tabular-nums; }
+.tn-mcard-body > .tn-go { grid-column: 2; grid-row: 2; align-self: start; }
+.tn-mcard-btn.is-hover .tn-mcard-media::after { background: var(--tn-hover); }
+@media (hover: hover) { .tn-mcard-btn:hover .tn-mcard-media::after { background: var(--tn-hover); } .tn-mcard-btn:hover .tn-go { color: var(--tn-text-2); } }
+.tn-mcard-btn.is-down .tn-mcard-media::after, .tn-mcard-btn.is-pressed .tn-mcard-media::after { background: var(--tn-press); }
+.tn-mcard-body.is-selected .tn-mcard-media { outline: var(--tn-ring) solid var(--tn-accent); outline-offset: calc(-1 * var(--tn-ring)); }
+.tn-mcard-btn:focus-visible .tn-mcard-media { outline: var(--tn-ring) solid var(--tn-focus); outline-offset: calc(-1 * var(--tn-ring)); }
+
+/* mediaGrid(): columns of at least --tn-mgrid-min (the option min) share the width; inside a flush card the grid keeps the card's padding */
+.tn-mgrid {
+  --tn-mgrid-def: var(--tn-sz-150);
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--tn-mgrid-min, var(--tn-mgrid-def)), 100%), 1fr));
+  gap: var(--tn-s4) var(--tn-s3); align-items: start;
+}
+.tn-mgrid[data-ratio="16:9"] { --tn-mgrid-def: var(--tn-sz-260); }   /* data-ratio: the ratio of the first card (set by mediaGrid; no :has(), it costs on every redraw) */
+.tn-card-flush .tn-mgrid { padding: var(--tn-s3); }
+
+/* mediaRail(): one line that scrolls sideways and snaps to a card; never vertically (verify rule scroll-y): overflow-y hidden, so a few px a
+   card might stick out never make the row scroll under a vertical swipe. The arrows only with a mouse. */
+.tn-mrail-track {
+  --tn-mrail-def: var(--tn-sz-150);
+  position: relative; display: flex; align-items: start; gap: var(--tn-s3); min-width: 0;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.tn-mrail-track::-webkit-scrollbar { display: none; }
+.tn-mrail-track[data-ratio="16:9"] { --tn-mrail-def: var(--tn-sz-260); }
+.tn-mrail-track > .tn-mcard { flex: none; width: var(--tn-mrail-w, var(--tn-mrail-def)); scroll-snap-align: start; }
+.tn-card-flush .tn-mrail-track { padding-inline: var(--tn-s3); scroll-padding-inline: var(--tn-s3); }
+.tn-mrail-nav { display: flex; gap: var(--tn-s1); }
+.tn-mrail-nav[hidden] { display: none; }
+@media (pointer: coarse) { .tn-mrail-nav { display: none; } }
+.tn-mrail-more { position: relative; display: inline-flex; align-items: center; gap: var(--tn-s1); min-width: 0; max-width: 100%; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.tn-mrail-more .tn-go .tn-icon { width: var(--tn-sz-16); height: var(--tn-sz-16); }
+@media (hover: hover) { .tn-mrail-more:hover { color: var(--tn-text); } .tn-mrail-more:hover .tn-go { color: var(--tn-text-2); } }
+@media (pointer: coarse) { .tn-mrail-more::before { content: ''; position: absolute; inset: calc(-1 * var(--tn-s2)) 0; } }
+@media (max-width: 599px) {
+  .tn-mgrid { grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--tn-mgrid-min, var(--tn-mgrid-def)) * .64), 100%), 1fr)); gap: var(--tn-s3) var(--tn-s2); }
+  .tn-mrail-track { gap: var(--tn-s2); }
+  .tn-mrail-track > .tn-mcard { width: calc(var(--tn-mrail-w, var(--tn-mrail-def)) * .64); }
+  .tn-mrail-bleed .tn-mrail-track { margin-inline: calc(-1 * var(--tn-page-x)); padding-inline: var(--tn-page-x); scroll-padding-inline: var(--tn-page-x); }
+}
+
 /* ============ Table ============ */
 .tn-table-wrap { min-width: 0; }
 .tn-table-more { display: flex; align-items: center; justify-content: space-between; gap: var(--tn-s3); padding: var(--tn-s2) var(--tn-s3); color: var(--tn-text-2); font-size: var(--tn-fs-label); border-top: 1px solid var(--tn-sep); }

@@ -6,7 +6,7 @@ div.tn-app @0,0 392x1156
         span.tn-bicon @-260,16 24x24
           img.tn-bicon-img @-260,16 24x24
         span.tn-ellipsis "Tarn Gallery" @-224,16 100x24
-    nav.tn-nav "Views" @-272,56 256x1148
+    nav.tn-nav "Views" @-272,56 256x1196
       div.tn-nav-group [presentation] "Core · Tokens" @-272,56 256x32
       a.tn-nav-item @-272,88 256x48
         svg.tn-icon @-260,104 20x20
@@ -36,45 +36,48 @@ div.tn-app @0,0 392x1156
         span.tn-ellipsis "Rows and facts" @-228,532 124x24
       a.tn-nav-item @-272,568 256x48
         svg.tn-icon @-260,580 20x20
-        span.tn-ellipsis "Table and filter" @-228,580 124x24
-        span.tn-badge.tn-badge-bad.tn-badge-count "1" @-56,580 24x24
+        span.tn-ellipsis "Cards with pictures" @-228,580 160x24
       a.tn-nav-item @-272,616 256x48
         svg.tn-icon @-260,632 20x20
-        span.tn-ellipsis "Confirm and actions" @-228,628 168x24
+        span.tn-ellipsis "Table and filter" @-228,628 124x24
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @-56,628 24x24
       a.tn-nav-item @-272,664 256x48
         svg.tn-icon @-260,680 20x20
-        span.tn-ellipsis "Menus and feedback" @-228,676 172x24
+        span.tn-ellipsis "Confirm and actions" @-228,676 168x24
       a.tn-nav-item @-272,716 256x48
         svg.tn-icon @-260,728 20x20
-        span.tn-ellipsis "Charts" @-228,728 56x24
+        span.tn-ellipsis "Menus and feedback" @-228,728 172x24
       a.tn-nav-item @-272,764 256x48
         svg.tn-icon @-260,776 20x20
-        span.tn-ellipsis "Markdown" @-228,776 88x24
+        span.tn-ellipsis "Charts" @-228,776 56x24
       a.tn-nav-item @-272,812 256x48
         svg.tn-icon @-260,828 20x20
-        span.tn-ellipsis "Chat" @-228,824 40x24
+        span.tn-ellipsis "Markdown" @-228,824 88x24
       a.tn-nav-item @-272,860 256x48
         svg.tn-icon @-260,876 20x20
-        span.tn-ellipsis "States and sheets" @-228,872 148x24
+        span.tn-ellipsis "Chat" @-228,872 40x24
       a.tn-nav-item @-272,912 256x48
         svg.tn-icon @-260,924 20x20
-        span.tn-ellipsis "Data sources" @-228,924 108x24
-      button.tn-nav-group.tn-nav-group-btn {expanded=true} @-272,960 256x48
-        span.tn-ellipsis "Shell · App frame" @-260,980 116x20
-        svg.tn-icon @-44,980 16x16
-      a.tn-nav-item @-272,1008 256x48
-        svg.tn-icon @-260,1024 20x20
-        span.tn-ellipsis "Shell and boards" @-228,1020 136x24
+        span.tn-ellipsis "States and sheets" @-228,924 148x24
+      a.tn-nav-item @-272,960 256x48
+        svg.tn-icon @-260,972 20x20
+        span.tn-ellipsis "Data sources" @-228,972 108x24
+      button.tn-nav-group.tn-nav-group-btn {expanded=true} @-272,1008 256x48
+        span.tn-ellipsis "Shell · App frame" @-260,1028 116x20
+        svg.tn-icon @-44,1032 16x16
       a.tn-nav-item @-272,1056 256x48
         svg.tn-icon @-260,1072 20x20
-        span.tn-ellipsis "Tabs in a view" @-228,1068 116x24
+        span.tn-ellipsis "Shell and boards" @-228,1068 136x24
       a.tn-nav-item @-272,1108 256x48
         svg.tn-icon @-260,1120 20x20
-        span.tn-ellipsis "NAS for the storeroom" @-228,1120 164x24
-        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-56,1120 24x24
+        span.tn-ellipsis "Tabs in a view" @-228,1120 116x24
       a.tn-nav-item @-272,1156 256x48
         svg.tn-icon @-260,1168 20x20
-        span.tn-ellipsis "Buy a switch" @-228,1168 104x24
+        span.tn-ellipsis "NAS for the storeroom" @-228,1168 164x24
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-56,1168 24x24
+      a.tn-nav-item @-272,1204 256x48
+        svg.tn-icon @-260,1220 20x20
+        span.tn-ellipsis "Buy a switch" @-228,1216 104x24
   div.tn-scrim @0,0 392x844
   div.tn-main @0,0 392x1156
     header.tn-toolbar @0,0 392x56

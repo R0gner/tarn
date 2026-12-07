@@ -35,7 +35,21 @@ const KEPT = new Map();
  * @returns {HTMLElement}
  */
 export function growList(items, render, o = {}) {
-  const { load, key, step = GROW_STEP, id, empty: emptyText, zebra = false, className } = o;
+  return growInto(() => h('div', { class: cls('tn-list', o.zebra && 'tn-zebra', o.className), role: 'list' }), items, render, o);
+}
+
+/**
+ * The engine of growList() for any container of rows or cards (mediaGrid() draws its cards into a grid with it): `box()` makes the element the
+ * rendered items are appended to (with its role and label); everything else is growList's behaviour (steps, load, key, id, empty).
+ * @template T
+ * @param {() => HTMLElement} box
+ * @param {T[]} items
+ * @param {(item: T, index: number) => HTMLElement} render
+ * @param {GrowListOptions<T>} [o]
+ * @returns {HTMLElement}
+ */
+export function growInto(box, items, render, o = {}) {
+  const { load, key, step = GROW_STEP, id, empty: emptyText } = o;
   const base = items || [];
   const kept = id ? KEPT.get(id) : undefined;
   // kept rows belong to this list only while its first page is the same length (a new filter or fresh data with other rows starts anew)
@@ -45,7 +59,7 @@ export function growList(items, render, o = {}) {
   let shown = 0, busy = false, failed = false;
   if (!known.length && !more) return empty({ title: emptyText ?? t('common.noEntries'), compact: true });
 
-  const rows = h('div', { class: cls('tn-list', zebra && 'tn-zebra', className), role: 'list' });
+  const rows = box();
   const tail = h('div', { class: 'tn-grow-end' });
   const wrap = h('div', { class: 'tn-grow' }, rows, tail);
   /** @type {IntersectionObserver | null} */ let io = null;

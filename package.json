@@ -1,6 +1,6 @@
 {
   "name": "@r0gner/tarn",
-  "version": "0.29.0",
+  "version": "0.30.0",
   "private": true,
   "description": "Tarn: a small design system for dense, calm operations interfaces. Plain ES modules and CSS, no build step. Core (primitives, inputs) and ops shell.",
   "license": "MIT",
@@ -140,6 +140,8 @@
     "js/locales/fr.js",
     "js/locales/shell.js",
     "js/markdown.js",
+    "js/media-data.js",
+    "js/media.js",
     "js/notifications-data.js",
     "js/notifications.js",
     "js/overlay.js",

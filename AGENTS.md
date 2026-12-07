@@ -163,6 +163,7 @@ settings entry at the bottom of the sidebar (the phone's drawer); do not add too
 | filters by data type | `filterBar({ filters: [{ key, label, type: 'options' \| 'bool' \| 'range' \| 'time', … }] })` + `matchFilters(row, state.f, get, { now })` |
 | ask before a dangerous action | `await confirm({ title, text, danger: true, typeToConfirm?: name })` |
 | an action that takes time (status, progress, live log) | `actionRun({ source: fn \| url, title, onCancel, onDone })` |
+| things recognised by their picture (books, films, devices, people) | `mediaGrid(items, (x) => mediaCard({ image, title, lines, badge, corner, action, onClick, key }), { id })` under the same `tableHead` as a table (layout switch grid/table); a sideways row: `mediaRail(items, card, { title, count, onTitle, go })` |
 | photos of a thing (a listing, a device) | `imageStrip(images)` in the detail; a tap opens `openImageViewer()` (carousel swipe, pinch and double-tap zoom with fling when panning, keys, Back closes it); never `<a target="_blank">` |
 | a report, running text of an agent | `markdown(text, { compact: true })` (in the detail: `facts('Run report', markdown(…, { compact: true }))`); raw HTML becomes text, links only http(s)/mailto/relative, images off |
 

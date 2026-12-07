@@ -19,6 +19,7 @@ export const RULES = [
   [/^gallery\/gallery-inputs\.js$/, G('inputs')],
   [/^gallery\/gallery-forms\.js$/, G('forms', 'actions')],
   [/^gallery\/gallery-chat\.js$/, G('chat')],
+  [/^gallery\/gallery-media\.js$/, G('media')],
   [/^gallery\/gallery2\.js$/, G('themes', 'controls', 'feedback', 'charts', 'shell')],
   [/^gallery\//, G()],
   // the starter page (core only)
@@ -33,6 +34,7 @@ export const RULES = [
   [/^js\/(inputs|inputs-data|form|confirm|actionrun|actions-data)\.js$/, join(G('inputs', 'forms', 'actions', 'states', 'feedback'), { board: ['jobs', 'deploy'], 'board-de': ['jobs', 'deploy'], 'board-fr': ['jobs', 'deploy'], starter: null, 'starter-de': null })],
   [/^js\/markdown\.js$/, join(G('markdown', 'states'), { board: ['jobs'], 'board-de': ['jobs'], 'board-fr': ['jobs'] })],
   [/^js\/chat(-data)?\.js$/, G('chat')],
+  [/^js\/media(-data)?\.js$/, G('media')],
   // snapshot files: exactly this page and view
   [/^tests\/snapshots\//, 'snapshot'],
   // everything else (tokens, css, shell, router, controls, components, i18n, locales, fonts, icons, tools/verify, …)

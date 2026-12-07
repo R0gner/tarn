@@ -11,6 +11,7 @@ import { VERSION } from '../js/version.js';
 import { viewInputs } from './gallery-inputs.js';
 import { viewForms, viewActions } from './gallery-forms.js';
 import { viewChat } from './gallery-chat.js';
+import { viewMedia, mediaDetail } from './gallery-media.js';
 import { REPORT, SECURITY_CASES } from './markdown-sample.js';
 import { mockPush } from './mock-push.js';
 import { viewDataSources, dataSourcesSource, dataSourcesReady } from './gallery-data.js';
@@ -678,6 +679,7 @@ const app = createApp({
     { id: 'forms', label: 'Forms', icon: 'rocket', render: viewForms },
     { id: 'cards', group: 'Shell · Components', label: 'Cards and tiles', icon: 'box', render: viewCards, detail: jobDetail },
     { id: 'rows', label: 'Rows and facts', icon: 'list', render: viewRows, detail: jobDetail },
+    { id: 'media', label: 'Cards with pictures', icon: 'grid', render: viewMedia, detail: mediaDetail },
     { id: 'table', label: 'Table and filter', icon: 'server', render: viewTable, detail: jobDetail, count: tableCount },
     { id: 'actions', label: 'Confirm and actions', icon: 'check', render: viewActions },
     { id: 'feedback', label: 'Menus and feedback', icon: 'info', render: viewFeedback },

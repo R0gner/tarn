@@ -3,6 +3,23 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.30.0
+
+Cards with pictures: a cover card, a grid that grows while scrolling and a sideways row (FUN-224, Heimkino board move; K2).
+
+### Added
+- **`mediaCard({ image, ratio, round, title, lines, badge, corner, action, onClick, go, key, selected, label, titleLines })`**: one thing upright – the picture in a fixed aspect ratio (`'2:3'` cover, `'16:9'`, `'1:1'`, `round`), title (2 lines, then “…”) and the board's lines below. On the picture only the kit's marks: `badge` top left, `corner` bottom left (both on the media veil, the tone's text on it) and one `action` top right (its “on” is the accent). No picture or a broken one: the calm surface with the title. The whole card is the button; `go: 'view'` shows the link symbol. `MEDIA_RATIOS`.
+- **`mediaGrid(items, card, { min, key, id, load, more, step, empty, label })`**: cards in columns of at least `min` px (150, 16:9 260; a phone 64 %: three covers at 390 px); never cut – 24 cards per step while scrolling, `load`/`more` like `growList`, `id` keeps the drawn cards across redraws; arrow keys by column, Home/End. Meant under the same `tableHead` as a table (layout switch grid/table, 0.28).
+- **`mediaRail(items, card, { title, count, info, onTitle, go, label, width, bleed, empty })`**: a titled row that scrolls sideways with snap; arrow buttons beside the title with a mouse (disabled at an end, gone when everything fits), none on touch; Left/Right/Home/End; never scrolls vertically; `bleed` reaches the phone's screen edges at page level. Its pictures get their source only within half a row width of the visible part (the browser's own lazy loading fetched about two screens of a row at once).
+- Texts `media.rail`, `media.prev`, `media.next` (en, de, es, fr).
+- Gallery view “Cards with pictures”: every card state (badge, corner, action on/off, selected, hover, pressed, no picture, broken picture, long title, `go: 'view'`, display only), the three ratios and round, the grid under the wide table head with a layout switch to a table (`?cards=1000`: a thousand books), grid states (16:9, loaded by the board, empty), rows (page-level bleed, 16:9 with arrows, round portraits, a row that fits, an empty row). Pictures: eight book covers `gallery/img/book-*.svg`.
+- verify: overlay scenarios `media-grid` and `media-rail`; mutants `media-grid-draws-all`, `media-image-jumps`, `media-grid-keys`, `media-rail-loads-all`, `media-rail-scrolls-vertically`, `rail-bleed-too-far`, `rail-bleed-desktop`. The `prose` rule counts a media card as a row (120 characters); the bleed allowance of `card({ bleed })` holds for `mediaRail({ bleed })` as well (page edge, phone only). Tempo case `media-filter-1000`. `tests/media.test.mjs`.
+- Docs: components.md “Cards with pictures”, AGENTS.md block table, checks.md.
+
+### Changed
+- `growList()` runs on an engine shared with `mediaGrid()` (`growInto(box, …)` in `js/growlist.js`); its behaviour is unchanged.
+- Snapshots gallery, gallery-de and gallery-comfortable rewritten: the new navigation entry “Cards with pictures” moves every view's sidebar; the new view has new snapshots.
+
 ## 0.29.0
 
 The frame for a board that moves onto the kit view by view (Heimkino board, FUN-220): an icon rail, an About entry, a choice of messages, the board's own router.

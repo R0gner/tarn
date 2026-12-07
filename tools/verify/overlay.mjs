@@ -721,6 +721,118 @@ export const SCENARIOS = [
       if (!st.square) left.push('the picture is not a square of at least 56 px');
       return left;
     } },
+  { id: 'media-grid', page: 'gallery', hash: 'media', overlay: '.g-shelf', focus: false,
+    // mediaGrid() (0.30): 24 cards at first, the rest step by step while scrolling; every picture keeps its box before it loads (no jump); a redraw keeps the
+    // drawn cards (id); the arrow keys move between the cards (mouse sizes); a tap opens the detail in the view
+    open: (io) => io.eval(`(() => { document.querySelector('.g-shelf').scrollIntoView({ block: 'start', behavior: 'instant' }); return true; })()`),
+    assert: async (io) => {
+      const left = [];
+      const n = () => io.eval(`document.querySelectorAll('.g-shelf .tn-mgrid > .tn-mcard').length`);
+      const n0 = await n();
+      // steps of 24: as many as the visible area and the look-ahead need, never all 120 (a desktop draws two steps at once)
+      if (!(n0 >= 24 && n0 % 24 === 0 && n0 < 120)) left.push(`the grid draws ${n0} cards at first (steps of 24, fewer than all 120 expected)`);
+      const box = await io.eval(`(() => { const c = [...document.querySelectorAll('.g-shelf .tn-mgrid > .tn-mcard .tn-mcard-media')]; if (c.length < 2) return null;
+        const a = c[0].getBoundingClientRect(), z = c[c.length - 1].getBoundingClientRect(), img = c[c.length - 1].querySelector('img');
+        return { w: a.width, h: a.height, zh: z.height, zw: z.width, loaded: !!img && img.complete && img.naturalWidth > 0 }; })()`);
+      if (!box) return [...left, 'the grid has no cards'];
+      if (Math.abs(box.h - box.w * 1.5) > 1.5) left.push(`a cover is ${Math.round(box.w)} × ${Math.round(box.h)} px (2:3 expected)`);
+      if (Math.abs(box.zh - box.h) > 1 || Math.abs(box.zw - box.w) > 1) left.push(`the last drawn card's picture is ${Math.round(box.zw)} × ${Math.round(box.zh)} px, the first ${Math.round(box.w)} × ${Math.round(box.h)}${box.loaded ? '' : ' (its image has not loaded yet: the box must not wait for it)'}`);
+      for (let i = 0; i < 8 && (await n()) < 120; i++) {   // the reader scrolls on: every time the end comes near, the next step is drawn
+        const before = await n();
+        await io.eval(`(() => { document.querySelector('.g-shelf .tn-grow-end').scrollIntoView({ block: 'end', behavior: 'instant' }); return null; })()`);
+        await io.until(`document.querySelectorAll('.g-shelf .tn-mgrid > .tn-mcard').length > ${before}`, 1500);
+      }
+      if ((await n()) < 120) left.push(`scrolling on to the end of the grid drew only ${await n()} of 120 cards`);
+      // a redraw of the view (fresh data) keeps the drawn cards: the reader is not thrown back
+      const y0 = await io.eval('scrollY');
+      await io.eval('(() => { window.tnApp.refresh(); return null; })()');
+      await io.settle();
+      const n2 = await n(), y1 = await io.eval('scrollY');
+      if (n2 < 120) left.push(`after a redraw the grid draws ${n2} cards (it had 120)`);
+      if (Math.abs(y1 - y0) > 4) left.push(`a redraw moved the page by ${Math.round(y1 - y0)} px`);
+      if (!io.mobile) {
+        // keyboard: Right to the neighbour, Down one row (as many cards as the first row holds), Home to the first
+        const k = await io.eval(`(() => { const b = [...document.querySelectorAll('.g-shelf .tn-mgrid > .tn-mcard > .tn-mcard-btn')]; const t0 = b[0].getBoundingClientRect().top;
+          const cols = b.filter((x) => Math.abs(x.getBoundingClientRect().top - t0) < 1).length; b[0].focus(); return { cols }; })()`);
+        const at = () => io.eval(`[...document.querySelectorAll('.g-shelf .tn-mgrid > .tn-mcard > .tn-mcard-btn')].indexOf(document.activeElement)`);
+        await io.key('ArrowRight', 39);
+        if ((await at()) !== 1) left.push(`ArrowRight on the first card moves the focus to card ${await at()} (1 expected)`);
+        await io.key('ArrowDown', 40);
+        if ((await at()) !== 1 + k.cols) left.push(`ArrowDown moves the focus to card ${await at()} (${1 + k.cols} expected, one row of ${k.cols})`);
+        await io.key('Home', 36);
+        if ((await at()) !== 0) left.push(`Home moves the focus to card ${await at()} (0 expected)`);
+      }
+      // a tap on a card opens its detail in this view (detail in place)
+      await io.press('.g-shelf .tn-mgrid > .tn-mcard > .tn-mcard-btn');
+      if (!(await io.until(`location.hash.startsWith('#/media?open=book-') && !!document.querySelector('.tn-inspector .tn-figs, dialog.tn-sheet[open] .tn-figs')`, 1500))) left.push(`a tap on a card does not open its detail in the view (${await io.eval('location.hash')})`);
+      return left;
+    } },
+  { id: 'media-rail', page: 'gallery', hash: 'media', overlay: '.g-rail-dev', focus: false,
+    // mediaRail() (0.30): with a mouse the arrows page through the row and land on a card's start, disabled at the ends, gone when everything
+    // fits; on touch no arrows, a sideways swipe scrolls the row and a vertical one the page (never the row); the pictures of a row load only
+    // near its visible part
+    open: async (io) => {
+      // the grids above grow when their end comes near (draw, load): scroll to the row until it stays where it is
+      const show = `(() => { document.querySelector('.g-rail-dev').scrollIntoView({ block: 'center', behavior: 'instant' }); return true; })()`;
+      const still = `(() => { const y = document.querySelector('.g-rail-dev').getBoundingClientRect().top; return new Promise((r) => setTimeout(() => r(Math.abs(document.querySelector('.g-rail-dev').getBoundingClientRect().top - y) < 1), 200)); })()`;
+      for (let i = 0; i < 4; i++) { await io.eval(show); if (await io.eval(still)) break; }
+      return io.eval(show);
+    },
+    assert: async (io) => {
+      const left = [];
+      const st = (sel) => io.eval(`(() => { const r = document.querySelector(${JSON.stringify(sel)}), t = r.querySelector('.tn-mrail-track'), nav = r.querySelector('.tn-mrail-nav');
+        const pad = parseFloat(getComputedStyle(t).scrollPaddingLeft) || 0;
+        return { x: Math.round(t.scrollLeft), top: t.scrollTop, max: t.scrollWidth - t.clientWidth, nav: !!nav && nav.checkVisibility(), prev: !!nav && nav.children[0].disabled, next: !!nav && nav.children[1].disabled,
+          onStart: [...t.children].some((c) => Math.abs(c.offsetLeft - pad - t.scrollLeft) <= 1) }; })()`);
+      // the pictures of a long row load near its visible part only, the rest when it scrolls there
+      const pics = () => io.eval(`(() => { const i = [...document.querySelectorAll('.g-rail-new .tn-mcard-img')]; return { n: i.length, loaded: i.filter((x) => x.complete && x.naturalWidth > 0).length }; })()`);
+      await io.eval(`(() => { document.querySelector('.g-rail-new').scrollIntoView({ block: 'center', behavior: 'instant' }); return null; })()`);
+      await io.until(`!!document.querySelector('.g-rail-new .tn-mcard-img')?.complete`, 1500);
+      const p0 = await pics();
+      if (!(p0.loaded > 0 && p0.loaded < p0.n)) left.push(`the row loads ${p0.loaded} of ${p0.n} pictures before it scrolls (only those near its visible part expected)`);
+      await io.eval(`(() => { const t = document.querySelector('.g-rail-new .tn-mrail-track'); t.scrollLeft = t.scrollWidth; return null; })()`);
+      // at its end every picture in view has loaded (the ones in between were never near: they wait)
+      const inView = `(() => { const t = document.querySelector('.g-rail-new .tn-mrail-track'), b = t.getBoundingClientRect(); const i = [...t.querySelectorAll('.tn-mcard-img')].filter((x) => { const r = x.getBoundingClientRect(); return r.right > b.left + 1 && r.left < b.right - 1; }); return { n: i.length, ok: i.filter((x) => x.complete && x.naturalWidth > 0).length }; })()`;
+      if (!(await io.until(`(${inView}).ok === (${inView}).n`, 3000))) { const v = await io.eval(inView); left.push(`scrolled to its end the row shows ${v.ok} of the ${v.n} pictures in view`); }
+      await io.eval(`(() => { document.querySelector('.g-rail-new .tn-mrail-track').scrollLeft = 0; document.querySelector('.g-rail-dev').scrollIntoView({ block: 'center', behavior: 'instant' }); return null; })()`);
+      await io.settle();
+      let s = await st('.g-rail-dev');
+      if (s.max <= 0) return [...left, 'the devices row fits without scrolling (it should be wider than its box)'];
+      if (io.mobile) {
+        if (s.nav) left.push('the arrows of a row show on a touch screen');
+        const r = await io.eval(`(() => { const b = document.querySelector('.g-rail-dev .tn-mrail-track').getBoundingClientRect(); return { x: Math.round(b.left + b.width * 0.7), y: Math.round(b.top + b.height * 0.3) }; })()`);
+        await io.swipe(r.x, r.y, -160); await sleep(400);
+        s = await st('.g-rail-dev');
+        if (!(s.x > 0)) left.push('a sideways swipe on the row does not scroll it');
+        // room below (the gallery may end soon after the demo): a vertical swipe on the row must scroll the page
+        await io.eval(`(() => { const sp = document.createElement('div'); sp.style.height = '1200px'; sp.setAttribute('data-verify-ignore', ''); document.querySelector('.tn-content').append(sp); return null; })()`);
+        const y0 = await io.eval('scrollY');
+        const r2 = await io.eval(`(() => { const b = document.querySelector('.g-rail-dev .tn-mrail-track').getBoundingClientRect(); return { x: Math.round(b.left + b.width * 0.5), y: Math.round(b.top + b.height * 0.5) }; })()`);
+        await io.swipeY(r2.x, r2.y, -200); await sleep(400);
+        const s2 = await st('.g-rail-dev');
+        if (!((await io.eval('scrollY')) > y0)) left.push('a vertical swipe on the row does not scroll the page');
+        if (s2.top !== 0) left.push(`a vertical swipe scrolled the row itself by ${s2.top} px`);
+        return left;
+      }
+      if (!s.nav) return [...left, 'with a mouse the row shows no arrows'];
+      if (!s.prev || s.next) left.push(`at the start the back arrow is ${s.prev ? 'disabled' : 'enabled'} and the forward arrow ${s.next ? 'disabled' : 'enabled'}`);
+      const rest = (js) => io.until(`(() => { const t = document.querySelector('.g-rail-dev .tn-mrail-track'); const x = t.scrollLeft; return new Promise((r) => setTimeout(() => r(t.scrollLeft === x && (${js})), 120)); })()`, 2000);
+      await io.press('.g-rail-dev .tn-mrail-nav .tn-iconbtn:last-child');
+      await rest('x > 0');
+      s = await st('.g-rail-dev');
+      if (!(s.x > 0)) left.push('the forward arrow does not scroll the row');
+      else if (!s.onStart && s.x < s.max - 1) left.push(`after the forward arrow the row stops at ${s.x} px, not at the start of a card (nor at its end)`);
+      if (s.prev) left.push('after scrolling forward the back arrow stays disabled');
+      await io.press('.g-rail-dev .tn-mrail-nav .tn-iconbtn:first-child');
+      await rest('x < 2');
+      s = await st('.g-rail-dev');
+      if (s.x > 1) left.push(`the back arrow leaves the row at ${s.x} px (0 expected)`);
+      // a row whose cards all fit has no arrows
+      const fit = await io.eval(`(() => { const r = [...document.querySelectorAll('.tn-mrail')].find((x) => x.textContent.includes('Fits without scrolling')); const nav = r?.querySelector('.tn-mrail-nav'); return !r ? 'missing' : !!nav && nav.checkVisibility(); })()`);
+      if (fit === 'missing') left.push('the row that fits is missing');
+      else if (fit) left.push('a row whose cards all fit shows arrows');
+      return left;
+    } },
   { id: 'table-load-more', page: 'gallery', hash: 'table?rows=300', overlay: '.tn-toolbar-title', focus: false,
     // long tables (0.9.2): 50 rows at first, the next 50 come by themselves when the footer scrolls near the visible area; the "Show more"
     // button stays and still works (fallback); at the end the footer disappears
