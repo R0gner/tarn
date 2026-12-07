@@ -280,14 +280,16 @@ input[type="number"].tn-input-el { appearance: textfield; }
    button that keeps its place while there is no rating (nothing moves when the first star is set). Filled stars are the accent, empty ones an outline. */
 .tn-rating { display: inline-flex; align-items: center; gap: var(--tn-s1); max-width: 100%; vertical-align: middle; }
 .tn-rating-stars {
-  display: inline-flex; flex: none; border-radius: var(--tn-r-sm); color: var(--tn-text-3); cursor: pointer;
+  display: inline-flex; flex: 0 1 auto; min-width: 0; border-radius: var(--tn-r-sm); color: var(--tn-text-3); cursor: pointer;
   touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
-.tn-rating-star { display: grid; place-items: center; width: var(--tn-rating-star); height: var(--tn-rating-star); }
-.tn-rating-star > .tn-icon { width: calc(var(--tn-rating-star) - 2 * var(--tn-sp-3)); height: calc(var(--tn-rating-star) - 2 * var(--tn-sp-3)); }
+/* a star shrinks a little where the row has no room (a comfortable phone: five 48 px stars, the number and the ×); the slider keeps its height */
+.tn-rating-star { display: grid; place-items: center; flex: 0 1 var(--tn-rating-star); min-width: 0; height: var(--tn-rating-star); }
+.tn-rating-star > .tn-icon { width: calc(var(--tn-rating-star) - 2 * var(--tn-sp-3)); height: calc(var(--tn-rating-star) - 2 * var(--tn-sp-3)); max-width: 100%; }
 .tn-rating-star.is-on { color: var(--tn-accent); }
 .tn-rating.is-preview .tn-rating-star.is-on { color: color-mix(in oklch, var(--tn-accent) 65%, var(--tn-text-3)); }   /* under the pointer, not set yet */
-.tn-rating-value { min-width: var(--tn-sz-3ch); font-size: var(--tn-fs-body); font-weight: var(--tn-fw-strong); color: var(--tn-text); }
+.tn-rating-value { flex: none; min-width: var(--tn-sz-3ch); font-size: var(--tn-fs-body); font-weight: var(--tn-fw-strong); color: var(--tn-text); }
+.tn-rating-clear { flex: none; }
 .tn-rating.is-empty .tn-rating-clear { visibility: hidden; }
 .tn-rating.is-invalid .tn-rating-star:not(.is-on) { color: var(--tn-bad); }
 .tn-rating[aria-busy="true"] .tn-rating-stars { cursor: progress; }

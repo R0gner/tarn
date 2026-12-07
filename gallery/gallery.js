@@ -95,7 +95,7 @@ toggleButton({ icon: 'check', label: 'Seen', pressed: 'mixed', onToggle })   // 
         state('hover', toggleButton({ icon: 'bell', label: 'Notify', className: 'is-hover' })),
         state('pressed', toggleButton({ icon: 'bell', label: 'Notify', className: 'is-pressed' })),
         state('disabled', toggleButton({ icon: 'check', label: 'Seen', disabled: true })),
-        state('long name', h('div', { class: 'g-narrow-s' }, toggleButton({ icon: 'bookmark', label: 'Remember for the long weekend', onToggle: noop })))),
+        state('long name, narrow room', h('div', { class: 'g-clip' }, toggleButton({ icon: 'bookmark', label: 'Remember for the long weekend', onToggle: noop })))),
       stage(state('a thing’s switches: saving works, saving fails (back after 0.4 s)', h('div', { class: 'g-togglebtns' }, toolbarRow(
         toggleButton({ icon: 'bookmark', label: 'Watchlist', onToggle: (on) => toast(on ? 'On the watchlist' : 'Off the watchlist', { tone: 'ok' }) }),
         toggleButton({ icon: 'check', label: 'Seen', pressed: 'mixed', onToggle: () => new Promise((_, no) => setTimeout(() => { toast('Saving failed', { tone: 'bad' }); no(new Error('offline')); }, 400)) }),

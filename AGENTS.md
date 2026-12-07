@@ -161,6 +161,8 @@ settings entry at the bottom of the sidebar (the phone's drawer); do not add too
 | a small share/fill level | `donut()` |
 | a log | `log(entries)` |
 | several boards, switching between them | `createApp({ icon, boards, categories, boardId })`; `boards` as an array or the URL of a shared JSON file (same origin), entries `{ id, name, href, icon?, category? }`, only invented or your own addresses |
+| a rating (stars, half steps) | `ratingField({ value, onChange })` – tap, drag, keys, clear; in a form `type: 'rating'`; only shown `readOnly: true`; in a list cell `icon('star-filled')` and the number |
+| a thing's switches with their names (Watchlist, Seen, Favourite) | `toggleButton({ icon, iconPressed, label, pressed, onToggle })` in a `toolbarRow`; on = accent, `'mixed'` = partly; saving rolls back like `iconButton({ onToggle })` |
 | a field with label, help, validation | `field({ label, help, required, rules }, textField(…) \| numberField({ unit, min, max }) \| select(…) \| combobox({ options, multiple }) \| dateField(…))`; `checkbox()` / `toggle()` carry their own label |
 | a form (several fields, send) | `form({ fields: [{ name, type, label, … }], onSubmit })` – in a sheet `openSheet({ body: f, footer: f.buttons() })` |
 | filters by data type | `filterBar({ filters: [{ key, label, type: 'options' \| 'bool' \| 'range' \| 'time', … }] })` + `matchFilters(row, state.f, get, { now })` |

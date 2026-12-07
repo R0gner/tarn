@@ -28,6 +28,11 @@ const browserBack = async (io) => {
   await sleep(150);
 };
 
+/* ratingField: the point a fraction f along the stars of the field `sel` (scrolled into view), in input coordinates, and the stars' width (0.33) */
+const RATING_AT = (sel, f) => `(() => { const s = document.querySelector('${sel} .tn-rating-stars'); s.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const r = s.getBoundingClientRect(), vv = window.visualViewport;
+  return { x: (r.left + r.width * ${f} - vv.offsetLeft) * vv.scale, y: (r.top + r.height / 2 - vv.offsetTop) * vv.scale, w: r.width * vv.scale }; })()`;
+
 /* Scenarios: page, hash, open(io) opens the overlay, overlay = selector of the expected overlay, focus = check focus. */
 export const SCENARIOS = [
   { id: 'menu', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true,
@@ -245,6 +250,99 @@ export const SCENARIOS = [
       const toasts = await io.eval(`[...document.querySelectorAll('.tn-toast-text')].map((t) => t.textContent.trim())`);
       if (r.after === r.before) left.push(`a click on the row toggle's icon does not toggle it (aria-pressed ${r.before} → ${r.after})`);
       if (toasts.includes('victoria-metrics')) left.push('a click on the row toggle\'s icon also opens the row');
+      return left;
+    } },
+  { id: 'rating-field', page: 'gallery', hash: 'inputs', overlay: '.g-rate', focus: false,
+    // ratingField() (0.33, FUN-228): a tap sets the step under it (left half of a star = the half, right half = the whole star); a drag previews under
+    // the finger or the pressed mouse and sets on release; on touch a vertical drag scrolls the page and keeps the value; the × and the keys clear and
+    // step; a failed save goes back. Every time the value is read back: the stars (aria-valuenow), the number beside them and the board's onChange
+    open: (io) => io.eval(RATING_AT('.g-rate', 0.5)),
+    assert: async (io) => {
+      const left = [];
+      const read = (sel = '.g-rate') => io.eval(`(() => { const s = document.querySelector('${sel} .tn-rating-stars');
+        return { now: s.getAttribute('aria-valuenow'), text: s.getAttribute('aria-valuetext'), shown: document.querySelector('${sel} .tn-rating-value').textContent,
+          out: document.querySelector('.g-rate-out').textContent, busy: document.querySelector('${sel}').getAttribute('aria-busy') }; })()`);
+      const at = (f, sel = '.g-rate') => io.eval(RATING_AT(sel, f));
+      const tapAt = async (f, sel) => { const p = await at(f, sel); await io.tapAt(p.x, p.y); await sleep(60); };
+      const want = (r, v, what) => { if (r.now !== v || r.shown !== v || r.out !== `Value: ${v}`) left.push(`${what} reads ${r.now} / “${r.shown}” / “${r.out}” (${v} expected)`); };
+      await tapAt(0.75);
+      want(await read(), '4', 'a tap on the right half of the fourth star');
+      await tapAt(0.25);
+      want(await read(), '1.5', 'a tap on the left half of the second star');
+      // a drag from the first star beyond the last: the number follows while the finger (the pressed mouse) is down, the value is set on release
+      const p = await at(0.05);
+      const pt = (type, x) => (io.mobile
+        ? io.page.send('Input.dispatchTouchEvent', { type: { down: 'touchStart', move: 'touchMove', up: 'touchEnd' }[type], touchPoints: type === 'up' ? [] : [{ x, y: p.y, id: 0 }] })
+        : io.page.send('Input.dispatchMouseEvent', { type: { down: 'mousePressed', move: 'mouseMoved', up: 'mouseReleased' }[type], x, y: p.y, button: 'left', buttons: type === 'up' ? 0 : 1, clickCount: 1, pointerType: 'mouse' }));
+      if (!io.mobile) await io.page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: p.x, y: p.y, button: 'none', pointerType: 'mouse' });
+      await pt('down', p.x); await sleep(30);
+      for (let i = 1; i <= 8; i++) { await pt('move', p.x + (p.w * i) / 8); await sleep(16); }
+      const held = await read();
+      await pt('up', p.x + p.w); await sleep(60);
+      if (held.shown !== '5') left.push(`while dragging to the end the number reads “${held.shown}” (5 expected: it follows the finger)`);
+      if (held.now !== '1.5') left.push(`while dragging the value is already ${held.now} (1.5 until the release expected)`);
+      want(await read(), '5', 'a drag to the end, released,');
+      if (io.mobile) {
+        // a vertical drag that starts on the stars scrolls the page and changes nothing
+        const y0 = await io.eval('scrollY');
+        const c = await at(0.3);
+        await io.swipeY(c.x, c.y, -160); await sleep(120);
+        const r = await read();
+        if (!((await io.eval('scrollY')) > y0)) left.push('a vertical drag that starts on the stars does not scroll the page');
+        if (r.now !== '5' || r.shown !== '5') left.push(`a vertical drag over the stars changed the rating to ${r.now} / “${r.shown}”`);
+        // the page may still glide on: a tap during the glide only stops it (as on a phone), so wait until it rests
+        for (let i = 0, y = -1; i < 20; i++) { const y2 = await io.eval('scrollY'); if (y2 === y) break; y = y2; await sleep(80); }
+      }
+      await io.press('.g-rate .tn-rating-clear');
+      await sleep(60);
+      let r = await read();
+      if (r.now !== '0' || r.shown !== '' || r.text !== 'Not rated' || r.out !== 'Value: null') left.push(`the × leaves ${r.now} / “${r.shown}” / “${r.text}” / “${r.out}” (not rated expected)`);
+      if (!io.mobile) {
+        await io.eval(`(() => { document.querySelector('.g-rate .tn-rating-stars').focus(); return null; })()`);
+        await io.key('ArrowRight', 39); want(await read(), '0.5', 'ArrowRight without a rating');
+        await io.key('End', 35); want(await read(), '5', 'End');
+        await io.key('ArrowLeft', 37); want(await read(), '4.5', 'ArrowLeft from 5');
+        await io.key('Delete', 46);
+        r = await read();
+        if (r.now !== '0' || r.out !== 'Value: null') left.push(`Delete leaves ${r.now} / “${r.out}” (not rated expected)`);
+      }
+      // saving fails: the stars show the new value at once, then go back to the old one
+      await tapAt(0.95, '.g-rate-fail');
+      const failed = await read('.g-rate-fail');
+      if (failed.now !== '5' || failed.busy !== 'true') left.push(`a tap on the last star of the failing field reads ${failed.now}, busy ${failed.busy} (5 and busy at once expected)`);
+      if (!(await io.until(`document.querySelector('.g-rate-fail .tn-rating-stars').getAttribute('aria-valuenow') === '3'`, 1500))) left.push('a failed save does not put the rating back to 3');
+      return left;
+    } },
+  { id: 'toggle-button', page: 'gallery', hash: 'buttons', overlay: '.g-togglebtns', focus: false,
+    // toggleButton() (0.33, FUN-228): the name is visible below the symbol; a tap flips aria-pressed (and the symbol with iconPressed), "mixed" turns on;
+    // while a save runs the toggle is busy and ignores taps; a failed save puts the old state back. Read back after every tap
+    open: (io) => io.eval(`(() => { document.querySelector('.g-togglebtns').scrollIntoView({ block: 'center', behavior: 'instant' }); document.querySelectorAll('.tn-toast').forEach((t) => t.remove()); return true; })()`),
+    assert: async (io) => {
+      const left = [];
+      const st = (name) => io.eval(`(() => { const b = [...document.querySelectorAll('.g-togglebtns .tn-togglebtn')].find((x) => x.textContent.trim() === ${JSON.stringify(name)}); if (!b) return null;
+        const i = b.querySelector('svg').getBoundingClientRect(), l = b.querySelector('.tn-togglebtn-label').getBoundingClientRect();
+        return { pressed: b.getAttribute('aria-pressed'), busy: b.getAttribute('aria-busy'), filled: !!b.querySelector('svg [fill="currentColor"]'), below: l.width > 0 && l.top >= i.bottom - 1 }; })()`);
+      const toasts = () => io.eval(`[...document.querySelectorAll('.tn-toast-text')].map((t) => t.textContent.trim())`);
+      const press = async (name) => { await io.press('.g-togglebtns .tn-togglebtn', name); await sleep(60); };
+      for (const n of ['Watchlist', 'Seen', 'Favourite']) {
+        const s = await st(n);
+        if (!s) { left.push(`the switch “${n}” is missing`); return left; }
+        if (!s.below) left.push(`the name “${n}” is not visible below its symbol`);
+      }
+      await press('Watchlist');
+      if ((await st('Watchlist')).pressed !== 'true') left.push('a tap on Watchlist does not turn it on');
+      if (!(await toasts()).includes('On the watchlist')) left.push('a tap on Watchlist does not call onToggle(true)');
+      await press('Watchlist');
+      if ((await st('Watchlist')).pressed !== 'false') left.push('a second tap on Watchlist does not turn it off');
+      await press('Favourite');
+      const fav = await st('Favourite');
+      if (fav.pressed !== 'true' || !fav.filled) left.push(`a tap on Favourite reads pressed ${fav.pressed}, filled symbol ${fav.filled} (on with the filled heart expected)`);
+      await press('Seen');
+      const seen = await st('Seen');
+      if (seen.pressed !== 'true' || seen.busy !== 'true') left.push(`a tap on the partly-on Seen reads pressed ${seen.pressed}, busy ${seen.busy} (on and busy while saving expected)`);
+      await press('Seen');
+      if ((await st('Seen')).pressed !== 'true') left.push('a tap while the save runs is not ignored');
+      if (!(await io.until(`document.querySelector('.g-togglebtns .tn-togglebtn[aria-pressed="mixed"]')?.textContent.trim() === 'Seen'`, 1500))) left.push('a failed save does not put Seen back to partly on');
       return left;
     } },
   { id: 'segpane-bleed', page: 'gallery', hash: 'controls', overlay: '.g-bleed-probe', focus: false, when: (sz) => sz.w < 600,   // bleed is phone only

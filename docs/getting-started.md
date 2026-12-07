@@ -46,7 +46,7 @@ gallery. A board is a folder with an `index.html`, a module script that imports 
 | Level | What | Examples |
 |---|---|---|
 | **Tokens** | colours, spacing, type, motion, icons, formatters, texts | `css/tokens.css`, Lucide icons, `fmt*()`, `t()` |
-| **Primitives** | small self-contained controls | `button`, `iconButton`, `badge`, `statusDot`, `segmented`, `tabs`, `tooltip`, `progress`, inputs (`textField`, `numberField`, `select`, `combobox`, `checkbox`, `toggle`, `dateField`, `dateRange`, `field`) |
+| **Primitives** | small self-contained controls | `button`, `iconButton`, `toggleButton`, `badge`, `statusDot`, `segmented`, `tabs`, `tooltip`, `progress`, inputs (`textField`, `numberField`, `select`, `combobox`, `checkbox`, `toggle`, `dateField`, `dateRange`, `rangeSlider`, `ratingField`, `field`) |
 | **Components** | composed blocks | `card`, `section`, `statTile`, `list`, `kv`, `table`, `filterBar`, `banner`, `log`, `menu`, `toast`, `openSheet`, `markdown`, `dataCard`, `form`, `confirm`, `actionRun`, charts |
 | **Shell** | the frame around a board | `createApp`, `dataSource`, board switcher, language menu, install button, notifications (browser half) |
 

@@ -67,6 +67,36 @@ export const MUTANTS = [
     patch: [{ file: 'js/table.js', from: ", /** @type {any[]} */ (e.composedPath())", to: '' }],
   },
   {
+    // 0.33 ratingField(): the stars set the value on release only – nothing follows the finger while it drags (FUN-228; the board's old stars on touch)
+    id: 'rating-drag-dead',
+    check: 'overlay', scenarios: ['rating-field'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/inputs.js', from: "    stars.addEventListener('pointermove', (e) => { if (!inactive() && (pressed || e.pointerType === 'mouse')) show(at(e)); });\n", to: '' }],
+  },
+  {
+    // 0.33 ratingField(): a save that fails keeps the new stars – the page says 5, the server still has 3
+    id: 'rating-no-rollback',
+    check: 'overlay', scenarios: ['rating-field'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/inputs.js', from: "if (!ok) { cur = old; paint(); } });", to: '});' }],
+  },
+  {
+    // 0.33 ratingField(): the stars take every touch (touch-action: none) – a thumb that starts a scroll on them is stuck
+    id: 'rating-scroll-trapped',
+    check: 'overlay', scenarios: ['rating-field'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-rating-stars { touch-action: none !important; }',
+  },
+  {
+    // 0.33 toggleButton(): a save that fails keeps the new state
+    id: 'togglebtn-no-rollback',
+    check: 'overlay', scenarios: ['toggle-button'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/primitives.js', from: "kept.then((ok) => { b.removeAttribute('aria-busy'); if (!ok) show(old); });", to: "kept.then(() => { b.removeAttribute('aria-busy'); });" }],
+  },
+  {
+    // 0.33 toggleButton(): the name is gone, a bare symbol is left (an icon button without its hint)
+    id: 'togglebtn-unlabelled',
+    check: 'overlay', scenarios: ['toggle-button'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-togglebtn-label { display: none !important; }',
+  },
+  {
     // 0.23: tableHead({ sort }) on a list: the sheet picks an option, but the board is never told – the list keeps its order
     id: 'thead-list-sort-dead',
     check: 'overlay', scenarios: ['thead-list-sort'], sizes: ['phone'], expect: ['overlay-behaviour'],

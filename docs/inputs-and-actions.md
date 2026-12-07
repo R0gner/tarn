@@ -5,8 +5,8 @@ step and the live view of a running action. For a board author whose board does 
 `alert` or `prompt`; the kit parts below carry the validation, the touch sizes, the overlay layer and the translations.
 
 ```js
-import { field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange,
-         filterBar, matchFilters, form, confirm, actionRun, openSheet, toast } from '/tarn/js/tarn.js';
+import { field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange, ratingField,
+         toggleButton, filterBar, matchFilters, form, confirm, actionRun, openSheet, toast } from '/tarn/js/tarn.js';
 ```
 
 The input primitives and `form` also come from `/tarn/js/core.js` for plain pages; `filterBar`, `confirm` and `actionRun` belong to the shell.
@@ -37,6 +37,7 @@ checkbox({ label: t('job.dry'), help: t('job.dryHelp'), checked: true });   togg
 | `dateField` | `value` (`'YYYY-MM-DD'`, with `time: true` a local date-time), `min`, `max`, `onChange` |
 | `dateRange` | `from`, `to`, `presets` (default `today`, `7d`, `30d`, `month`), `min`, `max`, `onChange({ from, to })` |
 | `rangeSlider` | `min`, `max`, `step` or `steps` (stops for skewed data, e.g. sizes 0, 1, 2, 5, 10, 20, 50 GB), `value: { min?, max? }`, `unit`, `format`, `onInput(v)` (while dragging), `onChange(v)` (on release); a thumb at its end = no limit on that side (0.20) |
+| `ratingField` | `value` (`null` = not rated), `max` (5), `step` (`0.5` half stars, or `1`), `clearable` (true), `readOnly`, `showValue` (true), `onInput(v)` (while dragging), `onChange(v)` – may return `false` or a promise that rejects to put the old value back (0.33, [Rating](#rating)) |
 
 - **`field(opts, control)`** adds label, help and error text, `aria-describedby`, `aria-invalid` and **validation**:
   `rules: { required, min, max, minLength, maxLength, pattern, number, validate }`. It runs when a value is committed and re-runs while an error is shown.
@@ -47,7 +48,47 @@ checkbox({ label: t('job.dry'), help: t('job.dryHelp'), checked: true });   togg
   focused automatically, because the keyboard would cover the list.
 - Dates are calendar days (`'YYYY-MM-DD'`, no time zone); `dayStart(day, timeZone)` turns one into a point in time.
 - Logic without DOM, exported for your own code and tests: `parseNumber` (decimal comma and point), `validateValue`, `filterOptions`, `rangeFromPreset`,
-  `dayStart`, `isoDay`, `addDays`.
+  `dayStart`, `isoDay`, `addDays`, `ratingValue` (a number snapped to the rating's step, `null` = not rated), `ratingIcons` (the symbol of every star).
+
+## Rating
+
+`ratingField()` (0.33) is a row of stars that rates one thing: a film, a book, a run. It works on its own (rate at once and save) and inside `field()`
+and `form()` (`type: 'rating'`).
+
+```js
+ratingField({ value: film.stars, label: t('film.rating'), onChange: (v) => api.rate(film.id, v) });   // a rejected save puts the old stars back
+field({ label: t('entry.rating'), required: true }, ratingField({ step: 1 }));                       // whole stars in a form
+ratingField({ value: 4.5, readOnly: true });                                                         // shows a rating, nothing to tap
+```
+
+- **Tap and drag:** the left half of a star is the half, the right half the whole star (`step: 0.5`, rounded up, never 0). A drag along the stars shows the value
+  under the finger or the pressed mouse (`onInput`) and sets it on release (`onChange`); with a mouse the stars under the pointer are shown before the click.
+  The same choice again changes nothing. On touch the stars let vertical scrolling through: a thumb that starts a scroll on them scrolls the page.
+- **Clear:** the small × after the number (it keeps its place while there is no rating, so nothing moves), or Delete/Backspace; `clearable: false` has neither.
+- **Keys** on the stars (one slider, `role="slider"` with `aria-valuetext` “3.5 of 5 stars”): arrows one step, Page keys a whole star, Home one step, End all stars.
+- **Saving:** `onChange` returns `false` or a promise that rejects (or resolves to `false`) when the save failed: the stars go back to the old value; while the
+  promise runs further input is ignored (`aria-busy`). Say what went wrong with a `toast`.
+- **Look:** filled stars in the accent, empty ones an outline, the number beside them (`showValue: false` leaves it out). One star is `--tn-rating-star` (24 px,
+  touch 32, comfortable 48). The symbols `star`, `star-half` and `star-filled` are icons of their own, e.g. for a rating in a list cell: `icon('star-filled')` and the number.
+
+## Switches with a name
+
+`toggleButton({ icon, label, iconPressed?, iconMixed?, pressed, onToggle })` (0.33) is the switch of a thing's page – *Watchlist*, *Seen*, *Favourite*:
+the symbol with its name below, `aria-pressed` for the state. A tap flips it at once and calls `onToggle(on, e)`; saving works as in
+`iconButton({ onToggle })`: `false` or a rejected promise puts the old state back, a running save makes it `aria-busy` and it ignores further taps.
+
+```js
+toolbarRow(
+  toggleButton({ icon: 'bookmark', label: t('film.watchlist'), pressed: film.watchlist, onToggle: (on) => api.watchlist(film.id, on) }),
+  toggleButton({ icon: 'check', label: t('film.seen'), pressed: show.seen === 'some' ? 'mixed' : show.seen === 'all', onToggle: (on) => api.seen(show.id, on) }),
+  toggleButton({ icon: 'heart', iconPressed: 'heart-filled', label: t('film.favourite'), pressed: film.fav, onToggle: (on) => api.fav(film.id, on) }));
+```
+
+- **On is the accent** (the symbol in the accent on its light tint, as a chosen pill); there are no colours per switch. `iconPressed` shows the on state in the symbol
+  as well (`heart` → `heart-filled`), so it never rests on colour alone.
+- **`pressed: 'mixed'`** is “partly” (a season half seen): the symbol (`iconMixed`, default `icon`) in the accent without the tint; a tap turns it on.
+- The name says what the switch is, not what a tap does, and it stays the same in both states. `el.setPressed(v)` sets the state without `onToggle` (the same
+  film's other switches after a save). A switch without a name is `iconButton({ onToggle })`; a setting that takes effect at once with its text beside it is `toggle()`.
 
 ## Filters
 
@@ -112,7 +153,7 @@ const f = form({
 `form({ fields, value, submitLabel, runningLabel, cancelLabel, danger, onSubmit, onSuccess, onCancel, actions, className })`
 
 - A field is `{ name, type?, label?, help?, required?, rules?, value?, … }`. `type` is one of `text url email password tel search textarea number select combobox
-  checkbox toggle date datetime dateRange` (default `text`); further keys go to the input of that type (`options`, `unit`, `min`, `placeholder`, …). `control`
+  checkbox toggle date datetime dateRange rating` (default `text`); further keys go to the input of that type (`options`, `unit`, `min`, `placeholder`, …). `control`
   takes a ready-made input instead.
 - The form validates all fields first (errors on the fields, focus on the first one, “Please fix the marked fields.”). Then the submit button shows
   *Running …*, the fields are locked, and a second submit (click, Enter, double tap) is ignored until `onSubmit` has finished.

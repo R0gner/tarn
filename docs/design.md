@@ -83,6 +83,8 @@ from the tokens; the geometry check reports measured contrast below 4.5 as a war
 | `--tn-icon`, `--tn-dot`, `--tn-ring`, `--tn-stroke` | 16, 7, 2, 1.5 px | 20, 10, 3, 2 px |
 | `--tn-target-min` (0.31): least own box of a part drawn small on purpose – chip, column-head sort button, a toggle in a row or on a picture, the title link of a media row | 0 (the drawn size; hit area on touch) | 48 px |
 | `--tn-media-w`, `--tn-media-w-wide` (0.31): base width of a media card (phone 64 %) | 150, 260 px | 180, 320 px (two cover columns on a phone) |
+| `--tn-rating-star` (0.33): one star of `ratingField` (its box; the symbol inside) | 24 px (touch 32) | 48 px |
+| `--tn-togglebtn-w` (0.33): least width of a `toggleButton` (switches in a row line up) | 72 px | 96 px |
 | `--tn-sidebar-w`, `--tn-inspector-w` | 208, 380 px | 280, 440 px |
 | `--tn-text-2`, `--tn-text-3`, `--tn-border`, `--tn-sep`, `--tn-focus`, `--tn-primary`, `--tn-*-text` | see the file | stronger: secondary text, lines and focus; primary button and status texts ≥ 4.5:1 |
 
