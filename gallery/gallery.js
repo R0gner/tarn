@@ -2,7 +2,7 @@
 // groups say which part a view shows: "Core · …" (works without the shell) or "Shell · …" (boards only), see docs/getting-started.md "Core and shell".
 // Doubles as a self-test of the app shell. The gallery text is English; kit texts follow the language (en, de).
 import {
-  h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, card, section, statTile, keyFigures, progress, lineChart,
+  h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, toggleButton, card, section, statTile, keyFigures, progress, lineChart,
   metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
   mediaGrid, menu, confirm, segmented, toggle, tooltip,
   cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
@@ -85,6 +85,21 @@ function viewButtons() {
         state('pressed', iconButton('filter', { label: 'Filter', className: 'is-pressed' })),
         state('aria-pressed', iconButton('sidebar', { label: 'Sidebar', pressed: true })),
         state('disabled', iconButton('x', { label: 'Close', disabled: true })))),
+    demo('toggleButton()', `toggleButton({ icon: 'heart', iconPressed: 'heart-filled', label: 'Favourite', pressed, onToggle: (on) => save(on) })   // save rejects → back
+toggleButton({ icon: 'check', label: 'Seen', pressed: 'mixed', onToggle })   // partly on (a season half seen): a click turns it on
+// the symbol with its name below; the name stays the same in both states, “on” = accent; el.setPressed(v) without onToggle`,
+      stage(
+        state('off', toggleButton({ icon: 'bookmark', label: 'Watchlist', onToggle: noop })),
+        state('on', toggleButton({ icon: 'heart', iconPressed: 'heart-filled', label: 'Favourite', pressed: true, onToggle: noop })),
+        state('mixed', toggleButton({ icon: 'check', label: 'Seen', pressed: 'mixed', onToggle: noop })),
+        state('hover', toggleButton({ icon: 'bell', label: 'Notify', className: 'is-hover' })),
+        state('pressed', toggleButton({ icon: 'bell', label: 'Notify', className: 'is-pressed' })),
+        state('disabled', toggleButton({ icon: 'check', label: 'Seen', disabled: true })),
+        state('long name', h('div', { class: 'g-narrow-s' }, toggleButton({ icon: 'bookmark', label: 'Remember for the long weekend', onToggle: noop })))),
+      stage(state('a thing’s switches: saving works, saving fails (back after 0.4 s)', h('div', { class: 'g-togglebtns' }, toolbarRow(
+        toggleButton({ icon: 'bookmark', label: 'Watchlist', onToggle: (on) => toast(on ? 'On the watchlist' : 'Off the watchlist', { tone: 'ok' }) }),
+        toggleButton({ icon: 'check', label: 'Seen', pressed: 'mixed', onToggle: () => new Promise((_, no) => setTimeout(() => { toast('Saving failed', { tone: 'bad' }); no(new Error('offline')); }, 400)) }),
+        toggleButton({ icon: 'heart', iconPressed: 'heart-filled', label: 'Favourite', onToggle: noop })))))),
     demo('statusDot()', `statusDot('bad')                       // dot only, aria-label = status text\nstatusDot('ok', { label: 'running' })   // dot plus text`,
       stage(Object.keys(STATUS_TEXT).map((k) => state(k, statusDot(k, { label: STATUS_TEXT[k] }))))),
     demo('badge()', `badge('3 errors', { tone: 'bad' })\nbadge('94', { count: true })   // counter in the sidebar`,

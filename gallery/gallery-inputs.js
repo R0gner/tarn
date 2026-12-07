@@ -1,6 +1,6 @@
 // tarn · gallery: input primitives (inputs.js) in all states.
 import {
-  h, card, section, openSheet, field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange, rangeSlider, button, toast, t, getTimeZone, rangeFromPreset,
+  h, card, section, openSheet, field, textField, numberField, select, combobox, checkbox, toggle, dateField, dateRange, rangeSlider, ratingField, button, toast, t, getTimeZone, rangeFromPreset,
 } from '../js/tarn.js';
 
 const code = (txt) => h('pre', { class: 'g-code' }, txt.trim());
@@ -14,6 +14,7 @@ const MODES = [{ value: 'rolling', label: 'Rolling' }, { value: 'blue-green', la
 export function viewInputs() {
   const out = h('span', { class: 'g-state-l' }, 'Value: –');
   const show = (v) => { out.textContent = `Value: ${JSON.stringify(v)}`; };
+  const rateOut = h('span', { class: 'g-state-l g-rate-out' }, 'Value: 3.5');
   const rng = dateRange({ from: rangeFromPreset('7d', Date.now(), getTimeZone()).from, to: rangeFromPreset('7d', Date.now(), getTimeZone()).to, onChange: show });
   return [
     h('p', { class: 'g-intro' }, 'Inputs share one contract: el.focusEl (focusable), getValue(), setValue(v), setInvalid(), setDisabled(). Wrap them in field() for label, help and error text. Touch targets of 44 px on the phone (48 px in comfortable density), native pickers for number and date, an own popover only for the combobox.'),
@@ -53,7 +54,19 @@ rangeSlider({ steps: [0, 1, 2, 5, 10, 20, 50, 100, 200], unit: 'GB' })   // stop
           field({ label: 'CPU' }, rangeSlider({ min: 0, max: 100, step: 5, unit: '%', onChange: show })),
           field({ label: 'Ratio from' }, rangeSlider({ min: 0, max: 3, step: 0.1, value: { min: 1 }, format: (n) => n.toFixed(1) })),
           field({ label: 'Disabled' }, rangeSlider({ min: 0, max: 10, value: { min: 2, max: 8 }, disabled: true })))),
-      h('div', {})),
+      demo('ratingField()', `ratingField({ value: 3.5, onChange: (v) => save(v) })   // 5 stars in half steps: tap, drag, arrow keys; × or Delete clears
+ratingField({ step: 1, clearable: false })     // whole stars, no clearing
+ratingField({ value: 4.5, readOnly: true })    // only shows a rating
+// onChange returns false or a promise that rejects → back to the old value (saving failed); in form() type 'rating'`,
+        col(
+          field({ label: 'Rating' }, ratingField({ value: 3.5, className: 'g-rate', onChange: (v) => { rateOut.textContent = `Value: ${JSON.stringify(v)}`; } })),
+          rateOut,
+          field({ label: 'Not rated yet' }, ratingField({})),
+          field({ label: 'Whole stars' }, ratingField({ value: 4, step: 1, clearable: false })),
+          field({ label: 'Required', required: true, error: 'Required' }, ratingField({ invalid: true })),
+          field({ label: 'Disabled' }, ratingField({ value: 2.5, disabled: true })),
+          field({ label: 'Read only' }, ratingField({ value: 4.5, readOnly: true })),
+          field({ label: 'Saving fails' }, ratingField({ value: 3, className: 'g-rate-fail', onChange: () => new Promise((_, no) => setTimeout(() => { toast('Saving failed', { tone: 'bad' }); no(new Error('offline')); }, 400)) }))))),
     h('div', { class: 'g-grid2' },
       demo('checkbox() and toggle()', `checkbox({ label, help?, checked, indeterminate?, onChange(checked) })\ntoggle({ label, checked, onChange })   // the setting takes effect at once`,
         col(
