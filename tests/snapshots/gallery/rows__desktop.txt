@@ -1,5 +1,5 @@
 # gallery #/rows · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x5700
+div.tn-app @0,0 1424x5732
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 176x44
       div.tn-brand @16,12 108x24
@@ -82,7 +82,7 @@ div.tn-app @0,0 1424x5700
         svg.tn-icon @16,784 16x16
         span.tn-ellipsis "Buy a switch" @40,784 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x5700
+  div.tn-main @208,0 1216x5732
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -91,7 +91,7 @@ div.tn-app @0,0 1424x5700
       button.tn-fresh {expanded=false} "Updated now" @1288,8 92x28
       button.tn-iconbtn.tn-hide-phone "Reload" @1384,8 28x28
         svg.tn-icon @1392,12 16x16
-    main.tn-content @208,44 1216x5656
+    main.tn-content @208,44 1216x5688
       section.tn-card @224,60 1184x400
         header.tn-card-head @224,60 1184x40
           div.tn-card-heading @236,72 1160x20
@@ -302,11 +302,11 @@ div.tn-app @0,0 1424x5700
                     span.tn-mrow-line "go: 'view': opens another view" @336,1396 1020x16
                   span.tn-go @1368,1376 16x16
                     svg.tn-icon @1368,1376 16x16
-      section.tn-card @224,1556 1184x344
+      section.tn-card @224,1556 1184x376
         header.tn-card-head @224,1556 1184x40
           div.tn-card-heading @236,1568 1160x20
-            h3.tn-card-title "go: chevron or link symbol" @236,1568 1160x20
-        div.tn-card-body @224,1596 1184x304
+            h3.tn-card-title "go: chevron, link symbol or arrow" @236,1568 1160x20
+        div.tn-card-body @224,1596 1184x336
           section.tn-card.tn-card-flush @236,1608 220x48
             div.tn-card-body @240,1612 220x44
               div.tn-list [list] @240,1612 220x44
@@ -333,456 +333,473 @@ div.tn-app @0,0 1424x5700
                     span.tn-num "3" @780,1624 8x20
                   span.tn-go @800,1624 16x16
                     svg.tn-icon @800,1624 16x16
-          div.tn-tiles @1020,1608 244x84
-            button.tn-stat.tn-stat-btn @1020,1608 116x84
-              div.tn-stat-label @1032,1620 80x16
-                span.tn-dot.tn-s-warn [img] "Warning" @1032,1624 8x8
-                span.tn-ellipsis "Hosts" @1048,1620 32x16
-              div.tn-stat-value.tn-num "12" @1032,1636 80x24
-              div.tn-stat-sub.tn-t-warn "1 offline" @1032,1664 80x16
-              span.tn-go @1112,1620 16x16
-                svg.tn-icon @1112,1620 16x16
-            button.tn-stat.tn-stat-btn @1144,1608 116x84
-              div.tn-stat-label @1160,1620 80x16
-                span.tn-ellipsis "Jobs" @1160,1620 28x16
-              div.tn-stat-value.tn-num "24" @1160,1636 80x24
-              div.tn-stat-sub "opens a detail" @1160,1664 80x16
-              span.tn-go @1240,1620 16x16
-                svg.tn-icon @1240,1620 16x16
-          div.tn-toolrow @236,1732 188x28
-            button.tn-btn.tn-btn-ghost @236,1732 188x28
-              svg.tn-icon @396,1736 16x16
-          div.tn-stack @628,1732 112x56
-            span.tn-go @628,1732 16x16
-              svg.tn-icon @628,1732 16x16
-            span.tn-go @628,1768 16x16
-              svg.tn-icon @628,1768 16x16
-      section.tn-card @224,1920 1184x196
-        header.tn-card-head @224,1924 1184x40
-          div.tn-card-heading @236,1932 1160x20
-            h3.tn-card-title "metricRow({ wrapSub })" @236,1932 1160x20
-        div.tn-card-body @224,1964 1184x156
-          section.tn-card.tn-card-flush @236,1976 572x48
-            div.tn-card-body @240,1976 568x44
-              div.tn-list [list] @240,1976 568x44
-                div.tn-row [listitem] @240,1976 568x44
-                  span.tn-row-status @252,1996 8x8
-                    span.tn-dot.tn-s-bad [img] "Error" @252,1996 8x8
-                  span.tn-row-main @272,1980 492x36
-                    span.tn-row-title.tn-ellipsis "Offsite archive sync" @272,1980 492x20
-                    span.tn-row-sub.tn-ellipsis "Exit 23 after 41 min: 3 files could not be transferred (perm" @272,2000 492x16
-                  span.tn-row-value @776,1988 20x20
-                    span.tn-num "2 h" @776,1988 20x20
-          section.tn-card.tn-card-flush @824,1976 572x64
-            div.tn-card-body @824,1976 568x60
-              div.tn-list [list] @824,1976 568x60
-                div.tn-row [listitem] @824,1976 568x60
-                  span.tn-row-status @836,2004 8x8
-                    span.tn-dot.tn-s-bad [img] "Error" @840,2004 8x8
-                  span.tn-row-main @856,1980 492x52
-                    span.tn-row-title.tn-ellipsis "Offsite archive sync" @856,1980 492x20
-                    span.tn-row-sub.tn-row-sub-wrap "Exit 23 after 41 min: 3 files could not be transferred (perm" @856,2000 492x32
-                  span.tn-row-value @1364,1996 20x20
-                    span.tn-num "2 h" @1364,1996 20x20
-      section.tn-card @224,2140 1184x2452
-        header.tn-card-head @224,2140 1184x40
-          div.tn-card-heading @236,2152 1160x20
-            h3.tn-card-title "growList()" @236,2152 1160x20
-        div.tn-card-body @224,2180 1184x2408
-          section.tn-card.tn-card-flush @236,2192 148x2300
-            div.tn-card-body @240,2192 144x2300
-              div.tn-grow @240,2192 144x2300
-                div.tn-list [list] @240,2192 144x2300
-                  div.tn-row [listitem] @240,2192 144x44
-                    span.tn-row-main @252,2200 100x36
-                      span.tn-row-title.tn-ellipsis "Candidate 1" @252,2200 100x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2216 100x16
-                    span.tn-row-value @360,2208 8x20
-                      span.tn-num "7" @360,2208 8x20
-                  div.tn-row [listitem] @240,2240 144x44
-                    span.tn-row-main @252,2244 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 2" @252,2244 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2264 92x16
-                    span.tn-row-value @352,2252 16x20
-                      span.tn-num "14" @352,2252 16x20
-                  div.tn-row [listitem] @240,2284 144x44
-                    span.tn-row-main @252,2292 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 3" @252,2292 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2308 92x16
-                    span.tn-row-value @352,2300 16x20
-                      span.tn-num "21" @352,2300 16x20
-                  div.tn-row [listitem] @240,2332 144x44
-                    span.tn-row-main @252,2336 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 4" @252,2336 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2356 92x16
-                    span.tn-row-value @352,2344 16x20
-                      span.tn-num "28" @352,2344 16x20
-                  div.tn-row [listitem] @240,2376 144x44
-                    span.tn-row-main @252,2384 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 5" @252,2384 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2400 92x16
-                    span.tn-row-value @352,2392 16x20
-                      span.tn-num "35" @352,2392 16x20
-                  div.tn-row [listitem] @240,2424 144x44
-                    span.tn-row-main @252,2428 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 6" @252,2428 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2448 92x16
-                    span.tn-row-value @352,2436 16x20
-                      span.tn-num "42" @352,2436 16x20
-                  div.tn-row [listitem] @240,2468 144x44
-                    span.tn-row-main @252,2476 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 7" @252,2476 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2492 92x16
-                    span.tn-row-value @352,2484 16x20
-                      span.tn-num "49" @352,2484 16x20
-                  div.tn-row [listitem] @240,2516 144x44
-                    span.tn-row-main @252,2520 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 8" @252,2520 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2540 92x16
-                    span.tn-row-value @352,2528 16x20
-                      span.tn-num "56" @352,2528 16x20
-                  div.tn-row [listitem] @240,2560 144x44
-                    span.tn-row-main @252,2568 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 9" @252,2568 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2584 92x16
-                    span.tn-row-value @352,2576 16x20
-                      span.tn-num "63" @352,2576 16x20
-                  div.tn-row [listitem] @240,2608 144x44
-                    span.tn-row-main @252,2612 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 10" @252,2612 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2632 92x16
-                    span.tn-row-value @352,2620 16x20
-                      span.tn-num "70" @352,2620 16x20
-                  div.tn-row [listitem] @240,2652 144x44
-                    span.tn-row-main @252,2660 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 11" @252,2660 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2676 92x16
-                    span.tn-row-value @352,2668 16x20
-                      span.tn-num "77" @352,2668 16x20
-                  div.tn-row [listitem] @240,2700 144x44
-                    span.tn-row-main @252,2704 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 12" @252,2704 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2724 92x16
-                    span.tn-row-value @352,2712 16x20
-                      span.tn-num "84" @352,2712 16x20
-                  div.tn-row [listitem] @240,2744 144x44
-                    span.tn-row-main @252,2752 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 13" @252,2752 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2768 92x16
-                    span.tn-row-value @352,2760 16x20
-                      span.tn-num "91" @352,2760 16x20
-                  div.tn-row [listitem] @240,2788 144x44
-                    span.tn-row-main @252,2796 92x36
-                      span.tn-row-title.tn-ellipsis "Candidate 14" @252,2796 92x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2816 92x16
-                    span.tn-row-value @352,2804 16x20
-                      span.tn-num "98" @352,2804 16x20
-                  div.tn-row [listitem] @240,2836 144x44
-                    span.tn-row-main @252,2840 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 15" @252,2840 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2860 84x16
-                    span.tn-row-value @344,2852 24x20
-                      span.tn-num "105" @344,2852 24x20
-                  div.tn-row [listitem] @240,2880 144x44
-                    span.tn-row-main @252,2888 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 16" @252,2888 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2908 84x16
-                    span.tn-row-value @344,2896 24x20
-                      span.tn-num "112" @344,2896 24x20
-                  div.tn-row [listitem] @240,2928 144x44
-                    span.tn-row-main @252,2932 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 17" @252,2932 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2952 84x16
-                    span.tn-row-value @344,2944 24x20
-                      span.tn-num "119" @344,2944 24x20
-                  div.tn-row [listitem] @240,2972 144x44
-                    span.tn-row-main @252,2980 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 18" @252,2980 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3000 84x16
-                    span.tn-row-value @344,2988 24x20
-                      span.tn-num "126" @344,2988 24x20
-                  div.tn-row [listitem] @240,3020 144x44
-                    span.tn-row-main @252,3024 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 19" @252,3024 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3044 84x16
-                    span.tn-row-value @344,3036 24x20
-                      span.tn-num "133" @344,3036 24x20
-                  div.tn-row [listitem] @240,3064 144x44
-                    span.tn-row-main @252,3072 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 20" @252,3072 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3092 84x16
-                    span.tn-row-value @344,3080 24x20
-                      span.tn-num "140" @344,3080 24x20
-                  div.tn-row [listitem] @240,3112 144x44
-                    span.tn-row-main @252,3116 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 21" @252,3116 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3136 84x16
-                    span.tn-row-value @344,3128 24x20
-                      span.tn-num "147" @344,3128 24x20
-                  div.tn-row [listitem] @240,3156 144x44
-                    span.tn-row-main @252,3164 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 22" @252,3164 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3184 84x16
-                    span.tn-row-value @344,3172 24x20
-                      span.tn-num "154" @344,3172 24x20
-                  div.tn-row [listitem] @240,3204 144x44
-                    span.tn-row-main @252,3208 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 23" @252,3208 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3228 84x16
-                    span.tn-row-value @344,3220 24x20
-                      span.tn-num "161" @344,3220 24x20
-                  div.tn-row [listitem] @240,3248 144x44
-                    span.tn-row-main @252,3256 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 24" @252,3256 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3276 84x16
-                    span.tn-row-value @344,3264 24x20
-                      span.tn-num "168" @344,3264 24x20
-                  div.tn-row [listitem] @240,3296 144x44
-                    span.tn-row-main @252,3300 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 25" @252,3300 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3320 84x16
-                    span.tn-row-value @344,3312 24x20
-                      span.tn-num "175" @344,3312 24x20
-                  div.tn-row [listitem] @240,3340 144x44
-                    span.tn-row-main @252,3348 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 26" @252,3348 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3364 84x16
-                    span.tn-row-value @344,3356 24x20
-                      span.tn-num "182" @344,3356 24x20
-                  div.tn-row [listitem] @240,3388 144x44
-                    span.tn-row-main @252,3392 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 27" @252,3392 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3412 84x16
-                    span.tn-row-value @344,3404 24x20
-                      span.tn-num "189" @344,3404 24x20
-                  div.tn-row [listitem] @240,3432 144x44
-                    span.tn-row-main @252,3440 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 28" @252,3440 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3456 84x16
-                    span.tn-row-value @344,3448 24x20
-                      span.tn-num "196" @344,3448 24x20
-                  div.tn-row [listitem] @240,3480 144x44
-                    span.tn-row-main @252,3484 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 29" @252,3484 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3504 84x16
-                    span.tn-row-value @344,3496 24x20
-                      span.tn-num "203" @344,3496 24x20
-                  div.tn-row [listitem] @240,3524 144x44
-                    span.tn-row-main @252,3532 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 30" @252,3532 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3548 84x16
-                    span.tn-row-value @344,3540 24x20
-                      span.tn-num "210" @344,3540 24x20
-                  div.tn-row [listitem] @240,3572 144x44
-                    span.tn-row-main @252,3576 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 31" @252,3576 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3596 84x16
-                    span.tn-row-value @344,3588 24x20
-                      span.tn-num "217" @344,3588 24x20
-                  div.tn-row [listitem] @240,3616 144x44
-                    span.tn-row-main @252,3624 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 32" @252,3624 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3640 84x16
-                    span.tn-row-value @344,3632 24x20
-                      span.tn-num "224" @344,3632 24x20
-                  div.tn-row [listitem] @240,3664 144x44
-                    span.tn-row-main @252,3668 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 33" @252,3668 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3688 84x16
-                    span.tn-row-value @344,3680 24x20
-                      span.tn-num "231" @344,3680 24x20
-                  div.tn-row [listitem] @240,3708 144x44
-                    span.tn-row-main @252,3716 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 34" @252,3716 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3732 84x16
-                    span.tn-row-value @344,3724 24x20
-                      span.tn-num "238" @344,3724 24x20
-                  div.tn-row [listitem] @240,3756 144x44
-                    span.tn-row-main @252,3760 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 35" @252,3760 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3780 84x16
-                    span.tn-row-value @344,3772 24x20
-                      span.tn-num "245" @344,3772 24x20
-                  div.tn-row [listitem] @240,3800 144x44
-                    span.tn-row-main @252,3808 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 36" @252,3808 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3824 84x16
-                    span.tn-row-value @344,3816 24x20
-                      span.tn-num "252" @344,3816 24x20
-                  div.tn-row [listitem] @240,3848 144x44
-                    span.tn-row-main @252,3852 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 37" @252,3852 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3872 84x16
-                    span.tn-row-value @344,3864 24x20
-                      span.tn-num "259" @344,3864 24x20
-                  div.tn-row [listitem] @240,3892 144x44
-                    span.tn-row-main @252,3900 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 38" @252,3900 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3916 84x16
-                    span.tn-row-value @344,3908 24x20
-                      span.tn-num "266" @344,3908 24x20
-                  div.tn-row [listitem] @240,3940 144x44
-                    span.tn-row-main @252,3944 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 39" @252,3944 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3964 84x16
-                    span.tn-row-value @344,3952 24x20
-                      span.tn-num "273" @344,3952 24x20
-                  div.tn-row [listitem] @240,3984 144x44
-                    span.tn-row-main @252,3992 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 40" @252,3992 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4008 84x16
-                    span.tn-row-value @344,4000 24x20
-                      span.tn-num "280" @344,4000 24x20
-                  div.tn-row [listitem] @240,4032 144x44
-                    span.tn-row-main @252,4036 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 41" @252,4036 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4056 84x16
-                    span.tn-row-value @344,4044 24x20
-                      span.tn-num "287" @344,4044 24x20
-                  div.tn-row [listitem] @240,4076 144x44
-                    span.tn-row-main @252,4084 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 42" @252,4084 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4100 84x16
-                    span.tn-row-value @344,4092 24x20
-                      span.tn-num "294" @344,4092 24x20
-                  div.tn-row [listitem] @240,4124 144x44
-                    span.tn-row-main @252,4128 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 43" @252,4128 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4148 84x16
-                    span.tn-row-value @344,4136 24x20
-                      span.tn-num "301" @344,4136 24x20
-                  div.tn-row [listitem] @240,4168 144x44
-                    span.tn-row-main @252,4176 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 44" @252,4176 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4192 84x16
-                    span.tn-row-value @344,4184 24x20
-                      span.tn-num "308" @344,4184 24x20
-                  div.tn-row [listitem] @240,4216 144x44
-                    span.tn-row-main @252,4220 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 45" @252,4220 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4240 84x16
-                    span.tn-row-value @344,4228 24x20
-                      span.tn-num "315" @344,4228 24x20
-                  div.tn-row [listitem] @240,4260 144x44
-                    span.tn-row-main @252,4268 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 46" @252,4268 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4284 84x16
-                    span.tn-row-value @344,4276 24x20
-                      span.tn-num "322" @344,4276 24x20
-                  div.tn-row [listitem] @240,4308 144x44
-                    span.tn-row-main @252,4312 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 47" @252,4312 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4332 84x16
-                    span.tn-row-value @344,4320 24x20
-                      span.tn-num "329" @344,4320 24x20
-                  div.tn-row [listitem] @240,4352 144x44
-                    span.tn-row-main @252,4360 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 48" @252,4360 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4376 84x16
-                    span.tn-row-value @344,4368 24x20
-                      span.tn-num "336" @344,4368 24x20
-                  div.tn-row [listitem] @240,4400 144x44
-                    span.tn-row-main @252,4404 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 49" @252,4404 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4424 84x16
-                    span.tn-row-value @344,4412 24x20
-                      span.tn-num "343" @344,4412 24x20
-                  div.tn-row [listitem] @240,4444 144x44
-                    span.tn-row-main @252,4452 84x36
-                      span.tn-row-title.tn-ellipsis "Candidate 50" @252,4452 84x20
-                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4468 84x16
-                    span.tn-row-value @344,4460 24x20
-                      span.tn-num "350" @344,4460 24x20
-                div.tn-grow-end @240,4492 144x0
-          section.tn-card.tn-card-flush @628,2192 76x100
-            div.tn-card-body @628,2192 72x96
-              div.tn-grow @628,2192 72x96
-                div.tn-list [list] @628,2192 72x96
-                  div.tn-row [listitem] @628,2192 72x32
-                    span.tn-row-main @640,2200 28x20
-                      span.tn-row-title.tn-ellipsis "Hit 1" @640,2200 28x20
-                    span.tn-row-value @684,2200 8x20
-                      span.tn-num "1" @684,2200 8x20
+          section.tn-card.tn-card-flush @1020,1608 192x48
+            div.tn-card-body @1020,1612 188x44
+              div.tn-list [list] @1020,1612 188x44
+                button.tn-row.tn-row-btn @1020,1612 188x44
+                  span.tn-row-status @1032,1628 8x8
+                    span.tn-dot.tn-s-warn [img] "Warning" @1032,1628 8x8
+                  span.tn-row-main @1052,1616 72x36
+                    span.tn-row-title.tn-ellipsis "nas-b" @1052,1616 72x20
+                    span.tn-row-sub.tn-ellipsis "its own page" @1052,1632 72x16
+                  span.tn-row-value @1136,1624 32x20
+                    span.tn-num "71 %" @1136,1624 32x20
+                  span.tn-go @1184,1624 16x16
+                    svg.tn-icon @1184,1624 16x16
+          div.tn-tiles @236,1692 244x84
+            button.tn-stat.tn-stat-btn @236,1692 116x84
+              div.tn-stat-label @252,1704 80x16
+                span.tn-dot.tn-s-warn [img] "Warning" @252,1708 8x8
+                span.tn-ellipsis "Hosts" @264,1704 32x16
+              div.tn-stat-value.tn-num "12" @252,1720 80x24
+              div.tn-stat-sub.tn-t-warn "1 offline" @252,1748 80x16
+              span.tn-go @328,1704 16x16
+                svg.tn-icon @328,1704 16x16
+            button.tn-stat.tn-stat-btn @364,1692 116x84
+              div.tn-stat-label @376,1704 80x16
+                span.tn-ellipsis "Jobs" @376,1704 28x16
+              div.tn-stat-value.tn-num "24" @376,1720 80x24
+              div.tn-stat-sub "opens a detail" @376,1748 80x16
+              span.tn-go @456,1704 16x16
+                svg.tn-icon @456,1704 16x16
+          div.tn-toolrow @628,1692 288x28
+            button.tn-btn.tn-btn-ghost @628,1692 188x28
+              svg.tn-icon @788,1700 16x16
+            button.tn-btn.tn-btn-ghost @824,1692 88x28
+              svg.tn-icon @888,1700 16x16
+          div.tn-stack @1020,1692 112x92
+            span.tn-go @1020,1692 16x16
+              svg.tn-icon @1020,1692 16x16
+            span.tn-go @1020,1728 16x16
+              svg.tn-icon @1020,1728 16x16
+            span.tn-go @1020,1768 16x16
+              svg.tn-icon @1020,1768 16x16
+      section.tn-card @224,1952 1184x196
+        header.tn-card-head @224,1956 1184x40
+          div.tn-card-heading @236,1964 1160x20
+            h3.tn-card-title "metricRow({ wrapSub })" @236,1964 1160x20
+        div.tn-card-body @224,1996 1184x156
+          section.tn-card.tn-card-flush @236,2008 572x48
+            div.tn-card-body @240,2008 568x44
+              div.tn-list [list] @240,2008 568x44
+                div.tn-row [listitem] @240,2008 568x44
+                  span.tn-row-status @252,2028 8x8
+                    span.tn-dot.tn-s-bad [img] "Error" @252,2028 8x8
+                  span.tn-row-main @272,2012 492x36
+                    span.tn-row-title.tn-ellipsis "Offsite archive sync" @272,2012 492x20
+                    span.tn-row-sub.tn-ellipsis "Exit 23 after 41 min: 3 files could not be transferred (perm" @272,2032 492x16
+                  span.tn-row-value @776,2020 20x20
+                    span.tn-num "2 h" @776,2020 20x20
+          section.tn-card.tn-card-flush @824,2008 572x64
+            div.tn-card-body @824,2008 568x60
+              div.tn-list [list] @824,2008 568x60
+                div.tn-row [listitem] @824,2008 568x60
+                  span.tn-row-status @836,2036 8x8
+                    span.tn-dot.tn-s-bad [img] "Error" @840,2036 8x8
+                  span.tn-row-main @856,2012 492x52
+                    span.tn-row-title.tn-ellipsis "Offsite archive sync" @856,2012 492x20
+                    span.tn-row-sub.tn-row-sub-wrap "Exit 23 after 41 min: 3 files could not be transferred (perm" @856,2032 492x32
+                  span.tn-row-value @1364,2028 20x20
+                    span.tn-num "2 h" @1364,2028 20x20
+      section.tn-card @224,2172 1184x2452
+        header.tn-card-head @224,2172 1184x40
+          div.tn-card-heading @236,2184 1160x20
+            h3.tn-card-title "growList()" @236,2184 1160x20
+        div.tn-card-body @224,2212 1184x2408
+          section.tn-card.tn-card-flush @236,2224 148x2300
+            div.tn-card-body @240,2224 144x2300
+              div.tn-grow @240,2224 144x2300
+                div.tn-list [list] @240,2224 144x2300
+                  div.tn-row [listitem] @240,2224 144x44
+                    span.tn-row-main @252,2228 100x36
+                      span.tn-row-title.tn-ellipsis "Candidate 1" @252,2228 100x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2248 100x16
+                    span.tn-row-value @360,2240 8x20
+                      span.tn-num "7" @360,2240 8x20
+                  div.tn-row [listitem] @240,2268 144x44
+                    span.tn-row-main @252,2276 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 2" @252,2276 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2292 92x16
+                    span.tn-row-value @352,2284 16x20
+                      span.tn-num "14" @352,2284 16x20
+                  div.tn-row [listitem] @240,2316 144x44
+                    span.tn-row-main @252,2320 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 3" @252,2320 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2340 92x16
+                    span.tn-row-value @352,2332 16x20
+                      span.tn-num "21" @352,2332 16x20
+                  div.tn-row [listitem] @240,2360 144x44
+                    span.tn-row-main @252,2368 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 4" @252,2368 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2384 92x16
+                    span.tn-row-value @352,2376 16x20
+                      span.tn-num "28" @352,2376 16x20
+                  div.tn-row [listitem] @240,2408 144x44
+                    span.tn-row-main @252,2412 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 5" @252,2412 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2432 92x16
+                    span.tn-row-value @352,2424 16x20
+                      span.tn-num "35" @352,2424 16x20
+                  div.tn-row [listitem] @240,2452 144x44
+                    span.tn-row-main @252,2460 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 6" @252,2460 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2476 92x16
+                    span.tn-row-value @352,2468 16x20
+                      span.tn-num "42" @352,2468 16x20
+                  div.tn-row [listitem] @240,2500 144x44
+                    span.tn-row-main @252,2504 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 7" @252,2504 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2524 92x16
+                    span.tn-row-value @352,2516 16x20
+                      span.tn-num "49" @352,2516 16x20
+                  div.tn-row [listitem] @240,2544 144x44
+                    span.tn-row-main @252,2552 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 8" @252,2552 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2568 92x16
+                    span.tn-row-value @352,2560 16x20
+                      span.tn-num "56" @352,2560 16x20
+                  div.tn-row [listitem] @240,2592 144x44
+                    span.tn-row-main @252,2596 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 9" @252,2596 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2616 92x16
+                    span.tn-row-value @352,2608 16x20
+                      span.tn-num "63" @352,2608 16x20
+                  div.tn-row [listitem] @240,2636 144x44
+                    span.tn-row-main @252,2644 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 10" @252,2644 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2660 92x16
+                    span.tn-row-value @352,2652 16x20
+                      span.tn-num "70" @352,2652 16x20
+                  div.tn-row [listitem] @240,2684 144x44
+                    span.tn-row-main @252,2688 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 11" @252,2688 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2708 92x16
+                    span.tn-row-value @352,2700 16x20
+                      span.tn-num "77" @352,2700 16x20
+                  div.tn-row [listitem] @240,2728 144x44
+                    span.tn-row-main @252,2736 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 12" @252,2736 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2752 92x16
+                    span.tn-row-value @352,2744 16x20
+                      span.tn-num "84" @352,2744 16x20
+                  div.tn-row [listitem] @240,2776 144x44
+                    span.tn-row-main @252,2780 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 13" @252,2780 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2800 92x16
+                    span.tn-row-value @352,2788 16x20
+                      span.tn-num "91" @352,2788 16x20
+                  div.tn-row [listitem] @240,2820 144x44
+                    span.tn-row-main @252,2828 92x36
+                      span.tn-row-title.tn-ellipsis "Candidate 14" @252,2828 92x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2844 92x16
+                    span.tn-row-value @352,2836 16x20
+                      span.tn-num "98" @352,2836 16x20
+                  div.tn-row [listitem] @240,2868 144x44
+                    span.tn-row-main @252,2872 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 15" @252,2872 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2892 84x16
+                    span.tn-row-value @344,2880 24x20
+                      span.tn-num "105" @344,2880 24x20
+                  div.tn-row [listitem] @240,2912 144x44
+                    span.tn-row-main @252,2920 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 16" @252,2920 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2936 84x16
+                    span.tn-row-value @344,2928 24x20
+                      span.tn-num "112" @344,2928 24x20
+                  div.tn-row [listitem] @240,2960 144x44
+                    span.tn-row-main @252,2964 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 17" @252,2964 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,2984 84x16
+                    span.tn-row-value @344,2972 24x20
+                      span.tn-num "119" @344,2972 24x20
+                  div.tn-row [listitem] @240,3004 144x44
+                    span.tn-row-main @252,3012 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 18" @252,3012 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3028 84x16
+                    span.tn-row-value @344,3020 24x20
+                      span.tn-num "126" @344,3020 24x20
+                  div.tn-row [listitem] @240,3052 144x44
+                    span.tn-row-main @252,3056 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 19" @252,3056 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3076 84x16
+                    span.tn-row-value @344,3064 24x20
+                      span.tn-num "133" @344,3064 24x20
+                  div.tn-row [listitem] @240,3096 144x44
+                    span.tn-row-main @252,3104 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 20" @252,3104 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3120 84x16
+                    span.tn-row-value @344,3112 24x20
+                      span.tn-num "140" @344,3112 24x20
+                  div.tn-row [listitem] @240,3144 144x44
+                    span.tn-row-main @252,3148 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 21" @252,3148 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3168 84x16
+                    span.tn-row-value @344,3156 24x20
+                      span.tn-num "147" @344,3156 24x20
+                  div.tn-row [listitem] @240,3188 144x44
+                    span.tn-row-main @252,3196 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 22" @252,3196 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3212 84x16
+                    span.tn-row-value @344,3204 24x20
+                      span.tn-num "154" @344,3204 24x20
+                  div.tn-row [listitem] @240,3236 144x44
+                    span.tn-row-main @252,3240 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 23" @252,3240 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3260 84x16
+                    span.tn-row-value @344,3248 24x20
+                      span.tn-num "161" @344,3248 24x20
+                  div.tn-row [listitem] @240,3280 144x44
+                    span.tn-row-main @252,3288 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 24" @252,3288 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3304 84x16
+                    span.tn-row-value @344,3296 24x20
+                      span.tn-num "168" @344,3296 24x20
+                  div.tn-row [listitem] @240,3328 144x44
+                    span.tn-row-main @252,3332 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 25" @252,3332 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3352 84x16
+                    span.tn-row-value @344,3340 24x20
+                      span.tn-num "175" @344,3340 24x20
+                  div.tn-row [listitem] @240,3372 144x44
+                    span.tn-row-main @252,3380 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 26" @252,3380 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3396 84x16
+                    span.tn-row-value @344,3388 24x20
+                      span.tn-num "182" @344,3388 24x20
+                  div.tn-row [listitem] @240,3420 144x44
+                    span.tn-row-main @252,3424 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 27" @252,3424 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3444 84x16
+                    span.tn-row-value @344,3432 24x20
+                      span.tn-num "189" @344,3432 24x20
+                  div.tn-row [listitem] @240,3464 144x44
+                    span.tn-row-main @252,3472 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 28" @252,3472 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3488 84x16
+                    span.tn-row-value @344,3480 24x20
+                      span.tn-num "196" @344,3480 24x20
+                  div.tn-row [listitem] @240,3512 144x44
+                    span.tn-row-main @252,3516 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 29" @252,3516 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3536 84x16
+                    span.tn-row-value @344,3524 24x20
+                      span.tn-num "203" @344,3524 24x20
+                  div.tn-row [listitem] @240,3556 144x44
+                    span.tn-row-main @252,3564 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 30" @252,3564 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3580 84x16
+                    span.tn-row-value @344,3572 24x20
+                      span.tn-num "210" @344,3572 24x20
+                  div.tn-row [listitem] @240,3604 144x44
+                    span.tn-row-main @252,3608 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 31" @252,3608 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3628 84x16
+                    span.tn-row-value @344,3616 24x20
+                      span.tn-num "217" @344,3616 24x20
+                  div.tn-row [listitem] @240,3648 144x44
+                    span.tn-row-main @252,3656 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 32" @252,3656 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3672 84x16
+                    span.tn-row-value @344,3664 24x20
+                      span.tn-num "224" @344,3664 24x20
+                  div.tn-row [listitem] @240,3696 144x44
+                    span.tn-row-main @252,3700 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 33" @252,3700 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3720 84x16
+                    span.tn-row-value @344,3708 24x20
+                      span.tn-num "231" @344,3708 24x20
+                  div.tn-row [listitem] @240,3740 144x44
+                    span.tn-row-main @252,3748 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 34" @252,3748 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3764 84x16
+                    span.tn-row-value @344,3756 24x20
+                      span.tn-num "238" @344,3756 24x20
+                  div.tn-row [listitem] @240,3788 144x44
+                    span.tn-row-main @252,3792 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 35" @252,3792 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3812 84x16
+                    span.tn-row-value @344,3800 24x20
+                      span.tn-num "245" @344,3800 24x20
+                  div.tn-row [listitem] @240,3832 144x44
+                    span.tn-row-main @252,3840 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 36" @252,3840 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3856 84x16
+                    span.tn-row-value @344,3848 24x20
+                      span.tn-num "252" @344,3848 24x20
+                  div.tn-row [listitem] @240,3880 144x44
+                    span.tn-row-main @252,3884 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 37" @252,3884 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3904 84x16
+                    span.tn-row-value @344,3892 24x20
+                      span.tn-num "259" @344,3892 24x20
+                  div.tn-row [listitem] @240,3924 144x44
+                    span.tn-row-main @252,3932 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 38" @252,3932 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3948 84x16
+                    span.tn-row-value @344,3940 24x20
+                      span.tn-num "266" @344,3940 24x20
+                  div.tn-row [listitem] @240,3972 144x44
+                    span.tn-row-main @252,3976 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 39" @252,3976 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,3996 84x16
+                    span.tn-row-value @344,3984 24x20
+                      span.tn-num "273" @344,3984 24x20
+                  div.tn-row [listitem] @240,4016 144x44
+                    span.tn-row-main @252,4024 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 40" @252,4024 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4040 84x16
+                    span.tn-row-value @344,4032 24x20
+                      span.tn-num "280" @344,4032 24x20
+                  div.tn-row [listitem] @240,4064 144x44
+                    span.tn-row-main @252,4068 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 41" @252,4068 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4088 84x16
+                    span.tn-row-value @344,4076 24x20
+                      span.tn-num "287" @344,4076 24x20
+                  div.tn-row [listitem] @240,4108 144x44
+                    span.tn-row-main @252,4116 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 42" @252,4116 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4132 84x16
+                    span.tn-row-value @344,4124 24x20
+                      span.tn-num "294" @344,4124 24x20
+                  div.tn-row [listitem] @240,4156 144x44
+                    span.tn-row-main @252,4160 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 43" @252,4160 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4180 84x16
+                    span.tn-row-value @344,4168 24x20
+                      span.tn-num "301" @344,4168 24x20
+                  div.tn-row [listitem] @240,4200 144x44
+                    span.tn-row-main @252,4208 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 44" @252,4208 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4224 84x16
+                    span.tn-row-value @344,4216 24x20
+                      span.tn-num "308" @344,4216 24x20
+                  div.tn-row [listitem] @240,4248 144x44
+                    span.tn-row-main @252,4252 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 45" @252,4252 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4272 84x16
+                    span.tn-row-value @344,4260 24x20
+                      span.tn-num "315" @344,4260 24x20
+                  div.tn-row [listitem] @240,4292 144x44
+                    span.tn-row-main @252,4300 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 46" @252,4300 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4316 84x16
+                    span.tn-row-value @344,4308 24x20
+                      span.tn-num "322" @344,4308 24x20
+                  div.tn-row [listitem] @240,4340 144x44
+                    span.tn-row-main @252,4344 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 47" @252,4344 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4364 84x16
+                    span.tn-row-value @344,4352 24x20
+                      span.tn-num "329" @344,4352 24x20
+                  div.tn-row [listitem] @240,4384 144x44
+                    span.tn-row-main @252,4392 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 48" @252,4392 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4408 84x16
+                    span.tn-row-value @344,4400 24x20
+                      span.tn-num "336" @344,4400 24x20
+                  div.tn-row [listitem] @240,4432 144x44
+                    span.tn-row-main @252,4436 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 49" @252,4436 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4456 84x16
+                    span.tn-row-value @344,4444 24x20
+                      span.tn-num "343" @344,4444 24x20
+                  div.tn-row [listitem] @240,4476 144x44
+                    span.tn-row-main @252,4484 84x36
+                      span.tn-row-title.tn-ellipsis "Candidate 50" @252,4484 84x20
+                      span.tn-row-sub.tn-ellipsis "kept in full" @252,4500 84x16
+                    span.tn-row-value @344,4492 24x20
+                      span.tn-num "350" @344,4492 24x20
+                div.tn-grow-end @240,4524 144x0
+          section.tn-card.tn-card-flush @628,2224 76x100
+            div.tn-card-body @628,2224 72x96
+              div.tn-grow @628,2224 72x96
+                div.tn-list [list] @628,2224 72x96
                   div.tn-row [listitem] @628,2224 72x32
                     span.tn-row-main @640,2232 28x20
-                      span.tn-row-title.tn-ellipsis "Hit 2" @640,2232 28x20
+                      span.tn-row-title.tn-ellipsis "Hit 1" @640,2232 28x20
                     span.tn-row-value @684,2232 8x20
-                      span.tn-num "2" @684,2232 8x20
+                      span.tn-num "1" @684,2232 8x20
                   div.tn-row [listitem] @628,2256 72x32
                     span.tn-row-main @640,2264 28x20
-                      span.tn-row-title.tn-ellipsis "Hit 3" @640,2264 28x20
+                      span.tn-row-title.tn-ellipsis "Hit 2" @640,2264 28x20
                     span.tn-row-value @684,2264 8x20
-                      span.tn-num "3" @684,2264 8x20
-                div.tn-grow-end @628,2288 72x0
-          section.tn-card.tn-card-flush @1020,2192 68x60
-            div.tn-card-body @1020,2192 68x60
-              div.tn-empty.tn-empty-compact @1020,2192 68x60
-                div.tn-empty-title "No hits" @1032,2212 44x20
-      section.tn-card @224,4612 1184x172
-        header.tn-card-head @224,4612 1184x40
-          div.tn-card-heading @236,4624 1160x20
-            h3.tn-card-title "list() empty" @236,4624 1160x20
-        div.tn-card-body @224,4652 1184x132
-          section.tn-card.tn-card-flush @236,4664 1160x60
-            div.tn-card-body @240,4664 1156x60
-              div.tn-empty.tn-empty-compact @240,4664 1156x60
-                div.tn-empty-title "No problems" @776,4684 80x20
-      section.tn-card @224,4804 1184x248
-        header.tn-card-head @224,4804 1184x40
-          div.tn-card-heading @236,4816 1160x20
-            h3.tn-card-title "kv() and facts()" @236,4816 1160x20
-        div.tn-card-body @224,4844 1184x204
-          section.tn-facts @236,4856 380x136
-            h3.tn-facts-title "Run" @236,4856 380x16
-            dl.tn-kv @236,4880 380x112
-              dt "Host" @236,4880 96x20
-              dd "nas-b" @348,4880 268x20
-              dt "Schedule" @236,4904 96x20
-              dd "daily 04:15" @348,4904 268x20
-              dt "Last run" @236,4928 96x20
-              dd "06:55 AM" @348,4928 268x20
-              dt "Duration" @236,4952 96x20
-              dd "31 s" @348,4952 268x20
-              dt "Error" @236,4972 96x20
-              dd.tn-t-bad "rsync: connection unexpectedly closed" @348,4972 268x20
-      section.tn-card @224,5072 1184x600
-        header.tn-card-head @224,5072 1184x40
-          div.tn-card-heading @236,5084 1160x20
-            h3.tn-card-title "Long words" @236,5084 1160x20
-        div.tn-card-body @224,5112 1184x556
-          div.tn-stack @236,5124 300x468
-            div.tn-banner.tn-banner-warn [status] @236,5124 300x52
-              svg.tn-icon @252,5136 16x16
-              div.tn-banner-text "The collector reports: Medienbibliothek does not respond." @276,5132 252x32
-            section.tn-card.tn-card-flush @236,5192 300x48
-              div.tn-card-body @240,5192 300x44
-                div.tn-list [list] @240,5192 300x44
-                  button.tn-row.tn-row-btn @240,5192 300x44
-                    span.tn-row-status @252,5212 8x8
-                      span.tn-dot.tn-s-warn [img] "Warning" @252,5212 8x8
-                    span.tn-row-main @272,5196 92x36
-                      span.tn-row-title.tn-ellipsis "Occupational safety regulation" @272,5196 92x20
-                      span.tn-row-sub.tn-ellipsis "Donaudampfschifffahrtsgesellschaft" @272,5216 92x16
-                    span.tn-row-value @372,5208 124x20
-                      span.tn-num "Betriebssicherheitsverordnung" @372,5208 124x20
-                    span.tn-go @508,5208 16x16
-                      svg.tn-icon @508,5208 16x16
-            div.tn-tiles @236,5256 300x72
-              div.tn-stat @236,5256 148x72
-                div.tn-stat-label @252,5264 120x16
-                  span.tn-ellipsis "Datenschutzbeauftragtenbestellung" @252,5264 120x16
-                div.tn-stat-value.tn-num "3" @252,5284 120x24
-              div.tn-stat @392,5256 148x72
-                div.tn-stat-label @404,5264 120x16
-                  span.tn-ellipsis "Short" @404,5264 32x16
-                div.tn-stat-value.tn-num "4" @404,5284 120x24
-            section.tn-facts @236,5344 300x120
-              h3.tn-facts-title "Values" @236,5344 300x16
-              dl.tn-kv @236,5368 300x96
-                dt "Administration" @236,5368 96x20
-                dd "Medienbibliotheksverwaltung" @348,5368 188x20
-                dt "Path" @236,5388 96x72
-                dd "/srv/stack/compose/services/media-library/config/filters/exc" @348,5388 188x72
-            div.tn-empty.tn-empty-compact @236,5480 300x116
-              div.tn-empty-title "No entries" @356,5500 64x20
-              div.tn-empty-text "There were no Geschwindigkeitsbegrenzungsüberschreitungen in" @248,5524 276x52
+                      span.tn-num "2" @684,2264 8x20
+                  div.tn-row [listitem] @628,2288 72x32
+                    span.tn-row-main @640,2296 28x20
+                      span.tn-row-title.tn-ellipsis "Hit 3" @640,2296 28x20
+                    span.tn-row-value @684,2296 8x20
+                      span.tn-num "3" @684,2296 8x20
+                div.tn-grow-end @628,2320 72x0
+          section.tn-card.tn-card-flush @1020,2224 68x60
+            div.tn-card-body @1020,2224 68x60
+              div.tn-empty.tn-empty-compact @1020,2224 68x60
+                div.tn-empty-title "No hits" @1032,2244 44x20
+      section.tn-card @224,4644 1184x172
+        header.tn-card-head @224,4644 1184x40
+          div.tn-card-heading @236,4652 1160x20
+            h3.tn-card-title "list() empty" @236,4652 1160x20
+        div.tn-card-body @224,4684 1184x132
+          section.tn-card.tn-card-flush @236,4696 1160x60
+            div.tn-card-body @240,4696 1156x60
+              div.tn-empty.tn-empty-compact @240,4696 1156x60
+                div.tn-empty-title "No problems" @776,4716 80x20
+      section.tn-card @224,4836 1184x248
+        header.tn-card-head @224,4836 1184x40
+          div.tn-card-heading @236,4848 1160x20
+            h3.tn-card-title "kv() and facts()" @236,4848 1160x20
+        div.tn-card-body @224,4876 1184x204
+          section.tn-facts @236,4888 380x136
+            h3.tn-facts-title "Run" @236,4888 380x16
+            dl.tn-kv @236,4912 380x112
+              dt "Host" @236,4912 96x20
+              dd "nas-b" @348,4912 268x20
+              dt "Schedule" @236,4936 96x20
+              dd "daily 04:15" @348,4936 268x20
+              dt "Last run" @236,4960 96x20
+              dd "06:55 AM" @348,4960 268x20
+              dt "Duration" @236,4980 96x20
+              dd "31 s" @348,4980 268x20
+              dt "Error" @236,5004 96x20
+              dd.tn-t-bad "rsync: connection unexpectedly closed" @348,5004 268x20
+      section.tn-card @224,5104 1184x600
+        header.tn-card-head @224,5104 1184x40
+          div.tn-card-heading @236,5116 1160x20
+            h3.tn-card-title "Long words" @236,5116 1160x20
+        div.tn-card-body @224,5144 1184x556
+          div.tn-stack @236,5156 300x468
+            div.tn-banner.tn-banner-warn [status] @236,5156 300x52
+              svg.tn-icon @252,5164 16x16
+              div.tn-banner-text "The collector reports: Medienbibliothek does not respond." @276,5164 252x32
+            section.tn-card.tn-card-flush @236,5224 300x48
+              div.tn-card-body @240,5224 300x44
+                div.tn-list [list] @240,5224 300x44
+                  button.tn-row.tn-row-btn @240,5224 300x44
+                    span.tn-row-status @252,5244 8x8
+                      span.tn-dot.tn-s-warn [img] "Warning" @252,5244 8x8
+                    span.tn-row-main @272,5228 92x36
+                      span.tn-row-title.tn-ellipsis "Occupational safety regulation" @272,5228 92x20
+                      span.tn-row-sub.tn-ellipsis "Donaudampfschifffahrtsgesellschaft" @272,5248 92x16
+                    span.tn-row-value @372,5236 124x20
+                      span.tn-num "Betriebssicherheitsverordnung" @372,5236 124x20
+                    span.tn-go @508,5240 16x16
+                      svg.tn-icon @508,5240 16x16
+            div.tn-tiles @236,5288 300x72
+              div.tn-stat @236,5288 148x72
+                div.tn-stat-label @252,5296 120x16
+                  span.tn-ellipsis "Datenschutzbeauftragtenbestellung" @252,5296 120x16
+                div.tn-stat-value.tn-num "3" @252,5312 120x24
+              div.tn-stat @392,5288 148x72
+                div.tn-stat-label @404,5296 120x16
+                  span.tn-ellipsis "Short" @404,5296 32x16
+                div.tn-stat-value.tn-num "4" @404,5312 120x24
+            section.tn-facts @236,5376 300x120
+              h3.tn-facts-title "Values" @236,5376 300x16
+              dl.tn-kv @236,5400 300x96
+                dt "Administration" @236,5400 96x20
+                dd "Medienbibliotheksverwaltung" @348,5400 188x20
+                dt "Path" @236,5420 96x72
+                dd "/srv/stack/compose/services/media-library/config/filters/exc" @348,5420 188x72
+            div.tn-empty.tn-empty-compact @236,5512 300x116
+              div.tn-empty-title "No entries" @356,5532 64x20
+              div.tn-empty-text "There were no Geschwindigkeitsbegrenzungsüberschreitungen in" @248,5556 276x52

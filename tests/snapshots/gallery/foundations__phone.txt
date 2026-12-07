@@ -1,5 +1,5 @@
 # gallery #/foundations · phone 390×844 · dunkel
-div.tn-app @0,0 392x2988
+div.tn-app @0,0 392x3032
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -82,14 +82,14 @@ div.tn-app @0,0 392x2988
         svg.tn-icon @-268,1052 16x16
         span.tn-ellipsis "Buy a switch" @-244,1052 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x2988
+  div.tn-main @0,0 392x3032
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
       h1.tn-toolbar-title.tn-ellipsis "Foundations" @52,16 76x20
       div.tn-toolbar-spacer @132,24 204x0
       button.tn-fresh {expanded=false} "now" @344,4 40x40
-    main.tn-content @0,48 392x2940
+    main.tn-content @0,48 392x2984
       section.tn-section @12,168 368x280
         header.tn-section-head @12,168 368x24
           h2.tn-section-title "Status" @16,172 364x16
@@ -138,69 +138,71 @@ div.tn-app @0,0 392x2988
             span.tn-stat-label "Label, subtitle" @156,2156 80x16
             span.tn-section-title "Section" @156,2180 208x16
             span.tn-mono "rsync exit 12 · 02:30:00" @156,2204 172x16
-      section.tn-section @12,2252 368x724
+      section.tn-section @12,2252 368x772
         header.tn-section-head @12,2252 368x24
           h2.tn-section-title "Icons" @16,2256 364x16
-            span.tn-section-count "60" @52,2256 16x16
-        section.tn-card @12,2284 368x692
-          div.tn-card-body @12,2284 364x688
+            span.tn-section-count "62" @52,2256 16x16
+        section.tn-card @12,2284 368x740
+          div.tn-card-body @12,2284 364x736
             svg.tn-icon @32,2304 16x16
             svg.tn-icon @144,2304 16x16
             svg.tn-icon @260,2304 16x16
             svg.tn-icon @32,2340 16x16
             svg.tn-icon @144,2340 16x16
             svg.tn-icon @260,2340 16x16
-            svg.tn-icon @32,2380 16x16
-            svg.tn-icon @144,2380 16x16
-            svg.tn-icon @260,2380 16x16
-            svg.tn-icon @32,2412 16x16
-            svg.tn-icon @144,2412 16x16
-            svg.tn-icon @260,2412 16x16
-            svg.tn-icon @32,2444 16x16
-            svg.tn-icon @144,2444 16x16
-            svg.tn-icon @260,2444 16x16
-            svg.tn-icon @32,2484 16x16
-            svg.tn-icon @144,2484 16x16
-            svg.tn-icon @260,2484 16x16
-            svg.tn-icon @32,2524 16x16
-            svg.tn-icon @144,2524 16x16
-            svg.tn-icon @260,2524 16x16
-            svg.tn-icon @32,2556 16x16
-            svg.tn-icon @144,2556 16x16
-            svg.tn-icon @260,2556 16x16
-            svg.tn-icon @32,2588 16x16
-            svg.tn-icon @144,2588 16x16
-            svg.tn-icon @260,2588 16x16
-            svg.tn-icon @32,2620 16x16
-            svg.tn-icon @144,2620 16x16
-            svg.tn-icon @260,2620 16x16
-            svg.tn-icon @32,2652 16x16
-            svg.tn-icon @144,2652 16x16
-            svg.tn-icon @260,2652 16x16
-            svg.tn-icon @32,2684 16x16
-            svg.tn-icon @144,2684 16x16
-            svg.tn-icon @260,2684 16x16
-            svg.tn-icon @32,2716 16x16
-            svg.tn-icon @144,2716 16x16
-            svg.tn-icon @260,2716 16x16
-            svg.tn-icon @32,2748 16x16
-            svg.tn-icon @144,2748 16x16
-            svg.tn-icon @260,2748 16x16
-            svg.tn-icon @32,2780 16x16
-            svg.tn-icon @144,2780 16x16
-            svg.tn-icon @260,2780 16x16
-            svg.tn-icon @32,2812 16x16
-            svg.tn-icon @144,2812 16x16
-            svg.tn-icon @260,2812 16x16
-            svg.tn-icon @32,2844 16x16
-            svg.tn-icon @144,2844 16x16
-            svg.tn-icon @260,2844 16x16
-            svg.tn-icon @32,2876 16x16
-            svg.tn-icon @144,2876 16x16
-            svg.tn-icon @260,2876 16x16
-            svg.tn-icon @32,2908 16x16
-            svg.tn-icon @144,2908 16x16
-            svg.tn-icon @260,2908 16x16
-            svg.tn-icon @32,2940 16x16
-            svg.tn-icon @144,2940 16x16
-            svg.tn-icon @260,2940 16x16
+            svg.tn-icon @32,2388 16x16
+            svg.tn-icon @144,2388 16x16
+            svg.tn-icon @260,2388 16x16
+            svg.tn-icon @32,2428 16x16
+            svg.tn-icon @144,2428 16x16
+            svg.tn-icon @260,2428 16x16
+            svg.tn-icon @32,2460 16x16
+            svg.tn-icon @144,2460 16x16
+            svg.tn-icon @260,2460 16x16
+            svg.tn-icon @32,2500 16x16
+            svg.tn-icon @144,2500 16x16
+            svg.tn-icon @260,2500 16x16
+            svg.tn-icon @32,2540 16x16
+            svg.tn-icon @144,2540 16x16
+            svg.tn-icon @260,2540 16x16
+            svg.tn-icon @32,2572 16x16
+            svg.tn-icon @144,2572 16x16
+            svg.tn-icon @260,2572 16x16
+            svg.tn-icon @32,2604 16x16
+            svg.tn-icon @144,2604 16x16
+            svg.tn-icon @260,2604 16x16
+            svg.tn-icon @32,2636 16x16
+            svg.tn-icon @144,2636 16x16
+            svg.tn-icon @260,2636 16x16
+            svg.tn-icon @32,2668 16x16
+            svg.tn-icon @144,2668 16x16
+            svg.tn-icon @260,2668 16x16
+            svg.tn-icon @32,2700 16x16
+            svg.tn-icon @144,2700 16x16
+            svg.tn-icon @260,2700 16x16
+            svg.tn-icon @32,2732 16x16
+            svg.tn-icon @144,2732 16x16
+            svg.tn-icon @260,2732 16x16
+            svg.tn-icon @32,2764 16x16
+            svg.tn-icon @144,2764 16x16
+            svg.tn-icon @260,2764 16x16
+            svg.tn-icon @32,2796 16x16
+            svg.tn-icon @144,2796 16x16
+            svg.tn-icon @260,2796 16x16
+            svg.tn-icon @32,2828 16x16
+            svg.tn-icon @144,2828 16x16
+            svg.tn-icon @260,2828 16x16
+            svg.tn-icon @32,2860 16x16
+            svg.tn-icon @144,2860 16x16
+            svg.tn-icon @260,2860 16x16
+            svg.tn-icon @32,2892 16x16
+            svg.tn-icon @144,2892 16x16
+            svg.tn-icon @260,2892 16x16
+            svg.tn-icon @32,2924 16x16
+            svg.tn-icon @144,2924 16x16
+            svg.tn-icon @260,2924 16x16
+            svg.tn-icon @32,2956 16x16
+            svg.tn-icon @144,2956 16x16
+            svg.tn-icon @260,2956 16x16
+            svg.tn-icon @32,2988 16x16
+            svg.tn-icon @144,2988 16x16

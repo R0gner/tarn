@@ -1,0 +1,99 @@
+# board #/hosts/nas-b · desktop 1440×900 · dunkel
+div.tn-app @0,0 1424x900
+  aside.tn-sidebar @0,0 208x900
+    div.tn-sidebar-head @8,0 192x44
+      button.tn-brand.tn-brand-btn {expanded=false} "Sample board: switch board" @8,8 176x28
+        span.tn-bicon @16,12 24x24
+          img.tn-bicon-img @16,12 24x24
+        span.tn-ellipsis "Sample board" @48,12 88x20
+        svg.tn-icon @144,16 16x16
+    nav.tn-nav "Views" @8,44 192x144
+      a.tn-nav-item @8,44 192x28
+        svg.tn-icon @16,52 16x16
+        span.tn-ellipsis "Overview" @40,48 60x20
+      a.tn-nav-item.is-active {current=page} @8,72 192x28
+        svg.tn-icon @16,80 16x16
+        span.tn-ellipsis "Jobs" @40,76 32x20
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @172,80 24x20
+      a.tn-nav-item @8,104 192x28
+        svg.tn-icon @16,108 16x16
+        span.tn-ellipsis "Hosts" @40,108 36x20
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @172,108 24x20
+      a.tn-nav-item @8,132 192x28
+        svg.tn-icon @16,136 16x16
+        span.tn-ellipsis "History" @40,136 44x20
+      a.tn-nav-item @8,160 192x28
+        svg.tn-icon @16,168 16x16
+        span.tn-ellipsis "Deploy" @40,164 44x20
+  div.tn-scrim @0,0 1424x900
+  div.tn-main @208,0 1216x900
+    header.tn-toolbar @208,0 1216x44
+      button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
+        svg.tn-icon @224,12 16x16
+      button.tn-iconbtn.tn-toolbar-back "Back" @248,8 28x28
+        svg.tn-icon @256,12 16x16
+      h1.tn-toolbar-title.tn-ellipsis "nas-b" @284,12 36x20
+      div.tn-toolbar-spacer @324,20 924x0
+      button.tn-fresh {expanded=false} "Updated 2 min. ago" @1256,8 128x28
+      button.tn-iconbtn.tn-hide-phone "Reload" @1384,8 28x28
+        svg.tn-icon @1392,12 16x16
+    main.tn-content @208,44 1216x568
+      div.tn-banner.tn-banner-warn [status] @224,60 1184x36
+        svg.tn-icon @236,72 16x16
+        div.tn-banner-text "Restarted 3 days ago" @260,68 1136x16
+      div.tn-cols @224,116 1184x124
+        section.tn-card @224,116 584x124
+          header.tn-card-head @224,116 584x40
+            div.tn-card-heading @236,128 560x20
+              h3.tn-card-title "Load" @236,128 560x20
+          div.tn-card-body @224,156 584x80
+            div.tn-cols @236,168 560x56
+              div.tn-donut [img] " 0.34" @236,168 272x56
+                div.tn-donut-ring @236,168 56x56
+                  svg.tn-svg @236,168 56x56
+                  div.tn-donut-center @236,168 56x56
+                    span.tn-donut-val.is-small "34%" @252,184 28x12
+                    span.tn-donut-sub "RAM" @252,196 28x12
+              div.tn-usage @524,168 272x28
+                div.tn-progress-head @524,168 272x16
+                  span.tn-usage-label.tn-ellipsis "Disk" @524,168 120x16
+                  span.tn-usage-val.tn-num "793 GB of 931 GB" @652,168 144x16
+                    span.tn-usage-pct.tn-t-warn "· 85%" @760,168 36x16
+                div.tn-progress.tn-tone-warn [progressbar] @524,192 272x8
+                  span.tn-progress-fill @524,192 232x8
+        section.tn-card @824,116 584x108
+          header.tn-card-head @824,116 584x40
+            div.tn-card-heading @836,128 560x20
+              h3.tn-card-title "Facts" @836,128 560x20
+          div.tn-card-body @824,156 584x64
+            dl.tn-kv @836,168 560x40
+              dt "Role" @836,168 96x20
+              dd "Offsite archive" @948,168 448x20
+              dt "Uptime" @836,192 96x20
+              dd "3 d" @948,192 448x20
+      section.tn-card @224,256 1184x228
+        header.tn-card-head @224,260 1184x40
+          div.tn-card-heading @236,268 1160x20
+            h3.tn-card-title "CPU, 48 h" @236,268 1160x20
+        div.tn-card-body @224,300 1184x184
+          div.tn-chart.tn-chart-line [img] @236,312 1160x160
+            div.tn-chart-plot @236,312 1160x160
+              svg.tn-svg @236,312 1160x160
+      section.tn-section @224,504 1184x80
+        header.tn-section-head @224,504 1184x24
+          h2.tn-section-title "Jobs" @228,508 1180x16
+            span.tn-section-count "1" @260,508 8x16
+        section.tn-card.tn-card-flush @224,536 1184x48
+          div.tn-card-body @224,536 1184x44
+            div.tn-list [list] @224,536 1184x44
+              button.tn-row.tn-row-btn @224,536 1184x44
+                span.tn-row-status @236,556 8x8
+                  span.tn-dot.tn-s-bad [img] "Error" @236,556 8x8
+                span.tn-row-main @256,540 1044x36
+                  span.tn-row-title.tn-ellipsis "Offsite archive sync" @256,540 1044x20
+                  span.tn-row-sub.tn-ellipsis "nas-b · daily 04:15 AM" @256,560 1044x16
+                span.tn-row-value @1312,540 56x36
+                  span.tn-num "4 hr. ago" @1312,540 56x20
+                  span.tn-row-sub "45 min" @1328,560 40x16
+                span.tn-go @1380,552 16x16
+                  svg.tn-icon @1380,552 16x16

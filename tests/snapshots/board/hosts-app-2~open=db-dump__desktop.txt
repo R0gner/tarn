@@ -1,0 +1,191 @@
+# board #/hosts/app-2?open=db-dump · desktop 1440×900 · dunkel
+div.tn-app @0,0 1424x900
+  aside.tn-sidebar @0,0 208x900
+    div.tn-sidebar-head @8,0 192x44
+      button.tn-brand.tn-brand-btn {expanded=false} "Sample board: switch board" @8,8 176x28
+        span.tn-bicon @16,12 24x24
+          img.tn-bicon-img @16,12 24x24
+        span.tn-ellipsis "Sample board" @48,12 88x20
+        svg.tn-icon @144,16 16x16
+    nav.tn-nav "Views" @8,44 192x144
+      a.tn-nav-item @8,44 192x28
+        svg.tn-icon @16,52 16x16
+        span.tn-ellipsis "Overview" @40,48 60x20
+      a.tn-nav-item.is-active {current=page} @8,72 192x28
+        svg.tn-icon @16,80 16x16
+        span.tn-ellipsis "Jobs" @40,76 32x20
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @172,80 24x20
+      a.tn-nav-item @8,104 192x28
+        svg.tn-icon @16,108 16x16
+        span.tn-ellipsis "Hosts" @40,108 36x20
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @172,108 24x20
+      a.tn-nav-item @8,132 192x28
+        svg.tn-icon @16,136 16x16
+        span.tn-ellipsis "History" @40,136 44x20
+      a.tn-nav-item @8,160 192x28
+        svg.tn-icon @16,168 16x16
+        span.tn-ellipsis "Deploy" @40,164 44x20
+  div.tn-scrim @0,0 1424x900
+  div.tn-main @208,0 836x900
+    header.tn-toolbar @208,0 836x44
+      button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
+        svg.tn-icon @224,12 16x16
+      button.tn-iconbtn.tn-toolbar-back "Back" @248,8 28x28
+        svg.tn-icon @256,12 16x16
+      h1.tn-toolbar-title.tn-ellipsis "app-2" @284,12 36x20
+      div.tn-toolbar-spacer @324,20 544x0
+      button.tn-fresh {expanded=false} "Updated 2 min. ago" @876,8 128x28
+      button.tn-iconbtn.tn-hide-phone "Reload" @1004,8 28x28
+        svg.tn-icon @1012,12 16x16
+    main.tn-content @208,44 836x616
+      div.tn-banner.tn-banner-bad [alert] @224,60 804x36
+        svg.tn-icon @236,72 16x16
+        div.tn-banner-text "Storage 94% full" @260,68 756x16
+      div.tn-cols @224,116 804x124
+        section.tn-card @224,116 396x124
+          header.tn-card-head @224,116 392x40
+            div.tn-card-heading @236,128 368x20
+              h3.tn-card-title "Load" @236,128 368x20
+          div.tn-card-body @224,156 392x80
+            div.tn-cols @236,168 368x56
+              div.tn-donut [img] " 0.92" @236,168 176x56
+                div.tn-donut-ring @236,168 56x56
+                  svg.tn-svg @236,168 56x56
+                  div.tn-donut-center @236,168 56x56
+                    span.tn-donut-val.is-small "92%" @252,184 28x12
+                    span.tn-donut-sub "RAM" @252,196 28x12
+              div.tn-usage @428,168 176x44
+                div.tn-progress-head @428,168 176x32
+                  span.tn-usage-label.tn-ellipsis "Disk" @428,168 176x16
+                  span.tn-usage-val.tn-num "220 GB of 233 GB" @464,184 144x16
+                    span.tn-usage-pct.tn-t-bad "· 94%" @568,184 36x16
+                div.tn-progress.tn-tone-bad [progressbar] @428,208 176x8
+                  span.tn-progress-fill @428,208 168x8
+        section.tn-card @636,116 396x108
+          header.tn-card-head @636,116 392x40
+            div.tn-card-heading @648,128 368x20
+              h3.tn-card-title "Facts" @648,128 368x20
+          div.tn-card-body @636,156 392x64
+            dl.tn-kv @648,168 368x40
+              dt "Role" @648,168 96x20
+              dd "Wiki, database" @760,168 256x20
+              dt "Uptime" @648,192 96x20
+              dd "5 d" @760,192 256x20
+      section.tn-card @224,256 804x228
+        header.tn-card-head @224,260 804x40
+          div.tn-card-heading @236,268 780x20
+            h3.tn-card-title "CPU, 48 h" @236,268 780x20
+        div.tn-card-body @224,300 804x184
+          div.tn-chart.tn-chart-line [img] @236,312 780x160
+            div.tn-chart-plot @236,312 780x160
+              svg.tn-svg @236,312 780x160
+      section.tn-section @224,504 804x124
+        header.tn-section-head @224,504 804x24
+          h2.tn-section-title "Jobs" @228,508 800x16
+            span.tn-section-count "2" @260,508 8x16
+        section.tn-card.tn-card-flush @224,536 804x92
+          div.tn-card-body @224,536 804x92
+            div.tn-list [list] @224,536 804x92
+              button.tn-row.tn-row-btn.is-selected {current=true} @224,536 804x44
+                span.tn-row-status @236,556 8x8
+                  span.tn-dot.tn-s-ok [img] "OK" @236,556 8x8
+                span.tn-row-main @256,540 660x36
+                  span.tn-row-title.tn-ellipsis "Wiki database dump" @256,540 660x20
+                  span.tn-row-sub.tn-ellipsis "app-2 · daily 01:00 AM" @256,560 660x16
+                span.tn-row-value @928,540 60x36
+                  span.tn-num "8 hr. ago" @932,540 56x20
+                  span.tn-row-sub "1 min 35 s" @928,560 60x16
+                span.tn-go @1000,552 16x16
+                  svg.tn-icon @1000,552 16x16
+              button.tn-row.tn-row-btn @224,580 804x44
+                span.tn-row-status @236,600 8x8
+                  span.tn-dot.tn-s-ok [img] "OK" @236,600 8x8
+                span.tn-row-main @256,588 664x36
+                  span.tn-row-title.tn-ellipsis "Log cleanup" @256,588 664x20
+                  span.tn-row-sub.tn-ellipsis "app-2 · daily 12:10 AM" @256,604 664x16
+                span.tn-row-value @932,588 56x36
+                  span.tn-num "9 hr. ago" @932,588 56x20
+                  span.tn-row-sub "40 s" @964,604 24x16
+                span.tn-go @1000,596 16x16
+                  svg.tn-icon @1000,596 16x16
+  aside.tn-inspector "Details" @1044,0 380x900
+    header.tn-sheet-head @1048,0 380x44
+      div.tn-sheet-heading @1064,4 320x36
+        h2.tn-sheet-title "Wiki database dump" @1064,4 320x20
+        div.tn-sheet-sub "app-2 · backup" @1064,24 320x16
+      button.tn-iconbtn "Close details" @1388,8 28x28
+        svg.tn-icon @1396,12 16x16
+    div.tn-inspector-body @1048,44 380x856
+      section.tn-facts @1064,60 348x160
+        h3.tn-facts-title "Status" @1064,60 348x16
+        dl.tn-kv @1064,84 348x136
+          dt "State" @1064,84 96x20
+          dd @1176,84 236x20
+            span.tn-dotlabel @1176,84 32x20
+              span.tn-dot.tn-s-ok @1176,92 8x8
+          dt "Schedule" @1064,108 96x20
+          dd "daily 01:00 AM" @1176,108 236x20
+          dt "Last run" @1064,132 96x20
+          dd "02:00 AM (8 hr. ago)" @1176,132 236x20
+          dt "Next run" @1064,156 96x20
+          dd "11/10, 01:00 AM" @1176,156 236x20
+          dt "Duration" @1064,180 96x20
+          dd "~1 min 35 s" @1176,180 236x20
+          dt "Size" @1064,200 96x20
+          dd "50 MB" @1176,200 236x20
+      section.tn-facts @1064,236 348x92
+        h3.tn-facts-title "Last 30 runs" @1064,236 348x16
+        div.tn-heat.is-lg [img] "30 runs, 1 failed" @1064,260 348x20
+          span.tn-heat-cell.tn-s-ok @1064,260 8x20
+          span.tn-heat-cell.tn-s-ok @1072,260 8x20
+          span.tn-heat-cell.tn-s-ok @1084,260 8x20
+          span.tn-heat-cell.tn-s-ok @1096,260 8x20
+          span.tn-heat-cell.tn-s-warn @1108,260 8x20
+          span.tn-heat-cell.tn-s-ok @1120,260 8x20
+          span.tn-heat-cell.tn-s-ok @1132,260 8x20
+          span.tn-heat-cell.tn-s-ok @1144,260 8x20
+          span.tn-heat-cell.tn-s-ok @1156,260 8x20
+          span.tn-heat-cell.tn-s-ok @1168,260 8x20
+          span.tn-heat-cell.tn-s-bad @1180,260 8x20
+          span.tn-heat-cell.tn-s-ok @1192,260 8x20
+          span.tn-heat-cell.tn-s-ok @1200,260 8x20
+          span.tn-heat-cell.tn-s-ok @1212,260 8x20
+          span.tn-heat-cell.tn-s-ok @1224,260 8x20
+          span.tn-heat-cell.tn-s-ok @1236,260 8x20
+          span.tn-heat-cell.tn-s-ok @1248,260 8x20
+          span.tn-heat-cell.tn-s-ok @1260,260 8x20
+          span.tn-heat-cell.tn-s-ok @1272,260 8x20
+          span.tn-heat-cell.tn-s-ok @1284,260 8x20
+          span.tn-heat-cell.tn-s-ok @1296,260 8x20
+          span.tn-heat-cell.tn-s-ok @1308,260 8x20
+          span.tn-heat-cell.tn-s-ok @1320,260 8x20
+          span.tn-heat-cell.tn-s-ok @1332,260 8x20
+          span.tn-heat-cell.tn-s-ok @1340,260 8x20
+          span.tn-heat-cell.tn-s-ok @1352,260 8x20
+          span.tn-heat-cell.tn-s-ok @1364,260 8x20
+          span.tn-heat-cell.tn-s-ok @1376,260 8x20
+          span.tn-heat-cell.tn-s-ok @1388,260 8x20
+          span.tn-heat-cell.tn-s-ok @1400,260 8x20
+        dl.tn-kv @1064,288 348x40
+          dt "Success rate" @1064,288 96x20
+          dd "96.7%" @1176,288 236x20
+          dt "Failures" @1064,312 96x20
+          dd.tn-t-bad "1" @1176,312 236x20
+      section.tn-facts @1064,344 348x68
+        h3.tn-facts-title "Events" @1064,344 348x16
+        div.tn-log.tn-log-empty "No events" @1064,368 348x44
+      section.tn-facts @1064,428 348x64
+        h3.tn-facts-title "Technical" @1064,428 348x16
+        dl.tn-kv.tn-kv-mono @1064,452 348x40
+          dt "ID" @1064,452 96x20
+          dd "db-dump" @1176,452 236x20
+          dt "Host" @1064,476 96x20
+          dd "app-2" @1176,476 236x20
+      div.tn-toolrow @1064,512 348x28
+        button.tn-btn.tn-btn-default @1064,512 96x28
+          svg.tn-icon @1076,516 16x16
+        button.tn-iconbtn {expanded=false} "More actions" @1168,512 28x28
+          svg.tn-icon @1172,516 16x16
+      div.tn-toolrow @1064,556 348x28
+        button.tn-btn.tn-btn-ghost @1064,556 120x28
+          svg.tn-icon @1156,560 16x16
