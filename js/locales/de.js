@@ -23,6 +23,7 @@ export default {
   "rating.none": "Nicht bewertet",
   "rating.value": "{value} von {max} Sternen",
   "rating.clear": "Bewertung entfernen",
+  "rating.clearOf": "Bewertung entfernen: {label}",
   "range.from": "Von",
   "range.to": "Bis",
   "range.all": "Alle",

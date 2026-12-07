@@ -23,6 +23,7 @@ export default {
   "rating.none": "Pas de note",
   "rating.value": "{value} sur {max} étoiles",
   "rating.clear": "Effacer la note",
+  "rating.clearOf": "Effacer la note : {label}",
   "range.from": "Du",
   "range.to": "Au",
   "range.all": "Tout",

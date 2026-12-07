@@ -23,6 +23,7 @@ export default {
   "rating.none": "Not rated",
   "rating.value": "{value} of {max} stars",
   "rating.clear": "Clear rating",
+  "rating.clearOf": "Clear rating: {label}",
   "range.from": "From",
   "range.to": "To",
   "range.all": "All",

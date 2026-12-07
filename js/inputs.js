@@ -332,7 +332,7 @@ export function ratingField({ max, step, value, clearable = true, readOnly, show
     'aria-valuemin': readOnly ? null : '0', 'aria-valuemax': readOnly ? null : String(scale.max), onkeydown: readOnly ? null : key,
   }, glyphs);
   const text = showValue ? h('span', { class: 'tn-rating-value tn-num', 'aria-hidden': 'true' }) : null;
-  const clear = clearable && !readOnly ? iconButton('x', { label: t('rating.clear'), className: 'tn-rating-clear', onClick: () => { set(null); stars.focus({ preventScroll: true }); } }) : null;
+  const clear = clearable && !readOnly ? iconButton('x', { label: label ? t('rating.clearOf', { label }) : t('rating.clear'), className: 'tn-rating-clear', onClick: () => { set(null); stars.focus({ preventScroll: true }); } }) : null;
   const root = h('div', { class: cls('tn-rating', readOnly && 'is-readonly', className) }, stars, text, clear);
   const say = (/** @type {number | null} */ v) => (v == null ? t('rating.none') : t('rating.value', { value: fmtNum(v, 1), max: scale.max }));
   function paint() {

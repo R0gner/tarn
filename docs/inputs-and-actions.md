@@ -65,6 +65,7 @@ ratingField({ value: 4.5, readOnly: true });                                    
   under the finger or the pressed mouse (`onInput`) and sets it on release (`onChange`); with a mouse the stars under the pointer are shown before the click.
   The same choice again changes nothing. On touch the stars let vertical scrolling through: a thumb that starts a scroll on them scrolls the page.
 - **Clear:** the small × after the number (it keeps its place while there is no rating, so nothing moves), or Delete/Backspace; `clearable: false` has neither.
+  Several ratings on one view: give each its `label` (“Story”, “Picture”), the × is then named after it (“Clear rating: Story”).
 - **Keys** on the stars (one slider, `role="slider"` with `aria-valuetext` “3.5 of 5 stars”): arrows one step, Page keys a whole star, Home one step, End all stars.
 - **Saving:** `onChange` returns `false` or a promise that rejects (or resolves to `false`) when the save failed: the stars go back to the old value; while the
   promise runs further input is ignored (`aria-busy`). Say what went wrong with a `toast`.
