@@ -67,7 +67,7 @@ const shapes = (name) => ICONS[name].map(([tag, a]) => `<${tag} ${Object.entries
 /** Symbol in a box of side length `size` (24 grid, absolute stroke ≈ size/16). */
 const glyph = (name, color, box, size) => {
   const k = box / 24, off = (size - box) / 2;
-  return `<g transform="translate(${off} ${off}) scale(${+k.toFixed(4)})" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${shapes(name)}</g>`;
+  return `<g transform="translate(${off} ${off}) scale(${+k.toFixed(4)})" color="${color}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${shapes(name)}</g>`;
 };
 
 /** favicon.svg (light/dark via media query). */

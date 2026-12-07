@@ -40,7 +40,7 @@ export function faviconSvg({ icon = 'grid', color = '#4a82f5', card = '#2a2b30',
   const glyph = shapes.map(([tag, a]) => `<${tag} ${Object.entries(a).map(([k, v]) => `${k}="${attr(v)}"`).join(' ')}/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">`
     + `<rect x=".5" y=".5" width="31" height="31" rx="7" fill="${card}" stroke="${line}"/>`
-    + `<g transform="translate(6 6) scale(.8333)" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${glyph}</g></svg>`;
+    + `<g transform="translate(6 6) scale(.8333)" color="${color}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${glyph}</g></svg>`;
 }
 
 /**

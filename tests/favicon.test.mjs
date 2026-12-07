@@ -20,3 +20,9 @@ test('faviconSvg: colours must not inject markup', () => {
   const svg = faviconSvg({ color: '"/><script>alert(1)</script>', card: 'red" onload="x', line: '<x>' });
   assert.ok(!/<script|onload|<x>/.test(svg));
 });
+
+test('faviconSvg: a filled symbol (0.33) is filled in the accent colour, not black', () => {
+  const svg = faviconSvg({ icon: 'heart-filled', color: '#e0457b' });
+  assert.match(svg, /<g [^>]*color="#e0457b"/);
+  assert.match(svg, /fill="currentColor"/);
+});
