@@ -314,6 +314,87 @@ export const SCENARIOS = [
       if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`second Back shows ${await io.eval('location.hash')} instead of the default view`);
       return left;
     } },
+  // ---- subpages and paths (0.31, K3): a host's page in the sample board (#/hosts/<id>), a job's detail as a path (#/jobs/<id>) ----
+  { id: 'back-sub', page: 'board', hash: 'overview', overlay: '.tn-toolbar-back', focus: false,
+    // a subpage opened from a row of the overview: the overview stays marked, Back in the toolbar (the phone: in place of the burger), the page
+    // at its top; the browser's Back returns to the overview where it was left (scroll position) and the toolbar loses Back
+    open: async (io) => {
+      // scrolled down as far as the row stays below the toolbar (the phone's overview is long enough; a desktop one may not scroll at all)
+      const p = await io.eval(`(() => { const r = document.querySelector('.tn-content .tn-row-btn[data-go="sub"]'); const top = r.getBoundingClientRect().top + scrollY - 72;
+        scrollTo(0, Math.max(0, Math.min(top, document.scrollingElement.scrollHeight - innerHeight)));
+        window.__y0 = Math.round(scrollY); window.__key = r.dataset.key; const b = r.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+      await io.tapAt(p.x, p.y);   // where it is: press() would first scroll the row to the middle
+      await io.until(`location.hash.startsWith('#/hosts/')`, 1000); await io.settle();
+    },
+    assert: async (io) => {
+      const left = [];
+      const st = await io.eval(`({ hash: location.hash, key: window.__key, y0: window.__y0, y: Math.round(scrollY), nav: document.querySelector('.tn-nav-item.is-active')?.getAttribute('href') || null,
+        title: document.querySelector('.tn-toolbar-title').textContent, burger: getComputedStyle(document.querySelector('.tn-sb-toggle')).display, w: innerWidth })`);
+      if (st.hash !== `#/hosts/${st.key}`) left.push(`a tap on the row shows ${st.hash} instead of #/hosts/${st.key}`);
+      if (st.nav !== '#/overview') left.push(`on the subpage the navigation marks ${st.nav} instead of the page it was opened from (#/overview)`);
+      if (st.title !== st.key) left.push(`the subpage's title is “${st.title}” instead of the thing's name`);
+      if (st.y > 1) left.push(`the subpage opens scrolled to ${st.y} instead of its top`);
+      if (st.w < 600 && st.y0 < 40) left.push(`scenario: the overview did not scroll before the tap (${st.y0}), the way back to the scroll position is not checked`);
+      if (st.w < 600 && st.burger !== 'none') left.push('the phone toolbar shows the burger beside Back');
+      await browserBack(io);
+      if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`Back from the subpage shows ${await io.eval('location.hash')} instead of #/overview`);
+      await sleep(60);
+      const b = await io.eval(`({ y: Math.round(scrollY), back: document.querySelector('.tn-toolbar-back').checkVisibility(), nav: document.querySelector('.tn-nav-item.is-active')?.getAttribute('href') || null })`);
+      if (Math.abs(b.y - st.y0) > 2) left.push(`Back returns to the overview scrolled to ${b.y} instead of where it was left (${st.y0})`);
+      if (b.back) left.push('the overview still shows Back in the toolbar');
+      if (b.nav !== '#/overview') left.push(`back on the overview the navigation marks ${b.nav}`);
+      return left;
+    } },
+  { id: 'sub-back-button', page: 'board', hash: 'hosts', overlay: '.tn-toolbar-back', focus: false,
+    // the toolbar's Back on a subpage goes one page down (the page it was opened from), and adds nothing: the browser's Back then reaches the default view
+    open: async (io) => { await io.press('.tn-content .tn-row-btn[data-go="sub"]'); await io.until(`location.hash.startsWith('#/hosts/')`, 1000); await io.settle(); },
+    assert: async (io) => {
+      const left = [];
+      await io.press('.tn-toolbar-back');
+      if (!(await io.until(`location.hash === '#/hosts'`, 1000))) left.push(`the toolbar's Back shows ${await io.eval('location.hash')} instead of #/hosts`);
+      await io.settle();
+      await browserBack(io);
+      if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`after the toolbar's Back the browser's Back shows ${await io.eval('location.hash')} instead of the default view`);
+      return left;
+    } },
+  { id: 'sub-deeplink', page: 'board', hash: 'servers/nas-b', overlay: 'dialog.tn-sheet[open], .tn-inspector:not([hidden])', focus: false,
+    // an old address (the board's redirect) of a subpage, opened directly: written as the new path, standing on its parent (Hosts marked); a job row
+    // on it opens the job's detail there (the first touch, it adds the missing entries); Back walks: detail, page, parent, default view
+    setup: async (io) => {
+      io.subStart = await io.eval(`({ hash: location.hash, nav: document.querySelector('.tn-nav-item.is-active')?.getAttribute('href') || null, title: document.querySelector('.tn-toolbar-title').textContent })`);
+    },
+    open: (io) => io.press('.tn-content .tn-row-btn[data-key="offsite-sync"]'),
+    assert: async (io) => {
+      const left = [];
+      const s0 = io.subStart;
+      if (s0.hash !== '#/hosts/nas-b') left.push(`the old address #/servers/nas-b shows ${s0.hash} instead of #/hosts/nas-b`);
+      if (s0.nav !== '#/hosts') left.push(`a subpage opened directly marks ${s0.nav} instead of its parent #/hosts`);
+      if (s0.title !== 'nas-b') left.push(`the subpage opened directly is titled “${s0.title}”`);
+      const h1 = await io.eval('location.hash');
+      if (h1 !== '#/hosts/nas-b?open=offsite-sync') left.push(`a job's detail on the subpage shows ${h1} instead of #/hosts/nas-b?open=offsite-sync`);
+      const steps = [];
+      for (const want of ['#/hosts/nas-b', '#/hosts', '#/overview']) {
+        await browserBack(io);
+        await io.until(`location.hash === ${JSON.stringify(want)}`, 1000);
+        steps.push(await io.eval('location.hash'));
+      }
+      if (steps.join(' ') !== '#/hosts/nas-b #/hosts #/overview') left.push(`Back, Back, Back from the detail on the subpage show ${steps.join(', ')} instead of #/hosts/nas-b, #/hosts, #/overview`);
+      return left;
+    } },
+  { id: 'path-deeplink', page: 'board', hash: 'jobs/offsite-sync', overlay: 'dialog.tn-sheet[open], .tn-inspector:not([hidden])', focus: false,
+    // a detail addressed by a path (#/jobs/<id>): it opens; a touch, then Back closes it (#/jobs), Back again the default view
+    open: async (io) => { await io.press('dialog.tn-sheet[open] .tn-sheet-title, .tn-inspector:not([hidden]) .tn-sheet-title'); await sleep(60); },
+    assert: async (io) => {
+      const left = [];
+      const h0 = await io.eval('location.hash');
+      if (h0 !== '#/jobs/offsite-sync') left.push(`the path deep link reads ${h0} instead of #/jobs/offsite-sync`);
+      await browserBack(io); await io.gone('dialog.tn-sheet[open], .tn-inspector:not([hidden])', 600);
+      if (await io.count('dialog.tn-sheet[open], .tn-inspector:not([hidden])')) left.push('Back does not close the detail opened by its path');
+      if ((await io.eval('location.hash')) !== '#/jobs') left.push(`Back from the path deep link shows ${await io.eval('location.hash')} instead of #/jobs`);
+      await browserBack(io);
+      if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`second Back shows ${await io.eval('location.hash')} instead of the default view`);
+      return left;
+    } },
   { id: 'back-sheet', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open]', focus: true,
     open: (io) => io.press('.tn-btn', 'Open sheet'),
     // a sheet closes on Back and nothing else changes
@@ -1556,7 +1637,8 @@ export const SCENARIOS = [
       await io.press('dialog.tn-sheet[open] .tn-btn, .tn-inspector:not([hidden]) .tn-btn', 'Open in');
       await sleep(250);
       const h2 = await io.eval('location.hash');
-      if (!/^#\/(jobs|hosts)\?open=/.test(h2)) left.push(`the link inside the detail leads to ${h2} (the owning view with the thing open expected)`);
+      // the owning view with the thing open: #/jobs?open=<id>, or its path where the board declares one (the sample board: #/jobs/<id>, 0.31)
+      if (!/^#\/(jobs|hosts)(\?open=|\/[^/?]+$)/.test(h2)) left.push(`the link inside the detail leads to ${h2} (the owning view with the thing open expected)`);
       return left;
     } },
 

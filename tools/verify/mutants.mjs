@@ -243,7 +243,7 @@ export const MUTANTS = [
     // the old overview: a problem row moves to the owning view instead of opening the detail where the user is
     id: 'row-leaves-view',
     check: 'overlay', scenarios: ['detail-in-place'], sizes: ['desktop'], expect: ['overlay-behaviour', 'overlay-missing'],
-    patch: [{ file: 'example/board.js', from: "onClick: () => ctx.app.open(p.id),", to: "onClick: () => ctx.app.go(p.kind === 'job' ? 'jobs' : 'hosts', { open: p.id })," }],
+    patch: [{ file: 'example/board.js', from: ": { onClick: () => ctx.app.open(p.id) }),", to: ": { onClick: () => ctx.app.go('jobs', { open: p.id }) })," }],
   },
   {
     // the old x axis: a tick every 90 px whatever the labels, the label anchored by a fixed 20 px margin – with wider labels they touch and leave the chart
@@ -691,6 +691,42 @@ export const MUTANTS = [
     id: 'go-view-chevron',
     page: 'gallery', views: ['rows'], sizes: ['phone', 'desktop'], expect: ['go-symbol'],
     patch: [{ file: 'js/primitives.js', from: "view: 'arrow-up-right', sub:", to: "view: 'chevron-right', sub:" }],
+  },
+  {
+    // K3 (0.31): a subpage forgets where it was opened from – it always stands on its parent, Back from a host opened on the overview goes to Hosts
+    id: 'sub-forgets-origin',
+    check: 'overlay', scenarios: ['back-sub'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/shell.js', from: 'model = subStackFor(route, defaultView, model, {', to: 'model = subStackFor(route, defaultView, [], {' }],
+  },
+  {
+    // K3: the navigation marks nothing on a subpage (the subpage is no entry, its origin is not marked)
+    id: 'sub-nav-unmarked',
+    check: 'overlay', scenarios: ['back-sub'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/shell.js', from: 'if (!isSub(cur.view)) return cur.view;', to: 'return cur.view;' }],
+  },
+  {
+    // K3: Back from a subpage returns to the top of the page below instead of where it was left
+    id: 'sub-scroll-lost',
+    check: 'overlay', scenarios: ['back-sub'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/shell.js', from: 'applyRoute(parseOwn(top.hash), { y: top.layer == null ? top.y : undefined });', to: 'applyRoute(parseOwn(top.hash));' }],
+  },
+  {
+    // K3: the toolbar's Back on a subpage does nothing
+    id: 'sub-back-button-dead',
+    check: 'overlay', scenarios: ['sub-back-button'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/shell.js', from: "onClick: () => backPage(), className: 'tn-toolbar-back'", to: "onClick: () => {}, className: 'tn-toolbar-back'" }],
+  },
+  {
+    // K3: paths are read but not written – app.go() and the history write #/jobs?open=… and #/host?id=… again
+    id: 'paths-not-built',
+    check: 'overlay', scenarios: ['path-deeplink', 'sub-deeplink'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/shell.js', from: 'const hashOf = (view, params = {}) => buildHash(view, params, rules);', to: 'const hashOf = (view, params = {}) => buildHash(view, params);' }],
+  },
+  {
+    // K3: the board's redirect is never asked – an old address opens the default view
+    id: 'redirect-ignored',
+    check: 'overlay', scenarios: ['sub-deeplink'], sizes: ['phone'], expect: ['overlay-behaviour', 'overlay-missing'],
+    patch: [{ file: 'js/shell.js', from: 'try { moved = cfg.redirect?.(String(hash', to: 'try { moved = null && cfg.redirect?.(String(hash' }],
   },
   {
     // K3 (0.31): the way onto a subpage shows the chevron – it looks like a detail that opens in place, the page change comes as a surprise

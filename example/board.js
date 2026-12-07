@@ -91,13 +91,14 @@ function viewOverview(ctx) {
     tiles(
       statTile({ label: t('board.jobs'), value: jobs.length, status: nBad ? 'bad' : nWarn ? 'warn' : 'ok', sub: nBad ? t('board.tile.jobsSub', { errors: t('board.tile.errors', { count: nBad }), warnings: t('board.tile.warnings', { count: nWarn }) }) : t('board.tile.allOk'), go: 'view', onClick: () => ctx.app.go('jobs') }),
       statTile({ label: t('board.hosts'), value: hosts.length, status: hosts.some((x) => x.status === 'bad') ? 'bad' : 'ok', sub: t('board.tile.hostsOk', { n: hosts.filter((x) => x.status === 'ok').length }), go: 'view', onClick: () => ctx.app.go('hosts') }),
-      statTile({ label: t('board.tile.storage'), value: fmtBytes(used).split(' ')[0], unit: fmtBytes(used).split(' ')[1], sub: t('board.tile.storageSub', { name: fullest.name, pct: fmtPct(fullest.diskRatio, 0) }), status: fullest.diskRatio >= 0.9 ? 'bad' : fullest.diskRatio >= 0.8 ? 'warn' : 'ok', go: 'view', onClick: () => ctx.app.go('hosts', { open: fullest.id }) }),
+      statTile({ label: t('board.tile.storage'), value: fmtBytes(used).split(' ')[0], unit: fmtBytes(used).split(' ')[1], sub: t('board.tile.storageSub', { name: fullest.name, pct: fmtPct(fullest.diskRatio, 0) }), status: fullest.diskRatio >= 0.9 ? 'bad' : fullest.diskRatio >= 0.8 ? 'warn' : 'ok', go: 'sub', onClick: () => ctx.app.go('host', { params: { id: fullest.id } }) }),
       statTile({ label: t('board.tile.runs7'), value: fmtNum(ctx.data.runsPerDay.reduce((s, d) => s + d[0] + d[1] + d[2], 0), 0), sub: sparkline({ values: ctx.data.runsPerDay.map((d) => d[2]), color: 'bad', area: false }), go: 'view', onClick: () => ctx.app.go('history') })),
     cols(
       section(t('board.sec.problems'), { count: problems.length },
         card({ flush: true }, list(problems, (p) => metricRow({
           key: p.id, title: p.title, sub: p.sub, wrapSub: true, status: p.status, value: p.at ? fmtAgo((now - p.at) / 1000) : null,
-          onClick: () => ctx.app.open(p.id),   // detail in place: the thing opens here, "Open in Jobs/Hosts" inside it moves on
+          // a job: its detail in place ("Open in Jobs" inside it moves on); a host: its own page on top of the overview (Back returns here)
+          ...(p.kind === 'host' ? { go: 'sub', onClick: () => ctx.app.go('host', { params: { id: p.id } }) } : { onClick: () => ctx.app.open(p.id) }),
         }), { empty: t('board.noProblems') }))),
       stack(
         section(t('board.sec.next'), { count: next.length },
@@ -176,28 +177,30 @@ function viewHosts(ctx) {
   return [
     card({ flush: true }, list([...hosts].sort((a, b) => STATUS_RANK[a.status] - STATUS_RANK[b.status]), (x) => metricRow({
       key: x.id, title: x.name, sub: x.role, status: x.status,
-      value: `${fmtPct(x.diskRatio, 0)}`, valueSub: `CPU ${fmtNum(x.cpu.at(-1), 0)} %`, onClick: () => ctx.app.open(x.id),
+      value: `${fmtPct(x.diskRatio, 0)}`, valueSub: `CPU ${fmtNum(x.cpu.at(-1), 0)} %`, go: 'sub', onClick: () => ctx.app.go('host', { params: { id: x.id } }),
     }))),
     section(t('board.storage'), {}, card({}, stack(hosts.map((x) => usageBar({ used: x.disk.used, total: x.disk.total, label: x.name }))))),
   ];
 }
-function hostDetail(id, ctx) {
-  const x = ctx.data?.hosts.find((y) => y.id === id);
-  if (!x) return null;
+/* ---- Host (a subpage: too much for a detail; it opens on top of the page it was tapped on, #/hosts/<id>) ---- */
+const hostOf = (ctx) => ctx.data?.hosts.find((y) => y.id === ctx.params.id);
+function viewHost(ctx) {
+  if (!ctx.data) return waiting(ctx);
+  const x = hostOf(ctx);
+  if (!x) return empty({ title: t('board.hostGone'), action: button(t('board.hosts'), { go: 'view', onClick: () => ctx.app.go('hosts') }) });
   const now = ctx.data.now, xs = x.cpu.map((_, i) => now - (x.cpu.length - 1 - i) * HOUR);
   const jobs = ctx.data.jobs.filter((j) => j.host === x.id);
-  return {
-    title: x.name, sub: x.role,
-    body: [
-      x.status !== 'ok' && banner(hostIssue(x), { tone: x.status }),
-      facts(t('board.d.load'), cols({ min: 120 },
+  return [
+    x.status !== 'ok' && banner(hostIssue(x), { tone: x.status }),
+    cols(
+      card({ title: t('board.d.load') }, cols({ min: 120 },
         donut({ value: x.mem, max: 1, size: 56, thickness: 7, color: x.mem >= 0.9 ? 'bad' : x.mem >= 0.8 ? 'warn' : 'blue', sub: 'RAM' }),
         usageBar({ used: x.disk.used, total: x.disk.total, label: t('board.d.disk') }))),
-      facts(t('board.d.cpu48'), lineChart({ x: xs, series: [{ label: 'CPU', values: x.cpu, color: 'blue' }], height: 130, area: true, yMax: 100, yFormat: (v) => `${fmtNum(v, 0)} %` })),
-      facts(t('board.d.facts'), kv([[t('board.d.uptime'), fmtDuration(x.uptimeSec)], ['Jobs', String(jobs.length)]])),
-      jobs.length > 0 && facts('Jobs', list(jobs, (j) => jobRow(j, ctx, { go: 'view' }))),
-    ],
-  };
+      card({ title: t('board.d.facts') }, kv([[t('board.d.role'), x.role], [t('board.d.uptime'), fmtDuration(x.uptimeSec)]]))),
+    card({ title: t('board.d.cpu48') }, lineChart({ x: xs, series: [{ label: 'CPU', values: x.cpu, color: 'blue' }], height: 160, area: true, yMax: 100, yFormat: (v) => `${fmtNum(v, 0)} %` })),
+    // its jobs open their detail here, on the host page ("Open in Jobs" inside moves on)
+    jobs.length > 0 && section(t('board.jobs'), { count: jobs.length }, card({ flush: true }, list(jobs, (j) => jobRow(j, ctx, { onClick: () => ctx.app.open(j.id) })))),
+  ];
 }
 
 /* ---- Deploy (form → confirm → running action; fixture only, nothing is deployed) ---- */
@@ -313,13 +316,19 @@ const app = createApp({
   boards: boardList,
   categories: () => [{ id: 'examples', label: t('board.cat.examples') }, { id: 'operations', label: t('board.cat.operations') }, { id: 'home', label: t('board.cat.home') }],
   source: src,
+  // addresses with paths: a host's page, a job's detail (#/jobs/<id>; #/jobs?open=<id> still works and is written as the path)
+  paths: [{ path: 'hosts/:id', view: 'host' }, { path: 'jobs/:open', view: 'jobs' }],
+  // old addresses keep working: the view was once called "servers" (bookmarks, notifications); the shell writes the new address
+  redirect: (hash) => (/^#\/servers(?=[/?]|$)/.test(hash) ? hash.replace('#/servers', '#/hosts') : null),
   views: [
     // the problem list shows jobs and hosts that other views own: their detail opens here (detailOf), the link inside the detail moves to the owner
-    { id: 'overview', label: () => t('board.overview'), icon: 'home', render: viewOverview, detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) || ctx.app.detailOf('hosts', id, { link: true }) },
+    { id: 'overview', label: () => t('board.overview'), icon: 'home', render: viewOverview, detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) },
     { id: 'jobs', label: () => t('board.jobs'), icon: 'list', render: viewJobs, detail: jobDetail, count: (ctx) => ({ n: ctx.data?.jobs.filter((j) => j.status === 'bad').length || null, tone: 'bad' }) },
-    { id: 'hosts', label: () => t('board.hosts'), icon: 'server', render: viewHosts, detail: hostDetail, count: (ctx) => ({ n: ctx.data?.hosts.filter((x) => x.status === 'bad').length || null, tone: 'bad' }) },
+    { id: 'hosts', label: () => t('board.hosts'), icon: 'server', render: viewHosts, count: (ctx) => ({ n: ctx.data?.hosts.filter((x) => x.status === 'bad').length || null, tone: 'bad' }) },
     { id: 'history', label: () => t('board.history'), icon: 'chart', render: viewHistory, detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) },
     { id: 'deploy', label: () => t('board.deploy'), icon: 'rocket', render: viewDeploy },
+    // a subpage: not in the navigation; the entry it was opened from stays marked, the toolbar shows Back; a deep link stands on Hosts
+    { id: 'host', sub: true, parent: 'hosts', label: () => t('board.host'), title: (ctx) => hostOf(ctx)?.name, render: viewHost, detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) },
   ],
 });
 src.start();
