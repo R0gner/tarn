@@ -15,7 +15,7 @@ export const PAGES = [
   { id: 'starter-de', path: '/starter/?lang=de', views: ['page'], details: ['errors'], sizes: ['phone', 'phone-s', 'desktop'], themes: ['dark'], density: 'compact' },
   // comfortable density: the core views of the gallery and the starter page, phone + desktop, dark + light; every interactive element ≥ 48 px
   // (rule touch48, no exceptions: tools/verify/exceptions.json is not consulted for it). Compact pages above stay as they are.
-  { id: 'gallery-comfortable', path: '/gallery/?lang=en', views: ['foundations', 'themes', 'buttons', 'controls', 'inputs', 'forms'], density: 'comfortable', sizes: ['phone', 'desktop'] },
+  { id: 'gallery-comfortable', path: '/gallery/?lang=en', views: ['foundations', 'themes', 'buttons', 'controls', 'inputs', 'forms', 'cards', 'rows', 'media', 'table', 'actions', 'feedback', 'states', 'viewtabs'], density: 'comfortable', sizes: ['phone', 'desktop'] },
   { id: 'starter-comfortable', path: '/starter/?lang=en', views: ['page'], details: ['errors'], density: 'comfortable', sizes: ['phone', 'phone-s', 'desktop'] },
   { id: 'starter-de-comfortable', path: '/starter/?lang=de', views: ['page'], details: ['errors'], density: 'comfortable', sizes: ['phone', 'phone-s'], themes: ['dark'] },
 ];

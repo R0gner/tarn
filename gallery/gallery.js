@@ -607,7 +607,7 @@ function viewDensityPerView(ctx) {
     sort: { key: 'name', dir: 'asc' }, sortBar: false, empty: 'No matches', caption: 'Jobs in a comfortable view',
   });
   const head = tableHead({
-    table: tbl, placeholder: 'Search jobs', value: densState,
+    table: tbl, placeholder: 'Search jobs', value: densState, search: 'field', filtersShown: 'auto',
     filters: [
       { key: 'status', label: 'Status', options: ['bad', 'warn', 'pending', 'unknown', 'ok', 'off'].map((k) => ({ value: k, label: STATUS_TEXT[k], count: count('status', k) })) },
       { key: 'failing', label: 'Failures', type: 'bool', check: 'Only jobs that failed in 7 days' },

@@ -33,7 +33,7 @@
 .g-narrow-s { max-width: 300px; display: grid; grid-template-columns: minmax(0, 1fr); }
 
 /* media cards (gallery-media.js): the states side by side at a cover's width; ratios wider */
-.g-mstage { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--tn-s4) var(--tn-s3); align-items: start; }
+.g-mstage { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tn-media-w), 1fr)); gap: var(--tn-s4) var(--tn-s3); align-items: start; }
 .g-mstage-wide { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 .g-mstate { justify-items: stretch; min-width: 0; }
-@media (max-width: 599px) { .g-mstage { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--tn-s3) var(--tn-s2); } .g-mstage-wide { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
+@media (max-width: 599px) { .g-mstage { grid-template-columns: repeat(auto-fill, minmax(calc(var(--tn-media-w) * .64), 1fr)); gap: var(--tn-s3) var(--tn-s2); } .g-mstage-wide { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); } }
