@@ -3,6 +3,28 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.31.0
+
+Density per view: one board, two densities – a view can be comfortable while the frame and the other views stay compact (FUN-226, Heimkino board move; K4).
+
+### Added
+- **`ViewDef.density: 'comfortable'`**: the view's content, its detail (inspector, panel, bottom sheet) and everything that opens from it get the comfortable values (type 17 px, rows 56 px, every control ≥ 48 px); sidebar, toolbar and the frame's own sheets (settings, notifications, About, board switcher) stay as the page. The page's choice always wins: a comfortable page stays comfortable everywhere, a view can only become more comfortable. Docs: shell.md “Density per view”, design.md “Density”.
+- **Overlays take the density of what they open from**: `showOverlay(el, host, from)` and `openSheet({ from })` – a menu, hint, data card, info popover, filter popover or combobox list from a comfortable view is comfortable, the toolbar's sources pop-up compact; toast, sheets, `confirm` and the image viewer without such an element take the shown view's density. `js/density.js`: `setViewDensity`, `viewDensity`, `densityFrom`, `scopeDensity` (kit-internal; boards use `ViewDef.density`).
+- `css/tokens.css`: the comfortable block also applies to a container; the container sets again what the page computed on `:root`/`<body>` (body type, page edge, phone edge) and keeps the frame's toolbar height, sidebar and inspector width (sticky offsets inside the view stay under the real toolbar).
+- Tokens `--tn-target-min` (0 compact, 48 px comfortable: the least own box of a part drawn small on purpose) and `--tn-media-w`/`--tn-media-w-wide` (150/260 px compact, 180/320 px comfortable).
+- Gallery view “Density per view” (`density: 'comfortable'` in the compact gallery): wide table head with chosen filters, table, row toggles, cards, menu, toast, confirm, hint, segmented, toggle; the detail of a row.
+- verify: `touch48` also inside a comfortable container of a compact page (only its controls); overlay scenario `density-view` (menu, toast and detail of the view comfortable; sidebar and sources pop-up compact; sticky offsets use the frame's toolbar; the search icon leaves the text free; the next view compact again); mutants `density-overlay-unscoped`, `density-view-unscoped`, `density-frame-toolbar`, `search-icon-over-text`, `density-view-small-targets`, `comfortable-target-min-lost`. `gallery-comfortable` also checks the views cards, rows, media, table, actions, feedback, states and viewtabs.
+- lint rule `density` also for JS: code never sets or reads `data-density` (only `js/density.js` and `js/theme-init.js`). Tests in `tests/density.test.mjs`, `tests/lint.test.mjs`.
+
+### Fixed
+- Comfortable density: chips (34 px), the sort buttons of a column head (31 px), a toggle in a table row and the action on a media card (28 px) and the title link of a media row (20 px) stay below 48 px; now `max(<compact size>, --tn-target-min)`, compact unchanged. found by: board (FUN-223, measured in the comfortable density); verify touch48/table,media/comfortable-target-min-lost
+- Search field (filter bar, wide table head): the text started at a fixed 30 px while the icon grows with the density – in comfortable the icon covered the placeholder; the padding now follows the icon's edge, size and a gap (30 px compact as before, 40 comfortable). found by: board (FUN-223); verify overlay-behaviour/density-view/search-icon-over-text
+- Table in list mode: the title kept the table column's 10em floor (170 px in comfortable type) and ran under the right-aligned value on a narrow phone; in the list the grid gives it the room. found by: verify overlap/table,density/–
+- Media cards in the comfortable density: three cover columns at 390 px left 94 px per title at 17 px bold, a long word was cut without “…”; cards are wider (two columns on a phone), a word wider than the card breaks instead of being cut, the text of a round card without picture stays inside the circle (inset 15 %, at most the page spacing). found by: verify clip,wordbreak/media/–
+
+### Changed
+- Snapshots gallery, gallery-de and gallery-comfortable rewritten: the new navigation entry “Density per view” moves every view's sidebar; new snapshots for the new view and for the views gallery-comfortable now checks (intended).
+
 ## 0.30.0
 
 Cards with pictures: a cover card, a grid that grows while scrolling and a sideways row (FUN-224, Heimkino board move; K2).

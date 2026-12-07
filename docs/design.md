@@ -60,6 +60,10 @@ touchscreen or a big finger: larger type, more space, every interactive element 
 [shell](shell.md#theme-and-density). Components never branch on the density (lint rule `density`: `data-density` appears only in `css/tokens.css`); a
 control that must change gets a token.
 
+**Per view** (0.31): the comfortable block also applies to a container. A view with `density: 'comfortable'` gets it on its content, its detail and
+the overlays opened from it; what the page had computed on `:root` and `<body>` (body type, the page edge) is set again on the container, and the
+frame's own sizes (toolbar height, sidebar and inspector width) stay the page's. See [shell](shell.md#density-per-view).
+
 **Compact on purpose.** In compact density Tarn's own minimum for a touch target is **32 px** (hit area included) and **24 px** with a mouse – below the
 44/48 px of the platform guidelines, chosen for information density (segmented switches 34 px, sort and filter buttons 36 px on the phone). Do not enlarge
 kit controls; [guideline rule 17](dashboard-guidelines.md), verify rule `touch` (mutant `touch-target-below-32`).
@@ -77,6 +81,8 @@ from the tokens; the geometry check reports measured contrast below 4.5 as a war
 | `--tn-btn-sm-h`, `--tn-seg-h`, `--tn-seg-sm-h`, `--tn-pill-h` | 24, 22, 22, 30 px (touch 36, 34, 34, 40) | 48 px each |
 | `--tn-check`, `--tn-toggle-w` × `-h`, `--tn-badge-h` | 18 px, 28 × 16, 18 px (touch 22, 36 × 22) | 28 px, 48 × 28, 24 px |
 | `--tn-icon`, `--tn-dot`, `--tn-ring`, `--tn-stroke` | 16, 7, 2, 1.5 px | 20, 10, 3, 2 px |
+| `--tn-target-min` (0.31): least own box of a part drawn small on purpose – chip, column-head sort button, a toggle in a row or on a picture, the title link of a media row | 0 (the drawn size; hit area on touch) | 48 px |
+| `--tn-media-w`, `--tn-media-w-wide` (0.31): base width of a media card (phone 64 %) | 150, 260 px | 180, 320 px (two cover columns on a phone) |
 | `--tn-sidebar-w`, `--tn-inspector-w` | 208, 380 px | 280, 440 px |
 | `--tn-text-2`, `--tn-text-3`, `--tn-border`, `--tn-sep`, `--tn-focus`, `--tn-primary`, `--tn-*-text` | see the file | stronger: secondary text, lines and focus; primary button and status texts ≥ 4.5:1 |
 

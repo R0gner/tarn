@@ -71,7 +71,11 @@ length and placement (a short disclaimer in a row passes), never by meaning.
 1440×900, `phone-s` 340×740, `tablet-s` 700×900 (touch), `desktop-s` 1000×800, each in dark and light; `--sizes` also takes `WxH[@DPR][t]`. The pages
 `gallery-comfortable`, `starter-comfortable` and `starter-de-comfortable` run the same checks with `data-density="comfortable"` plus the strict rule
 `touch48`: every interactive element at least 48 px, no hit-area extension, disabled controls and inline links included; checkbox and toggle count as
-their whole row. `touch48` is never covered by an exception. `--changed` checks a page's comfortable twin with it.
+their whole row. `touch48` is never covered by an exception. `--changed` checks a page's comfortable twin with it. Since 0.31 `touch48` also holds
+inside a comfortable container of a compact page (a view with `density: 'comfortable'`, its detail, its overlays): only the controls inside it, the
+frame around it stays compact (gallery view “Density per view”, mutant `density-view-small-targets`). `gallery-comfortable` checks the core views and
+cards, rows, media, table, actions, feedback, states and tabs (FUN-223 found chips, column-head buttons and row toggles below 48 px there; mutant
+`comfortable-target-min-lost`).
 
 **Exceptions and mutants:** known faults and justified exceptions are listed in `tools/verify/exceptions.json` (each with a reason), mutants in
 `tools/verify/mutants.mjs`. `--selftest` plants every mutant (CSS or JS injection, source patch, two type errors in a temp copy) and expects each to be
@@ -98,7 +102,8 @@ scenario or view the finding names, the third the mutant that replays the fault 
 animations only `transform` and `opacity` (`background-color` on hover); no `innerHTML`, `outerHTML` or `insertAdjacentHTML`; no native `title`
 attribute; JS timers without number literals; every exported block has a gallery entry; no emoji; visible texts through `t()` (`i18n`); every HTML page has
 an icon and a title (`page`); core files never import shell files (`layers`); every `css/` and `js/` file is classified in `tools/lib/kit-files.mjs`
-(`classified`); `data-density` appears only in `css/tokens.css` (`density`). Exceptions: `tools/lint/allow.json`, each with a reason.
+(`classified`); `data-density` appears only in `css/tokens.css`, and code never sets or reads it (`setAttribute`, `closest('[data-density…')`,
+`dataset.density`) except `js/density.js` and `js/theme-init.js` (`density`, JS since 0.31: a view says `ViewDef.density`, the kit passes it on). Exceptions: `tools/lint/allow.json`, each with a reason.
 
 ## A board outside the kit
 

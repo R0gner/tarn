@@ -73,6 +73,8 @@ source.start();
   (the ⓘ shows it in full); verify's `toolbar-title` rule checks only the board's own labels (0.12.1).
   `infoIcon` (0.14.0) changes the button's icon when it opens the thing's details rather than an explanation, e.g. `infoIcon: 'file-text'`
   for an order's text and terms; the ⓘ stays for explanations.
+- **Density of a view** (0.31): `density: 'comfortable'` makes this one view comfortable inside a compact page, see
+  [Density per view](#density-per-view).
 - `count(ctx)` returns a number, `{ n, tone }` (tone is a status) or `null`; it is the counter in the sidebar and is derived from `ctx.data`, never set as
   a side effect of `render()`. `app.setCount(id, n, tone)` is only for counters that cannot be derived from data (live events).
 - `ctx = { app, view, params, open, data, src }`: `data` is the parsed data of the source, `src` its full [state](data.md#state), `params` the query part of
@@ -297,6 +299,32 @@ createApp({
   `<html data-density="comfortable">` (a plain page sets it itself, like `starter/`), `setDensity('comfortable', { persist: true })` (stored as
   `tn-density`, applied by `theme-init.js`) or `createApp({ densitySwitch: true })`. It does not depend on the pointer. Components never branch on the
   density (lint rule `density`); the values are tokens, see [design language](design.md#density).
+
+### Density per view
+
+One board, two densities (0.31): a view says `density: 'comfortable'` and gets the comfortable values while the frame and the other views stay
+compact – e.g. the film views of a home-cinema board loose and big, its operations views dense.
+
+```js
+createApp({ views: [
+  { id: 'library', label: 'Library', density: 'comfortable', render, detail },   // type 17 px, rows 56 px, every control ≥ 48 px
+  { id: 'torrents', label: 'Torrents', render, detail },                           // compact as the page
+] })
+```
+
+- **What becomes comfortable:** the view's content, its detail (inspector, panel, bottom sheet) and everything that opens from the view: sheets
+  (`openSheet`, the filter and sort sheets of the table head), `confirm`, the image viewer, menus, toasts, hints, data cards, the info popover,
+  filter popovers and the combobox list. An overlay takes the density of the element it opens from (a menu from a row of the view is comfortable,
+  the sources pop-up of the toolbar compact); one without such an element (toast, sheet, confirm) takes the shown view's.
+- **What stays as the page:** sidebar, toolbar (the view's title, freshness, toolbar buttons), the settings, notification and About sheets, the
+  board switcher. Sticky parts inside the view keep the frame's toolbar height, the inspector its width.
+- **The page's choice wins:** with the comfortable density chosen in the settings (`densitySwitch`) or set on `<html>`, everything is comfortable; a
+  view can only become more comfortable, never denser (`density: 'compact'` changes nothing). There is no third density.
+- Components still never ask for the density; the kit passes it on (`js/density.js`, the attribute is set only there; lint rule `density` covers CSS
+  and JS). The values are the tokens of the comfortable block, applied to a container (`css/tokens.css`).
+- **Checks:** verify holds every control inside a comfortable container to `touch48` (≥ 48 px, no exceptions), also in a compact page; the scenario
+  `density-view` opens a menu, a toast and the detail of the gallery view “Density per view” and checks the frame stays compact. A board names
+  nothing extra in `tarn-board.json`: its comfortable views are found by their attribute.
 
 ## Several boards
 
