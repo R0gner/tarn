@@ -3,6 +3,26 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.33.0
+
+Rating and switches with a name: stars to rate a thing and the switches of a thing's page – Watchlist, Seen, Favourite (FUN-228, Heimkino board move; K5).
+
+### Added
+- **`ratingField({ max, step, value, clearable, readOnly, showValue, label, onInput, onChange })`**: a row of stars (default 5 in half steps; `step: 1` whole stars). A tap sets the step under it (left half of a star = the half, right half = the whole star, rounded up, never 0), a drag along the stars shows the value under the finger or the pressed mouse and sets it on release, a mouse shows the stars under the pointer before the click; on touch the stars let vertical scrolling through. The same choice again changes nothing. The small × after the number clears (it keeps its place while there is no rating), Delete/Backspace too; keys: arrows one step, Page keys a whole star, Home/End. One slider (`role="slider"`, `aria-valuetext` “3.5 of 5 stars”); `readOnly` only shows (`role="img"`). `onChange` may return `false` or a promise that rejects: the old value comes back (saving failed), further input waits (`aria-busy`). Usable in `field()` (the label names the stars by `aria-labelledby`) and `form()` (`type: 'rating'`). Pure functions `ratingScale`, `ratingValue`, `ratingAt`, `ratingStep`, `ratingIcons` in `js/inputs-data.js` (`ratingValue`, `ratingIcons` exported).
+- **`toggleButton({ icon, label, iconPressed, iconMixed, pressed, onToggle, disabled })`**: a switch with its name below the symbol. `pressed` `true`, `false` or `'mixed'` (partly on, e.g. a season half seen; a tap turns it on). On is the accent (the symbol in the accent on its tint, as a chosen pill; no colours per switch); `iconPressed` shows it in the symbol too. Saving and roll-back as `iconButton({ onToggle })`; `el.setPressed(v)` sets the state without `onToggle`, `el.pressed` reads it.
+- **Icons** `star`, `star-half`, `star-filled`, `heart`, `heart-filled` (Lucide 1.70.0). `tools/icons.mjs`: a manifest entry may be a list of layers `[{ lucide, fill? }]`; a filled layer is drawn in the current colour (Lucide has outlines only), `icons/SOURCES.md` lists every layer. `favicon()` and `tools/brand.mjs` give the glyph its colour as `currentColor`, so a filled symbol is filled in the accent.
+- Tokens `--tn-rating-star` (24 px, touch 32, comfortable 48), `--tn-togglebtn-w` (72 px, comfortable 96), `--tn-sz-32`; texts `rating.label`, `rating.none`, `rating.value`, `rating.clear`, `rating.clearOf` (en, de, es, fr).
+- Gallery: `toggleButton()` in all states and a row of a thing's switches (saving works, saving fails) under *Buttons and status*; `ratingField()` in all states (empty, half, whole stars, required, disabled, read only, saving fails) under *Inputs*.
+- verify: overlay scenarios `rating-field` and `toggle-button` (every input read back: stars, number, the board's `onChange`; name, state, symbol); mutants `rating-drag-dead`, `rating-no-rollback`, `rating-scroll-trapped`, `togglebtn-no-rollback`, `togglebtn-unlabelled`. Tests in `tests/inputs.test.mjs`, `tests/icons.test.mjs`, `tests/favicon.test.mjs`.
+- Docs: inputs-and-actions.md “Rating” and “Switches with a name”, components.md (primitives), design.md (tokens), getting-started.md, checks.md, AGENTS.md (block table).
+
+### Changed
+- `field()` names a control that is not a form element (the stars) through `aria-labelledby`; a click on the label focuses it.
+- Snapshots gallery and gallery-comfortable (foundations: five new icons; buttons: toggleButton; inputs: ratingField) rewritten (intended).
+
+### Fixed
+- ratingField on a comfortable phone: five 48 px stars, the number and the × were 10 px wider than the card; a star now shrinks a little where the row has no room (the slider keeps its 48 px height). found by: verify overflow/gallery-comfortable inputs/–
+
 ## 0.32.0
 
 Paths and subpages: addresses such as `#/hosts/nas-b` and pages of one thing that lie on top of the page they were opened from (FUN-225, Heimkino board move; K3).

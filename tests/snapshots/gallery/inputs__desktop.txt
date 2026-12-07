@@ -1,5 +1,5 @@
 # gallery #/inputs · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x2488
+div.tn-app @0,0 1424x2532
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 176x44
       div.tn-brand @16,12 108x24
@@ -82,7 +82,7 @@ div.tn-app @0,0 1424x2488
         svg.tn-icon @16,784 16x16
         span.tn-ellipsis "Buy a switch" @40,784 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x2488
+  div.tn-main @208,0 1216x2532
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -91,7 +91,7 @@ div.tn-app @0,0 1424x2488
       button.tn-fresh {expanded=false} "Updated now" @1288,8 92x28
       button.tn-iconbtn.tn-hide-phone "Reload" @1384,8 28x28
         svg.tn-icon @1392,12 16x16
-    main.tn-content @208,44 1216x2444
+    main.tn-content @208,44 1216x2488
       section.tn-card @224,152 584x548
         header.tn-card-head @224,152 584x40
           div.tn-card-heading @236,164 560x20
@@ -252,105 +252,228 @@ div.tn-app @0,0 1424x2488
                   span.tn-rs-thumb.is-lo [slider] "From" @344,1608 24x24
                   span.tn-rs-thumb.is-hi [slider] "To" @668,1608 24x24
               div.tn-rs-ends.tn-num @236,1636 560x16
-      section.tn-card @224,1816 584x432
-        header.tn-card-head @224,1816 584x40
-          div.tn-card-heading @236,1824 560x20
-            h3.tn-card-title "checkbox() and toggle()" @236,1824 560x20
-        div.tn-card-body @224,1856 584x392
-          label.tn-tick.tn-check @236,1868 560x44
-            input.tn-tick-input @236,1868 0x0
-            span.tn-check-box @236,1880 20x20
-              svg.tn-icon @240,1884 12x12
-              svg.tn-icon @240,1884 12x12
-            span.tn-tick-text @264,1872 240x36
-              span.tn-tick-label "Dry run" @264,1872 240x20
-              span.tn-tick-help "Simulate the deployment, change nothing." @264,1892 240x16
-          label.tn-tick.tn-check @236,1924 560x28
-            input.tn-tick-input @236,1924 0x0
-            span.tn-check-box @236,1932 20x20
-              svg.tn-icon @240,1932 12x12
-              svg.tn-icon @240,1932 12x12
-            span.tn-tick-text @264,1932 60x20
-              span.tn-tick-label "Notify me" @264,1932 60x20
-          label.tn-tick.tn-check.is-mixed @236,1964 560x28
-            input.tn-tick-input @236,1964 0x0
-            span.tn-check-box @236,1972 20x20
-              svg.tn-icon @240,1972 12x12
-              svg.tn-icon @240,1972 12x12
-            span.tn-tick-text @264,1972 72x20
-              span.tn-tick-label "Some hosts" @264,1972 72x20
-          label.tn-tick.tn-check.is-disabled @236,2004 560x28
-            input.tn-tick-input @236,2004 0x0
-            span.tn-check-box @236,2012 20x20
-              svg.tn-icon @240,2012 12x12
-              svg.tn-icon @240,2012 12x12
-            span.tn-tick-text @264,2012 52x20
-              span.tn-tick-label "Disabled" @264,2012 52x20
-          label.tn-tick.tn-toggle @236,2044 560x28
-            input.tn-tick-input [switch] @236,2044 0x0
-            span.tn-toggle-track @236,2052 28x16
-              span.tn-toggle-thumb @252,2056 12x12
-            span.tn-tick-text @272,2052 116x20
-              span.tn-tick-label "Maintenance mode" @272,2052 116x20
-          label.tn-tick.tn-toggle @236,2088 560x44
-            input.tn-tick-input [switch] @236,2088 0x0
-            span.tn-toggle-track @236,2100 28x16
-              span.tn-toggle-thumb @240,2104 12x12
-            span.tn-tick-text @272,2092 152x36
-              span.tn-tick-label "Alerts" @272,2092 152x20
-              span.tn-tick-help "Send a message on failure." @272,2112 152x16
-          label.tn-tick.tn-toggle.is-disabled @236,2144 560x28
-            input.tn-tick-input [switch] @236,2144 0x0
-            span.tn-toggle-track @236,2152 28x16
-              span.tn-toggle-thumb @240,2152 12x12
-            span.tn-tick-text @272,2148 52x20
-              span.tn-tick-label "Disabled" @272,2148 52x20
-      section.tn-card @824,1816 584x508
-        header.tn-card-head @824,1816 584x40
-          div.tn-card-heading @836,1824 560x20
-            h3.tn-card-title "dateField() and dateRange()" @836,1824 560x20
-        div.tn-card-body @824,1856 584x468
-          div.tn-field @836,1868 560x48
-            label.tn-field-label @836,1868 560x16
-            div.tn-inputbox.tn-datebox @836,1888 560x28
-              input.tn-input-el.tn-num @848,1892 540x28
-          div.tn-field @836,1928 560x72
-            label.tn-field-label @836,1928 560x16
-            div.tn-inputbox.tn-datebox @836,1952 560x28
-              input.tn-input-el.tn-num @848,1952 540x28
-            div.tn-field-help "Date and time." @836,1984 560x16
-          div.tn-field @836,2012 560x108
-            label.tn-field-label @836,2012 560x16
-            div.tn-daterange [group] @836,2036 560x88
-              div.tn-daterange-row @836,2036 560x48
-                label.tn-daterange-col @836,2036 276x48
-                  span.tn-field-label "From" @836,2036 276x16
-                  div.tn-inputbox.tn-datebox @836,2056 276x28
-                    input.tn-input-el.tn-num "From" @848,2056 256x28
-                label.tn-daterange-col @1120,2036 276x48
-                  span.tn-field-label "To" @1120,2036 276x16
-                  div.tn-inputbox.tn-datebox @1120,2056 276x28
-                    input.tn-input-el.tn-num "To" @1128,2056 256x28
-              div.tn-pills @836,2092 560x32
-                button.tn-pill "Today" @836,2092 60x32
-                button.tn-pill.is-on "7 days" @904,2092 64x32
-                button.tn-pill "30 days" @976,2092 72x32
-                button.tn-pill "This month" @1052,2092 92x32
-          div.tn-field @836,2136 560x96
-            label.tn-field-label @836,2136 560x16
-            div.tn-daterange [group] @836,2156 560x76
-              div.tn-daterange-row @836,2156 560x48
-                label.tn-daterange-col @836,2156 276x48
-                  span.tn-field-label "From" @836,2156 276x16
-                  div.tn-inputbox.tn-datebox.is-invalid @836,2176 276x28
-                    input.tn-input-el.tn-num "From" @848,2180 256x28
-                label.tn-daterange-col @1120,2156 276x48
-                  span.tn-field-label "To" @1120,2156 276x16
-                  div.tn-inputbox.tn-datebox.is-invalid @1120,2176 276x28
-                    input.tn-input-el.tn-num "To" @1128,2180 256x28
-              div.tn-field-error @836,2212 560x16
-                svg.tn-icon @836,2216 12x12
-      section.tn-section @224,2344 1184x112
-        header.tn-section-head @224,2344 1184x24
-          h2.tn-section-title "In a sheet" @228,2348 1180x16
-        button.tn-btn.tn-btn-default @224,2428 156x28
+      section.tn-card @824,1180 584x656
+        header.tn-card-head @824,1184 584x40
+          div.tn-card-heading @836,1192 560x20
+            h3.tn-card-title "ratingField()" @836,1192 560x20
+        div.tn-card-body @824,1224 584x616
+          div.tn-field @836,1236 560x48
+            label.tn-field-label @836,1236 560x16
+            div.tn-rating @836,1256 560x28
+              div.tn-rating-stars [slider] "Rating" @836,1260 92x24
+                span.tn-rating-star.is-on @836,1260 20x24
+                  svg.tn-icon @836,1260 20x20
+                span.tn-rating-star.is-on @856,1260 20x24
+                  svg.tn-icon @856,1260 20x20
+                span.tn-rating-star.is-on @872,1260 20x24
+                  svg.tn-icon @872,1260 20x20
+                span.tn-rating-star.is-on @892,1260 20x24
+                  svg.tn-icon @892,1260 20x20
+                span.tn-rating-star @908,1260 20x24
+                  svg.tn-icon @908,1260 20x20
+              span.tn-rating-value.tn-num "3.5" @932,1260 24x20
+              button.tn-iconbtn.tn-rating-clear "Clear rating" @960,1256 28x28
+                svg.tn-icon @968,1264 16x16
+          div.tn-field @836,1324 560x48
+            label.tn-field-label @836,1324 560x16
+            div.tn-rating.is-empty @836,1344 560x28
+              div.tn-rating-stars [slider] "Rating" @836,1348 92x24
+                span.tn-rating-star @836,1348 20x24
+                  svg.tn-icon @836,1352 20x20
+                span.tn-rating-star @856,1348 20x24
+                  svg.tn-icon @856,1352 20x20
+                span.tn-rating-star @872,1348 20x24
+                  svg.tn-icon @872,1352 20x20
+                span.tn-rating-star @892,1348 20x24
+                  svg.tn-icon @892,1352 20x20
+                span.tn-rating-star @908,1348 20x24
+                  svg.tn-icon @908,1352 20x20
+              span.tn-rating-value.tn-num @932,1360 24x0
+              button.tn-iconbtn.tn-rating-clear "Clear rating" @960,1344 28x28
+                svg.tn-icon @968,1352 16x16
+          div.tn-field @836,1384 560x44
+            label.tn-field-label @836,1384 560x16
+            div.tn-rating @836,1408 560x24
+              div.tn-rating-stars [slider] "Rating" @836,1408 92x24
+                span.tn-rating-star.is-on @836,1408 20x24
+                  svg.tn-icon @836,1412 20x20
+                span.tn-rating-star.is-on @856,1408 20x24
+                  svg.tn-icon @856,1412 20x20
+                span.tn-rating-star.is-on @872,1408 20x24
+                  svg.tn-icon @872,1412 20x20
+                span.tn-rating-star.is-on @892,1408 20x24
+                  svg.tn-icon @892,1412 20x20
+                span.tn-rating-star @908,1408 20x24
+                  svg.tn-icon @908,1412 20x20
+              span.tn-rating-value.tn-num "4" @932,1412 24x20
+          div.tn-field @836,1444 560x72
+            label.tn-field-label @836,1444 560x16
+              span.tn-field-req "*" @892,1444 8x16
+            div.tn-rating.is-invalid.is-empty @836,1464 560x28
+              div.tn-rating-stars [slider] "Rating" @836,1468 92x24
+                span.tn-rating-star @836,1468 20x24
+                  svg.tn-icon @836,1472 20x20
+                span.tn-rating-star @856,1468 20x24
+                  svg.tn-icon @856,1472 20x20
+                span.tn-rating-star @872,1468 20x24
+                  svg.tn-icon @872,1472 20x20
+                span.tn-rating-star @892,1468 20x24
+                  svg.tn-icon @892,1472 20x20
+                span.tn-rating-star @908,1468 20x24
+                  svg.tn-icon @908,1472 20x20
+              span.tn-rating-value.tn-num @932,1480 24x0
+              button.tn-iconbtn.tn-rating-clear "Clear rating" @960,1464 28x28
+                svg.tn-icon @968,1472 16x16
+            div.tn-field-error @836,1500 560x16
+              svg.tn-icon @836,1500 12x12
+          div.tn-field @836,1528 560x48
+            label.tn-field-label @836,1528 560x16
+            div.tn-rating.is-disabled @836,1548 560x28
+              div.tn-rating-stars [slider] "Rating" @836,1552 92x24
+                span.tn-rating-star.is-on @836,1552 20x24
+                  svg.tn-icon @836,1556 20x20
+                span.tn-rating-star.is-on @856,1552 20x24
+                  svg.tn-icon @856,1556 20x20
+                span.tn-rating-star.is-on @872,1552 20x24
+                  svg.tn-icon @872,1556 20x20
+                span.tn-rating-star @892,1552 20x24
+                  svg.tn-icon @892,1556 20x20
+                span.tn-rating-star @908,1552 20x24
+                  svg.tn-icon @908,1556 20x20
+              span.tn-rating-value.tn-num "2.5" @932,1552 24x20
+              button.tn-iconbtn.tn-rating-clear "Clear rating" @960,1548 28x28
+                svg.tn-icon @968,1556 16x16
+          div.tn-field @836,1588 560x44
+            label.tn-field-label @836,1588 560x16
+            div.tn-rating.is-readonly @836,1612 560x24
+              div.tn-rating-stars [img] "Rating: 4.5 of 5 stars" @836,1612 92x24
+                span.tn-rating-star.is-on @836,1612 20x24
+                  svg.tn-icon @836,1612 20x20
+                span.tn-rating-star.is-on @856,1612 20x24
+                  svg.tn-icon @856,1612 20x20
+                span.tn-rating-star.is-on @872,1612 20x24
+                  svg.tn-icon @872,1612 20x20
+                span.tn-rating-star.is-on @892,1612 20x24
+                  svg.tn-icon @892,1612 20x20
+                span.tn-rating-star.is-on @908,1612 20x24
+                  svg.tn-icon @908,1612 20x20
+              span.tn-rating-value.tn-num "4.5" @932,1612 24x20
+          div.tn-field @836,1648 560x48
+            label.tn-field-label @836,1648 560x16
+            div.tn-rating @836,1668 560x28
+              div.tn-rating-stars [slider] "Rating" @836,1672 92x24
+                span.tn-rating-star.is-on @836,1672 20x24
+                  svg.tn-icon @836,1672 20x20
+                span.tn-rating-star.is-on @856,1672 20x24
+                  svg.tn-icon @856,1672 20x20
+                span.tn-rating-star.is-on @872,1672 20x24
+                  svg.tn-icon @872,1672 20x20
+                span.tn-rating-star @892,1672 20x24
+                  svg.tn-icon @892,1672 20x20
+                span.tn-rating-star @908,1672 20x24
+                  svg.tn-icon @908,1672 20x20
+              span.tn-rating-value.tn-num "3" @932,1672 24x20
+              button.tn-iconbtn.tn-rating-clear "Clear rating" @960,1668 28x28
+                svg.tn-icon @968,1676 16x16
+      section.tn-card @224,1860 584x432
+        header.tn-card-head @224,1860 584x40
+          div.tn-card-heading @236,1872 560x20
+            h3.tn-card-title "checkbox() and toggle()" @236,1872 560x20
+        div.tn-card-body @224,1900 584x392
+          label.tn-tick.tn-check @236,1912 560x44
+            input.tn-tick-input @236,1912 0x0
+            span.tn-check-box @236,1924 20x20
+              svg.tn-icon @240,1928 12x12
+              svg.tn-icon @240,1928 12x12
+            span.tn-tick-text @264,1916 240x36
+              span.tn-tick-label "Dry run" @264,1916 240x20
+              span.tn-tick-help "Simulate the deployment, change nothing." @264,1936 240x16
+          label.tn-tick.tn-check @236,1968 560x28
+            input.tn-tick-input @236,1968 0x0
+            span.tn-check-box @236,1976 20x20
+              svg.tn-icon @240,1976 12x12
+              svg.tn-icon @240,1976 12x12
+            span.tn-tick-text @264,1976 60x20
+              span.tn-tick-label "Notify me" @264,1976 60x20
+          label.tn-tick.tn-check.is-mixed @236,2008 560x28
+            input.tn-tick-input @236,2008 0x0
+            span.tn-check-box @236,2016 20x20
+              svg.tn-icon @240,2016 12x12
+              svg.tn-icon @240,2016 12x12
+            span.tn-tick-text @264,2016 72x20
+              span.tn-tick-label "Some hosts" @264,2016 72x20
+          label.tn-tick.tn-check.is-disabled @236,2052 560x28
+            input.tn-tick-input @236,2052 0x0
+            span.tn-check-box @236,2056 20x20
+              svg.tn-icon @240,2060 12x12
+              svg.tn-icon @240,2060 12x12
+            span.tn-tick-text @264,2056 52x20
+              span.tn-tick-label "Disabled" @264,2056 52x20
+          label.tn-tick.tn-toggle @236,2092 560x28
+            input.tn-tick-input [switch] @236,2092 0x0
+            span.tn-toggle-track @236,2096 28x16
+              span.tn-toggle-thumb @252,2100 12x12
+            span.tn-tick-text @272,2096 116x20
+              span.tn-tick-label "Maintenance mode" @272,2096 116x20
+          label.tn-tick.tn-toggle @236,2132 560x44
+            input.tn-tick-input [switch] @236,2132 0x0
+            span.tn-toggle-track @236,2144 28x16
+              span.tn-toggle-thumb @240,2148 12x12
+            span.tn-tick-text @272,2136 152x36
+              span.tn-tick-label "Alerts" @272,2136 152x20
+              span.tn-tick-help "Send a message on failure." @272,2156 152x16
+          label.tn-tick.tn-toggle.is-disabled @236,2188 560x28
+            input.tn-tick-input [switch] @236,2188 0x0
+            span.tn-toggle-track @236,2196 28x16
+              span.tn-toggle-thumb @240,2196 12x12
+            span.tn-tick-text @272,2192 52x20
+              span.tn-tick-label "Disabled" @272,2192 52x20
+      section.tn-card @824,1860 584x508
+        header.tn-card-head @824,1860 584x40
+          div.tn-card-heading @836,1872 560x20
+            h3.tn-card-title "dateField() and dateRange()" @836,1872 560x20
+        div.tn-card-body @824,1900 584x468
+          div.tn-field @836,1912 560x48
+            label.tn-field-label @836,1912 560x16
+            div.tn-inputbox.tn-datebox @836,1932 560x28
+              input.tn-input-el.tn-num @848,1936 540x28
+          div.tn-field @836,1972 560x72
+            label.tn-field-label @836,1972 560x16
+            div.tn-inputbox.tn-datebox @836,1996 560x28
+              input.tn-input-el.tn-num @848,1996 540x28
+            div.tn-field-help "Date and time." @836,2028 560x16
+          div.tn-field @836,2056 560x108
+            label.tn-field-label @836,2056 560x16
+            div.tn-daterange [group] @836,2080 560x88
+              div.tn-daterange-row @836,2080 560x48
+                label.tn-daterange-col @836,2080 276x48
+                  span.tn-field-label "From" @836,2080 276x16
+                  div.tn-inputbox.tn-datebox @836,2100 276x28
+                    input.tn-input-el.tn-num "From" @848,2100 256x28
+                label.tn-daterange-col @1120,2080 276x48
+                  span.tn-field-label "To" @1120,2080 276x16
+                  div.tn-inputbox.tn-datebox @1120,2100 276x28
+                    input.tn-input-el.tn-num "To" @1128,2100 256x28
+              div.tn-pills @836,2136 560x32
+                button.tn-pill "Today" @836,2136 60x32
+                button.tn-pill.is-on "7 days" @904,2136 64x32
+                button.tn-pill "30 days" @976,2136 72x32
+                button.tn-pill "This month" @1052,2136 92x32
+          div.tn-field @836,2180 560x96
+            label.tn-field-label @836,2180 560x16
+            div.tn-daterange [group] @836,2200 560x76
+              div.tn-daterange-row @836,2200 560x48
+                label.tn-daterange-col @836,2200 276x48
+                  span.tn-field-label "From" @836,2200 276x16
+                  div.tn-inputbox.tn-datebox.is-invalid @836,2224 276x28
+                    input.tn-input-el.tn-num "From" @848,2224 256x28
+                label.tn-daterange-col @1120,2200 276x48
+                  span.tn-field-label "To" @1120,2200 276x16
+                  div.tn-inputbox.tn-datebox.is-invalid @1120,2224 276x28
+                    input.tn-input-el.tn-num "To" @1128,2224 256x28
+              div.tn-field-error @836,2260 560x16
+                svg.tn-icon @836,2260 12x12
+      section.tn-section @224,2388 1184x112
+        header.tn-section-head @224,2388 1184x24
+          h2.tn-section-title "In a sheet" @228,2392 1180x16
+        button.tn-btn.tn-btn-default @224,2472 156x28
