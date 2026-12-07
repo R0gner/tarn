@@ -30,7 +30,7 @@ function books(n) {
     cover: `./img/book-${(i % 8) + 1}.svg`,
   }));
 }
-const SHELF = books(120);
+export const SHELF = books(120);
 const MANY = new Map();
 const shelfOf = (ctx) => {
   const n = Math.min(5000, Number(ctx.params?.cards) || 0);
@@ -46,7 +46,7 @@ const AUTHORS = ['Ada Brook', 'Ben Okafor', 'Clara Lind', 'Dev Malhotra', 'Eva N
 
 const rating = (b) => (b.rating == null ? null : `${fmtNum(b.rating, 1)} / 5`);
 /** the card of a book: badge = state on the picture, corner = rating, action = bookmark toggle */
-function bookCard(ctx, b, o = {}) {
+export function bookCard(ctx, b, o = {}) {
   return mediaCard({
     image: o.src ?? b.cover, title: b.title, lines: [String(b.year)], key: b.id, onClick: () => ctx.app.open(b.id),
     badge: b.loan ? badge('On loan', { tone: 'warn' }) : null, corner: rating(b),

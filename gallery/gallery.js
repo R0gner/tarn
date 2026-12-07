@@ -4,6 +4,7 @@
 import {
   h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, card, section, statTile, keyFigures, progress, lineChart,
   metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
+  mediaGrid, menu, confirm, segmented, toggle, tooltip,
   cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
 import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes, viewTabsInView, NOTIF_EVENTS } from './gallery2.js';
@@ -11,7 +12,7 @@ import { VERSION } from '../js/version.js';
 import { viewInputs } from './gallery-inputs.js';
 import { viewForms, viewActions } from './gallery-forms.js';
 import { viewChat } from './gallery-chat.js';
-import { viewMedia, mediaDetail } from './gallery-media.js';
+import { viewMedia, mediaDetail, bookCard, SHELF } from './gallery-media.js';
 import { REPORT, SECURITY_CASES } from './markdown-sample.js';
 import { mockPush } from './mock-push.js';
 import { viewDataSources, dataSourcesSource, dataSourcesReady } from './gallery-data.js';
@@ -592,6 +593,50 @@ function jobDetail(id, ctx) {
   };
 }
 
+/* ================= Shell: density per view (0.31) ================= */
+const densState = { q: '', f: { status: ['bad', 'warn'] } };   // a filter chosen, so the head shows its chips
+let densSeg = 'week';
+function viewDensityPerView(ctx) {
+  if (!ctx.data) return ctx.src?.error ? error({ text: ctx.src.error, onRetry: () => src.reload() }) : loading({ rows: 6 });
+  const jobs = jobsOf(ctx);
+  const rowValue = (j, k) => ({ failing: j.fails7 > 0 })[k] ?? j[k];
+  const rows = () => jobs.filter((j) => matchQuery(`${j.name} ${j.host}`, densState.q) && matchFilters(j, densState.f, rowValue));
+  const count = (k, v) => jobs.filter((j) => j[k] === v).length;
+  const tbl = table({
+    columns: jobColumns(), rows: rows(), status: (j) => j.status, rowKey: (j) => j.id, onRow: (j) => ctx.app.open(j.id), selected: ctx.open,
+    sort: { key: 'name', dir: 'asc' }, sortBar: false, empty: 'No matches', caption: 'Jobs in a comfortable view',
+  });
+  const head = tableHead({
+    table: tbl, placeholder: 'Search jobs', value: densState,
+    filters: [
+      { key: 'status', label: 'Status', options: ['bad', 'warn', 'pending', 'unknown', 'ok', 'off'].map((k) => ({ value: k, label: STATUS_TEXT[k], count: count('status', k) })) },
+      { key: 'failing', label: 'Failures', type: 'bool', check: 'Only jobs that failed in 7 days' },
+    ],
+    count: () => `${rows().length} of ${jobs.length} jobs`,
+    onChange: (s) => { densState.q = s.q; densState.f = s.f; tbl.update({ rows: rows(), resort: true }); head.refresh(); },
+  });
+  const failed = jobs.filter((j) => j.status === 'bad').length;
+  return [
+    h('p', { class: 'g-intro' }, "A view with density: 'comfortable' in the compact gallery: its content, its detail and everything that opens from it take the comfortable values (type, rows, 48 px targets); sidebar and toolbar stay compact. The settings choice (the whole page comfortable) always wins."),
+    tiles(statTile({ label: 'Jobs', value: fmtNum(jobs.length, 0) }), statTile({ label: 'Failing', value: fmtNum(failed, 0), status: failed ? 'bad' : 'ok' }), statTile({ label: 'Shelf', value: fmtNum(SHELF.length, 0) })),
+    card({ flush: true, bleed: true, className: 'g-dens-jobs' }, head, tbl),
+    section('Things with measurements', { className: 'g-dens-services' }, card({ flush: true }, table({
+      columns: serviceColumns(watchSave), rows: SERVICES, status: (r) => r.status, rowKey: (r) => r.id,
+      onRow: (r) => toast(r.name), sort: { key: 'cpu', dir: 'desc' }, caption: 'Host services, comfortable',
+    }))),
+    section('Shelf', { className: 'g-dens-shelf' }, mediaGrid(SHELF.slice(0, 6), (b) => bookCard(ctx, b), { id: 'g-dens-shelf', key: (b) => b.id })),
+    demo('What opens from the view', `{ id: 'shelf', label: 'Shelf', density: 'comfortable', render, detail }   // createApp({ views })
+// menu, toast, tooltip, data card, info, confirm, sheets and the detail opened from this view are comfortable too; the settings sheet stays the page's`,
+      stage(
+        menu(iconButton('more', { label: 'Actions' }), [{ label: 'Run now', icon: 'refresh', onClick: () => toast('Started', { tone: 'ok' }) }, { label: 'Errors only', checked: true, onClick: noop }, '-', { label: 'Remove', danger: true, onClick: noop }]),
+        button('Show toast', { onClick: () => toast('Saved', { tone: 'ok' }) }),
+        button('Ask first', { variant: 'danger', onClick: () => confirm({ title: 'Remove the job?', text: 'Its history goes too.', danger: true }) }),
+        tooltip(iconButton('info', { label: 'Hint' }), 'A hint in the view’s density'),
+        segmented({ label: 'Period', value: densSeg, onChange: (v) => { densSeg = v; }, options: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }] }),
+        toggle({ label: 'Alerts', checked: true }))),
+  ];
+}
+
 /* ================= Components: markdown ================= */
 function viewMarkdown() {
   return [
@@ -691,6 +736,8 @@ const app = createApp({
     { id: 'shell', group: 'Shell · App frame', label: 'Shell and boards', icon: 'sidebar', render: viewShell },
     // a tab bar as a direct part of the view (fixed under the toolbar) with a bleed list in its pane (0.24; the 0.18.0 sideways bleed)
     { id: 'viewtabs', label: 'Tabs in a view', icon: 'list', render: viewTabsInView },
+    // density per view (0.31): this view is comfortable inside the compact gallery – content, detail and the overlays opened from it; the frame stays
+    { id: 'density', label: 'Density per view', icon: 'library', density: 'comfortable', render: viewDensityPerView, detail: (id, ctx) => jobDetail(id, ctx) ?? mediaDetail(id, ctx) },
     // one navigation entry per thing (views[].entries), title from the data and ⓘ next to it (0.11.0)
     { id: 'things', label: 'Entries per thing', icon: 'list', render: viewThings, entries: thingEntries, title: thingTitle, info: thingInfo, infoIcon: 'file-text' },
   ],

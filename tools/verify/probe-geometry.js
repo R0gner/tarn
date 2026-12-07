@@ -16,7 +16,7 @@
 //   scroll-trap  a box inside the page or inside another scroller keeps the swipe to itself (overscroll-behavior); only the one scroller of an overlay layer may
 //   scroll-y   a scroller (overflow-y auto/scroll, or a horizontal scroller with overflow-y hidden) is 1–24 px taller inside than its box (not the scroller of an overlay layer)
 //   select-chrome  shell chrome (board/view title, navigation, tab/segment labels, badges in controls) is selectable, or content is not
-//   touch48    comfortable density (opts.strictTouch): interactive element, own box < 48 px; no exceptions
+//   touch48    comfortable density (opts.strictTouch, or inside a comfortable container of a compact page): interactive element, own box < 48 px; no exceptions
 //   contrast   text/background contrast below 4.5 (large 3) – warning
 (function tnGeometry(opts) {
   const o = Object.assign({ tol: 1, alignTol: 1.5, minTouch: 32, touch: false, contrast: true, maxPerRule: 60 }, opts || {});
@@ -458,12 +458,17 @@
      No hit-area extension (the box itself is the target), no skipped cases: disabled controls, inline links, nested controls and covered
      controls count. Checkbox and toggle: the native input is invisible, the target is its label row. Not interactive controls:
      scroll regions that are only focusable (tabindex) and the insides of SVG graphics. */
-  if (o.strictTouch) {
-    const MIN = o.strictTouch;
+  /* Density per view (0.31): in a compact page a comfortable container (a view with ViewDef.density, its detail, the overlays opened from it) is held
+     to the same rule – only the controls inside it; the frame around it stays compact. */
+  const SCOPE48 = '[data-density="comfortable"]';
+  const scoped48 = !o.strictTouch && !!document.querySelector(SCOPE48);
+  if (o.strictTouch || scoped48) {
+    const MIN = o.strictTouch || 48;
     const SEL48 = 'button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button], [role=link], [role=tab], [role=menuitem], [role=menuitemcheckbox], [role=menuitemradio], [role=radio], [role=checkbox], [role=switch], [role=option], [role=combobox], [role=textbox]';
     const targets = new Set();
     for (const el of document.querySelectorAll(SEL48)) {
       if (ignored(el) || inSvg(el)) continue;
+      if (scoped48 && !el.closest(SCOPE48)) continue;
       if (visible(el)) { targets.add(el); continue; }
       // invisible native checkbox/radio (opacity 0): the row around it is what is tapped
       if (el.matches('input[type=checkbox], input[type=radio]') && el.checkVisibility({ visibilityProperty: true }) !== false && getComputedStyle(el).display !== 'none') {
