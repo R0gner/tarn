@@ -153,7 +153,8 @@ createApp({ source, views: [
 The shell starts the view's source when the view is shown and stops it when the view is left (a request in flight is aborted). While the view is shown
 its source is merged with the app's: `ctx.data` holds the keys of both (the view's win), the reload button, the source list and the banners cover
 both; the freshness text shows the age of the view's own source (what the view mainly shows; `views[].freshness: 'app'` switches it to the app's). Pick key names that do not collide with the app's data. A view source can itself be a `combineSources`. Counters in the sidebar (`count(ctx)`)
-only see the app's source.
+see the view's own source as well (0.34); `views[].countEvery` (ms) loads it in the background while the view is not shown, so the counter needs
+no second source ([shell](shell.md#views)).
 
 ## State
 

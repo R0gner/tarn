@@ -38,6 +38,18 @@ export const MUTANTS = [
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',
   },
   {
+    // 0.34 (K7): count(ctx) of a view that is not shown sees the current view's data (before 0.34) – its own source is not asked
+    id: 'count-without-view-source',
+    check: 'overlay', scenarios: ['count-view-source'], sizes: ['desktop'], expect: ['overlay-behaviour', 'overlay-missing'],
+    patch: [{ file: 'js/shell.js', from: 'const s = !v || v.id === cur.view ? srcState : (sourceOf(views.get(v.id))?.state ?? null);', to: 'const s = srcState;' }],
+  },
+  {
+    // 0.34 (K7): countEvery does not load the source after the start – the counter waits until the view is opened once
+    id: 'count-every-late',
+    check: 'overlay', scenarios: ['count-view-source'], sizes: ['desktop'], expect: ['overlay-behaviour', 'overlay-missing'],
+    patch: [{ file: 'js/shell.js', from: '      queueMicrotask(tick);\n', to: '' }],
+  },
+  {
     // 0.34 (K7): the content of a tappable card takes the taps itself – a tap on its chart does nothing
     id: 'card-click-content-eats',
     check: 'overlay', scenarios: ['card-click'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],

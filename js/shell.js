@@ -44,7 +44,7 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
 /** @typedef {{ key: string, label: string, params?: Record<string, string>, icon?: string, count?: number | string | CountSpec | null, active?: boolean }} NavEntry One navigation entry of a view with `entries` (e.g. one per order): links to the view with `params`; active when the view is shown and every param matches, or when `active` says so. */
 /** @typedef {{ label?: string | (() => string), collapsible?: boolean, collapsed?: boolean }} NavGroupDef A navigation group (`createApp({ navGroups: { id: … } })`, views refer to it with `group: id`): heading text, and whether a tap on the heading folds the group (the choice is kept per browser). */
 /** @typedef {{ text?: string, version?: string, links?: { label: string, href: string, sub?: string }[] }} AboutSpec What the "About" sheet shows (0.29): text = the board's purpose in one or two sentences, version = the board's own version or build, links = rows that lead elsewhere (`#/view` stays in the board, http(s) opens a new tab). The kit adds its own version. */
-/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string, sub?: boolean, parent?: string | ((ctx: ViewContext) => string | null | undefined), density?: 'compact' | 'comfortable' }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). `sub` (0.32): a subpage – a page of one thing (too big for a detail) one level above the page it was opened from: not in the navigation, the navigation marks its origin, the toolbar shows Back, Back returns to the origin where it was left. `parent`: the view assumed as a subpage's origin when it is opened directly (deep link; default the default view), a function may ask the data. `density` (0.31): 'comfortable' gives this view the comfortable density inside a compact page – its content, inspector, detail sheet and the overlays opened from it; the frame stays as it is, a comfortable page stays comfortable everywhere (docs/shell.md “Density per view”). */
+/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string, sub?: boolean, parent?: string | ((ctx: ViewContext) => string | null | undefined), density?: 'compact' | 'comfortable', countEvery?: number }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). `sub` (0.32): a subpage – a page of one thing (too big for a detail) one level above the page it was opened from: not in the navigation, the navigation marks its origin, the toolbar shows Back, Back returns to the origin where it was left. `parent`: the view assumed as a subpage's origin when it is opened directly (deep link; default the default view), a function may ask the data. `countEvery` (0.34, ms): with its own `source`, the shell loads that source this often while the view is not shown (first right after the start), so that `count(ctx)`, `hidden(ctx)` and `entries(ctx)` – which see the view's own data like `render` – stay current without the view being open. `density` (0.31): 'comfortable' gives this view the comfortable density inside a compact page – its content, inspector, detail sheet and the overlays opened from it; the frame stays as it is, a comfortable page stays comfortable everywhere (docs/shell.md “Density per view”). */
 /**
  * @typedef {{
  *   views: ViewDef[],
@@ -609,14 +609,15 @@ export function createApp(cfg0) {
   let unsubSrc = null;
   /** @type {Map<string, DataSource>} */
   const merged = new Map();
-  /** The source the current view shows. @returns {DataSource | null} */
-  function activeSource() {
-    const v = cur.view ? views.get(cur.view) : undefined;
+  /** The source a view shows: its own merged with the app's, or the app's. @param {ViewDef | undefined} v @returns {DataSource | null} */
+  function sourceOf(v) {
     if (!v?.source) return cfg.source || null;
     if (!cfg.source) return v.source;
     if (!merged.has(v.id)) merged.set(v.id, combineSources({ app: cfg.source, view: v.source }, { flat: true }));
     return /** @type {DataSource} */ (merged.get(v.id));
   }
+  /** The source the current view shows. @returns {DataSource | null} */
+  function activeSource() { return sourceOf(cur.view ? views.get(cur.view) : undefined); }
   /** @param {DataState} s */
   function onSource(s) {
     const had = srcState; srcState = s;
@@ -673,8 +674,11 @@ export function createApp(cfg0) {
   /* ---- Views ---- */
   /** @param {{ id: string } | undefined} [v] */
   function ctx(v = views.get(/** @type {string} */ (cur.view))) {
+    /* the data of that view (0.34): the current view what it shows; another view its own source merged with the app's (count, hidden and entries
+       of the navigation see what render would see), a view without one the app's */
+    const s = !v || v.id === cur.view ? srcState : (sourceOf(views.get(v.id))?.state ?? null);
     // params without `open` (the detail is ctx.open): a view that copies them into app.go() does not carry a detail along
-    return { app: api, view: v?.id, params: viewParams(cur.params), open: cur.open, src: srcState, data: srcState?.data ?? null };
+    return { app: api, view: v?.id, params: viewParams(cur.params), open: cur.open, src: s, data: s?.data ?? null };
   }
   /* A redraw of the same view (new data: refresh()) rebuilds every control; the field the user is typing in keeps focus and caret
      (matched by position, tag, type and label; its text is the board's state, as filterBar({ value }) keeps it). */
@@ -1059,5 +1063,19 @@ export function createApp(cfg0) {
   } else if (own) renderNav();   // the board shows the first view with app.show()
   else onRoute();
   if (cfg.source || cfg.views.some((v) => v.source)) setInterval(() => { if (!activeSrc) return; srcState = activeSrc.state; renderFresh(); renderBanners(); }, 15_000);
+  /* The navigation from the data of views that are not shown (0.34): a view with its own source and a count, hidden or entries function redraws
+     the navigation when that source brings new data (shown, the view's redraw does it); countEvery loads the source in the background while the
+     view is not shown – first right after the start – so that its counter needs no second source and no setCount */
+  for (const v of cfg.views) {
+    const src = v.source;
+    if (!src || ![v.count, v.hidden, v.entries].some((f) => typeof f === 'function')) continue;
+    let seen = src.state.data;
+    src.subscribe((s) => { if (s.data === seen) return; seen = s.data; if (cur.view !== v.id) renderNav(); });
+    if (v.countEvery && v.countEvery > 0) {
+      const tick = () => { if (viewRunning !== src && !document.hidden) src.reload(); };
+      queueMicrotask(tick);
+      setInterval(tick, v.countEvery);
+    }
+  }
   return api;
 }

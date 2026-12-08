@@ -771,7 +771,9 @@ const app = createApp({
     { id: 'markdown', label: 'Markdown', icon: 'list', render: viewMarkdown },
     { id: 'chat', label: 'Chat', icon: 'send', render: () => viewChat(now()) },
     { id: 'states', label: 'States and sheets', icon: 'alert', render: viewStates },
-    { id: 'datasources', label: 'Data sources', icon: 'database', render: viewDataSources, source: dataSourcesSource },
+    // count from the view's own source (0.34): the nodes reporting, kept current while another view is shown (countEvery), no second source, no setCount
+    { id: 'datasources', label: 'Data sources', icon: 'database', render: viewDataSources, source: dataSourcesSource,
+      count: (ctx) => ctx.data?.metrics?.cpu?.series.length ?? null, countEvery: 5 * 60_000 },
     { id: 'shell', group: 'Shell · App frame', label: 'Shell and boards', icon: 'sidebar', render: viewShell },
     // a tab bar as a direct part of the view (fixed under the toolbar) with a bleed list in its pane (0.24; the 0.18.0 sideways bleed)
     { id: 'viewtabs', label: 'Tabs in a view', icon: 'list', render: viewTabsInView },

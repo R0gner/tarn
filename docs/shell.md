@@ -83,13 +83,17 @@ source.start();
   [Density per view](#density-per-view).
 - `count(ctx)` returns a number, `{ n, tone }` (tone is a status) or `null`; it is the counter in the sidebar and is derived from `ctx.data`, never set as
   a side effect of `render()`. `app.setCount(id, n, tone)` is only for counters that cannot be derived from data (live events).
+- **A counter from the view's own data** (0.34): `count(ctx)`, `hidden(ctx)` and `entries(ctx)` see the same `ctx.data` as the view's `render` – its own
+  `source` merged with the app's – also while another view is shown. `countEvery: 30 * 60_000` loads that source in the background while the view is
+  not shown (first right after the start), so the counter is there before the view was ever opened and stays current; no second source, no
+  `setCount`. Without `countEvery` the counter shows what the source last loaded (nothing before the view was shown once).
 - `ctx = { app, view, params, open, data, src }`: `data` is the parsed data of the source, `src` its full [state](data.md#state), `params` the query part of
   the hash, `open` the id of the open detail.
 - `source` is a source only this view needs (its queries do not run while another view is shown). The shell starts it when the view is shown and
   stops it when the view is left (a request in flight is aborted); the app does not call `start()` for it. While the view is shown it is merged with
   the app's source: `ctx.data` holds the keys of both (the view's win), the reload button, source list and banners cover both; the freshness text
   shows the age of the view's own source (`freshness: 'app'` on the view shows the app's instead). Sidebar counters
-  (`count(ctx)`) only see the app's source. Details in [data](data.md#sources-of-one-view).
+  (`count(ctx)`) see it too, `countEvery` keeps it loaded while the view is not shown (above). Details in [data](data.md#sources-of-one-view).
 - Every view handles `!ctx.data`: `loading()` while there is none, `error({ onRetry })` when the load failed.
 - The view is rebuilt on every new data (`app.refresh()`, every poll). The field the user is typing in keeps focus and caret, so a filter bar that is
   built again from the board's state does not interrupt typing.

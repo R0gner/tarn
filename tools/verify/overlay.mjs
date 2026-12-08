@@ -1070,6 +1070,23 @@ export const SCENARIOS = [
     } },
   { id: 'sheet', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open]', focus: true,
     open: (io) => io.press('.tn-btn', 'Open sheet') },
+  { id: 'count-view-source', page: 'gallery', hash: 'cards', overlay: '.tn-nav-item[href="#/datasources"] .tn-badge', focus: false, when: (sz) => sz.w >= 1000,
+    // count(ctx) of a view with its own source (0.34, K7, FUN-229): the counter at its entry comes from that source while another view is shown
+    // (countEvery loads it after the start) – the gallery's Data sources counts the nodes reporting; opening the view and leaving it keeps it
+    open: (io) => io.until(`!!document.querySelector('.tn-nav-item[href="#/datasources"] .tn-badge')`, 3000),
+    assert: async (io) => {
+      const left = [];
+      const n = () => io.eval(`document.querySelector('.tn-nav-item[href="#/datasources"] .tn-badge')?.textContent.trim() || null`);
+      const a = await n();
+      if (!(Number(a) >= 1)) left.push(`the counter of Data sources reads ${a} on another view (the nodes reporting expected, from the view's own source)`);
+      await io.eval(`(() => { location.hash = '#/datasources'; return true; })()`); await io.settle();
+      const tile = await io.until(`[...document.querySelectorAll('.tn-content .tn-stat')].find((s) => s.textContent.includes('Nodes reporting'))?.querySelector('.tn-stat-value')?.textContent.trim()`, 2000);
+      if (a !== tile) left.push(`the counter read ${a} before the view was opened, the view shows ${tile} nodes`);
+      await io.eval(`(() => { location.hash = '#/cards'; return true; })()`); await io.settle();
+      const b = await n();
+      if (b !== tile) left.push(`after opening and leaving Data sources its counter reads ${b} (${tile} expected)`);
+      return left;
+    } },
   { id: 'card-click', page: 'gallery', hash: 'cards', overlay: 'dialog.tn-sheet[open], .tn-inspector:not([hidden])', focus: false,
     // card({ onClick }) (0.34, K7, FUN-229 tracker tile): a tap anywhere on the card – here on its chart, not on the row – opens the detail; the
     // card's button covers the card and carries aria-current; Enter on the focused card opens it, the focus ring is drawn; a control inside the
