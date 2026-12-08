@@ -14,6 +14,7 @@
 }
 .g-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: var(--tn-s4); align-items: start; }
 .g-narrow { max-width: 380px; }
+.g-card-click-body { display: grid; gap: var(--tn-s2); padding: 0 var(--tn-s3) var(--tn-s3); }
 .g-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--tn-s2); }
 .g-swatch { display: grid; gap: 4px; font-size: var(--tn-fs-xs); color: var(--tn-text-2); }
 .g-swatch-c { height: 28px; border-radius: var(--tn-r-sm); border: 1px solid var(--tn-border); background: var(--g-c); }

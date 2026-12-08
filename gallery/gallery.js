@@ -5,7 +5,7 @@ import {
   h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, toggleButton, card, section, statTile, keyFigures, progress, lineChart,
   metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
   mediaGrid, menu, confirm, segmented, toggle, tooltip, breakable,
-  cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
+  cols, stack, sparkline, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
 import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes, viewTabsInView, NOTIF_EVENTS } from './gallery2.js';
 import { VERSION } from '../js/version.js';
@@ -145,6 +145,19 @@ function viewCards(ctx) {
         statTile({ label: 'Hover', value: 42, sub: 'state forced', onClick: noop, className: 'is-hover' }),
       ),
       loading({ tiles: 3 })),
+    demo('card({ onClick })', `card({ flush: true, onClick: () => app.open(id), label: name, key: id }, metricRow({ title, value, status }), body)
+// a tile of a thing (0.34): the whole card is the button – tap anywhere, Enter or Space, the focus ring around the card, the chevron top right;
+// controls inside keep their own tap (the card's menu); the shell marks the card whose detail is open (key)`,
+      cols({ min: 260 },
+        card({ flush: true, className: 'g-card-click', onClick: () => ctx.app.open('offsite-sync'), label: 'Offsite archive sync', key: 'offsite-sync' },
+          metricRow({ title: tag('Offsite archive sync', { color: 'blue' }), label: 'Offsite archive sync', sub: 'nas-b · weekly', value: '3 h', valueSub: 'of 2 h', status: 'bad' }),
+          h('div', { class: 'g-card-click-body' }, progress({ value: 0.66, tone: 'bad' }), sparkline({ values: [3, 4, 3, 5, 4, 6, 5, 7], color: 'blue', label: 'Duration, last 8 runs' }),
+            tags(badge('2 failures', { tone: 'bad' }), badge('Slower than usual', { tone: 'warn' })))),
+        card({ title: 'Media scan', sub: 'every 2 h · a title names the card', className: 'g-card-click-menu', onClick: () => ctx.app.open('media-scan'), key: 'media-scan',
+          actions: menu(iconButton('more', { label: 'Media scan actions' }), [{ label: 'Run now', onClick: () => toast('Media scan started') }]) },
+          kv([['Last run', '45 min ago'], ['Duration', fmtDuration(2950)]])),
+        card({ flush: true, onClick: noop, label: 'Selected card', selected: true },
+          metricRow({ title: 'Selected (detail open)', sub: 'beside an inspector', value: '1', status: 'ok' })))),
     demo('keyFigures()', `keyFigures({ lead: { value: '14 h 50 min left', sub: 'done tomorrow 12:18, at Ø 412 KB/s over the last hour' },
   items: [{ label: '↓ Rate', value: '386 KB/s' }, { label: '↑ Rate', value: '17 KB/s', tone: 'ok', sub: '2.15 GB in total' }, { label: 'Ratio', value: '0.02' }] })
 // the top of a detail: the one answer in large type, up to four figures side by side (no boxes, no tap); an item without a value is left out

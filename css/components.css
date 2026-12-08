@@ -232,6 +232,19 @@
 .tn-card-actions { display: flex; gap: var(--tn-s1); align-items: center; }
 .tn-card-body { padding: var(--tn-s3); }
 .tn-card-flush > .tn-card-body { padding: 0; }
+/* Tappable card (card({ onClick }), 0.34): a transparent button lies under the content and covers the whole card – it takes the tap, Enter/Space and
+   the focus ring; the content above lets taps through to it, controls inside keep their own. The symbol of where a tap leads sits top right (as on a
+   tile), the content keeps room for it. Hover, press and the open detail tint the whole card. */
+.tn-card-btn { position: relative; }
+.tn-card-hit { position: absolute; inset: 0; z-index: 0; padding: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; cursor: pointer; touch-action: manipulation; }
+.tn-card-hit:focus-visible { outline: var(--tn-ring) solid var(--tn-focus); outline-offset: var(--tn-sp-1); }
+.tn-card-hit > .tn-go { position: absolute; right: var(--tn-s2); top: var(--tn-s2); }
+.tn-card-btn > :not(.tn-card-hit) { position: relative; pointer-events: none; }
+.tn-card-btn :is(a[href], button, input, select, textarea, label, summary, [tabindex]:not([tabindex="-1"])) { pointer-events: auto; }
+.tn-card-btn > .tn-card-body, .tn-card-btn > .tn-card-head { padding-right: var(--tn-s6); }
+@media (hover: hover) { .tn-card-btn:has(> .tn-card-hit:hover) { background: color-mix(in oklch, var(--tn-card), var(--tn-text) 4%); } .tn-card-btn:has(> .tn-card-hit:hover) .tn-go { color: var(--tn-text-2); } }
+.tn-card-btn:has(> .tn-card-hit.is-down) { background: color-mix(in oklch, var(--tn-card), var(--tn-text) 8%); }
+.tn-card-btn:has(> .tn-card-hit.is-selected) { background-image: linear-gradient(var(--tn-selected), var(--tn-selected)); box-shadow: inset var(--tn-ring) 0 0 var(--tn-accent); }
 .tn-card-flush > .tn-card-body > :first-child { border-top-left-radius: inherit; border-top-right-radius: inherit; }
 /* bleed (0.19): a page-level card reaches the screen edges on a phone – one edge instead of page padding + border + row padding. Its rows keep the
    page edge as their inner padding (text lines up with the content above), plus the safe area of a notch in landscape. */

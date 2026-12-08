@@ -139,6 +139,7 @@ settings entry at the bottom of the sidebar (the phone's drawer); do not add too
 | You want … | use |
 |---|---|
 | the answer at the top of a detail (time left, rate, ratio, a deadline) | `keyFigures({ lead: { value, sub }, items: [{ label, value, sub, tone }] })`; the thing's chips under the title: `openSheet({ sub: tags(…) })` / `detail()` → `{ sub: tags(…) }` |
+| a tile of a thing (more than one row: name, bar, trend, marks) that opens its detail | `card({ flush: true, onClick: () => ctx.app.open(id), label, key: id }, metricRow({ title, value, status }), body)` – the whole card is the button (0.34) |
 | a key figure with a goal | `statTile({ label, value, unit, sub, status, onClick })`, trend as `sub: sparkline({ values })`; any number in a row: `tiles(a, b, c, d, e)` (rows close by themselves), `tiles({ className }, …)` |
 | a category in its colour (a tracker, a host) | `tag(name, { color: categoryColor(i) })`; the board fixes the order, the chart series of that category takes the same `color`; several chips of one thing `tags(tag(…), badge(…))`, in a list row as columns `mobile: 'tags'` (a line of chips, no “·”) |
 | the view's main list on a phone edge to edge | `card({ flush: true, bleed: true }, table(…))` (page level only) |

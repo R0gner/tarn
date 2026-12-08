@@ -38,6 +38,24 @@ export const MUTANTS = [
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',
   },
   {
+    // 0.34 (K7): the content of a tappable card takes the taps itself – a tap on its chart does nothing
+    id: 'card-click-content-eats',
+    check: 'overlay', scenarios: ['card-click'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-card-btn > :not(.tn-card-hit) { pointer-events: auto !important; }',
+  },
+  {
+    // 0.34 (K7): a tappable card shows no focus ring
+    id: 'card-click-no-ring',
+    check: 'overlay', scenarios: ['card-click'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-card-hit:focus-visible { outline: none !important; }',
+  },
+  {
+    // 0.34 (K7): the controls inside a tappable card are dead – the card swallows their taps
+    id: 'card-click-inner-dead',
+    check: 'overlay', scenarios: ['card-click'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-card-btn button:not(.tn-card-hit) { pointer-events: none !important; }',
+  },
+  {
     // 0.34 (K7, FUN-227): a locked segmented option can still be chosen by a tap
     id: 'seg-disabled-selectable',
     check: 'overlay', scenarios: ['segmented-disabled'], sizes: ['phone'], expect: ['overlay-behaviour'],

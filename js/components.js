@@ -11,7 +11,7 @@ import { hideTooltip } from './controls.js';
 import { fitTiles, keyFigureItems } from './tiles-data.js';
 
 /** @import { Status, Go } from './primitives.js' */
-/** @typedef {{ title?: Child, sub?: Child, actions?: Child, flush?: boolean, bleed?: boolean, footer?: Child, info?: Child, className?: string }} CardOptions bleed: on a phone the card reaches the screen edges (a page-level list); footer: a quiet line under the content ("+13 frequent runs hidden"); info: an optional explanation behind a small "i" next to the title (closed by default, at most INFO_MAX characters). */
+/** @typedef {{ title?: Child, sub?: Child, actions?: Child, flush?: boolean, bleed?: boolean, footer?: Child, info?: Child, className?: string, onClick?: (e: MouseEvent) => void, go?: Go, label?: string, key?: string, selected?: boolean }} CardOptions bleed: on a phone the card reaches the screen edges (a page-level list); footer: a quiet line under the content ("+13 frequent runs hidden"); info: an optional explanation behind a small "i" next to the title (closed by default, at most INFO_MAX characters). onClick (0.34): the whole card is one button (a tile of a thing: tap, Enter, Space, focus ring around the card; the symbol of `go` top right); label: its name (default: the title); key and selected as on metricRow (the shell marks the card whose detail is open). Controls inside keep their own taps. */
 /** @typedef {{ count?: number | string | null, actions?: Child, footer?: Child, info?: Child, className?: string, fold?: string | { id: string, open?: boolean } }} SectionOptions footer: a quiet line under the content; info: an optional explanation behind a small "i" next to the title; fold: the title becomes a button that folds the content (id: stable name, the state survives redraws while the page lives; open: start open, default folded). */
 /** @typedef {{ label?: Child, value?: Child, unit?: Child, sub?: Child, status?: Status, onClick?: (e: MouseEvent) => void, go?: Go, className?: string }} StatTileOptions go: 'view' – the tile stands for a view and opens it (link symbol instead of the chevron). */
 /** @typedef {{ label?: Child, value?: Child, sub?: Child, tone?: Status }} KeyFigure one key figure: label above, value, an optional quiet sub line (what it is based on, the total behind it); tone colours the value (the text says it too). */
@@ -91,13 +91,23 @@ export function infoButton(text) {
  * @param {...Child} kids
  * @returns {HTMLElement}
  */
-export function card({ title, sub, actions, flush, bleed, footer, info, className } = {}, ...kids) {
+export function card({ title, sub, actions, flush, bleed, footer, info, className, onClick, go, label, key, selected } = {}, ...kids) {
+  /* the name of a tappable card: label, else its title, else its whole content */
+  const nameId = onClick && !label ? nextId('tn-card-n') : null;
+  const titleEl = title && h('h3', { class: 'tn-card-title', id: nameId }, title);
   const head = title || actions || info ? h('header', { class: 'tn-card-head' },
     h('div', { class: 'tn-card-heading' },
-      info ? h('div', { class: 'tn-card-titlerow' }, title && h('h3', { class: 'tn-card-title' }, title), infoButton(info)) : title && h('h3', { class: 'tn-card-title' }, title),
+      info ? h('div', { class: 'tn-card-titlerow' }, titleEl, infoButton(info)) : titleEl,
       sub && h('div', { class: 'tn-card-sub' }, sub)),
     actions && h('div', { class: 'tn-card-actions' }, actions)) : null;
-  return h('section', { class: cls('tn-card', flush && 'tn-card-flush', bleed && 'tn-card-bleed', className) }, head, h('div', { class: 'tn-card-body' }, kids), footer ? h('footer', { class: 'tn-foot' }, footer) : null);
+  const body = h('div', { class: 'tn-card-body', id: nameId && !title ? nameId : null }, kids);
+  /* onClick (0.34): one transparent button over the whole card takes the tap, the keys and the focus ring; the content lies above it and lets taps
+     through, its own controls keep theirs (css/components.css "Tappable card") */
+  const hit = onClick ? h('button', {
+    class: cls('tn-card-hit', selected && 'is-selected'), type: 'button', onclick: onClick, 'aria-label': label || null, 'aria-labelledby': nameId,
+    'aria-current': selected ? 'true' : null, 'data-key': key ?? null, 'data-go': goOf(go),
+  }, goMark(goOf(go))) : null;
+  return h('section', { class: cls('tn-card', flush && 'tn-card-flush', bleed && 'tn-card-bleed', onClick && 'tn-card-btn', className) }, hit, head, body, footer ? h('footer', { class: 'tn-foot' }, footer) : null);
 }
 
 /**

@@ -1070,6 +1070,42 @@ export const SCENARIOS = [
     } },
   { id: 'sheet', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open]', focus: true,
     open: (io) => io.press('.tn-btn', 'Open sheet') },
+  { id: 'card-click', page: 'gallery', hash: 'cards', overlay: 'dialog.tn-sheet[open], .tn-inspector:not([hidden])', focus: false,
+    // card({ onClick }) (0.34, K7, FUN-229 tracker tile): a tap anywhere on the card – here on its chart, not on the row – opens the detail; the
+    // card's button covers the card and carries aria-current; Enter on the focused card opens it, the focus ring is drawn; a control inside the
+    // card keeps its own tap (the menu opens, no detail)
+    open: async (io) => {
+      const p = await io.eval(`(() => { const s = document.querySelector('.g-card-click .tn-spark, .g-card-click svg'); s.scrollIntoView({ block: 'center', behavior: 'instant' });
+        const r = s.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+      await io.tapAt(p.x, p.y);
+      await io.until(`location.hash.includes('open=offsite-sync')`, 1000); await io.settle();
+    },
+    assert: async (io) => {
+      const left = [];
+      const st = await io.eval(`(() => { const c = document.querySelector('.g-card-click'), b = c.querySelector(':scope > .tn-card-hit'); const r = c.getBoundingClientRect(), q = b.getBoundingClientRect();
+        return { hash: location.hash, cur: b.getAttribute('aria-current'), name: b.getAttribute('aria-label'), covers: Math.abs(r.width - q.width) <= 2 && Math.abs(r.height - q.height) <= 2 }; })()`);
+      if (!st.hash.includes('open=offsite-sync')) left.push(`a tap on the card's chart does not open its detail (${st.hash})`);
+      if (st.cur !== 'true') left.push('the card whose detail is open has no aria-current');
+      if (!st.covers) left.push('the button of the card does not cover the card');
+      if (st.name !== 'Offsite archive sync') left.push(`the card's button is named “${st.name}”`);
+      await io.eval('(() => { window.tnApp.closeDetail(); return true; })()'); await io.gone('dialog.tn-sheet[open], .tn-inspector:not([hidden])', 600);
+      if (!io.mobile) {
+        await io.eval(`(() => { const b = document.querySelector('.g-card-click-menu > .tn-card-hit'); b.scrollIntoView({ block: 'center', behavior: 'instant' }); b.focus(); return true; })()`);
+        await io.key('Shift', 16); await sleep(30);
+        const ring = await io.eval(`(() => { const b = document.activeElement; return b?.classList.contains('tn-card-hit') && b.matches(':focus-visible') && getComputedStyle(b).outlineStyle !== 'none'; })()`);
+        if (!ring) left.push('the focused card draws no focus ring');
+        // a real Enter (keyDown with its text): the native activation of the button, as a keyboard does it
+        await io.page.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
+        await io.page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+        if (!(await io.until(`location.hash.includes('open=media-scan')`, 1000))) left.push(`Enter on the focused card does not open its detail (${await io.eval('location.hash')})`);
+        await io.eval('(() => { window.tnApp.closeDetail(); return true; })()'); await io.gone('dialog.tn-sheet[open], .tn-inspector:not([hidden])', 600);
+      }
+      await io.press('.g-card-click-menu [aria-label="Media scan actions"]');
+      const menu = await io.until(`!!document.querySelector('.tn-menu:not([hidden])')`, 800);
+      if (!menu) left.push('the menu inside the card does not open on a tap');
+      if ((await io.eval('location.hash')).includes('open=media-scan')) left.push('a tap on the menu inside the card opens the detail of the card');
+      return left;
+    } },
   { id: 'segmented-disabled', page: 'gallery', hash: 'controls', overlay: '.tn-tooltip:not([hidden])', focus: false,
     // 0.34 (K7, FUN-227): an option that cannot be chosen – a tap on it changes nothing and shows its reason in the hint; it is aria-disabled with the
     // reason as its description; the arrow keys step over it

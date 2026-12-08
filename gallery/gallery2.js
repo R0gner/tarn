@@ -46,7 +46,7 @@ export function viewControls() {
   const seg = segmented({ options: [{ value: '24h', label: '24 h' }, { value: '7d', label: '7 days' }, { value: '30d', label: '30 days' }], value: '24h', label: 'Time range', onChange: (v) => { out.textContent = `Selection: ${v}`; } });
   const lockedOut = h('span', { class: 'g-state-l g-seg-locked-out' }, 'Order: now');
   const locked = segmented({ className: 'g-seg-locked', label: 'Order', value: 'now', onChange: (v) => { lockedOut.textContent = `Order: ${v}`; },
-    options: [{ value: 'now', label: 'Swap now' }, { value: 'seeded', label: 'After seeding', disabled: true, reason: 'The old release is under H&R for 3 more days' }, { value: 'night', label: 'Tonight' }] });
+    options: [{ value: 'now', label: 'Now' }, { value: 'seeded', label: 'After seeding', disabled: true, reason: 'The old release is under H&R for 3 more days' }, { value: 'night', label: 'Tonight' }] });
   const runsFor = (n, seed, failEvery = 0) => runs(n, seed, failEvery);
   const logEntries = null; // log() lives in the feedback view
   void logEntries;
