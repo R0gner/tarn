@@ -65,7 +65,8 @@ export function globalSearch(cfg, { storeKey }) {
   /** @type {Map<string, SearchGroup[] | null>} */ const sug = new Map();   // suggest() per mode, while open
   /** @type {Map<string, { at: number, value: SearchGroup[] }>} */ const cache = new Map();
   /** @type {string[]} */ let recent = [];
-  try { recent = parseRecent(localStorage.getItem(storeKey)); } catch {}
+  /* read at every opening: another tab of the same board may have added one */
+  const loadRecent = () => { try { recent = parseRecent(localStorage.getItem(storeKey)); } catch {} };
   const keyOf = (/** @type {string | null} */ m) => m || '';
 
   /* ---- toolbar: a field from 600 px, an icon on the phone ---- */
@@ -200,6 +201,7 @@ export function globalSearch(cfg, { storeKey }) {
     }, (e) => {
       if (!live()) return;
       ctrl = null; pending = false; failed = true;
+      if (shownQ !== query) { shown = { groups: [], rows: [] }; shownQ = null; }   // no hits of another query beside the failure
       console.warn('tarn search:', e);
       draw();
     });
@@ -237,6 +239,8 @@ export function globalSearch(cfg, { storeKey }) {
     if (!wantsRun(q, minOf(mode))) { empty(); return; }
     const hit = cacheGet(cache, cacheKey(mode, q), Date.now());
     if (hit) { pending = false; setShown(hit, q); return; }
+    /* hits of an older query stay, dimmed, until the new ones arrive; what the empty field offered (recent, suggest) is no hit and goes */
+    if (!wantsRun(shownQ ?? '', minOf(mode))) { shown = { groups: [], rows: [] }; shownQ = null; }
     pending = true; draw();
     const query = q;
     timer = window.setTimeout(() => { if (open && q === query) start(query); }, cfg.debounce ?? SEARCH_DEBOUNCE_MS);
@@ -253,6 +257,7 @@ export function globalSearch(cfg, { storeKey }) {
   /** @param {HTMLInputElement} from */
   function begin(from) {
     open = true; quiet = false;
+    loadRecent();
     q = from.value;
     document.addEventListener('pointerdown', outside, true);
     window.addEventListener('resize', place);

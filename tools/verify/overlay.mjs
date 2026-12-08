@@ -1955,6 +1955,7 @@ export const SCENARIOS = [
       if (!/“slo”/.test(ans) || /“slow”/.test(ans)) left.push(`after “slow” then “slo” the pop-up shows “${ans}” (the answer to “slo” expected; a late answer replaced the newer one)`);
       await typed('fail');
       if (!(await io.until(`!!document.querySelector('.tn-gs-pop .tn-gs-status.is-error .tn-btn')`, 1200))) left.push('a failing search shows no error line with Try again');
+      else if (await io.count('.tn-gs-pop [role=option]')) left.push('the failure shows hits of another query beside it');
       await typed('zzzz');
       if (!(await io.until(`(document.querySelector('.tn-gs-pop .tn-gs-status')?.textContent || '').includes('zzzz')`, 1200))) left.push('nothing found is not said (one line with the query)');
       await io.key('Escape'); await sleep(60);
