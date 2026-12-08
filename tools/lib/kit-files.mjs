@@ -26,6 +26,7 @@ export const SHELL = {
     'js/confirm.js', 'js/actionrun.js', 'js/actions-data.js', 'js/sheet.js', 'js/images.js', 'js/images-data.js', 'js/datacard.js', 'js/markdown.js',
     'js/data.js', 'js/prom-data.js', 'js/boards.js', 'js/boards-data.js', 'js/router.js', 'js/levels.js', 'js/shell.js', 'js/viewport-debug.js',
     'js/notifications.js', 'js/notifications-data.js', 'js/push-sw.js', 'js/tiles-data.js', 'js/growlist.js', 'js/growlist-data.js', 'js/media.js', 'js/media-data.js', 'js/chat.js', 'js/chat-data.js',
+    'js/search.js', 'js/search-data.js',
     'js/locales/shell.js', 'js/locales/en-shell.js', 'js/locales/de-shell.js', 'js/locales/es-shell.js', 'js/locales/fr-shell.js',
     'js/charts/index.js', 'js/charts/base.js', 'js/charts/scale.js', 'js/charts/line.js', 'js/charts/bar.js', 'js/charts/small.js', 'js/charts/timeline.js',
   ],

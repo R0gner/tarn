@@ -29,6 +29,7 @@ import { detectPlatform, manualInstall, browserEnv } from './notifications-data.
 import { findRange, RANGE_PRESETS } from './prom-data.js';
 import { combineSources } from './data.js';
 import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
+import { globalSearch } from './search.js';
 
 /** @typedef {import('./dom.js').Child} Child */
 /** @typedef {import('./primitives.js').Status} Status */
@@ -44,7 +45,7 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
 /** @typedef {{ key: string, label: string, params?: Record<string, string>, icon?: string, count?: number | string | CountSpec | null, active?: boolean }} NavEntry One navigation entry of a view with `entries` (e.g. one per order): links to the view with `params`; active when the view is shown and every param matches, or when `active` says so. */
 /** @typedef {{ label?: string | (() => string), collapsible?: boolean, collapsed?: boolean }} NavGroupDef A navigation group (`createApp({ navGroups: { id: … } })`, views refer to it with `group: id`): heading text, and whether a tap on the heading folds the group (the choice is kept per browser). */
 /** @typedef {{ text?: string, version?: string, links?: { label: string, href: string, sub?: string }[] }} AboutSpec What the "About" sheet shows (0.29): text = the board's purpose in one or two sentences, version = the board's own version or build, links = rows that lead elsewhere (`#/view` stays in the board, http(s) opens a new tab). The kit adds its own version. */
-/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string, sub?: boolean, parent?: string | ((ctx: ViewContext) => string | null | undefined), density?: 'compact' | 'comfortable', countEvery?: number }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). `sub` (0.32): a subpage – a page of one thing (too big for a detail) one level above the page it was opened from: not in the navigation, the navigation marks its origin, the toolbar shows Back, Back returns to the origin where it was left. `parent`: the view assumed as a subpage's origin when it is opened directly (deep link; default the default view), a function may ask the data. `countEvery` (0.34, ms): with its own `source`, the shell loads that source this often while the view is not shown (first right after the start), so that `count(ctx)`, `hidden(ctx)` and `entries(ctx)` – which see the view's own data like `render` – stay current without the view being open. `density` (0.31): 'comfortable' gives this view the comfortable density inside a compact page – its content, inspector, detail sheet and the overlays opened from it; the frame stays as it is, a comfortable page stays comfortable everywhere (docs/shell.md “Density per view”). */
+/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string, sub?: boolean, parent?: string | ((ctx: ViewContext) => string | null | undefined), density?: 'compact' | 'comfortable', countEvery?: number, search?: boolean | string }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). `sub` (0.32): a subpage – a page of one thing (too big for a detail) one level above the page it was opened from: not in the navigation, the navigation marks its origin, the toolbar shows Back, Back returns to the origin where it was left. `parent`: the view assumed as a subpage's origin when it is opened directly (deep link; default the default view), a function may ask the data. `countEvery` (0.34, ms): with its own `source`, the shell loads that source this often while the view is not shown (first right after the start), so that `count(ctx)`, `hidden(ctx)` and `entries(ctx)` – which see the view's own data like `render` – stay current without the view being open. `density` (0.31): 'comfortable' gives this view the comfortable density inside a compact page – its content, inspector, detail sheet and the overlays opened from it; the frame stays as it is, a comfortable page stays comfortable everywhere (docs/shell.md “Density per view”). `search` (0.35): the global search on this view – false hides it, a mode id of createApp({ search: { modes } }) makes the toolbar's field search in that mode here (docs/shell.md “Global search”). */
 /**
  * @typedef {{
  *   views: ViewDef[],
@@ -77,9 +78,10 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
  *   router?: 'hash' | 'board',   // 'board': the board keeps its own hash router and tells the shell what to show with app.show() (0.29; a board moving onto the kit view by view)
  *   paths?: import('./router.js').PathDef[],   // addresses with paths (0.32): [{ path: 'catalog/item/:id', view: 'item', params? }] – read and built (app.go writes the path)
  *   redirect?: (hash: string) => string | null | undefined,   // the board's old addresses (0.32): asked before the router reads a hash; a hash in return replaces it
+ *   search?: import('./search-data.js').SearchConfig,   // the search over everything in the toolbar (0.35): run(q, { signal, mode, update }) → groups of hits; docs/shell.md “Global search”
  * }} AppConfig Options of createApp(). title, boards, categories and view labels may be functions (evaluated after the locale is set).
  */
-/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null }) => void }} App Returned by createApp(). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent). */
+/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null }) => void, search: import('./search.js').SearchApi | null }} App Returned by createApp(). search (0.35): open, close and refresh the global search (null without createApp({ search })). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent). */
 
 const DESKTOP = window.matchMedia('(min-width: 1000px)');
 const PHONE = window.matchMedia('(max-width: 599px)');
@@ -268,7 +270,9 @@ export function createApp(cfg0) {
   tsBox.addEventListener('pointerdown', () => { tsHeld = true; });
   for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, () => { if (tsHeld) requestAnimationFrame(() => { tsHeld = false; }); }, true);
   searchBtn.hidden = true; filterTb.hidden = true;
-  const toolbar = h('header', { class: 'tn-toolbar' }, sbBtn, backBtn, viewTitle, infoBtn, tsBox, h('div', { class: 'tn-toolbar-spacer' }), cfg.toolbarExtra || null, rangeSlot, fresh, reloadBtn, searchBtn);
+  /* Global search (0.35): a field at the end of the toolbar (an icon on the phone); recent queries are kept per board */
+  const gsearch = cfg.search ? globalSearch(cfg.search, { storeKey: `tn-search-recent:${cfg.boardId || location.pathname}` }) : null;
+  const toolbar = h('header', { class: 'tn-toolbar' }, sbBtn, backBtn, viewTitle, infoBtn, tsBox, h('div', { class: 'tn-toolbar-spacer' }), cfg.toolbarExtra || null, rangeSlot, fresh, reloadBtn, gsearch?.slot || null, searchBtn);
   const banners = h('div', { class: 'tn-banners' });
   const content = h('main', { class: 'tn-content', id: 'tn-content', tabindex: '-1' });
   const inspTitle = h('h2', { class: 'tn-sheet-title' });
@@ -736,6 +740,7 @@ export function createApp(cfg0) {
     if (searching && (!input || searchView !== cur.view)) { searching = false; toolbar.classList.remove('is-search'); tsBox.hidden = true; }
     searchView = cur.view || '';
     searchBtn.hidden = !input;
+    gsearch?.setViewSearch(!!input);   // one search per view in the phone toolbar: the main filter bar's
     filterTb.hidden = !fb?.querySelector(':scope > .tn-filter-row > .tn-btn');
     const q = input?.value || '';
     if (searching && document.activeElement !== tsInput && tsInput.value !== q) tsInput.value = q;
@@ -773,6 +778,7 @@ export function createApp(cfg0) {
     const wantIcon = v.infoIcon || 'info';
     if (wantIcon !== infoIconName) { infoBtn.replaceChildren(icon(wantIcon)); infoIconName = wantIcon; }
     infoBtn.setAttribute('aria-label', t('shell.viewInfoAbout', { title }));
+    gsearch?.setView(v.id, v.search);
     const field = keepField ? captureField() : null;
     const a = document.activeElement, row = keepField && a instanceof HTMLElement && content.contains(a) ? a.dataset.key ?? null : null;   // a focused row (metricRow, table row)
     setViewDensity(v.density);   // density per view (0.31): the content and what opens from the view take it
@@ -1041,6 +1047,7 @@ export function createApp(cfg0) {
       showOrigin = origin;
       applyRoute({ view: views.has(view) ? view : defaultView, params: { ...viewParams(params), ...(open ? { open } : {}) } });
     },
+    search: gsearch ? { open: (o) => gsearch.open(o), close: () => gsearch.close(), refresh: () => gsearch.refresh(), get mode() { return gsearch.mode; }, get isOpen() { return gsearch.isOpen; } } : null,
     setRange(id) {
       const r = findRange(id, ranges, range.id);
       if (!cur.view || (r.id === range.id && cur.params.range === r.id)) return;

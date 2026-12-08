@@ -135,6 +135,54 @@
 :is(.tn-tfilter-btn, .tn-tsearch-btn) > .tn-filter-n { position: absolute; top: var(--tn-sp-2); right: var(--tn-sp-2); }
 .tn-tsearch-btn.is-active { color: var(--tn-text); }
 .tn-tsearch-btn.is-active::after { content: ""; position: absolute; top: var(--tn-s2); right: var(--tn-s2); width: var(--tn-sz-6); height: var(--tn-sz-6); border-radius: var(--tn-r-1); background: var(--tn-primary); }
+/* Global search (0.35, createApp({ search }), js/search.js): a field at the end of the toolbar from 600 px, its hits in a pop-up under it; on the
+   phone a search icon that opens the search over the whole screen. A view whose main filter bar holds the toolbar's search on a phone (one search per
+   view in the toolbar) lets it have the place there (.is-yielding). */
+.tn-gs { flex: 0 1 var(--tn-sz-260); min-width: var(--tn-sz-120); display: flex; align-items: center; }
+.tn-gs[hidden] { display: none; }
+.tn-gs > .tn-gs-btn { display: none; }
+.tn-gs-pop {
+  position: fixed; inset: 0 auto auto 0; z-index: var(--tn-z-toast); margin: 0; height: auto;
+  width: max(var(--tn-gs-w, var(--tn-sz-420)), var(--tn-sz-420)); max-width: calc(100vw - var(--tn-s4)); max-height: var(--tn-sz-70dvh);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: var(--tn-s1); border-radius: var(--tn-r); background: var(--tn-popover); border: 1px solid var(--tn-border); color: var(--tn-text);
+  box-shadow: var(--tn-shadow-menu);
+}
+.tn-gs-group + .tn-gs-group { margin-top: var(--tn-s1); padding-top: var(--tn-s1); border-top: 1px solid var(--tn-sep); }
+.tn-gs-head { padding: var(--tn-s1) var(--tn-s2); font-size: var(--tn-fs-section); font-weight: var(--tn-fw-strong); color: var(--tn-text-2); }
+.tn-gs-note { padding: 0 var(--tn-s2) var(--tn-s1); font-size: var(--tn-fs-label); color: var(--tn-warn-text); }
+.tn-gs-opt { display: flex; align-items: center; gap: var(--tn-s2); min-height: var(--tn-row-h); padding: var(--tn-sp-3) var(--tn-s2); border-radius: var(--tn-r-sm); cursor: pointer; }
+.tn-gs-opt.is-active { background: var(--tn-hover); }
+.tn-gs-opt.is-down { background: var(--tn-press); }
+.tn-gs-main { flex: 1; min-width: 0; display: grid; }
+.tn-gs-title { font-size: var(--tn-fs-body); }
+.tn-gs-line { font-size: var(--tn-fs-label); color: var(--tn-text-2); }
+.tn-gs-media { flex: none; width: var(--tn-sz-24); aspect-ratio: 2 / 3; border-radius: var(--tn-r-xs); background: var(--tn-card-2); overflow: hidden; display: grid; place-items: center; }
+.tn-gs-media[data-ratio="1:1"] { width: var(--tn-sz-32); aspect-ratio: 1; }
+.tn-gs-media[data-ratio="16:9"] { width: var(--tn-sz-48); aspect-ratio: 16 / 9; }
+.tn-gs-media.is-round { border-radius: 50%; }
+.tn-gs-media > img { width: 100%; height: 100%; object-fit: cover; }
+.tn-gs-initials { font-size: var(--tn-fs-xs); font-weight: var(--tn-fw-strong); color: var(--tn-text-2); }
+.tn-gs-icon { flex: none; width: var(--tn-sz-24); display: grid; place-items: center; color: var(--tn-text-3); }
+.tn-gs-act, .tn-gs-opt > .tn-go { flex: none; }
+.tn-gs-opt > .tn-go { color: var(--tn-text-3); }
+.tn-gs-status { display: flex; align-items: center; gap: var(--tn-s2); min-height: var(--tn-row-h); padding: 0 var(--tn-s2); font-size: var(--tn-fs-label); color: var(--tn-text-2); }
+.tn-gs-status > .tn-icon { animation: tn-spin var(--tn-t-loop-spin) linear infinite; }
+.tn-gs-status.is-error { color: var(--tn-bad-text); }
+.tn-gs-list.is-stale > .tn-gs-group { opacity: .6; }
+/* the phone: the search over the whole screen, a bar like the toolbar (Back, field, clear) and the hits below it */
+dialog.tn-gs-full {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0;
+  background: var(--tn-bg); color: var(--tn-text); flex-direction: column;
+}
+dialog.tn-gs-full[open] { display: flex; }
+dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
+.tn-gs-bar {
+  flex: none; display: flex; align-items: center; gap: var(--tn-s1); min-height: var(--tn-toolbar-h); border-bottom: 1px solid var(--tn-sep);
+  padding: env(safe-area-inset-top) max(var(--tn-s2), env(safe-area-inset-right)) 0 max(var(--tn-s1), env(safe-area-inset-left));
+}
+.tn-gs-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--tn-s1) var(--tn-s1) max(var(--tn-s4), env(safe-area-inset-bottom)); }
+.tn-gs-body .tn-gs-group + .tn-gs-group { margin-top: var(--tn-s2); padding-top: var(--tn-s2); }
 /* the source loads a new time range and still holds the old one's data (state.refreshing): the charts stay in place, dimmed, no motion */
 .tn-content[aria-busy="true"] :is(.tn-chart, .tn-spark, .tn-heat, .tn-donut) { opacity: .5; }
 
@@ -207,6 +255,10 @@
   .tn-banners { padding: var(--tn-s2) var(--tn-s3) 0; }
   .tn-toolbar { padding-left: max(var(--tn-s1), env(safe-area-inset-left)); padding-right: max(var(--tn-s2), env(safe-area-inset-right)); }
   .tn-toolbar > .tn-tsearch-btn { display: inline-grid; }   /* the filter icon sits in the open field's row (.tn-tsearch) */
+  .tn-gs { flex: none; min-width: 0; }
+  .tn-gs > .tn-gs-field { display: none; }
+  .tn-gs > .tn-gs-btn { display: inline-grid; }
+  .tn-gs.is-yielding { display: none; }   /* the view's main filter bar has the toolbar's search on the phone */
   .tn-app[data-sub] .tn-toolbar > .tn-sb-toggle { display: none; }   /* a subpage: Back takes the burger's place (the drawer is one Back away) */
   .tn-toolbar.is-search > :not(.tn-tsearch) { display: none; }
   .tn-toolbar.is-search > .tn-tsearch { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--tn-s1); }
