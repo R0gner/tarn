@@ -1760,10 +1760,12 @@ export const SCENARIOS = [
       const st = () => io.eval(`(() => { const open = new URLSearchParams(location.hash.split('?')[1] || '').get('open');
         const cur = [...document.querySelectorAll('.tn-content [data-key][aria-current]')].map((e) => e.dataset.key);
         const keys = [...new Set([...document.querySelectorAll('.tn-content .tn-row-btn[data-key]')].map((e) => e.dataset.key))];
-        return { open, cur, keys }; })()`);
+        const rows = open ? document.querySelectorAll('.tn-content .tn-row-btn[data-key="' + CSS.escape(open) + '"]').length : 0;
+        return { open, cur, keys, rows }; })()`);
       let s = await st();
       if (!s.open) return ['tapping a row opened no detail'];
-      if (s.cur.length !== 1 || s.cur[0] !== s.open) left.push(`after opening ${s.open}, aria-current is on [${s.cur.join(', ')}] (exactly the open row expected)`);
+      // 0.34: the same thing may stand in two lists of one view (a failing job that is also up next): each of its rows is marked, no other row
+      if (!s.cur.length || s.cur.some((k) => k !== s.open) || s.cur.length !== s.rows) left.push(`after opening ${s.open}, aria-current is on [${s.cur.join(', ')}] (exactly the ${s.rows} row(s) of the open thing expected)`);
       const other = s.keys.find((k) => k !== s.open);
       if (!other) return left;
       const was = s.open;
