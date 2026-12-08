@@ -3,6 +3,23 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.38.0
+
+From the Heimkino board's move of its release search and global search (FUN-243 B11, FUN-241).
+
+### Added
+- **verify --board checks the global search with the board's own query**: `tarn-board.json` `"search": { "query": "…", "view"? }` adds the overlay
+  scenarios `search-field` (from 600 px: the toolbar field, hits in groups, the pop-up on top, Esc closes it, the address stays) and `search-phone`
+  (the full-screen search with the focus in its field; Back closes it, the address stays). Before, a board's global search was not checked at all; the
+  kit's own scenarios run only on the gallery. The sample board searches its jobs and hosts (`createApp({ search })`), the foreign-board control of
+  the selftest types “backup”.
+
+### Fixed
+- **A menu item's label is never cut for its hint**: where label and hint do not fit side by side, the hint stands below the label (a description);
+  a short hint (a key, a reason) stays at the right end of the line. Before, the hint took the label's room: the Heimkino menu “Release verwalten” read
+  “Relea…”, “Ver…”, “To…” beside three-line descriptions. Gallery: “Manage backup” in Menus and feedback. verify scenario `menu-hints`, mutant
+  `menu-hint-squeezes`. found by: board
+
 ## 0.37.0
 
 Gaps the Heimkino board found while moving its views (FUN-239, K8: B4 torrents, B5 gallery, B9 detail pages, B6 agent): every one was worked
