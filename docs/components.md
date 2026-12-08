@@ -352,7 +352,7 @@ chat.setDraft('Go ahead with:\n- …');                                         
 
 ## Format and sort helpers
 
-`fmtNum(n, digits, min?)` (at most `digits`, at least `min` decimals: `fmtNum(9.9, 2, 2)` → “9.90”), `fmtPct(ratio, digits)`, `fmtBytes(b)` (binary), `fmtDuration(sec)`, `fmtAgo(sec)`, `fmtTime`, `fmtDate`, `fmtDay`, `fmtShort`, `fmtFull`
+`fmtNum(n, digits, min?)` (at most `digits`, at least `min` decimals: `fmtNum(9.9, 2, 2)` → “9.90”), `fmtPct(ratio, digits)`, `fmtBytes(b)` (binary, or decimal with `createApp({ bytes: 'decimal' })` / `setByteUnits('decimal')`), `fmtDuration(sec)`, `fmtAgo(sec)`, `fmtTime`, `fmtDate`, `fmtDay`, `fmtShort`, `fmtFull`
 and `fmtWhen(t, now)` format with the active locale and time zone; they return “–” for `null`. `sortRows(rows, get, dir)`, `compareValues(a, b)`,
 `matchQuery(text, query)` (all words, accent- and case-insensitive) are the matching sort and search helpers.
 

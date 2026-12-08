@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  fmtNum, fmtPct, fmtBytes, fmtDuration, fmtAgo, fmtTime, fmtDate, fmtWhen, fmtDay, sortRows, compareValues, matchQuery, STATUS_RANK,
+  fmtNum, fmtPct, fmtBytes, setByteUnits, getByteUnits, fmtDuration, fmtAgo, fmtTime, fmtDate, fmtWhen, fmtDay, sortRows, compareValues, matchQuery, STATUS_RANK,
 } from '../js/format.js';
 import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams } from '../js/router.js';
 import { setLocale, setTimeZone, getLocale } from '../js/i18n.js';
@@ -29,6 +29,28 @@ test('bytes, binary, German', () => {
   assert.equal(fmtBytes(1.2e12), '1,09 TB');
   assert.equal(fmtBytes(-2048), '−2 KB');
   assert.equal(fmtBytes(undefined), '–');
+  assert.equal(fmtBytes(1023.7 * 1024), '1 MB');   // rounds up to the next unit instead of "1.024 KB"
+  assert.equal(fmtBytes(99.97 * 1024 ** 3), '100 GB');
+});
+
+test('bytes, decimal (0.34, K7): setByteUnits(\'decimal\') – 1 GB = 10⁹ B as df -H; back to binary', () => {
+  assert.equal(getByteUnits(), 'binary');
+  setByteUnits('decimal');
+  try {
+    assert.equal(getByteUnits(), 'decimal');
+    assert.equal(fmtBytes(0), '0 B');
+    assert.equal(fmtBytes(999), '999 B');
+    assert.equal(fmtBytes(1500), '1,5 KB');
+    assert.equal(fmtBytes(48318382080), '48,3 GB');
+    assert.equal(fmtBytes(1.2e12), '1,2 TB');
+    assert.equal(fmtBytes(5e9), '5 GB');
+    assert.equal(fmtBytes(999.7e6), '1 GB');
+    assert.equal(fmtBytes(-2000), '−2 KB');
+    assert.equal(fmtBytes(null), '–');
+  } finally { setByteUnits('binary'); }
+  assert.equal(fmtBytes(5e9), '4,66 GB');
+  setByteUnits(/** @type {any} */ ('si'));
+  assert.equal(getByteUnits(), 'binary', 'an unknown value falls back to binary');
 });
 
 test('duration and age', () => {

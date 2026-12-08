@@ -33,6 +33,7 @@ source.start();
 | `favicon` | `{ icon, color }` for the page icon only |
 | `boards`, `categories`, `boardId` | board switcher, see [Several boards](#several-boards) |
 | `locale`, `fallbackLocale`, `locales`, `messages`, `timeZone` | language and time zone, see [Languages](#languages-and-time-zones) |
+| `bytes` | `'binary'` (default, 1 KB = 1024 B) or `'decimal'` (1 GB = 10⁹ B, as `df -H` and most command-line tools): how `fmtBytes` counts on this page |
 | `densitySwitch` | `true` adds a compact ↔ comfortable choice to the settings sheet |
 | `notifications` | `{ api, … }` adds the Notifications entry to the sidebar, see [notifications](notifications.md) |
 | `toolbarExtra` | one extra element in the toolbar (a board's own action; the kit's settings live in the sidebar foot) |
@@ -362,6 +363,7 @@ createApp({
   // locale: 'de',              // force one language (then there is no language menu)
   // fallbackLocale: 'de',      // for browsers none of whose languages is offered (default 'en'); the menu stays
   // timeZone: 'Europe/Berlin', // default: the browser's
+  // bytes: 'decimal',          // fmtBytes counts 1000 (GB = 10⁹ B) instead of 1024; default 'binary'
 });
 ```
 
@@ -373,7 +375,9 @@ createApp({
   console; verify reports it. `setLocale()`, `getLocale()`, `addMessages()`, `KIT_LOCALES`, `LOCALE_NAMES` are exported. Data (job names, agent reports) is
   not translated. Never put visible text into code: always `t()` (lint rule `i18n`, key-parity test `tests/i18n.test.mjs`).
 - **Formats:** `fmt*()`, chart axes and relative times use `Intl.NumberFormat`, `DateTimeFormat` and `RelativeTimeFormat` with the active locale and time
-  zone (`setTimeZone()`, `getTimeZone()`). There is no own number or date format. Durations use unit names from the catalog.
+  zone (`setTimeZone()`, `getTimeZone()`). There is no own number or date format. Durations use unit names from the catalog. Sizes count binary
+  (1 KB = 1024 B) unless the board says `bytes: 'decimal'` (0.34; a page without the shell calls `setByteUnits('decimal')`): one board, one way of
+  counting – the same as its server and its command-line tools, so that “48.3 GB” on the board is “48.3 GB” in `df -H`.
 
 ## Theme and density
 

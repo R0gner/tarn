@@ -46,16 +46,31 @@ export function fmtPct(ratio, digits = 1) {
 }
 
 const UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
+/** @typedef {'binary' | 'decimal'} ByteUnits binary: 1 KB = 1024 B (the default); decimal: 1 KB = 1000 B, 1 GB = 10⁹ B (as df -H, disk makers, most CLIs). */
+/** @type {ByteUnits} */
+let byteUnits = 'binary';
 /**
- * Bytes, binary (1024): 1536 → "1.5 KB". From 100 without, from 10 with 1, below with 2 decimals.
+ * How fmtBytes counts, for the whole page: createApp({ bytes: 'decimal' }) sets it; a page without the shell calls it itself. Unknown values fall back to binary.
+ * @param {ByteUnits} units
+ */
+export function setByteUnits(units) { byteUnits = units === 'decimal' ? 'decimal' : 'binary'; }
+/** @returns {ByteUnits} */
+export function getByteUnits() { return byteUnits; }
+/**
+ * Bytes: 1536 → "1.5 KB" (binary, 1024, the default) or 1.5e9 → "1.5 GB" (decimal, 1000: setByteUnits('decimal') / createApp({ bytes: 'decimal' })).
+ * From 100 without, from 10 with 1, below with 2 decimals; a value that rounds up to the next unit is shown in it (999.7 MB → "1 GB", decimal).
  * @param {number | null | undefined} b
  * @returns {string}
  */
 export function fmtBytes(b) {
   if (b == null || Number.isNaN(b)) return '–';
+  const base = byteUnits === 'decimal' ? 1000 : 1024;
   const neg = b < 0; let v = Math.abs(b); let i = 0;
-  while (v >= 1024 && i < UNITS.length - 1) { v /= 1024; i++; }
-  const d = i === 0 || v >= 100 ? 0 : v >= 10 ? 1 : 2;
+  while (v >= base && i < UNITS.length - 1) { v /= base; i++; }
+  let d = i === 0 || v >= 100 ? 0 : v >= 10 ? 1 : 2;
+  /* rounding may reach the next step: 99.96 → "100" (no decimals there), 999.7 → the next unit */
+  if (i > 0 && d > 0 && Number(v.toFixed(d)) >= (d === 1 ? 100 : 10)) d--;
+  if (i < UNITS.length - 1 && Math.round(v) >= base && (i > 0 || d === 0)) { v /= base; i++; d = 2; }
   return `${neg ? '−' : ''}${numFmt(d).format(v)} ${UNITS[i]}`;
 }
 

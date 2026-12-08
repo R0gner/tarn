@@ -16,7 +16,7 @@ import { VERSION } from './version.js';
 import { openSheet, lockScroll, setBackHook } from './sheet.js';
 import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams, compilePaths } from './router.js';
 import { stackFor, subStackFor, originOf, pageBack, withLayer, withoutLayer, backStep, plan } from './levels.js';
-import { fmtAgo, fmtFull, fmtDuration } from './format.js';
+import { fmtAgo, fmtFull, fmtDuration, setByteUnits } from './format.js';
 import { favicon } from './favicon.js';
 import { getDensity, setDensity, setViewDensity, scopeDensity } from './density.js';
 import { menu, toast } from './widgets.js';
@@ -63,6 +63,7 @@ import { viewportDebug, wantsViewportDebug } from './viewport-debug.js';
  *   locales?: string[],
  *   messages?: Record<string, Record<string, any>>,
  *   timeZone?: string,
+ *   bytes?: 'binary' | 'decimal',   // how fmtBytes counts on this page: binary 1024 (default) or decimal 1000 (GB = 10⁹, as df -H and most CLIs)
  *   toolbarExtra?: Child,
  *   densitySwitch?: boolean,   // a compact ↔ comfortable choice in the settings sheet (stored; for galleries and boards that offer both)
  *   notifications?: import('./notifications-data.js').NotificationsOptions,   // adds the entry "Notifications" (web push, browser half) to the sidebar; README "Notifications"
@@ -125,6 +126,7 @@ export function createApp(cfg0) {
   const loc = resolveLocale({ locale: cfg0.locale || queryLang, locales: offered, stored, languages: navigator.languages, fallback: cfg0.fallbackLocale });
   setLocale(loc.locale);
   if (cfg0.timeZone) setTimeZone(cfg0.timeZone);
+  if (cfg0.bytes) setByteUnits(cfg0.bytes);
   /* title, boards, categories, view labels and view groups may be functions (so they can call t() after the locale is set) */
   /** @template T @param {T | (() => T)} x @returns {T} */
   const val = (x) => (typeof x === 'function' ? /** @type {() => T} */ (x)() : x);
