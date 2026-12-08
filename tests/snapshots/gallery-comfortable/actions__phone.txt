@@ -88,8 +88,11 @@ div.tn-app @0,0 392x3536
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @8,4 48x48
         svg.tn-icon @20,16 20x20
       h1.tn-toolbar-title.tn-ellipsis "Confirm and actions" @68,16 168x24
-      div.tn-toolbar-spacer @240,28 80x0
-      button.tn-fresh {expanded=false} "now" @324,4 52x48
+      div.tn-toolbar-spacer @240,28 24x0
+      button.tn-fresh {expanded=false} "now" @272,4 52x48
+      div.tn-gs @332,4 48x48
+        button.tn-iconbtn.tn-gs-btn "Search views, books and authors" @332,4 48x48
+          svg.tn-icon @344,16 20x20
     main.tn-content @0,56 392x3480
       section.tn-card @16,192 360x440
         header.tn-card-head @16,192 356x48

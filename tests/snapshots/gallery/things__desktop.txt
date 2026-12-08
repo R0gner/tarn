@@ -90,10 +90,14 @@ div.tn-app @0,0 1424x900
       h1.tn-toolbar-title.tn-ellipsis "NAS for the storeroom" @252,12 140x20
       button.tn-iconbtn.tn-toolbar-info "Details: NAS for the storeroom" @396,8 28x28
         svg.tn-icon @404,12 16x16
-      div.tn-toolbar-spacer @428,20 856x0
-      button.tn-fresh {expanded=false} "Updated now" @1288,8 92x28
-      button.tn-iconbtn.tn-hide-phone "Reload" @1384,8 28x28
-        svg.tn-icon @1392,12 16x16
+      div.tn-toolbar-spacer @428,20 592x0
+      button.tn-fresh {expanded=false} "Updated now" @1024,8 92x28
+      button.tn-iconbtn.tn-hide-phone "Reload" @1120,8 28x28
+        svg.tn-icon @1128,12 16x16
+      div.tn-gs @1152,8 260x28
+        label.tn-search.tn-gs-field @1152,8 260x28
+          svg.tn-icon @1160,12 16x16
+          input.tn-input [combobox] {expanded=false} "Search views, books and authors" @1152,8 260x28
     main.tn-content @208,44 1216x424
       section.tn-card @224,136 1184x304
         header.tn-card-head @224,136 1184x40

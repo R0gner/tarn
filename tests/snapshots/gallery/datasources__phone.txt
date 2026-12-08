@@ -88,13 +88,16 @@ div.tn-app @0,0 392x1604
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
       h1.tn-toolbar-title.tn-ellipsis "Data sources" @52,16 84x20
-      div.tn-toolbar-spacer @140,24 112x0
-      div.tn-range @256,4 84x40
-        button.tn-btn.tn-btn-ghost.tn-range-btn {expanded=false} "Time range: Last hour" @256,4 84x40
+      div.tn-toolbar-spacer @140,24 68x0
+      div.tn-range @212,4 84x40
+        button.tn-btn.tn-btn-ghost.tn-range-btn {expanded=false} "Time range: Last hour" @212,4 84x40
+          svg.tn-icon @224,16 16x16
+          span.tn-range-short "1 h" @244,16 16x16
           svg.tn-icon @268,16 16x16
-          span.tn-range-short "1 h" @288,16 16x16
-          svg.tn-icon @312,16 16x16
-      button.tn-fresh {expanded=false} "now" @344,4 40x40
+      button.tn-fresh {expanded=false} "now" @300,4 40x40
+      div.tn-gs @344,4 40x40
+        button.tn-iconbtn.tn-gs-btn "Search views, books and authors" @344,4 40x40
+          svg.tn-icon @356,16 16x16
     main.tn-content @0,48 392x1556
       section.tn-card @12,60 368x500
         header.tn-card-head @12,60 364x40

@@ -88,10 +88,14 @@ div.tn-app @0,0 1424x7904
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @292,4 48x48
         svg.tn-icon @308,16 20x20
       h1.tn-toolbar-title.tn-ellipsis "Rows and facts" @352,16 124x24
-      div.tn-toolbar-spacer @484,28 748x0
-      button.tn-fresh {expanded=false} "Updated now" @1236,4 120x48
-      button.tn-iconbtn.tn-hide-phone "Reload" @1360,4 48x48
-        svg.tn-icon @1376,16 20x20
+      div.tn-toolbar-spacer @484,28 480x0
+      button.tn-fresh {expanded=false} "Updated now" @972,4 120x48
+      button.tn-iconbtn.tn-hide-phone "Reload" @1096,4 48x48
+        svg.tn-icon @1108,16 20x20
+      div.tn-gs @1148,4 260x48
+        label.tn-search.tn-gs-field @1148,4 260x48
+          svg.tn-icon @1160,16 20x20
+          input.tn-input [combobox] {expanded=false} "Search views, books and authors" @1148,4 260x48
     main.tn-content @280,56 1144x7848
       section.tn-card @300,76 1104x516
         header.tn-card-head @300,76 1104x48
