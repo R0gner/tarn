@@ -141,6 +141,9 @@
 .tn-gs { flex: 0 1 var(--tn-sz-260); min-width: var(--tn-sz-120); display: flex; align-items: center; }
 .tn-gs[hidden] { display: none; }
 .tn-gs > .tn-gs-btn { display: none; }
+.tn-gs.is-compact { flex: none; min-width: 0; }   /* 0.38: a narrow toolbar: the icon, the title keeps its room (js/search.js fit) */
+.tn-gs.is-compact > .tn-gs-field { display: none; }
+.tn-gs.is-compact > .tn-gs-btn { display: inline-grid; }
 .tn-gs-pop {
   position: fixed; inset: 0 auto auto 0; z-index: var(--tn-z-toast); margin: 0; height: auto;
   width: max(var(--tn-gs-w, var(--tn-sz-420)), var(--tn-sz-420)); max-width: calc(100vw - var(--tn-s4)); max-height: var(--tn-sz-70dvh);

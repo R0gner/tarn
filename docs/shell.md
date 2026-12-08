@@ -313,7 +313,9 @@ search open), `onPick`, `go` (`'view'` or `'sub'`: the symbol at the end, as on 
   Back from the page the hit opened returns to where the search began. The query is kept as a recent one. `stay` (on the hit or the mode) keeps the
   search open for adding several things; call `app.search.refresh()` after a change that alters the hits.
 - **Phone:** the search covers the screen (a modal dialog: Back closes it, as a sheet), with Back, the field and ✕ in a bar like the toolbar; the
-  keyboard opens with it.
+  keyboard opens with it. A toolbar too narrow for the title and the field (a desktop with the inspector open) shows the icon as well (0.38).
+- **Own router** (`router: 'board'`): the shell adds no history entries, so Back does not close the full-screen search by itself; a board that
+  keeps its own history gives it an entry (Heimkino: `views/suche.js`).
 - **One search per view in the toolbar.** A view's own list search stays where it is: a `tableHead` search lives in the list's head; a main filter bar
   (`filterBar()`) holds the toolbar's search icon on the phone, so the global search icon steps aside on that view (from 600 px the global field is in
   the toolbar, the filter bar in the content). `ViewDef.search: false` hides the global search on a view; `search: '<mode>'` makes the toolbar's field

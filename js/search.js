@@ -82,6 +82,23 @@ export function globalSearch(cfg, { storeKey }) {
   const phoneBtn = iconButton('search', { label: t('search.open'), onClick: () => api.open(), className: 'tn-gs-btn' });
   phoneBtn.setAttribute('aria-haspopup', 'dialog');
   const slot = h('div', { class: 'tn-gs' }, field, phoneBtn);
+  /* 0.38: a narrow toolbar (a desktop with the inspector open, a long title) gives the view's title the room first: where the field would leave the
+     title less than the field's own least width, the field becomes the icon of the phone (it opens the full-screen search). Measured on the
+     toolbar's width (not a breakpoint); the toolbar's own size does not change with it, so the observer does not loop. */
+  let compact = false;
+  const TITLE_MIN = 120;
+  function fit() {
+    const tb = slot.parentElement;
+    const title = /** @type {HTMLElement | null} */ (tb?.querySelector('.tn-toolbar-title'));
+    if (!tb || !title || PHONE.matches || slot.hidden) { if (compact) { compact = false; slot.classList.remove('is-compact'); } return; }
+    const cut = () => title.scrollWidth > title.clientWidth + 1 && title.clientWidth < Math.min(TITLE_MIN, title.scrollWidth);
+    if (compact) { slot.classList.remove('is-compact'); compact = false; }
+    if (cut() && document.activeElement !== input) { slot.classList.add('is-compact'); compact = true; }
+  }
+  if (typeof ResizeObserver === 'function') {
+    const ro = new ResizeObserver(() => fit());
+    requestAnimationFrame(() => { if (slot.parentElement) { ro.observe(slot.parentElement); const tt = slot.parentElement.querySelector('.tn-toolbar-title'); if (tt) new MutationObserver(() => fit()).observe(tt, { characterData: true, childList: true, subtree: true }); } });
+  }
   function face() {
     const m = mode;
     input.placeholder = placeholderOf(m);
@@ -371,7 +388,7 @@ export function globalSearch(cfg, { storeKey }) {
       else if (mode !== viewMode) queries.set(keyOf(mode), '');
       q = queries.get(keyOf(mode)) || '';
       face();
-      if (PHONE.matches) { openFull(); return; }
+      if (PHONE.matches || compact) { openFull(); return; }
       input.value = q;
       input.placeholder = placeholderOf(mode); input.setAttribute('aria-label', labelOf(mode));
       if (document.activeElement === input) begin(input); else input.focus({ preventScroll: true });

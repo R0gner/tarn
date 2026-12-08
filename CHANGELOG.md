@@ -15,6 +15,10 @@ From the Heimkino board's move of its release search and global search (FUN-243 
   the selftest types “backup”.
 
 ### Fixed
+- **The toolbar's search field gives the view's title its room**: where the field (at least 120 px) would leave the title less than that, it
+  becomes the search icon of the phone (it opens the full-screen search); measured on the toolbar's width, back to the field when there is room.
+  Before, a desktop with the inspector open cut the title to a sliver (“Jobs” in 18 px, the sample board with a search). found by: verify
+  clip/board jobs?open=offsite-sync/–
 - **A menu item's label is never cut for its hint**: where label and hint do not fit side by side, the hint stands below the label (a description);
   a short hint (a key, a reason) stays at the right end of the line. Before, the hint took the label's room: the Heimkino menu “Release verwalten” read
   “Relea…”, “Ver…”, “To…” beside three-line descriptions. Gallery: “Manage backup” in Menus and feedback. verify scenario `menu-hints`, mutant
