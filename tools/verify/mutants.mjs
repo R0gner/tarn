@@ -83,6 +83,12 @@ export const MUTANTS = [
     patch: [{ file: 'gallery/gallery.js', from: "render: (r) => iconButton('check', { label: `Seen: ${r.title}`", to: "render: (r) => iconButton('trash', { label: `Seen: ${r.title}`" }],
   },
   {
+    // 0.37 (FUN-239): a row forgets its place when its page is taken out and put back (Back from a subpage onto a kept view)
+    id: 'media-rail-back-lost',
+    check: 'overlay', scenarios: ['media-rail-back'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/media.js', from: 'new ResizeObserver(back).observe(track);', to: 'new ResizeObserver(sync).observe(track);' }],
+  },
+  {
     id: 'tile-overlap',
     page: 'gallery', views: ['cards'], sizes: ['phone', 'desktop'], expect: ['overlap'],
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',

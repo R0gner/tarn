@@ -194,8 +194,12 @@ export function mediaRail(items, card, o = {}) {
     if (lost && !nav.hidden) (e.start ? next : prev).focus({ preventScroll: true });   // the focus stays on the arrow that still works
   };
   lazyAlong(track);
-  track.addEventListener('scroll', sync, { passive: true });
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sync).observe(track);
+  /* the row keeps its place when the page it stands on is taken out and put back (0.37, FUN-239): a subpage replaces the view's node, Back shows the
+     same node again – a detached scroller starts again at 0. The place is remembered while the row is shown and set again when its box returns. */
+  let kept = 0;
+  track.addEventListener('scroll', () => { if (track.isConnected && track.clientWidth > 0) kept = track.scrollLeft; sync(); }, { passive: true });
+  const back = () => { if (kept > 0 && track.isConnected && track.clientWidth > 0 && Math.abs(track.scrollLeft - kept) > 1) track.scrollLeft = kept; sync(); };
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(back).observe(track);
   sync();
   track.addEventListener('keydown', (e) => {
     const cards = bodies(track), i = cards.indexOf(/** @type {HTMLElement} */ (document.activeElement));

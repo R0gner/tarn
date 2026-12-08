@@ -964,6 +964,18 @@ export const SCENARIOS = [
       if (!(await io.until(`location.hash.startsWith('#/media?open=book-') && !!document.querySelector('.tn-inspector .tn-figs, dialog.tn-sheet[open] .tn-figs')`, 1500))) left.push(`a tap on a card does not open its detail in the view (${await io.eval('location.hash')})`);
       return left;
     } },
+  { id: 'media-rail-back', page: 'gallery', hash: 'media', overlay: '.g-rail-new', focus: false,
+    // a row keeps its place when the page it stands on is taken out and put back (0.37, FUN-239: a board keeps its view's node, a subpage replaces it,
+    // Back shows the same node – the Heimkino rows started at 0): scrolled, the section removed and put back, the row stands where it was
+    open: (io) => io.eval(`(() => { document.querySelector('.g-rail-new').scrollIntoView({ block: 'center', behavior: 'instant' }); return true; })()`),
+    assert: async (io) => {
+      const x0 = await io.eval(`(() => { const t = document.querySelector('.g-rail-new .tn-mrail-track'); t.scrollLeft = Math.round((t.scrollWidth - t.clientWidth) / 2); return new Promise((r) => setTimeout(() => r(t.scrollLeft), 150)); })()`);
+      if (!(x0 > 0)) return [`the row does not scroll (${x0})`];
+      const x1 = await io.eval(`(() => { const s = document.querySelector('.g-rail-new'), p = s.parentNode, n = s.nextSibling; s.remove();
+        return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => { p.insertBefore(s, n);
+          requestAnimationFrame(() => requestAnimationFrame(() => r(s.querySelector('.tn-mrail-track').scrollLeft))); }))); })()`);
+      return Math.abs(x1 - x0) > 2 ? [`taken out and put back, the row stands at ${Math.round(x1)} px (it was at ${Math.round(x0)} px)`] : [];
+    } },
   { id: 'media-rail', page: 'gallery', hash: 'media', overlay: '.g-rail-dev', focus: false,
     // mediaRail() (0.30): with a mouse the arrows page through the row and land on a card's start, disabled at the ends, gone when everything
     // fits; on touch no arrows, a sideways swipe scrolls the row and a vertical one the page (never the row); the pictures of a row load only
