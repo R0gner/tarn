@@ -7,6 +7,7 @@ import { tooltip } from './controls.js';
 import { t } from './i18n.js';
 import { toggleKept } from './inputs-data.js';
 import { CATEGORY_COLORS } from './category-data.js';
+import { softParts } from './format.js';
 
 export { CATEGORY_COLORS, categoryColor } from './category-data.js';
 
@@ -85,6 +86,19 @@ export const GO_ICONS = Object.freeze({ detail: 'chevron-right', view: 'arrow-up
  */
 export function goOf(go) {
   return go === 'view' || go === 'sub' ? go : 'detail';
+}
+
+/**
+ * A text that may hold names without spaces (a release, a file, a path) with break opportunities (`<wbr>`) after `.`, `_`, `/` in its long words:
+ * a wrapping title breaks there instead of running out of its box. Copying, the accessible name and the hint keep the text unchanged.
+ * metricRow({ wrapTitle }), mediaRow() and facts() do it themselves; anything that is not a string is returned as it is.
+ * @param {Child} text
+ * @returns {Child}
+ */
+export function breakable(text) {
+  if (typeof text !== 'string') return text;
+  const parts = softParts(text);
+  return parts.length < 2 ? text : parts.flatMap((p, i) => (i ? [h('wbr'), p] : [p]));
 }
 
 /**

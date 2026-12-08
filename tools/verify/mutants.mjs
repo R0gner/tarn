@@ -38,6 +38,13 @@ export const MUTANTS = [
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',
   },
   {
+    // 0.34 (K7): a wrapping title without spaces (a release name) is cut off at the right instead of breaking after its dots
+    id: 'row-title-unbreakable',
+    page: 'gallery', views: ['rows'], sizes: ['phone'], expect: ['clip'],
+    css: '.tn-clamp { overflow-wrap: normal !important; }',
+    patch: [{ file: 'js/primitives.js', from: 'const parts = softParts(text);', to: 'const parts = [text];' }],
+  },
+  {
     id: 'row-title-no-ellipsis',
     page: 'gallery', views: ['rows'], sizes: ['phone', 'desktop'], expect: ['clip'],
     css: '.tn-row-title { text-overflow: clip; }',

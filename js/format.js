@@ -45,6 +45,21 @@ export function fmtPct(ratio, digits = 1) {
   return fmt('p', () => new Intl.NumberFormat(getLocale(), { style: 'percent', minimumFractionDigits: 0, maximumFractionDigits: digits }), digits).format(ratio);
 }
 
+/**
+ * A name without spaces (a release, a file, a path, a host) cut into parts after `.`, `_`, `/` and `\\` – where breakable() puts its break
+ * opportunities. Only words of more than 20 characters are cut (a sentence keeps `3.5 GB` together); the parts joined are the text again.
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function softParts(text) {
+  return String(text).split(/(\s+)/).flatMap((w) => (w.length > 20 && !/\s/.test(w) ? w.split(/(?<=[._/\\])(?=.)/) : [w]))
+    .reduce((/** @type {string[]} */ out, p) => {
+      // whitespace and the word after it stay one part with the part before (a break opportunity only inside long words)
+      if (out.length && (/^\s/.test(p) || /\s$/.test(out[out.length - 1]))) out[out.length - 1] += p; else out.push(p);
+      return out;
+    }, []);
+}
+
 const UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB'];
 /** @typedef {'binary' | 'decimal'} ByteUnits binary: 1 KB = 1024 B (the default); decimal: 1 KB = 1000 B, 1 GB = 10⁹ B (as df -H, disk makers, most CLIs). */
 /** @type {ByteUnits} */

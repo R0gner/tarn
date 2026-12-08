@@ -4,7 +4,7 @@
 import './locales/shell.js';   // shell texts
 import { h, cls, nextId } from './dom.js';
 import { icon } from './icons.js';
-import { statusDot, button, goMark, goOf } from './primitives.js';
+import { statusDot, button, goMark, goOf, breakable } from './primitives.js';
 import { t } from './i18n.js';
 import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
 import { hideTooltip } from './controls.js';
@@ -192,7 +192,7 @@ export function metricRow({ title, sub, value, valueSub, status, onClick, go, ch
   },
   status && h('span', { class: 'tn-row-status' }, statusDot(status)),
   h('span', { class: 'tn-row-main' },
-    h('span', { class: cls('tn-row-title', wrapTitle ? 'tn-clamp' : 'tn-ellipsis', mono && 'tn-mono') }, title),
+    h('span', { class: cls('tn-row-title', wrapTitle ? 'tn-clamp' : 'tn-ellipsis', mono && 'tn-mono') }, wrapTitle ? breakable(title) : title),
     sub && h('span', { class: cls('tn-row-sub', wrapSub ? 'tn-row-sub-wrap' : 'tn-ellipsis') }, sub)),
   value != null && h('span', { class: 'tn-row-value' },
     h('span', { class: 'tn-num' }, value), valueSub && h('span', { class: 'tn-row-sub' }, valueSub)),
@@ -234,7 +234,7 @@ export function mediaRow({ media, title, lines = [], onClick, go, label, selecte
   },
   h('span', { class: 'tn-mrow-media', 'aria-hidden': 'true' }, media),
   h('span', { class: 'tn-mrow-main' },
-    h('span', { class: cls('tn-mrow-title', 'tn-clamp', titleLines !== 2 && `tn-clamp-${titleLines}`) }, title),
+    h('span', { class: cls('tn-mrow-title', 'tn-clamp', titleLines !== 2 && `tn-clamp-${titleLines}`) }, breakable(title)),
     lines.filter((l) => l != null && l !== false && l !== '').map((l) => h('span', { class: 'tn-mrow-line' }, l))),
   onClick && go === 'view' && goMark('view'));
 }
@@ -264,7 +264,7 @@ export function kv(pairs, { mono = false } = {}) {
  */
 export function facts(title, ...kids) {
   const body = kids.flat().filter(Boolean);
-  return body.length ? h('section', { class: 'tn-facts' }, title && h('h3', { class: 'tn-facts-title' }, title), body) : null;
+  return body.length ? h('section', { class: 'tn-facts' }, title && h('h3', { class: 'tn-facts-title' }, breakable(title)), body) : null;
 }
 
 /**

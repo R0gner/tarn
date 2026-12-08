@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  fmtNum, fmtPct, fmtBytes, setByteUnits, getByteUnits, fmtDuration, fmtAgo, fmtTime, fmtDate, fmtWhen, fmtDay, sortRows, compareValues, matchQuery, STATUS_RANK,
+  fmtNum, fmtPct, fmtBytes, setByteUnits, getByteUnits, softParts, fmtDuration, fmtAgo, fmtTime, fmtDate, fmtWhen, fmtDay, sortRows, compareValues, matchQuery, STATUS_RANK,
 } from '../js/format.js';
 import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams } from '../js/router.js';
 import { setLocale, setTimeZone, getLocale } from '../js/i18n.js';
@@ -31,6 +31,16 @@ test('bytes, binary, German', () => {
   assert.equal(fmtBytes(undefined), '–');
   assert.equal(fmtBytes(1023.7 * 1024), '1 MB');   // rounds up to the next unit instead of "1.024 KB"
   assert.equal(fmtBytes(99.97 * 1024 ** 3), '100 GB');
+});
+
+test('softParts (0.34, K7): long words without spaces are cut after . _ / \\, sentences stay whole, the parts are the text again', () => {
+  const rel = '1917.2019.Hybrid.2160p.UHD.BluRay.REMUX-Softboat.mkv';
+  assert.deepEqual(softParts(rel), ['1917.', '2019.', 'Hybrid.', '2160p.', 'UHD.', 'BluRay.', 'REMUX-Softboat.', 'mkv']);
+  assert.deepEqual(softParts('Version 3.5 GB is fine'), ['Version 3.5 GB is fine']);
+  assert.deepEqual(softParts('short.name'), ['short.name']);
+  assert.deepEqual(softParts('/srv/media/very_long_folder/x'), ['/', 'srv/', 'media/', 'very_', 'long_', 'folder/', 'x']);
+  for (const s of [rel, 'a ' + rel + ' b', '', 'C:\\Users\\someone\\Downloads\\file.iso', 'ends.with.a.dot.................']) assert.equal(softParts(s).join(''), s);
+  assert.deepEqual(softParts('a ' + rel + ' b').slice(0, 1), ['a 1917.']);
 });
 
 test('bytes, decimal (0.34, K7): setByteUnits(\'decimal\') – 1 GB = 10⁹ B as df -H; back to binary', () => {

@@ -4,7 +4,7 @@
 import {
   h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, toggleButton, card, section, statTile, keyFigures, progress, lineChart,
   metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
-  mediaGrid, menu, confirm, segmented, toggle, tooltip,
+  mediaGrid, menu, confirm, segmented, toggle, tooltip, breakable,
   cols, stack, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
 import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes, viewTabsInView, NOTIF_EVENTS } from './gallery2.js';
@@ -208,10 +208,15 @@ function viewRows(ctx) {
       metricRow({ title: 'No action, no chevron', sub: 'display only', value: fmtBytes(1536), status: 'unknown' }),
       metricRow({ title: 'A very long title that has to be truncated in a narrow column instead of wrapping', sub: 'a-very-long-hostname.example.internal · cron 15 3 * * 1-5', value: fmtNum(123456789, 0), valueSub: fmtDuration(200000), status: 'pending', onClick: noop }),
       metricRow({ title: 'rsync-offsite', sub: 'Monospace title', mono: true, value: '0 B', status: 'off', onClick: noop })))),
-    demo('metricRow({ wrapTitle })', `metricRow({ title: longName, sub, value, wrapTitle: true })   // the title takes up to two lines, then "…" (full text as hint)`,
+    demo('metricRow({ wrapTitle })', `metricRow({ title: longName, sub, value, wrapTitle: true })   // the title takes up to two lines, then "…" (full text as hint)\n// a name without spaces (release, file) breaks after . _ / (breakable(), 0.34), never runs out of the row`,
       card({ flush: true }, h('div', { class: 'tn-list' },
         metricRow({ title: 'Offsite archive sync of the photo library to the second NAS in the garage, weekly full run', sub: 'nas-b · weekly', value: '3 h', status: 'ok', onClick: noop, wrapTitle: true }),
-        metricRow({ title: 'Short title', sub: 'one line stays one line', value: '12', status: 'ok', onClick: noop, wrapTitle: true })))),
+        metricRow({ title: 'Short title', sub: 'one line stays one line', value: '12', status: 'ok', onClick: noop, wrapTitle: true }),
+        metricRow({ title: '1917.2019.Hybrid.2160p.UHD.BluRay.REMUX.DV.HDR10Plus.HEVC.TrueHD.Atmos.7.1-Softboat.mkv', sub: 'a name without spaces breaks after its dots', value: '58.4 GB', status: 'ok', onClick: noop, wrapTitle: true })))),
+    demo('breakable()', `facts(fileName, kv(…))   // facts, metricRow({ wrapTitle }) and mediaRow titles break long names themselves
+kv([['Folder', breakable(path)]])   // a name anywhere else that wraps: break opportunities after . _ / (copy and hint unchanged)`,
+      card({}, facts('1917.2019.Hybrid.2160p.UHD.BluRay.REMUX.DV.HDR10Plus.HEVC.TrueHD.Atmos.7.1-Softboat.mkv',
+        kv([['Folder', breakable('/srv/media/films/1917_(2019)/extras_and_featurettes/behind_the_scenes')], ['Size', '58.4 GB']])))),
     demo('mediaRow()', `mediaRow({ media: img, title, lines: [valueLine, [badge(…), text]], onClick, key })   // picture left, the title over the full width
 // (up to 3 lines, titleLines), the board's lines below; the whole row is the button – no chevron, no status dot (say the state with a badge)`,
       card({ flush: true }, h('div', { class: 'tn-list' },
