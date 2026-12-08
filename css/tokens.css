@@ -61,19 +61,19 @@
   --tn-lime:          light-dark(oklch(0.62 0.18 125),  oklch(0.82 0.18 125));
   --tn-brown:         light-dark(oklch(0.52 0.09 50),   oklch(0.62 0.09 50));
   --tn-magenta:       light-dark(oklch(0.60 0.20 325),  oklch(0.68 0.20 325));
-  /* the same hues as text on their tinted surface (tag()): darker in light, lighter in dark, ≥ 4.5:1 on page, card and zebra (0.25.1: light was 3.8–4.1:1 off the card) */
-  --tn-blue-text:     light-dark(oklch(0.5 0.16 256), oklch(0.76 0.14 256));
-  --tn-orange-text:   light-dark(oklch(0.51 0.16 58),  oklch(0.81 0.14 58));
-  --tn-purple-text:   light-dark(oklch(0.51 0.16 300), oklch(0.76 0.14 300));
-  --tn-green-text:    light-dark(oklch(0.475 0.16 152), oklch(0.77 0.14 152));
-  --tn-red-text:      light-dark(oklch(0.505 0.16 22),  oklch(0.78 0.14 22));
-  --tn-teal-text:     light-dark(oklch(0.47 0.12 182), oklch(0.79 0.12 182));
-  --tn-pink-text:     light-dark(oklch(0.51 0.16 357), oklch(0.77 0.14 357));
-  --tn-yellow-text:   light-dark(oklch(0.5 0.15 92),  oklch(0.85 0.14 92));
-  --tn-cyan-text:     light-dark(oklch(0.475 0.14 230), oklch(0.79 0.14 230));
-  --tn-lime-text:     light-dark(oklch(0.485 0.16 125), oklch(0.85 0.14 125));
-  --tn-brown-text:    light-dark(oklch(0.495 0.09 50),  oklch(0.74 0.09 50));
-  --tn-magenta-text:  light-dark(oklch(0.51 0.16 325), oklch(0.77 0.14 325));
+  /* the same hues as text on their tinted surface (tag()): darker in light, lighter in dark, ≥ 4.5:1 on page, card and zebra (0.25.1: light was 3.8–4.1:1 off the card), also in a selected row (0.34: light 0.005–0.01 darker, was 4.38–4.47:1 there) */
+  --tn-blue-text:     light-dark(oklch(0.49 0.16 256), oklch(0.76 0.14 256));
+  --tn-orange-text:   light-dark(oklch(0.50 0.16 58),  oklch(0.81 0.14 58));
+  --tn-purple-text:   light-dark(oklch(0.50 0.16 300), oklch(0.76 0.14 300));
+  --tn-green-text:    light-dark(oklch(0.465 0.16 152), oklch(0.77 0.14 152));
+  --tn-red-text:      light-dark(oklch(0.495 0.16 22),  oklch(0.78 0.14 22));
+  --tn-teal-text:     light-dark(oklch(0.46 0.12 182), oklch(0.79 0.12 182));
+  --tn-pink-text:     light-dark(oklch(0.50 0.16 357), oklch(0.77 0.14 357));
+  --tn-yellow-text:   light-dark(oklch(0.49 0.15 92),  oklch(0.85 0.14 92));
+  --tn-cyan-text:     light-dark(oklch(0.465 0.14 230), oklch(0.79 0.14 230));
+  --tn-lime-text:     light-dark(oklch(0.475 0.16 125), oklch(0.85 0.14 125));
+  --tn-brown-text:    light-dark(oklch(0.485 0.09 50),  oklch(0.74 0.09 50));
+  --tn-magenta-text:  light-dark(oklch(0.50 0.16 325), oklch(0.77 0.14 325));
 
   /* Status – traffic light. Use only these variables for states. */
   --tn-ok:            var(--tn-green);

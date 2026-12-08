@@ -88,7 +88,7 @@ test('--tn-primary: white text (primary button, filter count) ≥ 4.5:1 in light
   assert.ok(ratio([1, 1, 1], rgb(n.slice(3))) >= 4.5, 'dark ' + ratio([1, 1, 1], rgb(n.slice(3))).toFixed(2));
 });
 
-test('tag text ≥ 4.5:1 on its tint over page, card and input field (light; dark passed before)', () => {
+test('tag text ≥ 4.5:1 on its tint over page, card and input field, and on a selected row (light; dark passed before)', () => {
   const FILL = { blue: [0.60, 0.17, 256], orange: [0.68, 0.16, 58], purple: [0.60, 0.18, 300], green: [0.64, 0.16, 152], red: [0.60, 0.19, 22], pink: [0.62, 0.19, 357], teal: [0.62, 0.12, 182], yellow: [0.64, 0.15, 92], cyan: [0.62, 0.14, 230], lime: [0.62, 0.18, 125], brown: [0.52, 0.09, 50], magenta: [0.60, 0.20, 325] };
   for (const c of CATEGORY_COLORS) {
     const text = pair(c + '-text');
@@ -97,6 +97,9 @@ test('tag text ≥ 4.5:1 on its tint over page, card and input field (light; dar
     for (const th of ['light', 'dark']) {
       const r = Math.min(...['page', 'card', 'field'].map((n) => ratio(rgb(text[th]), over(rgb(fill[th]), SURF[th][n], 0.15))));
       assert.ok(r >= 4.5, c + ' tag ' + th + ' ' + r.toFixed(2));
+      // 0.34 (K7): a tag in a selected row (the board's tracker tile, a category in a marked list row): the 15 % tint over the selected surface
+      const s = Math.min(...selSurfaces(th).map((n) => ratio(rgb(text[th]), over(rgb(fill[th]), selected(th, n), 0.15))));
+      assert.ok(s >= 4.5, c + ' tag on a selected row ' + th + ' ' + s.toFixed(2));
     }
   }
 });
