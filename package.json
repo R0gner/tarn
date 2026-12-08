@@ -155,6 +155,8 @@
     "js/prom-data.js",
     "js/push-sw.js",
     "js/router.js",
+    "js/search-data.js",
+    "js/search.js",
     "js/sheet.js",
     "js/shell.js",
     "js/swipe-data.js",

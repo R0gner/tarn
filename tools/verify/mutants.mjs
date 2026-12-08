@@ -844,6 +844,42 @@ export const MUTANTS = [
     patch: [{ file: 'css/components.css', from: "/* a row that opens something keeps its symbol on the phone too", to: ".tn-table-wrap.is-list.has-metrics:not(.is-go-view) .tn-table td.tn-td-go { display: none; }\n/* a row that opens something keeps its symbol on the phone too" }],
   },
   {
+    // 0.35 global search: the run of an older query is neither aborted nor ignored – a late answer to “slow” replaces the newer “slo”
+    id: 'gsearch-stale',
+    check: 'overlay', scenarios: ['global-search'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/search.js', from: 'function abort() { seq++; ctrl?.abort(); ctrl = null; clearTimeout(timer); }', to: 'function abort() { clearTimeout(timer); }' }],
+  },
+  {
+    // 0.35 global search: the arrow keys mark nothing (no hit can be chosen by keyboard)
+    id: 'gsearch-keys-dead',
+    check: 'overlay', scenarios: ['global-search'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/search.js', from: '      mark(stepActive(act, n, d), true);\n', to: '' }],
+  },
+  {
+    // 0.35 global search: hits of a fast source wait for the slow one (update() ignored)
+    id: 'gsearch-partial-hidden',
+    check: 'overlay', scenarios: ['global-search'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/search.js', from: 'update: (g) => { if (live()) setShown(g, query, true); }', to: 'update: () => {}' }],
+  },
+  {
+    // 0.35 global search: the full-screen search takes no Back level – Back leaves the view instead of closing it
+    id: 'gsearch-back-leaves',
+    check: 'overlay', scenarios: ['global-search-phone'], sizes: ['phone'], expect: ['overlay-behaviour', 'overlay-missing'],   // Back leaves the page: the search icon is gone
+    patch: [{ file: 'js/search.js', from: "    full.release = backLayer(() => close('back'));\n", to: '' }],
+  },
+  {
+    // 0.35 global search: on the phone the global search icon stays beside the main filter bar's (two searches in the toolbar)
+    id: 'gsearch-yield-lost',
+    check: 'overlay', scenarios: ['global-search-phone'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '@media (max-width: 599px) { .tn-gs.is-yielding { display: flex !important; } }',
+  },
+  {
+    // 0.35 global search: a mode opened for one task sticks after the search closed (the field keeps “Add a book …” on the shelf view)
+    id: 'gsearch-mode-sticks',
+    check: 'overlay', scenarios: ['global-search-mode'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/search.js', from: "    mode = viewMode;\n    input.value = queries.get(keyOf(viewMode)) || '';\n", to: "    input.value = queries.get(keyOf(viewMode)) || '';\n" }],
+  },
+  {
     // round 11b: the phone toolbar search does not reach the filter bar (typing filters nothing)
     id: 'toolbar-search-deaf',
     check: 'overlay', scenarios: ['toolbar-search'], sizes: ['phone'], expect: ['overlay-behaviour'],

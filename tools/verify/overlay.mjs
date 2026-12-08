@@ -33,6 +33,14 @@ const RATING_AT = (sel, f) => `(() => { const s = document.querySelector('${sel}
   const r = s.getBoundingClientRect(), vv = window.visualViewport;
   return { x: (r.left + r.width * ${f} - vv.offsetLeft) * vv.scale, y: (r.top + r.height / 2 - vv.offsetTop) * vv.scale, w: r.width * vv.scale }; })()`;
 
+/* global search: the state of the shown search (the toolbar's pop-up) */
+const GS_STATE = `(() => { const i = document.querySelector('.tn-gs-field input'), p = document.querySelector('.tn-gs-pop'); const o = p ? [...p.querySelectorAll('[role=option]')] : [];
+  return { focus: document.activeElement === i, expanded: i.getAttribute('aria-expanded') === 'true', pop: !!p, opts: o.length,
+    groups: p ? [...p.querySelectorAll('.tn-gs-group')].map((g) => g.getAttribute('aria-label') || '') : [],
+    active: o.findIndex((x) => x.classList.contains('is-active')), desc: !!i.getAttribute('aria-activedescendant') && i.getAttribute('aria-activedescendant') === (o.find((x) => x.classList.contains('is-active'))?.id) }; })()`;
+/* set the field's text as typing does (an input event) */
+const GS_TYPE = (v) => `(() => { const i = document.querySelector('dialog.tn-gs-full[open] input') || document.querySelector('.tn-gs-field input'); i.focus(); i.value = ${JSON.stringify(v)}; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`;
+
 /* Scenarios: page, hash, open(io) opens the overlay, overlay = selector of the expected overlay, focus = check focus. */
 export const SCENARIOS = [
   { id: 'menu', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true,
@@ -1891,6 +1899,135 @@ export const SCENARIOS = [
     } },
 
   // ---- Inputs, filters, forms (stage D) ----
+  /* Global search (0.35, createApp({ search }), gallery/gallery-search.js). gs* helpers: the active field (the toolbar's, or the full-screen one), set
+     its text as typing does, the shown hits */
+  { id: 'global-search', page: 'gallery', hash: 'foundations', overlay: '.tn-gs-pop', focus: false, when: (sz) => sz.w >= 600,
+    // the field in the toolbar: “/” focuses it; groups in the board's order; arrows mark a hit (aria-activedescendant), Enter picks it (the search
+    // closes, the hit's view opens, the query becomes a recent one); hits of a fast source show while a slow one still runs; a late answer of an older
+    // query never replaces a newer one; a failing search says so with Try again; nothing found is one line; Esc closes, clears, leaves
+    open: async (io) => {
+      await io.eval(`(() => { localStorage.removeItem('tn-search-recent:' + location.pathname); document.activeElement?.blur?.(); return true; })()`);
+      await io.key('/', 191); await sleep(60);
+      await io.typeText('the');
+      await io.until(`document.querySelectorAll('.tn-gs-pop [role=option]').length >= 3`, 1500);
+    },
+    assert: async (io) => {
+      const left = [];
+      const st = () => io.eval(GS_STATE);
+      const typed = async (v) => { await io.eval(GS_TYPE(v)); };
+      let s = await st();
+      if (!s.focus) left.push('“/” does not put the focus into the toolbar search field');
+      if (!s.expanded) left.push('aria-expanded is not true on the field while the hits show');
+      if (s.groups[0] !== 'Books' || s.opts < 3) left.push(`the pop-up shows ${JSON.stringify(s.groups)} with ${s.opts} hits (Books with ≥ 3 expected)`);
+      await io.key('ArrowDown', 40); await sleep(40);
+      s = await st();
+      if (s.active !== 0 || !s.desc) left.push(`ArrowDown marks hit ${s.active} (0 expected, aria-activedescendant ${s.desc ? 'set' : 'missing'})`);
+      await io.key('ArrowDown', 40); await io.key('ArrowUp', 38); await io.key('ArrowUp', 38); await sleep(40);
+      s = await st();
+      if (s.active !== -1) left.push(`Up from the first hit leaves hit ${s.active} marked (back to the field expected)`);
+      await io.key('ArrowDown', 40); await io.key('Enter', 13);
+      await io.until(`/[#/]media/.test(location.hash) && !document.querySelector('.tn-gs-pop')`, 1000);
+      const picked = await io.eval(`({ hash: location.hash, pop: !!document.querySelector('.tn-gs-pop'), recent: localStorage.getItem('tn-search-recent:' + location.pathname) })`);
+      if (!/media/.test(picked.hash) || !/open=book-1|book-1/.test(picked.hash)) left.push(`Enter on the first hit opens ${picked.hash} (the book's detail in Cards with pictures expected)`);
+      if (picked.pop) left.push('the pop-up stays open after a pick');
+      if (!/"the"/.test(picked.recent || '')) left.push('the query that led to the pick is not kept as a recent one');
+      await io.eval(`(() => { window.tnApp.go('foundations'); return true; })()`); await sleep(150);
+      // the field keeps the last query (from hit to hit); the empty field offers the recent query
+      await io.press('.tn-gs-field input'); await sleep(120);
+      if ((await io.eval(`document.querySelector('.tn-gs-field input').value`)) !== 'the') left.push('the field does not keep the last query after a pick');
+      await typed(''); await sleep(60);
+      s = await st();
+      if (!s.groups.includes('Recent searches')) left.push(`the empty field shows ${JSON.stringify(s.groups)} (the recent searches expected)`);
+      // partial hits: Books first, the authors later, “Searching …” at the end meanwhile
+      await typed('in');
+      const early = await io.until(`(() => { const g = [...document.querySelectorAll('.tn-gs-pop .tn-gs-group')].map((x) => x.getAttribute('aria-label'));
+        return g.includes('Books') && !g.includes('Authors') && !!document.querySelector('.tn-gs-pop .tn-gs-status') && g; })()`, 650);
+      if (!early) left.push('hits of the fast source do not show while the slow one runs (update())');
+      const late = await io.until(`(() => { const g = [...document.querySelectorAll('.tn-gs-pop .tn-gs-group')].map((x) => x.getAttribute('aria-label'));
+        return g.includes('Authors') && !document.querySelector('.tn-gs-pop .tn-gs-status'); })()`, 1500);
+      if (!late) left.push('the slow source does not arrive, or “Searching …” stays after the last answer');
+      // a late answer of an older query: “slow” answers after 1.2 s, “slo” at once – “slo” must stay
+      await typed('slow'); await sleep(450);
+      await typed('slo');
+      await io.until(`(document.querySelector('.tn-gs-pop .tn-gs-title')?.textContent || '').includes('“slo”')`, 1000);
+      await sleep(1300);
+      const ans = await io.eval(`[...document.querySelectorAll('.tn-gs-pop .tn-gs-title')].map((x) => x.textContent).join(' | ')`);
+      if (!/“slo”/.test(ans) || /“slow”/.test(ans)) left.push(`after “slow” then “slo” the pop-up shows “${ans}” (the answer to “slo” expected; a late answer replaced the newer one)`);
+      await typed('fail');
+      if (!(await io.until(`!!document.querySelector('.tn-gs-pop .tn-gs-status.is-error .tn-btn')`, 1200))) left.push('a failing search shows no error line with Try again');
+      await typed('zzzz');
+      if (!(await io.until(`(document.querySelector('.tn-gs-pop .tn-gs-status')?.textContent || '').includes('zzzz')`, 1200))) left.push('nothing found is not said (one line with the query)');
+      await io.key('Escape'); await sleep(60);
+      s = await st();
+      if (s.pop) left.push('Esc does not close the pop-up');
+      if (!s.focus) left.push('Esc closing the pop-up takes the focus from the field');
+      await io.key('Escape'); await sleep(40);
+      if ((await io.eval(`document.querySelector('.tn-gs-field input').value`)) !== '') left.push('the second Esc does not clear the field');
+      await io.key('Escape'); await sleep(40);
+      if ((await st()).focus) left.push('the third Esc does not leave the field');
+      return left;
+    } },
+  { id: 'global-search-phone', page: 'gallery', hash: 'foundations', overlay: 'dialog.tn-gs-full[open]', focus: 'modal', when: (sz) => sz.w < 600,
+    // the phone: the toolbar's search icon opens the search over the whole screen, the keyboard focus in its field; Back closes it and changes nothing
+    // else; a pick closes it and opens the hit, leaving no entry of the search behind (Back, Back: the detail, then the start view); on a view whose
+    // main filter bar holds the toolbar's search the global icon steps aside (one search per view in the toolbar)
+    open: (io) => io.press('.tn-gs-btn'),
+    assert: async (io) => {
+      const left = [];
+      if (!(await io.eval(`document.activeElement?.matches('dialog.tn-gs-full input')`))) left.push('the full-screen search opens without the focus in its field');
+      await io.typeText('the');
+      if (!(await io.until(`document.querySelectorAll('dialog.tn-gs-full [role=option]').length >= 3`, 1500))) left.push('typing shows no hits in the full-screen search');
+      await browserBack(io); await io.gone('dialog.tn-gs-full[open]', 600);
+      if (await io.count('dialog.tn-gs-full[open]')) return [...left, 'Back does not close the full-screen search'];
+      if ((await io.eval('location.hash')) !== '#/foundations') left.push(`Back on the search changes the view to ${await io.eval('location.hash')}`);
+      await io.press('.tn-gs-btn'); await sleep(120);
+      if ((await io.eval(`document.querySelector('dialog.tn-gs-full input')?.value`)) !== 'the') left.push('the search opens again without the last query');
+      await io.until(`document.querySelectorAll('dialog.tn-gs-full [role=option]').length >= 3`, 1500);
+      await io.press('dialog.tn-gs-full [role=option]'); await io.gone('dialog.tn-gs-full[open]', 600);
+      await io.until(`/media/.test(location.hash)`, 600); await sleep(150);
+      const h1 = await io.eval('location.hash');
+      if (!/media/.test(h1) || !/book-1/.test(h1)) left.push(`a tap on the first hit opens ${h1} (the book's detail expected)`);
+      await browserBack(io); await sleep(250);
+      const h2 = await io.eval('location.hash');
+      await browserBack(io); await sleep(250);
+      const h3 = await io.eval('location.hash');
+      if (h2 !== '#/media' || h3 !== '#/foundations') left.push(`Back, Back after a pick: ${h2}, ${h3} (#/media, #/foundations expected – the search left an entry behind)`);
+      await io.eval(`(() => { window.tnApp.go('table'); return true; })()`); await sleep(200);
+      const yield_ = await io.eval(`(() => { const v = (s) => !!document.querySelector(s)?.checkVisibility(); return { g: v('.tn-gs-btn'), f: v('.tn-tsearch-btn') }; })()`);
+      if (!yield_.f || yield_.g) left.push(`on a view with a main filter bar the phone toolbar shows ${yield_.g ? 'the global search icon' : 'no global icon'} and ${yield_.f ? 'the filter search' : 'no filter search'} (only the filter search expected)`);
+      return left;
+    } },
+  { id: 'global-search-mode', page: 'gallery', hash: 'media', overlay: '.tn-gs-pop, dialog.tn-gs-full[open]', focus: false,
+    // modes: on Cards with pictures the toolbar searches the shelf (ViewDef.search: 'shelf': its placeholder, only books, a switch per row);
+    // app.search.open({ mode: 'reading' }) adds books and stays open after a pick; closing returns to the view's mode; a view with search: false has none
+    open: async (io) => {
+      await io.press(io.size.w < 600 ? '.tn-gs-btn' : '.tn-gs-field input'); await sleep(100);
+      await io.typeText('the');
+      await io.until(`document.querySelectorAll('.tn-gs-list [role=option]').length >= 3`, 1500);
+    },
+    assert: async (io) => {
+      const left = [];
+      const ph = () => io.eval(`(document.querySelector('dialog.tn-gs-full[open] input') || document.querySelector('.tn-gs-field input')).placeholder`);
+      const groups = () => io.eval(`[...document.querySelectorAll('.tn-gs-list .tn-gs-group')].map((g) => g.getAttribute('aria-label'))`);
+      if ((await ph()) !== 'Search the shelf') left.push(`the view's mode is not used (placeholder “${await ph()}”)`);
+      const g = await groups();
+      if (g.join() !== 'Books') left.push(`the shelf mode shows ${JSON.stringify(g)} (only Books expected)`);
+      if (!(await io.count('.tn-gs-list [role=option] .tn-gs-act[aria-pressed]'))) left.push('the shelf mode shows no switch in its rows');
+      await io.eval(`(() => { window.tnApp.search.close(); window.tnApp.search.open({ mode: 'reading' }); return true; })()`); await sleep(150);
+      if ((await ph()) !== 'Add a book to the reading list') left.push(`open({ mode: 'reading' }) shows the placeholder “${await ph()}”`);
+      await io.typeText('the');
+      await io.until(`document.querySelectorAll('.tn-gs-list [role=option]').length >= 3`, 1500);
+      const key = await io.eval(`document.querySelector('.tn-gs-list [role=option]:nth-child(3)')?.id || ''`);
+      await io.press(`.tn-gs-list [role=option]:nth-of-type(3) .tn-gs-main`); await sleep(300);
+      const after = await io.eval(`({ open: !!document.querySelector('.tn-gs-pop, dialog.tn-gs-full[open]'), toast: [...document.querySelectorAll('.tn-toast')].map((x) => x.textContent).join(' | ') })`);
+      if (!after.open) left.push('a pick in a mode with stay closes the search');
+      if (!/reading list/.test(after.toast)) left.push(`the pick in the reading mode did nothing (toast “${after.toast}”, row ${key})`);
+      await io.eval(`(() => { window.tnApp.search.close(); return true; })()`); await sleep(150);
+      if ((await io.eval(`document.querySelector('.tn-gs-field input').placeholder`)) !== 'Search the shelf') left.push('after closing, the field does not return to the view\'s mode');
+      await io.eval(`(() => { window.tnApp.go('chat'); return true; })()`); await sleep(200);
+      if (await io.count('.tn-gs')) left.push('a view with search: false still shows the global search');
+      return left;
+    } },
   { id: 'combobox', page: 'gallery', hash: 'inputs', overlay: '.tn-combo-pop', focus: false,
     // popover in the overlay layer: on top, inside the viewport, search field with focus (not on touch: the keyboard would cover the list),
     // arrow keys + Enter choose, the choice closes it and the focus returns to the button; Esc closes first

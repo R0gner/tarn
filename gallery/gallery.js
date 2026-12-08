@@ -16,6 +16,7 @@ import { viewMedia, mediaDetail, bookCard, SHELF } from './gallery-media.js';
 import { REPORT, SECURITY_CASES } from './markdown-sample.js';
 import { mockPush } from './mock-push.js';
 import { viewDataSources, dataSourcesSource, dataSourcesReady } from './gallery-data.js';
+import { gallerySearch } from './gallery-search.js';
 
 /* ---- helpers ---- */
 const code = (txt) => h('pre', { class: 'g-code' }, txt.trim());
@@ -744,6 +745,36 @@ function detailDemo() {
 }
 
 /* ================= App ================= */
+const VIEWS = [
+  { id: 'foundations', group: 'Core · Tokens', label: 'Foundations', icon: 'grid', render: viewBasics },
+  { id: 'themes', label: 'Light and dark', icon: 'contrast', render: viewThemes },
+  { id: 'buttons', group: 'Core · Primitives', label: 'Buttons and status', icon: 'check', render: viewButtons },
+  { id: 'controls', label: 'Controls', icon: 'more', render: viewControls },
+  { id: 'inputs', label: 'Inputs', icon: 'edit', render: viewInputs },
+  { id: 'forms', label: 'Forms', icon: 'rocket', render: viewForms },
+  { id: 'cards', group: 'Shell · Components', label: 'Cards and tiles', icon: 'box', render: viewCards, detail: jobDetail },
+  { id: 'rows', label: 'Rows and facts', icon: 'list', render: viewRows, detail: jobDetail },
+  // the toolbar's search searches the shelf here (a mode of the global search, 0.35)
+  { id: 'media', label: 'Cards with pictures', icon: 'grid', render: viewMedia, detail: mediaDetail, search: 'shelf' },
+  { id: 'table', label: 'Table and filter', icon: 'server', render: viewTable, detail: jobDetail, count: tableCount },
+  { id: 'actions', label: 'Confirm and actions', icon: 'check', render: viewActions },
+  { id: 'feedback', label: 'Menus and feedback', icon: 'info', render: viewFeedback },
+  { id: 'charts', label: 'Charts', icon: 'chart', render: viewCharts },
+  { id: 'markdown', label: 'Markdown', icon: 'list', render: viewMarkdown },
+  // no global search here: the view's own field takes the keys (0.35)
+  { id: 'chat', label: 'Chat', icon: 'send', render: () => viewChat(now()), search: false },
+  { id: 'states', label: 'States and sheets', icon: 'alert', render: viewStates },
+  // count from the view's own source (0.34): the nodes reporting, kept current while another view is shown (countEvery), no second source, no setCount
+  { id: 'datasources', label: 'Data sources', icon: 'database', render: viewDataSources, source: dataSourcesSource,
+    count: (ctx) => ctx.data?.metrics?.cpu?.series.length ?? null, countEvery: 5 * 60_000 },
+  { id: 'shell', group: 'Shell · App frame', label: 'Shell and boards', icon: 'sidebar', render: viewShell },
+  // a tab bar as a direct part of the view (fixed under the toolbar) with a bleed list in its pane (0.24; the 0.18.0 sideways bleed)
+  { id: 'viewtabs', label: 'Tabs in a view', icon: 'list', render: viewTabsInView },
+  // density per view (0.31): this view is comfortable inside the compact gallery – content, detail and the overlays opened from it; the frame stays
+  { id: 'density', label: 'Density per view', icon: 'library', density: 'comfortable', render: viewDensityPerView, detail: (id, ctx) => jobDetail(id, ctx) ?? mediaDetail(id, ctx) },
+  // one navigation entry per thing (views[].entries), title from the data and ⓘ next to it (0.11.0)
+  { id: 'things', label: 'Entries per thing', icon: 'list', render: viewThings, entries: thingEntries, title: thingTitle, info: thingInfo, infoIcon: 'file-text' },
+];
 const app = createApp({
   title: 'Tarn Gallery',
   densitySwitch: true,
@@ -754,34 +785,8 @@ const app = createApp({
   icon: './favicon.svg',
   locales: ['en', 'de'],
   source: src,
-  views: [
-    { id: 'foundations', group: 'Core · Tokens', label: 'Foundations', icon: 'grid', render: viewBasics },
-    { id: 'themes', label: 'Light and dark', icon: 'contrast', render: viewThemes },
-    { id: 'buttons', group: 'Core · Primitives', label: 'Buttons and status', icon: 'check', render: viewButtons },
-    { id: 'controls', label: 'Controls', icon: 'more', render: viewControls },
-    { id: 'inputs', label: 'Inputs', icon: 'edit', render: viewInputs },
-    { id: 'forms', label: 'Forms', icon: 'rocket', render: viewForms },
-    { id: 'cards', group: 'Shell · Components', label: 'Cards and tiles', icon: 'box', render: viewCards, detail: jobDetail },
-    { id: 'rows', label: 'Rows and facts', icon: 'list', render: viewRows, detail: jobDetail },
-    { id: 'media', label: 'Cards with pictures', icon: 'grid', render: viewMedia, detail: mediaDetail },
-    { id: 'table', label: 'Table and filter', icon: 'server', render: viewTable, detail: jobDetail, count: tableCount },
-    { id: 'actions', label: 'Confirm and actions', icon: 'check', render: viewActions },
-    { id: 'feedback', label: 'Menus and feedback', icon: 'info', render: viewFeedback },
-    { id: 'charts', label: 'Charts', icon: 'chart', render: viewCharts },
-    { id: 'markdown', label: 'Markdown', icon: 'list', render: viewMarkdown },
-    { id: 'chat', label: 'Chat', icon: 'send', render: () => viewChat(now()) },
-    { id: 'states', label: 'States and sheets', icon: 'alert', render: viewStates },
-    // count from the view's own source (0.34): the nodes reporting, kept current while another view is shown (countEvery), no second source, no setCount
-    { id: 'datasources', label: 'Data sources', icon: 'database', render: viewDataSources, source: dataSourcesSource,
-      count: (ctx) => ctx.data?.metrics?.cpu?.series.length ?? null, countEvery: 5 * 60_000 },
-    { id: 'shell', group: 'Shell · App frame', label: 'Shell and boards', icon: 'sidebar', render: viewShell },
-    // a tab bar as a direct part of the view (fixed under the toolbar) with a bleed list in its pane (0.24; the 0.18.0 sideways bleed)
-    { id: 'viewtabs', label: 'Tabs in a view', icon: 'list', render: viewTabsInView },
-    // density per view (0.31): this view is comfortable inside the compact gallery – content, detail and the overlays opened from it; the frame stays
-    { id: 'density', label: 'Density per view', icon: 'library', density: 'comfortable', render: viewDensityPerView, detail: (id, ctx) => jobDetail(id, ctx) ?? mediaDetail(id, ctx) },
-    // one navigation entry per thing (views[].entries), title from the data and ⓘ next to it (0.11.0)
-    { id: 'things', label: 'Entries per thing', icon: 'list', render: viewThings, entries: thingEntries, title: thingTitle, info: thingInfo, infoIcon: 'file-text' },
-  ],
+  views: VIEWS,
+  search: gallerySearch(VIEWS, () => app),   // 0.35: the search over everything in the toolbar (gallery/gallery-search.js)
   navGroups: { 'Shell · App frame': { collapsible: true } },
 });
 /* The sidebar counter comes from the data, not from whether the view was already drawn (that would depend on the order). */

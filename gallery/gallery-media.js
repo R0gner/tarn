@@ -41,7 +41,7 @@ const shelfOf = (ctx) => {
 const saved = new Set(['book-2', 'book-5']);
 const DEVICES = ['Garage camera', 'Hall thermostat', 'Kitchen speaker', 'Storeroom NAS', 'Garden light', 'Office printer']
   .map((name, i) => ({ id: `dev-${i + 1}`, name, room: ['Garage', 'Hall', 'Kitchen', 'Storeroom', 'Garden', 'Office'][i], photo: `./img/photo-${i + 1}.svg`, off: i === 4 }));
-const AUTHORS = ['Ada Brook', 'Ben Okafor', 'Clara Lind', 'Dev Malhotra', 'Eva Novak', 'Finn Moreau', 'Grace Ito', 'Hugo Sander']
+export const AUTHORS = ['Ada Brook', 'Ben Okafor', 'Clara Lind', 'Dev Malhotra', 'Eva Novak', 'Finn Moreau', 'Grace Ito', 'Hugo Sander']
   .map((name, i) => ({ id: `a-${i + 1}`, name, books: 3 + ((i * 5) % 11), photo: i === 6 ? null : `./img/photo-${(i % 6) + 1}.svg` }));
 
 const rating = (b) => (b.rating == null ? null : `${fmtNum(b.rating, 1)} / 5`);

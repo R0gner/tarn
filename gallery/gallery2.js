@@ -199,6 +199,18 @@ createApp({ toolbarExtra: iconButton('plus', { label: 'New job' }) })   // a boa
       stage(
         state('the entry (this gallery: top of the sidebar foot)', button('Open settings', { icon: 'settings', onClick: () => /** @type {HTMLElement | null} */ (document.querySelector('.tn-settings-entry'))?.click() })),
         state('toolbarExtra: the board\'s own action', iconButton('plus', { label: 'New job', onClick: () => toast('New job') })))),
+    demo('Global search: createApp({ search })', `createApp({ search: {
+  placeholder: 'Search the gallery',
+  run: async (q, { signal, mode, update }) => [{ id: 'books', label: 'Books', items: [{ key, title, lines, media: { image }, action, onPick, go }] }],
+  suggest: ({ mode }) => [...],                       // the empty field; the recent queries come from the kit
+  modes: { reading: { placeholder: 'Add a book to the reading list', stay: true } },
+} })
+{ id: 'media', …, search: 'shelf' }   // a view's own mode      { id: 'chat', …, search: false }   // none on this view
+app.search.open({ mode: 'reading' })   // “/” or the field in the toolbar (phone: the search icon) for the plain search
+// try: “in” (authors arrive later), “slow” then “slo”, “fail”, “down”, “zzz”`,
+      stage(
+        state('a mode, from a view\'s button', button('Add a book to the reading list', { icon: 'bookmark', onClick: () => ctx.app.search?.open({ mode: 'reading' }) })),
+        state('with a query', button('Search “in”', { icon: 'search', onClick: () => ctx.app.search?.open({ query: 'in' }) })))),
     demo('Sidebar rail and About', `createApp({ rail: true })                     // desktop: folded, the sidebar stays as a rail of icons; every icon keeps its place
 createApp({ rail: { motion: false } })        // the same without the slide (reduced motion turns it off anyway)
 createApp({ about: { text, version, links: [{ label, href, sub? }] } })   // the entry "About" at the foot: purpose, version (+ the kit's), links

@@ -182,6 +182,7 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
   padding: env(safe-area-inset-top) max(var(--tn-s2), env(safe-area-inset-right)) 0 max(var(--tn-s1), env(safe-area-inset-left));
 }
 .tn-gs-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--tn-s1) var(--tn-s1) max(var(--tn-s4), env(safe-area-inset-bottom)); }
+.tn-gs-bar .tn-input::-webkit-search-cancel-button { display: none; }   /* one ✕ only: the bar's own clears the field */
 .tn-gs-body .tn-gs-group + .tn-gs-group { margin-top: var(--tn-s2); padding-top: var(--tn-s2); }
 /* the source loads a new time range and still holds the old one's data (state.refreshing): the charts stay in place, dimmed, no motion */
 .tn-content[aria-busy="true"] :is(.tn-chart, .tn-spark, .tn-heat, .tn-donut) { opacity: .5; }

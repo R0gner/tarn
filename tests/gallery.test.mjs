@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 const src = fs.readFileSync(new URL('../gallery/gallery.js', import.meta.url), 'utf8');
-const block = src.slice(src.indexOf('views: ['), src.indexOf('/* The sidebar counter'));
+const block = src.slice(src.indexOf('const VIEWS = ['), src.indexOf('/* The sidebar counter'));
 const views = [...block.matchAll(/\{ id: '([\w-]+)'(?:, group: '([^']+)')?/g)].map((m) => ({ id: m[1], group: m[2] || null }));
 
 test('gallery navigation: every group heading names core or shell', () => {

@@ -46,6 +46,7 @@ source.start();
 | `router` | `'board'`: the board keeps its own hash router and calls `app.show()`, see [Own router](#own-router-migration) (0.29) |
 | `paths` | addresses with paths: `[{ path: 'catalog/item/:id', view: 'item', params? }]`, read and written, see [Paths](#paths) (0.32) |
 | `redirect` | `(hash) => newHash \| null`: the board's old addresses, asked before a hash is read, see [Paths](#paths) (0.32) |
+| `search` | the search over everything in the toolbar: `{ run(q, { signal, mode, update }), placeholder?, suggest?, modes?, recent?, min?, debounce? }`, see [Global search](#global-search) (0.35) |
 
 `title`, `boards`, `categories`, view `label` and `group` may be functions: they run after the language is set, so they can call `t()`.
 
@@ -54,7 +55,7 @@ source.start();
 ```js
 { id, label, group?, icon?, hidden?, count?(ctx), render(ctx) → Node, detail?(id, ctx) → { title, sub?, body? } | null, source?,
   entries?(ctx) → [{ key, label, params?, icon?, count?, active? }], title?(ctx) → string, info?(ctx) → (() => void) | null,
-  sub?: true, parent?: viewId | (ctx) → viewId }
+  sub?: true, parent?: viewId | (ctx) → viewId, search?: false | modeId }
 ```
 
 - `sub: true` (0.32) makes the view a [subpage](#subpages): the page of one thing, one level above the page it was opened from; `parent` is the view
@@ -79,6 +80,8 @@ source.start();
   (the ⓘ shows it in full); verify's `toolbar-title` rule checks only the board's own labels (0.12.1).
   `infoIcon` (0.14.0) changes the button's icon when it opens the thing's details rather than an explanation, e.g. `infoIcon: 'file-text'`
   for an order's text and terms; the ⓘ stays for explanations.
+- **Global search on a view** (0.35): `search: false` hides it, `search: '<mode>'` makes the toolbar's field search in that mode here, see
+  [Global search](#global-search).
 - **Density of a view** (0.31): `density: 'comfortable'` makes this one view comfortable inside a compact page, see
   [Density per view](#density-per-view).
 - `count(ctx)` returns a number, `{ n, tone }` (tone is a status) or `null`; it is the counter in the sidebar and is derived from `ctx.data`, never set as
@@ -111,6 +114,7 @@ source.start();
 | `app.range` | the current [time range](#time-range) `{ id, seconds, label? }` |
 | `app.setRange(id)` | sets the time range (as the toolbar control does) |
 | `app.show(view, { params?, open?, origin? })` | only with `router: 'board'`: shows this view (navigation entry, title, content, detail; `origin`: the entry a subpage marks); see [Own router](#own-router-migration) |
+| `app.search.open({ mode?, query? })`, `.close()`, `.refresh()` | the [global search](#global-search) (0.35; `app.search` is `null` without `createApp({ search })`) |
 | `app.view`, `app.openId`, `app.isDesktop`, `app.el` | current view id, open detail id, wide layout, root element |
 
 ### Routing
@@ -257,6 +261,67 @@ paths `back-sub`, `sub-back-button`, `sub-deeplink`, `path-deeplink` and `back-u
   the title into a search field with the filter icon and ✕ beside it; ✕ or Escape clear and close it, leaving it empty closes it. The chips and the
   count (“3 of 7”) stay in the content. From 600 px the bar stays in the content, fixed under the toolbar. Phone layout: two fixed rows (toolbar,
   tab bar) instead of three. verify scenario `toolbar-search`.
+
+## Global search
+
+`createApp({ search })` (0.35) puts one search over everything into the toolbar: a field at its end from 600 px with the hits in a pop-up under it;
+on the phone a search icon that opens the search over the whole screen. The kit never searches itself: it calls the board's `run()` and draws
+the groups it returns – the board decides what is found and what a pick does.
+
+```js
+const app = createApp({
+  search: {
+    placeholder: () => t('board.search'),           // the field's text; label: its accessible name (default the placeholder)
+    run: async (q, { signal, mode, update }) => {   // from 2 characters (min), 200 ms after the last key (debounce); signal aborts it
+      const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal }).then((x) => x.json());
+      return [
+        { id: 'hosts', label: t('board.hosts'), items: r.hosts.map((x) => ({ key: x.id, title: x.name, lines: [x.ip], icon: 'server',
+          go: 'sub', onPick: () => app.go('host', { params: { id: x.id } }) })) },
+        { id: 'jobs', label: t('board.jobs'), items: r.jobs.map((j) => ({ key: j.id, title: j.name, icon: 'list',
+          go: 'view', onPick: () => app.go('jobs', { open: j.id }) })) },
+      ];
+    },
+    suggest: ({ mode }) => recentlyOpened(),        // the empty field (the recent queries come from the kit)
+    modes: { watch: { placeholder: () => t('board.watchAdd'), stay: true } },   // other uses of the same field
+  },
+  views: [
+    { id: 'map', …, search: 'map' },                // here the toolbar searches in the mode 'map' (its own places)
+    { id: 'chat', …, search: false },               // here there is no global search (the view's own field takes the keys)
+  ],
+});
+app.search.open({ mode: 'watch' });                 // from the view's “Add …” button
+```
+
+A hit (`items`) is one row: `title`, up to two `lines` (a text, chips with `tags()`), a picture `media: { image, ratio: '2:3' | '1:1' | '16:9',
+round }` (a missing image leaves an empty surface, `round` shows the initials there) or an `icon`, an `action` button at its end (`{ icon, label, onClick }`
+closes the search and jumps; `{ icon, label, pressed, iconPressed, onToggle }` is a switch that saves like `iconButton({ onToggle })` and keeps the
+search open), `onPick`, `go` (`'view'` or `'sub'`: the symbol at the end, as on a row), `key`, `label`. A group is `{ id, label, items, note }`;
+`note` is one line for a source that did not answer (“Catalogue not reachable”). Hits are data: they are not translated.
+
+- **Asking:** from `min` characters (default 2), `debounce` ms after the last key (default 200). A new key aborts the run in flight (`signal`); an
+  answer of an older query never replaces a newer one. `update(groups)` shows the hits of a fast source while a slow one still runs (“Searching …” stays
+  at the end). While the search is open its answers are kept per mode and query (Backspace shows them at once); closing drops them, the next search
+  asks again.
+- **The list:** groups in the board's order, every hit `run()` returns (a list is never cut: return the ones that matter; the pop-up scrolls). Old hits
+  stay, dimmed, until the new ones arrive. One line each for “Searching …”, “No matches for “…””, and “Search failed” with Try again.
+- **The empty field:** the recent queries – the last six that led to a pick, per board (`localStorage`; `recent: false` turns them off) – and what
+  `suggest({ mode, signal })` returns (asked once per opening).
+- **Keys:** `/` anywhere outside a field and a dialog opens the search (the field on a desktop, the full screen on a phone). ↓ and ↑ mark a hit
+  (PageDown/PageUp five), Enter picks the marked one or, without one, the first hit of the current query. Esc closes the pop-up, the next Esc clears the
+  field, the next leaves it; Tab leaves it.
+- **A pick** closes the search first, then runs `onPick({ query, mode })`: an `app.go()` in it replaces the full-screen search's history entry, so
+  Back from the page the hit opened returns to where the search began. The query is kept as a recent one. `stay` (on the hit or the mode) keeps the
+  search open for adding several things; call `app.search.refresh()` after a change that alters the hits.
+- **Phone:** the search covers the screen (a modal dialog: Back closes it, as a sheet), with Back, the field and ✕ in a bar like the toolbar; the
+  keyboard opens with it.
+- **One search per view in the toolbar.** A view's own list search stays where it is: a `tableHead` search lives in the list's head; a main filter bar
+  (`filterBar()`) holds the toolbar's search icon on the phone, so the global search icon steps aside on that view (from 600 px the global field is in
+  the toolbar, the filter bar in the content). `ViewDef.search: false` hides the global search on a view; `search: '<mode>'` makes the toolbar's field
+  search in that mode while the view is shown.
+- `app.search`: `open({ mode?, query? })`, `close()`, `refresh()`, `mode`, `isOpen` (`null` without `createApp({ search })`).
+- **Checks:** pure part `js/search-data.js` (`tests/search.test.mjs`); overlay scenarios `global-search` (desktop and tablet: `/`, groups, arrows,
+  Enter, Esc, partial hits, a late answer of an old query, failure), `global-search-phone` (full screen, Back, a pick that leaves no entry behind) and
+  `global-search-mode` (a view's mode, `app.search.open({ mode })`, a pick that stays). The gallery searches its views, books and authors.
 
 ## Icon rail
 
