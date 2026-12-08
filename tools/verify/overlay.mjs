@@ -1022,6 +1022,25 @@ export const SCENARIOS = [
       else if (fit) left.push('a row whose cards all fit shows arrows');
       return left;
     } },
+  { id: 'table-live-keep', page: 'gallery', hash: 'table', overlay: '.tn-toolbar-title', focus: false,
+    // live updates in place (0.35, FUN-234 torrent list): a table with order 'keep' that gets the same rows again keeps every row element (no redraw,
+    // no new measuring of the whole list, the table/list mode stays); a change in one row (here: the selection) replaces only that row
+    open: (io) => io.until(`(document.querySelector('.g-thead .tn-table-wrap tbody')?.rows.length || 0) >= 3`, 3000),
+    assert: async (io) => {
+      const r = await io.eval(`(() => { const w = document.querySelector('.g-thead .tn-table-wrap'); const rows = () => [...w.querySelector('tbody').rows];
+        const a = rows(); const list = w.isList(); w.update({});
+        const kept = rows().filter((tr, i) => tr === a[i]).length; const n = a.length;
+        const k = a[1].dataset.key; const b = rows(); w.update({ selected: k }); const c = rows();
+        const changed = c.map((tr, i) => (tr === b[i] ? null : i)).filter((i) => i != null);
+        const sel = c[1].classList.contains('is-selected'); w.update({ selected: null });
+        return { n, kept, list, listAfter: w.isList(), changed, sel }; })()`);
+      const left = [];
+      if (r.kept !== r.n) left.push(`an update with the same rows drew ${r.n - r.kept} of ${r.n} rows anew (all kept expected)`);
+      if (r.list !== r.listAfter) left.push('an update with the same rows switched between table and list');
+      if (!r.sel) left.push('the selected row is not marked after update({ selected })');
+      if (r.changed.join() !== '1') left.push(`selecting the second row replaced rows ${r.changed.join(', ') || 'none'} (only row 1 expected)`);
+      return left;
+    } },
   { id: 'table-load-more', page: 'gallery', hash: 'table?rows=300', overlay: '.tn-toolbar-title', focus: false,
     // long tables (0.9.2): 50 rows at first, the next 50 come by themselves when the footer scrolls near the visible area; the "Show more"
     // button stays and still works (fallback); at the end the footer disappears

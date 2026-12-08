@@ -67,6 +67,8 @@ export function table(opts) {
   /** @type {HTMLElement | null} */ let tbody = null;
   /** @type {HTMLElement | null} */ let more = null;
   let drawn = 0;
+  /** the row each drawn element stands for (a kept element gets the fresh row of a live update) */
+  const rowOf = new WeakMap();
   /** @type {(string | number | null | undefined)[] | null} keys in the order last shown (order: 'keep') */
   let order = null;
   let resort = true;
@@ -96,40 +98,49 @@ export function table(opts) {
     fitMetrics();
     announce();
   }
+  /** Measured widths per metrics cell (0.35): a live update that replaces a few rows measures only those, the kept rows keep their figures.
+   * Cleared when the width changes (fit from the ResizeObserver: density, font, an inspector) – a full draw makes new cells anyway. */
+  /** @type {WeakMap<Element, { values: (number | null)[], blanks: number[], pieces: number[] }>} */
+  let metW = new WeakMap();
+  /** @type {number[]} */ let labelW = metrics.map(() => 0);
+  let inner = 0;
   /** One column template for the measurement grid of the whole list (--tn-met-tracks on the wrap): the same measurement at the same x in every row. */
   function fitMetrics() {
     if (!list || !metrics.length) return;
     const cells = /** @type {HTMLElement[]} */ ([...wrap.querySelectorAll('td.tn-td-metrics')]);
     if (!cells.length) return;
-    const labels = metrics.map(() => 0);
-    const values = metrics.map(() => /** @type {number[]} */ ([]));
-    const pieces = metrics.map(() => 0);
-    const blanks = metrics.map(() => 0);
-    let inner = 0;
-    /** @param {(i: number, k: HTMLElement | undefined, v: HTMLElement | undefined, lv: HTMLElement) => void} fn */
-    const each = (fn) => {
-      for (const td of cells) [...td.children].forEach((lv, i) => {
+    const todo = cells.filter((td) => !metW.has(td));
+    if (todo.length) {
+      /** @param {HTMLElement} td @param {(i: number, k: HTMLElement | undefined, v: HTMLElement | undefined, lv: HTMLElement) => void} fn */
+      const each = (td, fn) => [...td.children].forEach((lv, i) => {
         const [k, v] = /** @type {HTMLElement[]} */ ([...lv.children]);
         if (i < metrics.length) fn(i, k, v, /** @type {HTMLElement} */ (lv));
       });
-    };
-    wrap.classList.add('tn-met-measure');
-    each((i, k, v, lv) => {
-      labels[i] = Math.max(labels[i], k?.scrollWidth || 0);
-      if (isBlankValue(v?.textContent)) blanks[i] = Math.max(blanks[i], v?.scrollWidth || 0);   // “–”: not the width of a real value
-      else values[i].push(v?.scrollWidth || 0);
-      inner ||= parseFloat(getComputedStyle(lv).columnGap) || 0;
-    });
-    wrap.classList.replace('tn-met-measure', 'tn-met-measure-min');
-    each((i, _k, v) => { pieces[i] = Math.max(pieces[i], v?.offsetWidth || 0); });
-    wrap.classList.remove('tn-met-measure-min');
-    const needs = metrics.map((_, i) => metricNeed(labels[i], values[i], inner, pieces[i], blanks[i]));
+      const got = todo.map(() => ({ values: metrics.map(() => /** @type {number | null} */ (null)), blanks: metrics.map(() => 0), pieces: metrics.map(() => 0) }));
+      /* the measuring classes go on the cells being measured only: on the wrap they made every row lay out again (0.35) */
+      todo.forEach((td) => td.classList.add('tn-met-measure'));
+      todo.forEach((td, j) => each(td, (i, k, v, lv) => {
+        labelW[i] = Math.max(labelW[i], k?.scrollWidth || 0);
+        if (isBlankValue(v?.textContent)) got[j].blanks[i] = v?.scrollWidth || 0;   // “–”: not the width of a real value
+        else got[j].values[i] = v?.scrollWidth || 0;
+        inner ||= parseFloat(getComputedStyle(lv).columnGap) || 0;
+      }));
+      todo.forEach((td) => td.classList.replace('tn-met-measure', 'tn-met-measure-min'));
+      todo.forEach((td, j) => each(td, (i, _k, v) => { got[j].pieces[i] = v?.offsetWidth || 0; }));
+      todo.forEach((td) => td.classList.remove('tn-met-measure-min'));
+      todo.forEach((td, j) => metW.set(td, got[j]));
+    }
+    const all = cells.map((td) => /** @type {{ values: (number | null)[], blanks: number[], pieces: number[] }} */ (metW.get(td)));
+    const needs = metrics.map((_, i) => metricNeed(labelW[i], /** @type {number[]} */ (all.map((m) => m.values[i]).filter((v) => v != null)), inner,
+      Math.max(0, ...all.map((m) => m.pieces[i])), Math.max(0, ...all.map((m) => m.blanks[i]))));
     const { cols: n, tracks } = metricLayout(needs, cells[0].clientWidth, parseFloat(getComputedStyle(cells[0]).columnGap) || 0);
     const tpl = metricTemplate(tracks);
     if (wrap.style.getPropertyValue('--tn-met-tracks') !== tpl) wrap.style.setProperty('--tn-met-tracks', tpl);
     if (wrap.dataset.metCols !== String(n)) wrap.dataset.metCols = String(n);
   }
-  new ResizeObserver(fit).observe(wrap);
+  /** A width change: measure every cell again (density, font or the room may have changed). */
+  function refit() { metW = new WeakMap(); labelW = metrics.map(() => 0); inner = 0; fit(); }
+  new ResizeObserver(refit).observe(wrap);
 
   /** @param {TableColumn} c */
   function headCell(c) {
@@ -196,11 +207,13 @@ export function table(opts) {
     const by = sortedShown(all, sort);
     if (by) { const v = labelled(by, r, cell(by, r)); v.classList.add('tn-lv-sorted'); if (tagCols.length) tagCells.push(v); else subs.unshift(v); }
     const onRow = opts.onRow;
+    /* the row a tap opens: looked up when tapped, so a live update that keeps this element (same content, 0.35) hands over the fresh row */
+    const cur = (/** @type {EventTarget | null} */ el) => (el && rowOf.get(/** @type {Element} */ (el))) ?? r;
     const tr = h('tr', {
       class: cls(k != null && k === selected && 'is-selected'),
       tabindex: opts.onRow ? '0' : null, 'data-key': k ?? null, 'data-go': opts.onRow ? goOf(opts.go) : null,
-      onclick: onRow ? (/** @type {MouseEvent} */ e) => { if (opensRow(/** @type {any} */ (e.target), e.currentTarget, /** @type {any[]} */ (e.composedPath()))) onRow(r); } : null,
-      onkeydown: onRow ? (/** @type {KeyboardEvent} */ e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRow(r); } } : null,
+      onclick: onRow ? (/** @type {MouseEvent} */ e) => { if (opensRow(/** @type {any} */ (e.target), e.currentTarget, /** @type {any[]} */ (e.composedPath()))) onRow(cur(e.currentTarget)); } : null,
+      onkeydown: onRow ? (/** @type {KeyboardEvent} */ e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRow(cur(e.currentTarget)); } } : null,
     },
     opts.status && h('td', { class: 'tn-td-status', 'data-m': 'status' }, statusDot(st || 'unknown')),
     cols.map((c) => {
@@ -213,7 +226,27 @@ export function table(opts) {
     tagCols.length ? h('td', { class: 'tn-td-tags', 'data-m': 'tagline', 'aria-hidden': 'true' }, tagCells) : null,
     h('td', { class: 'tn-td-m', 'data-m': 'subline', 'aria-hidden': 'true' }, subs.flatMap((x, i) => (i ? [h('span', { class: 'tn-sep-dot' }, ' · '), x] : [x]))),
     opts.onRow && h('td', { class: 'tn-td-go', 'aria-hidden': 'true' }, icon(GO_ICONS[goOf(opts.go)])));
+    rowOf.set(tr, r);
     return tr;
+  }
+  /** Live update in place (0.35): the same rows in the same order (order 'keep', no new sort) – only the drawn rows whose content changed are
+   * replaced; the rows drawn so far, the table/list mode and the scroll position stay. Rebuilding every row and measuring the mode again cost a
+   * 151-row torrent list 1.3 s per update on a phone (4× CPU), every 2.5 s (found by: board FUN-234). false = the rows changed, draw anew.
+   * @param {any[]} next */
+  function patch(next) {
+    if (!tbody || !wrap.contains(tbody)) return false;
+    if (!order || next.length !== order.length || next.some((r, i) => key(r) !== order?.[i])) return false;
+    shown = next;
+    const trs = /** @type {HTMLElement[]} */ ([...tbody.children]);
+    if (trs.length !== drawn) return false;
+    let changed = false;
+    for (let i = 0; i < drawn; i++) {
+      const fresh = bodyRow(shown[i]);
+      if (trs[i].isEqualNode(fresh)) rowOf.set(trs[i], shown[i]);
+      else { trs[i].replaceWith(fresh); changed = true; }
+    }
+    if (changed) fitMetrics();
+    return true;
   }
   function drawMore() {
     if (!tbody || !more) return;
@@ -237,9 +270,14 @@ export function table(opts) {
     }, { rootMargin: `0px 0px ${MORE_AHEAD}px 0px` });
     io.observe(more);
   }
+  /** the rows in the current sort */
+  function sorted() {
+    const sk = sort;
+    const c = sk && all.find((x) => x.key === sk.key);
+    return sk && c ? sortRows(rows, (/** @type {any} */ r) => val(c, r), sk.dir) : rows;
+  }
   function render() {
-    shown = rows;
-    if (sort) { const sk = sort; const c = all.find((x) => x.key === sk.key); if (c) shown = sortRows(rows, (/** @type {any} */ r) => val(c, r), sk.dir); }
+    shown = sorted();
     if (opts.order === 'keep' && !resort) shown = keepOrder(order, shown, key);
     resort = false;
     order = shown.map(key);
@@ -263,6 +301,7 @@ export function table(opts) {
       if ('rows' in o) rows = o.rows || [];
       if ('selected' in o) selected = o.selected ?? null;
       if (o.resort) resort = true;
+      if (opts.order === 'keep' && !resort && rows.length && patch(keepOrder(order, sorted(), key))) return;
       render();
     },
     getSort: () => (sort ? { ...sort } : null),

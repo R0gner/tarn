@@ -38,6 +38,12 @@ export const MUTANTS = [
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',
   },
   {
+    // 0.35 (FUN-234): a live update of a table with order 'keep' draws every row anew (before 0.35: 1.3 s per update for 151 rows on a phone, 4× CPU)
+    id: 'table-live-redraw',
+    check: 'overlay', scenarios: ['table-live-keep'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/table.js', from: "if (opts.order === 'keep' && !resort && rows.length && patch(keepOrder(order, sorted(), key))) return;", to: '' }],
+  },
+  {
     // 0.34 (K7): count(ctx) of a view that is not shown sees the current view's data (before 0.34) – its own source is not asked
     id: 'count-without-view-source',
     check: 'overlay', scenarios: ['count-view-source'], sizes: ['desktop'], expect: ['overlay-behaviour', 'overlay-missing'],

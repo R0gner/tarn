@@ -177,6 +177,10 @@ table({
   update and rows jump under the finger. With `order: 'keep'` an `update({ rows })` keeps the rows where they are (new rows go to their sorted place,
   gone rows drop out); a sort change, `update({ rows, resort: true })` (a filter or search changed) and the first draw sort as usual. Pick a stable
   default sort for such a list (name, added), so even the first order means something. Pure part: `keepOrder` in `js/table-data.js`.
+  Such an update works **in place** (0.35): when the rows are the same in the same order, only the drawn rows whose content changed are replaced, the
+  others stay the same elements (focus, the rows drawn so far, the table/list mode and the scroll position stay; a tap hands over the fresh row), and only
+  the replaced rows' measurements are measured again. A 151-row torrent list polled every 2.5 s cost 1.3 s per update on a phone (4× CPU) before,
+  now about 0.1 s. Rows added or gone, a new sort or `resort` draw the list anew as before. verify scenario `table-live-keep`.
 - The element fires `tn-table-sort` (detail: the sort) when its sort changes and `tn-table-mode` (detail: `{ list }`) when it turns into a list or back;
   `sortBar: false` leaves out its own sort bar (a `tableHead()` carries the sort, see below).
 - `pageSize` rows are drawn at first (default 50, `0` = all); the next ones load by themselves when the footer comes near the visible area while scrolling (`IntersectionObserver`), the *Show more* button stays as the fallback. Drawing rows, not filtering, is what costs time.
