@@ -3,6 +3,36 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.36.0
+
+One search over everything in the toolbar (FUN-235, Heimkino board move; K6): the board says what is found, the kit draws it, on every view and
+every width.
+
+### Added
+- **`createApp({ search })`**: from 600 px a field at the end of the toolbar with the hits in a pop-up under it, on the phone a search icon that opens
+  the search over the whole screen (a modal dialog with one Back level). The kit calls `run(q, { signal, mode, update })` – from `min` characters
+  (default 2), `debounce` ms after the last key (default 200), aborted when the query changes; an answer of an older query never replaces a newer
+  one – and draws the groups it returns: `{ id, label, items, note }`, a hit `{ key, title, lines, media: { image, ratio, round }, icon, action, onPick,
+  go, stay, label }`. `update(groups)` shows the hits of a fast source while a slow one runs. The empty field offers the recent queries (the last six
+  that led to a pick, per board; `recent: false`) and `suggest({ mode, signal })`. Keys: `/` opens it, ↓/↑ (PageDown/PageUp) mark a hit, Enter picks,
+  Esc closes, clears, leaves. A pick closes the search before `onPick` runs, so a jump replaces the full-screen search's history entry. One line each
+  for searching, nothing found and a failure with Try again.
+- **Modes** of the same field: `search.modes: { id: { placeholder, label, run?, suggest?, min?, stay? } }`; `ViewDef.search: '<mode>'` makes the toolbar
+  search in that mode on a view (a map searching its own places), `ViewDef.search: false` hides the global search on a view; `app.search.open({ mode,
+  query })`, `close()`, `refresh()`, `mode`, `isOpen` (an “Add …” button of a view; `stay` keeps the search open for adding several things).
+- **One search per view in the toolbar:** on the phone a view's main filter bar keeps the toolbar's search icon; the global icon steps aside there.
+- Pure part `js/search-data.js` (`normalizeGroups`, `stepActive`, `addRecent`, the answer cache, `isSearchKey`) with `tests/search.test.mjs`;
+  kit texts `search.*` in en, de, es, fr.
+- Gallery: the gallery searches its views, books and authors (a slow source, “slow” then “slo”, “fail”, “down”, “zzz”), the shelf as the mode of
+  *Cards with pictures*, none on *Chat*, a demo under *Shell and boards* with “Add a book to the reading list” as a mode that stays open.
+- verify: overlay scenarios `global-search`, `global-search-phone`, `global-search-mode`; mutants `gsearch-stale`, `gsearch-keys-dead`,
+  `gsearch-partial-hidden`, `gsearch-back-leaves`, `gsearch-yield-lost`, `gsearch-mode-sticks`. Docs: shell.md “Global search”, checks.md, the
+  block table in AGENTS.md.
+
+### Changed
+- Gallery snapshots: the toolbar of every gallery view carries the search (field, on the phone the icon); *Shell and boards* has the new demo.
+- `tests/gallery.test.mjs` reads the gallery's views from `const VIEWS` (the list now also feeds the gallery's search).
+
 ## 0.35.0
 
 Live tables that stay cheap (FUN-234, the Heimkino torrent list): a table with `order: 'keep'` that is updated every few seconds replaces only the rows
