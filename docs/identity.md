@@ -49,7 +49,9 @@ node tools/icons.mjs build                                 # regenerate icons/SO
 node tools/icons.mjs check                                 # do both match icons/*.svg? (exit 1 if not; tests/icons.test.mjs does the same)
 ```
 
-A missing icon is a kit gap: add it with `icons.mjs add`, then check the gallery.
+A missing icon is a kit gap: add it with `icons.mjs add`, then check the gallery. An unknown name draws an empty symbol, so it is reported (0.37): lint
+rule `icon` for a literal name (`icon('trash')`, `iconButton('trash', …)`, `{ icon: 'trash' }`; a board run checks against its own kit copy), verify's
+geometry rule `icon` for a name that only shows at run time (`icon()` marks it `data-icon-missing`).
 
 ## Installing
 

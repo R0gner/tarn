@@ -3,6 +3,46 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.37.0
+
+Gaps the Heimkino board found while moving its views (FUN-239, K8: B4 torrents, B5 gallery, B9 detail pages, B6 agent): every one was worked
+around in the board or listed as an exception there; the kit now does it, and a check says when it comes back.
+
+### Added
+- **`table({ status })` may return `{ tone, label }`**: the row's dot keeps the tone's colour and is named by the board's word (“Seeding”) instead of
+  the kit's general “OK” – on the phone the dot before the title is the state. A plain tone keeps the kit's name. Gallery: the transfers list.
+  verify scenario `table-status-name`, mutant `table-status-name-lost`. found by: board
+- **lint rule `icon`**: a literal symbol name the kit does not have (`icon('trash')`, `iconButton('trash', …)`, `{ icon | iconPressed | iconMixed |
+  iconAfter: '…' }`); a board run checks against the names of its own kit copy. `icon()` marks an unknown name (`data-icon-missing`) and verify's
+  geometry rule `icon` names it at run time. Before, an unknown name drew an empty symbol without a word (the Heimkino board asked for `trash`).
+  Mutant `icon-unknown`. found by: board
+- **verify reports a ResizeObserver loop** as a console error: Chrome hands it only to `window.onerror`, so the console rule never saw it.
+- **verify rule `first-line`**: a list row's toggle not centred on the title's first line. **`clip`** also counts an ellipsis that has no room for one
+  letter and “…” (it shows a cut piece of the text and no “…”). The `align` rule takes a deliberate negative margin (a box reaching past its line
+  equally on both sides) as the aligned box.
+
+### Changed
+- **A list row's toggle stands at the title's first line** (`mobile: 'action'`): its centre on the centre of that line, also with a two-line title and a
+  sub line (before: centred over the whole row, a two-line episode title's check sat under its first line). Rows without measurements do not get taller;
+  in rows with measurements the dot, the title and the chevron are centred on the toggle. Gallery: episodes list. Mutant `action-row-centred`.
+  found by: board (Heimkino season page, listed as an exception there)
+- **The narrow `tableHead` line keeps its count**: the sort name shortens first, with no room for a letter and “…” the sort button shows only its arrow;
+  only then does the count shorten (with “…”). Before, the count got what the sort left and “52” was drawn as “5”. Gallery: a crowded head in a narrow
+  card. Mutants `thead-count-squeezed`, `thead-sort-sliver`. found by: board (Heimkino gallery, phone)
+- **The wide `tableHead` line**: the search field gives way before the filter buttons, a yes/no filter button never shrinks (a chosen filter's count
+  badge is not part of the measurement; at a medium tablet width a yes/no label stuck out 3 px, an options button's chevron 8 px). Mutant
+  `thead-filters-shrink`. found by: board (Heimkino agent › fund, FUN-238)
+
+### Fixed
+- **No ResizeObserver loop** from `table`, `tableHead`, `tiles` and `timeline`: each watched the element whose height its own callback changes (a table
+  turning into a list at its first draw on a phone, a head turning wide, a new column count, the timeline's rows). They follow a ruler now
+  (`widthRuler()` in `js/dom.js`: as wide as the element, one line high, out of the layout). Mutants `table-resize-loop`, `tiles-resize-loop`.
+  found by: board (Heimkino season/episode tables, agent › actions; the board's browser test ignored the message)
+- **`mediaRail` keeps its place** when its page is taken out and put back (a board that keeps its view's node under a subpage: Back showed the row at
+  its start). Scenario `media-rail-back`, mutant `media-rail-back-lost`. found by: board (Heimkino `rails.js`)
+- The global search's “Searching …” line asked for the symbol `loader-circle`, which the kit does not have: an empty spinner since 0.36.0, now `spinner`.
+  found by: lint icon/js/search.js/–
+
 ## 0.36.1
 
 Back from a subpage under the board's own router returns to the page as it was left (FUN-237, Heimkino board move; B9).
