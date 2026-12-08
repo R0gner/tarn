@@ -327,9 +327,26 @@ const TRANSFERS = [
   { id: 'tr-3', name: 'Ocean.Series.S01.1080p.WEB.mkv', site: 'gamma.example', state: 'Idle', status: 'ok', rate: 0, sent: 8.3e9, progress: 1, hold: 'until 28.11.' },
   { id: 'tr-4', name: 'Archive.Concert.1994.FLAC', site: 'alpha.example', state: 'Stopped', status: 'off', rate: 0, sent: 0, progress: 1 },
 ];
+// episodes (invented): a list with a toggle and titles that take two lines on a phone – the toggle stands at the title's first line (0.37)
+const EPISODES = [
+  { id: 'ep-1', title: 'The long night before the harvest festival on the northern shore', date: '2 Oct 2026', runtime: '52 min', seen: true },
+  { id: 'ep-2', title: 'Pilot', date: '9 Oct 2026', runtime: '48 min', seen: true },
+  { id: 'ep-3', title: 'What the river remembers about the old mill and its keeper', date: '16 Oct 2026', runtime: '55 min', seen: false },
+  { id: 'ep-4', title: 'Low tide', date: '23 Oct 2026', runtime: '', seen: false },
+];
+function episodeColumns() {
+  return [
+    { key: 'seen', label: 'Seen', sortable: false, mobile: 'action',
+      render: (r) => iconButton('check', { label: `Seen: ${r.title}`, pressed: r.seen, onToggle: (on) => { r.seen = on; toast(on ? 'Marked as seen' : 'Marked as not seen'); } }) },
+    { key: 'title', label: 'Episode', mobile: 'title', sortable: false },
+    { key: 'date', label: 'Aired', mobile: 'sub', sortable: false },
+    { key: 'runtime', label: 'Runtime', align: 'right', mobile: 'sub', sortable: false },
+  ];
+}
+
 function transferColumns() {
   return [
-    { key: 'state', label: 'State', get: (r) => r.state, render: (r) => statusDot(r.status, { label: r.state }), mobile: 'sub' },
+    { key: 'state', label: 'State', get: (r) => r.state, render: (r) => statusDot(r.status, { label: r.state }), mobile: 'hide' },
     { key: 'name', label: 'Name', mobile: 'title' },
     { key: 'site', label: 'Source', render: (r) => tag(r.site, { color: categoryColor(SITES.indexOf(r.site)) }), mobile: 'sub' },
     { key: 'rate', label: 'Rate', align: 'right', mobile: 'metric', render: (r) => (r.rate ? `${fmtBytes(r.rate)}/s` : '–') },
@@ -413,9 +430,17 @@ table({ columns: [
 ], rows, status: (r) => r.status, onRow: (r) => app.open(r.id) })`),
     section('Page-level list: card({ bleed: true }), optional measurement', { className: 'g-bleed' }, card({ flush: true, bleed: true }, table({
       columns: transferColumns(), rows: TRANSFERS, rowKey: (r) => r.id, onRow: (r) => toast(r.name), sort: { key: 'rate', dir: 'desc' }, caption: 'Transfers',
+      status: (r) => ({ tone: r.status, label: r.state }), statusWide: false,
+    }))),
+    section('A list with a toggle: two-line titles', { className: 'g-episodes' }, card({ flush: true }, table({
+      columns: episodeColumns(), rows: EPISODES, rowKey: (r) => r.id, caption: 'Episodes',
     }))),
     code(`// the view's main list on a phone: edge to edge (no page padding, border and row padding side by side), the rows keep the page edge
 card({ flush: true, bleed: true }, table({ columns, rows, onRow }))
+// the row's state with the board's own name (0.37): the dot before the title on the phone says “Sending”, not the kit's “OK”; the wide table has its own column
+table({ columns, rows, status: (r) => ({ tone: r.status, label: r.state }), statusWide: false })
+// a toggle in a list row stands at the title's first line, also when the title takes two lines (0.37)
+{ key: 'seen', label: 'Seen', sortable: false, mobile: 'action', render: (r) => iconButton('check', { label: t('…'), pressed: r.seen, onToggle }) }
 // a measurement only some rows have (progress while loading): optional: true leaves its place empty instead of “–”
 { key: 'progress', label: 'Progress', align: 'right', mobile: 'metric', optional: true, render: (r) => (r.progress < 1 ? fmtPct(r.progress, 0) : null) }
 // the category in its colour in the sub line

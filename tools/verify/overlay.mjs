@@ -1049,6 +1049,23 @@ export const SCENARIOS = [
       if (r.changed.join() !== '1') left.push(`selecting the second row replaced rows ${r.changed.join(', ') || 'none'} (only row 1 expected)`);
       return left;
     } },
+  { id: 'table-status-name', page: 'gallery', hash: 'table', overlay: '.tn-toolbar-title', focus: false,
+    // a row's state with the board's own name (0.37, FUN-239: the Heimkino torrent list said “OK” on the phone where its column says “Seeding”):
+    // table({ status: (r) => ({ tone, label }) }) – the list row's dot is named by the label, a plain tone keeps the kit's name
+    open: (io) => io.until(`(document.querySelector('.g-bleed .tn-table-wrap tbody')?.rows.length || 0) >= 3`, 3000),
+    assert: async (io) => {
+      const r = await io.eval(`(() => { const w = document.querySelector('.g-bleed .tn-table-wrap');
+        const named = [...w.querySelectorAll('tbody tr')].map((tr) => [tr.querySelector('.tn-td-status .tn-dot')?.getAttribute('aria-label') || '', tr.querySelector('.tn-td-status .tn-dot')?.className || '']);
+        const plain = document.querySelector('.g-narrow .tn-td-status .tn-dot')?.getAttribute('aria-label') || '';
+        return { list: w.isList(), named, plain }; })()`);
+      const left = [];
+      const want = { 'tn-s-ok': ['Sending', 'Idle'], 'tn-s-info': ['Loading'], 'tn-s-off': ['Stopped'] };
+      for (const [name, c] of r.named) { const tone = (c.match(/tn-s-\w+/) || [''])[0]; if (!(want[tone] || []).includes(name)) left.push(`a row's dot (${tone}) is named “${name}”, not by the board's state`); }
+      if (r.named.length < 4) left.push(`only ${r.named.length} rows with a dot in the transfers list`);
+      if (!r.plain || ['Sending', 'Idle', 'Loading', 'Stopped'].includes(r.plain)) left.push(`a plain status tone has no kit name (“${r.plain}”)`);
+      if (io.mobile && !r.list) left.push('the transfers table is no list on a phone');
+      return left;
+    } },
   { id: 'table-load-more', page: 'gallery', hash: 'table?rows=300', overlay: '.tn-toolbar-title', focus: false,
     // long tables (0.9.2): 50 rows at first, the next 50 come by themselves when the footer scrolls near the visible area; the "Show more"
     // button stays and still works (fallback); at the end the footer disappears

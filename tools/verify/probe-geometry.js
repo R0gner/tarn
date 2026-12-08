@@ -9,6 +9,7 @@
 //   touch      touch target < minTouch px (hit area via elementFromPoint, only with opts.touch)
 //   tiles-ragged  a row of tiles() does not end at the grid's right edge (empty cell, narrow last tile)
 //   wrap-sub   a row sub line with wrapSub is cut off or ends in an ellipsis
+//   first-line a list row's toggle (table column mobile: 'action') is not centred on the title's first line (0.37: a two-line title's toggle sat under it)
 //   metric-cut a measurement (label or value, .tn-lv-k / .tn-lv-v) is cut: its content is wider than its box
 //   toolbar-title  phone 360–599 px: the toolbar's view title is cut off (the toolbar is crowded)
 //   trigger-chevron a dropdown trigger with visible text (aria-haspopup menu or listbox) has no chevron: it reads as status, not as a selector
@@ -105,6 +106,23 @@
     if (ignored(el) || !visible(el)) continue;
     const cs = getComputedStyle(el);
     if (el.scrollWidth > el.clientWidth + o.tol || el.scrollHeight > el.clientHeight + o.tol || cs.textOverflow === 'ellipsis' || cs.whiteSpace === 'nowrap') push(findings, { rule: 'wrap-sub', sel: path(el), where: where(el), px: el.scrollWidth - el.clientWidth, text: `a sub line that wraps is cut off or ends in “…” (“${el.textContent.trim().slice(0, 40)}”)`, rect: R(el.getBoundingClientRect()), el });
+  }
+
+  /* ---- first-line: in a table's list row the toggle (mobile: 'action') stands at the title's first line – its centre on the centre of that line,
+     whatever the title's length and the sub line below (FUN-239, Heimkino episodes: a two-line title's toggle sat 11 px under its first line) ---- */
+  for (const td of document.querySelectorAll('.tn-table-wrap.is-list .tn-table tbody tr > td[data-m="action"]')) {
+    const ctl = td.firstElementChild, title = td.parentElement.querySelector(':scope > td[data-m="title"]');
+    if (!ctl || !title || ignored(td) || !visible(ctl) || !visible(title)) continue;
+    const tw = document.createTreeWalker(title, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+    const first = tw.nextNode();
+    if (!first) continue;
+    const rg = document.createRange(); rg.selectNodeContents(first);
+    const line = [...rg.getClientRects()].filter((r) => r.width > 0.5 && r.height > 0.5)[0];
+    if (!line) continue;
+    const lh = parseFloat(getComputedStyle(title).lineHeight) || line.height;
+    const lineMid = line.top + line.height / 2, c = ctl.getBoundingClientRect(), mid = (c.top + c.bottom) / 2;
+    const d = mid - lineMid;
+    if (Math.abs(d) > Math.max(2, lh * 0.15)) push(findings, { rule: 'first-line', sel: `${desc(td.parentElement)} > ${desc(td)}`, where: where(td), px: Math.round(Math.abs(d) * 10) / 10, text: `the row's toggle is ${Math.round(Math.abs(d))} px ${d > 0 ? 'below' : 'above'} the title's first line (“${first.nodeValue.trim().slice(0, 24)}”)`, rect: R(c), el: ctl });
   }
 
   /* ---- metric-cut: a measurement in the list's measurement line is never cut – a cut number is a wrong number (“1…” reads as 1); an outlier
@@ -353,8 +371,8 @@
         if (/baseline/.test(a)) return null;
         const mt = parseFloat(x.s.marginTop) || 0, mb = parseFloat(x.s.marginBottom) || 0;
         if (/center/.test(a)) return { k: 'Centre', v: (x.r.top - mt + x.r.bottom + mb) / 2, raw: (x.r.top + x.r.bottom) / 2 };
-        if (/end/.test(a)) return { k: 'Bottom edge', v: x.r.bottom + mb, raw: x.r.bottom };
-        return { k: 'Top edge', v: x.r.top - mt, raw: x.r.top };
+        if (/end/.test(a)) return { k: 'Bottom edge', v: x.r.bottom + mb, raw: x.r.bottom, neg: mb < 0 };
+        return { k: 'Top edge', v: x.r.top - mt, raw: x.r.top, neg: mt < 0 };
       };
       const refs = line.map((x) => ({ x, a: ref(x) })).filter((y) => y.a);
       if (refs.length < 2) continue;
@@ -365,6 +383,9 @@
       if (majority < 1) continue;
       for (const y of refs) {
         const d = y.a.raw - med;
+        // a negative margin on purpose: the box reaches past its line equally on both sides (a list row's toggle centred on the title's first line,
+        // 0.37) – its margin box is what is aligned (a positive margin still never hides a shift)
+        if (y.a.neg && Math.abs(y.a.v - med) <= o.alignTol) continue;
         if (Math.abs(d) > o.alignTol && (majority >= 2 || refs.length === 2)) {
           push(findings, { rule: 'align', sel: `${desc(c)} > ${desc(y.x.k)}`, where: where(c), px: Math.round(Math.abs(d) * 10) / 10, text: `${y.a.k} by ${Math.round(Math.abs(d) * 10) / 10} px misaligned (“${snippet(y.x.k).slice(0, 24)}”)`, rect: R(y.x.r), el: y.x.k });
           if (refs.length === 2) break;

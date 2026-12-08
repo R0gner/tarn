@@ -599,12 +599,17 @@ th.is-sorted { color: var(--tn-text); }
 /* whenSorted (0.22): the sorted value at the end of the chips line, right-aligned (the same x in every row), quiet like the sub line */
 .tn-table-wrap.is-list .tn-table td.tn-td-tags > .tn-lv-sorted { display: inline-flex; flex-wrap: nowrap; margin-left: auto; font-size: var(--tn-fs-label); color: var(--tn-text-2); }
 .tn-table-wrap.is-list.has-tags .tn-table tbody tr { grid-template-areas: "st title value go" "st tags tags go" "st sub sub go"; }
-.tn-table-wrap.is-list.has-tags.has-action .tn-table tbody tr { grid-template-areas: "st title value act go" "st tags tags act go" "st sub sub act go"; }
+.tn-table-wrap.is-list.has-tags.has-action .tn-table tbody tr { grid-template-areas: "st title value act go" "st tags tags . go" "st sub sub . go"; }
 /* a labelled value in the sub line (listLabel: true) stays in the line (0.19.0: its flex box started a new line in the one-line sub) */
 .tn-table-wrap.is-list .tn-table td.tn-td-m > .tn-lv { display: inline-flex; flex-wrap: nowrap; }
 .tn-table-wrap.is-list .tn-table td.tn-td-go { display: grid; place-items: center; grid-area: go; width: auto; }
 .tn-table-wrap.is-list .tn-table td[data-m="action"] { display: grid; place-items: center; grid-area: act; }
-.tn-table-wrap.is-list.has-action .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "st title value act go" "st sub sub act go"; }
+.tn-table-wrap.is-list.has-action .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "st title value act go" "st sub sub . go"; }
+/* a toggle stands at the title's first line (0.37, FUN-239): only in the title's line of the row, its centre on the centre of that line – also when
+   the title takes two lines (before: centred over title and sub line, a two-line title's toggle sat under its first line). Its negative margins make
+   it count as one line in the row's height (it reaches into the row's padding); title and value start at the top. */
+.tn-table-wrap.is-list.has-action .tn-table :is(td[data-m="title"], td[data-m="value"]) { align-self: start; }
+.tn-table-wrap.is-list .tn-table td[data-m="action"] { align-self: start; margin-block: calc((var(--tn-sz-1lh) - max(var(--tn-sz-28), var(--tn-target-min))) / 2); }
 
 /* a thing with measurements (columns with mobile: 'metric'): title over the full width, below it the measurements as a grid of label + value
    in a fixed order (CPU at the same place in every row), a toggle on the right; the dot stands at the title's first line; a row that opens a detail
@@ -617,6 +622,12 @@ th.is-sorted { color: var(--tn-text); }
 .tn-table td[data-m="action"] .tn-iconbtn { width: max(var(--tn-sz-28), var(--tn-target-min)); height: max(var(--tn-sz-28), var(--tn-target-min)); }
 /* a row that opens something keeps its symbol on the phone too: the chevron (detail, 0.25) or the link symbol (another view) right of the toggle */
 .tn-table-wrap.is-list.has-metrics.tn-table-click .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "st title act go" ". met met met" ". sub sub sub"; }
+/* a row with measurements: its first line is as tall as the toggle (it has the room: the measurements follow below); the title's first line, the dot
+   and the chevron are centred on the toggle (0.37) – a second title line goes below, the toggle stays at the first */
+.tn-table-wrap.is-list.has-metrics .tn-table :is(td[data-m="title"], td[data-m="status"], td.tn-td-go) { align-self: start; }
+.tn-table-wrap.is-list.has-metrics .tn-table :is(td[data-m="status"], td.tn-td-go) { height: var(--tn-sz-1lh); }
+.tn-table-wrap.is-list.has-metrics.has-action .tn-table :is(td[data-m="title"], td[data-m="status"], td.tn-td-go) { margin-top: calc((max(var(--tn-sz-28), var(--tn-target-min)) - var(--tn-sz-1lh)) / 2); }
+.tn-table-wrap.is-list.has-metrics .tn-table td[data-m="action"] { margin-block: 0; }
 /* chevron beside a toggle on touch: the toggle's 44 px target reaches 8 px past its edge, so the chevron moves 8 px further right; the strip right of
    the target (gap + chevron + row padding) stays ≥ 40 px for a tap on the row (360 px phone: 32 px with the normal gap) */
 @media (pointer: coarse) { .tn-table-wrap.is-list.has-action.tn-table-click .tn-table td.tn-td-go { margin-left: var(--tn-s5); } }

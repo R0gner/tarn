@@ -46,6 +46,19 @@ export const MUTANTS = [
     patch: [{ file: 'js/components.js', from: '  new ResizeObserver(fit).observe(ruler);', to: '  new ResizeObserver(fit).observe(el);' }],
   },
   {
+    // 0.37 (FUN-239): the toggle of a list row is centred over the whole row again (title and sub line) – a two-line title's toggle sits under its
+    // first line, a one-line title's between title and sub line
+    id: 'action-row-centred',
+    page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['first-line'],
+    css: '.tn-table-wrap.is-list .tn-table td[data-m="action"] { align-self: center !important; margin-block: 0 !important; grid-row: 1 / -1; }',
+  },
+  {
+    // 0.37 (FUN-239): the row's own state name is dropped – the dot says the kit's “OK” where the board says “Seeding”
+    id: 'table-status-name-lost',
+    check: 'overlay', scenarios: ['table-status-name'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/table.js', from: "statusDot(st || 'unknown', stName ? { title: stName } : undefined)", to: "statusDot(st || 'unknown')" }],
+  },
+  {
     id: 'tile-overlap',
     page: 'gallery', views: ['cards'], sizes: ['phone', 'desktop'], expect: ['overlap'],
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',

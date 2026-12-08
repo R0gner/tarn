@@ -19,7 +19,8 @@ import { t } from './i18n.js';
 /** @typedef {import('./primitives.js').Status} Status */
 /** @typedef {{ key: string, dir: 'asc' | 'desc' }} SortState */
 /** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide', short?: string, listLabel?: boolean, optional?: boolean, firstDir?: 'asc' | 'desc', hidden?: boolean, sortList?: boolean, whenSorted?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `metric` = a labelled measurement in the row's measurement grid (fixed order), `tags` = a chip (`tag()`, `badge()`) in the row's chip line: every tags column with a value, side by side and wrapping, no separator (0.21), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`; `''` = a measurement without a label, its value says what it is); `listLabel` = show the label in list mode (default: only for metric); `optional` = a metric only some rows have (progress while loading): an empty value leaves its place in the grid empty, without label and “–”; `firstDir` = the direction a first tap sorts in (default: right-aligned descending, otherwise ascending); `hidden` = only a sort key (offered by a tableHead's sort sheet), no header, no cell; `sortList: false` = not offered in the phone's sort sheet / sort bar (a wide table's header still sorts by it; for what the phone filters rather than sorts); `whenSorted` (0.22) = a column the list row does not show (`mobile: 'hide'` or `hidden` with a `render`) appears labelled in the row while the list is sorted by it – at the end of the chips line (right-aligned; a list without chips: first in the sub line). Who sorts by size sees the size, the row keeps its fixed measurements otherwise. */
-/** @typedef {{ columns: TableColumn[], rows?: any[], rowKey?: (row: any) => string | number | null | undefined, onRow?: (row: any) => void, go?: import('./primitives.js').Go, onSort?: (sort: SortState) => void, status?: (row: any) => Status | undefined, sort?: SortState | null, selected?: string | number | null, empty?: string, caption?: string, pageSize?: number, sortBar?: boolean, order?: 'sort' | 'keep', statusWide?: boolean }} TableOptions statusWide: false = the status dot stands only in list mode (a wide table has a state column of its own, the dot column would cost 28 px and say the same twice; 0.21). sortBar: false = no sort bar above the list (a tableHead() carries the sort). order: 'keep' = a live update keeps the rows where they are (no jumping while values overtake each other); a sort change, update({ resort: true }) and new rows still follow the sort. */
+/** @typedef {{ columns: TableColumn[], rows?: any[], rowKey?: (row: any) => string | number | null | undefined, onRow?: (row: any) => void, go?: import('./primitives.js').Go, onSort?: (sort: SortState) => void, status?: (row: any) => Status | RowStatus | undefined, sort?: SortState | null, selected?: string | number | null, empty?: string, caption?: string, pageSize?: number, sortBar?: boolean, order?: 'sort' | 'keep', statusWide?: boolean }} TableOptions statusWide: false = the status dot stands only in list mode (a wide table has a state column of its own, the dot column would cost 28 px and say the same twice; 0.21). sortBar: false = no sort bar above the list (a tableHead() carries the sort). order: 'keep' = a live update keeps the rows where they are (no jumping while values overtake each other); a sort change, update({ resort: true }) and new rows still follow the sort. */
+/** @typedef {{ tone: Status, label?: string }} RowStatus a row's state with the board's own name (0.37): the dot's name for screen readers and the snapshot, e.g. { tone: 'ok', label: 'Seeding' } instead of the kit's “OK” */
 /** @typedef {{ key: string, label: Child, short?: string, align?: 'right', firstDir?: 'asc' | 'desc', hidden?: boolean }} SortColumn */
 /** @typedef {HTMLElement & { update: (o?: { rows?: any[], selected?: string | number | null, resort?: boolean }) => void, getSort: () => SortState | null, setSort: (s: SortState | null) => void, sortColumns: () => SortColumn[], isList: () => boolean }} TableElement The element fires `tn-table-sort` (detail: the sort) when the sort changes and `tn-table-mode` (detail: { list }) when it turns into a list or back. */
 
@@ -32,7 +33,7 @@ export const MORE_AHEAD = 600;
  * table({
  *   columns: [{ key, label, get?(row), render?(row), align?: 'right', width?, mono?, wrap?, sortable?: true,
  *               mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?, listLabel? }],
- *   rows, rowKey?(row), onRow?(row), go?: 'detail' | 'view' (where onRow leads: chevron or link symbol), status?(row) → Status, sort?: { key, dir }, selected?: key,
+ *   rows, rowKey?(row), onRow?(row), go?: 'detail' | 'view' (where onRow leads: chevron or link symbol), status?(row) → Status | { tone, label } (label: the board's name of the state, 0.37), sort?: { key, dir }, selected?: key,
  *   empty?: 'text', caption?, pageSize?: 50 (rows drawn at first and per step; the next ones load while scrolling, “Show more” stays as the fallback; 0 = all)
  * }) → element with .update({ rows, selected })
  * Cells do not wrap (except the title column and wrap: true for longer texts such as schedules).
@@ -201,7 +202,9 @@ export function table(opts) {
   /** @param {any} r */
   function bodyRow(r) {
     const k = key(r);
-    const st = opts.status?.(r);
+    const st0 = opts.status?.(r);
+    /* a state with the board's own name (0.37, FUN-239): the dot says “Seeding”, not the kit's general “OK” */
+    const st = st0 && typeof st0 === 'object' ? st0.tone : st0, stName = st0 && typeof st0 === 'object' ? st0.label : undefined;
     const subs = cols.filter((c) => c.mobile === 'sub').map((c) => [c, cell(c, r)]).filter(([, x]) => x != null && x !== '')
       .map(([c, x]) => (listLabelled(c, 'sub') ? labelled(c, r, x) : x));
     const tagCells = tagCols.map((c) => cell(c, r)).filter((x) => x != null && x !== '');
@@ -218,7 +221,7 @@ export function table(opts) {
       onclick: onRow ? (/** @type {MouseEvent} */ e) => { if (opensRow(/** @type {any} */ (e.target), e.currentTarget, /** @type {any[]} */ (e.composedPath()))) onRow(cur(e.currentTarget)); } : null,
       onkeydown: onRow ? (/** @type {KeyboardEvent} */ e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRow(cur(e.currentTarget)); } } : null,
     },
-    opts.status && h('td', { class: 'tn-td-status', 'data-m': 'status' }, statusDot(st || 'unknown')),
+    opts.status && h('td', { class: 'tn-td-status', 'data-m': 'status' }, statusDot(st || 'unknown', stName ? { title: stName } : undefined)),
     cols.map((c) => {
       const content = cell(c, r);
       return h('td', {

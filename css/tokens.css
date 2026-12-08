@@ -196,6 +196,7 @@
   --tn-sz-70dvh: 70dvh;
   --tn-sz-88dvh: 88dvh;
   --tn-sz-1em: 1em;   /* dom.js widthRuler: one line of the container's type */
+  --tn-sz-1lh: 1lh;   /* one line of the element's own type (a list row's first line) */
   --tn-sz-6em: 6em;
   --tn-sz-8em: 8em;
   --tn-sz-10em: 10em;
