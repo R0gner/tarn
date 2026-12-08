@@ -98,6 +98,18 @@ export function pageBack(stack, parse = (h) => parseHash(h)) {
 }
 
 /**
+ * The toolbar's Back on a subpage under the board's own router (`router: 'board'`, 0.36.1): the board's `back` from `app.show()` when it gave one –
+ * it pushed the subpage onto the page it came from, so going back in its history returns there as it was left (scroll position, open
+ * detail) –, otherwise the hash of the origin (a new history entry, the origin starts at its top).
+ * @param {(() => void) | null | undefined} back
+ * @param {string} originHash
+ * @returns {{ back: () => void } | { hash: string }}
+ */
+export function boardBack(back, originHash) {
+  return typeof back === 'function' ? { back } : { hash: originHash };
+}
+
+/**
  * A sheet, dialog or drawer opens on top: one more entry with the hash of the top entry.
  * @param {Entry[]} stack
  * @param {number} id

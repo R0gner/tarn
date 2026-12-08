@@ -113,7 +113,7 @@ source.start();
 | `app.detailOf(view, id, { link? })` | what another view's `detail()` returns, see [Detail in place](#detail-in-place) |
 | `app.range` | the current [time range](#time-range) `{ id, seconds, label? }` |
 | `app.setRange(id)` | sets the time range (as the toolbar control does) |
-| `app.show(view, { params?, open?, origin? })` | only with `router: 'board'`: shows this view (navigation entry, title, content, detail; `origin`: the entry a subpage marks); see [Own router](#own-router-migration) |
+| `app.show(view, { params?, open?, origin?, back? })` | only with `router: 'board'`: shows this view (navigation entry, title, content, detail; `origin`: the entry a subpage marks; `back`: what the toolbar's Back on that subpage does, 0.36.1); see [Own router](#own-router-migration) |
 | `app.search.open({ mode?, query? })`, `.close()`, `.refresh()` | the [global search](#global-search) (0.35; `app.search` is `null` without `createApp({ search })`) |
 | `app.view`, `app.openId`, `app.isDesktop`, `app.el` | current view id, open detail id, wide layout, root element |
 
@@ -355,6 +355,10 @@ A board that moves onto the kit view by view may keep its own hash router for a 
 - Until the first `show()` only the navigation is drawn. Back behaves like `back: 'history'` (one entry per hash the board sets).
 - A subpage (`sub: true`) shown with `app.show(view, { params, origin })` marks `origin` (default its `parent`) in the navigation; its toolbar Back
   sets `#/<origin>`. Paths and `redirect` are the board's business here; they take effect once the shell owns the URL.
+- When the board's router pushed the subpage onto the page it came from, it passes what Back does: `app.show(view, { params, origin, back: () =>
+  history.back() })` (0.36.1). The toolbar's Back then calls it, and the board's router shows the origin as it was left (its scroll position, an open
+  detail) instead of a new `#/<origin>` entry that starts at the top. A deep link (nothing below the subpage) passes no `back`. The choice is `boardBack`
+  in `js/levels.js`.
 - The usual pairing: every old view is a kit view whose `render()` returns one container with the old DOM (the same node every time, see
   [Views](#views)), `hidden(ctx)`/`count(ctx)` for the navigation, `app.setCount()` when the board's own data changes. When all views are kit views,
   drop `router` and let the shell own the URL.

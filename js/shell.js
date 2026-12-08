@@ -15,7 +15,7 @@ import { banner, empty, toolbarRow, kv, list, metricRow, card } from './componen
 import { VERSION } from './version.js';
 import { openSheet, lockScroll, setBackHook } from './sheet.js';
 import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams, compilePaths } from './router.js';
-import { stackFor, subStackFor, originOf, pageBack, withLayer, withoutLayer, backStep, plan } from './levels.js';
+import { stackFor, subStackFor, originOf, pageBack, boardBack, withLayer, withoutLayer, backStep, plan } from './levels.js';
 import { fmtAgo, fmtFull, fmtDuration, setByteUnits } from './format.js';
 import { favicon } from './favicon.js';
 import { getDensity, setDensity, setViewDensity, scopeDensity } from './density.js';
@@ -81,7 +81,7 @@ import { globalSearch } from './search.js';
  *   search?: import('./search-data.js').SearchConfig,   // the search over everything in the toolbar (0.35): run(q, { signal, mode, update }) → groups of hits; docs/shell.md “Global search”
  * }} AppConfig Options of createApp(). title, boards, categories and view labels may be functions (evaluated after the locale is set).
  */
-/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null }) => void, search: import('./search.js').SearchApi | null }} App Returned by createApp(). search (0.35): open, close and refresh the global search (null without createApp({ search })). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent). */
+/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null, back?: (() => void) | null }) => void, search: import('./search.js').SearchApi | null }} App Returned by createApp(). search (0.35): open, close and refresh the global search (null without createApp({ search })). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent); back: what the toolbar's Back on that subpage does (0.36.1; default: set the origin's hash). */
 
 const DESKTOP = window.matchMedia('(min-width: 1000px)');
 const PHONE = window.matchMedia('(max-width: 599px)');
@@ -163,6 +163,7 @@ export function createApp(cfg0) {
   };
   /** @type {string | null} */
   let showOrigin = null;   // router 'board': the origin the board named in app.show()
+  let showBack = /** @type {(() => void) | null} */ (null);   // router 'board': what the toolbar's Back on that subpage does (0.36.1)
   const useInspector = cfg.inspector !== false;
   const own = cfg.router === 'board';   // the board's router decides what is shown (app.show); the shell neither reads nor writes the URL
   const levels = cfg.back !== 'history' && !own;
@@ -918,7 +919,13 @@ export function createApp(cfg0) {
   }
   /** The toolbar's Back on a subpage: one page down, as it was left. Levels: the model's page below (the browser goes back there); otherwise the origin. */
   function backPage() {
-    if (!levels) { const o = navView(); if (own) location.hash = hashOf(o); else api.go(o || defaultView); return; }
+    if (!levels) {
+      const o = navView();
+      if (!own) { api.go(o || defaultView); return; }
+      const b = boardBack(showBack, hashOf(o));   // the board's own Back (its history), else the origin's hash
+      if ('back' in b) b.back(); else location.hash = b.hash;
+      return;
+    }
     const next = pageBack(model, parseOwn);
     if (!next) return;
     const dropped = model.filter((e) => e.layer != null);
@@ -1043,8 +1050,9 @@ export function createApp(cfg0) {
     },
     get isDesktop() { return DESKTOP.matches; },
     get range() { return range; },
-    show(view, { params = {}, open = null, origin = null } = {}) {
+    show(view, { params = {}, open = null, origin = null, back = null } = {}) {
       showOrigin = origin;
+      showBack = typeof back === 'function' ? back : null;
       applyRoute({ view: views.has(view) ? view : defaultView, params: { ...viewParams(params), ...(open ? { open } : {}) } });
     },
     search: gsearch ? { open: (o) => gsearch.open(o), close: () => gsearch.close(), refresh: () => gsearch.refresh(), get mode() { return gsearch.mode; }, get isOpen() { return gsearch.isOpen; } } : null,

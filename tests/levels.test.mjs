@@ -1,7 +1,7 @@
 // tarn · back by levels (js/levels.js): stack per route, Back steps, history plan.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { levelOf, stackFor, subStackFor, originOf, pageBack, withLayer, withoutLayer, backStep, plan } from '../js/levels.js';
+import { levelOf, stackFor, subStackFor, originOf, pageBack, boardBack, withLayer, withoutLayer, backStep, plan } from '../js/levels.js';
 import { compilePaths, parseHash, buildHash } from '../js/router.js';
 
 const D = 'overview';
@@ -146,6 +146,18 @@ test('pageBack: the page below the top subpage, its detail and layers gone; null
   const steps = [];
   for (let i = 0; i < 3; i++) { st = backStep(st, 1).stack; steps.push(st.at(-1).hash); }
   assert.deepEqual(steps, ['#/hosts/a', '#/hosts', '#/overview']);
+});
+
+test('boardBack: the board\'s own Back when app.show() gave one (its history returns to the origin as it was left), else the origin\'s hash', () => {
+  let n = 0;
+  const back = () => { n++; };
+  const b = boardBack(back, '#/library');
+  assert.ok('back' in b);
+  b.back();
+  assert.equal(n, 1);
+  assert.deepEqual(boardBack(null, '#/library'), { hash: '#/library' });
+  assert.deepEqual(boardBack(undefined, '#/'), { hash: '#/' });
+  assert.deepEqual(boardBack(/** @type {any} */ ('#/x'), '#/library'), { hash: '#/library' });   // only a function counts
 });
 
 test('stackFor with paths: hashes through the board\'s paths', () => {
