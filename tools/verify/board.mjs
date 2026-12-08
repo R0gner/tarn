@@ -96,6 +96,47 @@ export function boardScenarios(board, pages = board.pages, { shellPage = null } 
       await io.settle();
     },
     open: (io) => io.press('dialog.tn-sheet[open] [aria-label="Actions"]') });
+  /* 0.38: the global search (createApp({ search })) with the board's own fixture query (tarn-board.json "search": { "query" }): it answers with hits in
+     groups, the overlay is on top; from 600 px the toolbar field and its pop-up (Esc closes it, the address stays), on a phone the full-screen search
+     (Back closes it and leaves the address as it was) */
+  if (board.search) {
+    const q = board.search.query;
+    const start = board.search.view || home;
+    const HITS = (s) => `document.querySelectorAll(${JSON.stringify(s + ' [role=option]')}).length`;
+    const result = async (io, s, left) => {
+      if (!(await io.until(`${HITS(s)} >= 1`, 4000))) { left.push(`the search for “${q}” shows no hit (the board's fixtures must answer it)`); return; }
+      const st = await io.eval(`(() => { const r = document.querySelector(${JSON.stringify(s)}); return { groups: r.querySelectorAll('[role=group]').length, err: !!r.querySelector('.tn-gs-status.is-error') }; })()`);
+      if (st.err) left.push(`the search for “${q}” failed`);
+      if (!st.groups) left.push(`the hits for “${q}” stand in no group`);
+    };
+    scenarios.push({ id: 'search-field', page: shell.id, pg, hash: start, overlay: '.tn-gs-pop', focus: false, budget: 'overlay', when: (sz) => sz.w >= 600,
+      open: async (io) => {
+        await io.eval(`(() => { document.activeElement?.blur?.(); const i = document.querySelector('.tn-gs-field input'); if (!i) return false; i.focus(); return true; })()`);
+        await io.typeText(q);
+        await io.until(`${HITS('.tn-gs-pop')} >= 1`, 4000);
+      },
+      assert: async (io) => {
+        const left = [];
+        if (!(await io.count('.tn-gs-field input'))) return ['the toolbar has no global search field (createApp({ search }) expected with "search" in tarn-board.json)'];
+        const h0 = await io.eval('location.hash');
+        await result(io, '.tn-gs-pop', left);
+        await io.key('Escape'); await sleep(80);
+        if (await io.eval(`!!document.querySelector('.tn-gs-pop')?.checkVisibility()`)) left.push('Esc does not close the search pop-up');
+        if ((await io.eval('location.hash')) !== h0) left.push('closing the search changed the address');
+        return left;
+      } });
+    scenarios.push({ id: 'search-phone', page: shell.id, pg, hash: start, overlay: 'dialog.tn-gs-full[open]', focus: 'modal', budget: 'panel', when: (sz) => sz.w < 600,
+      open: async (io) => { await io.press('.tn-gs-btn'); await io.until(`!!document.querySelector('dialog.tn-gs-full[open] input')`, 1500); await io.typeText(q); },
+      assert: async (io) => {
+        const left = [];
+        const h0 = await io.eval('location.hash');
+        await result(io, 'dialog.tn-gs-full', left);
+        await browserBack(io); await io.gone('dialog.tn-gs-full[open]', 800);
+        if (await io.count('dialog.tn-gs-full[open]')) left.push('Back does not close the full-screen search');
+        if ((await io.eval('location.hash')) !== h0) left.push(`Back from the search shows ${await io.eval('location.hash')} instead of ${h0}`);
+        return left;
+      } });
+  }
   return { scenarios, notes };
 }
 

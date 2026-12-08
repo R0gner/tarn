@@ -320,6 +320,20 @@ const app = createApp({
   paths: [{ path: 'hosts/:id', view: 'host' }, { path: 'jobs/:open', view: 'jobs' }],
   // old addresses keep working: the view was once called "servers" (bookmarks, notifications); the shell writes the new address
   redirect: (hash) => (/^#\/servers(?=[/?]|$)/.test(hash) ? hash.replace('#/servers', '#/hosts') : null),
+  // one search over the board in the toolbar (0.35): jobs and hosts of the loaded data; a job opens its detail, a host its page
+  search: {
+    placeholder: () => t('board.search'),
+    run: async (q) => {
+      const d = src.state.data;
+      if (!d) return [];
+      return [
+        { id: 'jobs', label: t('board.jobs'), items: d.jobs.filter((j) => matchQuery(`${j.name} ${j.host}`, q))
+          .map((j) => ({ key: j.id, title: j.name, lines: [j.host], icon: 'list', go: 'view', onPick: () => app.go('jobs', { open: j.id }) })) },
+        { id: 'hosts', label: t('board.hosts'), items: d.hosts.filter((x) => matchQuery(x.name, q))
+          .map((x) => ({ key: x.id, title: x.name, icon: 'server', go: 'sub', onPick: () => app.go('host', { params: { id: x.id } }) })) },
+      ].filter((g) => g.items.length);
+    },
+  },
   views: [
     // the problem list shows jobs and hosts that other views own: their detail opens here (detailOf), the link inside the detail moves to the owner
     { id: 'overview', label: () => t('board.overview'), icon: 'home', render: viewOverview, detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) },

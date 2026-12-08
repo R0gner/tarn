@@ -1846,6 +1846,27 @@ export const SCENARIOS = [
       return left;
     } },
 
+  { id: 'menu-hints', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true,
+    // 0.38 (FUN-241, Heimkino “Release verwalten”: “Relea…” beside its description): a hint never takes the label's room – a label that fits the menu
+    // is whole, a hint that does not fit beside it stands below it inside the menu; a short hint (“V”) stays on the label's line at the right
+    open: (io) => io.press('.tn-btn', 'Manage backup'),
+    assert: async (io) => {
+      const st = await io.eval(`(() => { const m = document.querySelector('.tn-menu'); const mr = m.getBoundingClientRect();
+        return [...m.querySelectorAll('.tn-menu-item')].map((b) => { const l = b.querySelector('.tn-menu-label'); const hn = b.querySelector('.tn-menu-hint');
+          const lr = l.getBoundingClientRect(); const hr = hn ? hn.getBoundingClientRect() : null;
+          return { label: l.textContent, cut: l.scrollWidth > l.clientWidth + 1, below: hr ? hr.top >= lr.bottom - 1 : null, beside: hr ? Math.abs(hr.top + hr.height / 2 - (lr.top + lr.height / 2)) < 4 && hr.left >= lr.right : null,
+            out: hr ? hr.right > mr.right + 1 || hr.left < mr.left - 1 || hr.bottom > b.getBoundingClientRect().bottom + 1 : false, short: hn ? hn.textContent.length < 3 : false }; }); })()`);
+      const left = [];
+      if (!st || st.length < 4) return ['the gallery menu “Manage backup” is missing'];
+      for (const x of st) {
+        if (x.cut) left.push(`label “${x.label}” is cut beside its hint`);
+        if (x.out) left.push(`hint of “${x.label}” sticks out of its item or the menu`);
+        if (x.short && !x.beside) left.push(`short hint of “${x.label}” left its line (expected at the right end of the label's line)`);
+        if (!x.short && x.below === false && !x.beside) left.push(`hint of “${x.label}” is neither beside nor below its label`);
+      }
+      return left;
+    } },
+
   { id: 'menu-disabled', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true, when: (sz) => !sz.mobile,
     // a disabled menu item stays in the menu with its reason: reachable with the arrow keys, aria-disabled (not the disabled attribute, which hides
     // it from the arrow keys and from some screen readers), its reason in its text; choosing it does nothing

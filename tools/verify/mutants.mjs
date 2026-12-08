@@ -83,6 +83,12 @@ export const MUTANTS = [
     patch: [{ file: 'gallery/gallery.js', from: "render: (r) => iconButton('check', { label: `Seen: ${r.title}`", to: "render: (r) => iconButton('trash', { label: `Seen: ${r.title}`" }],
   },
   {
+    // 0.38 (FUN-241): the hint takes the label's room again (“Relea…”), the fault of the Heimkino menu “Release verwalten” up to 0.37
+    id: 'menu-hint-squeezes',
+    check: 'overlay', scenarios: ['menu-hints'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/widgets.js', from: "b.classList.add('is-stacked');", to: 'void 0;' }],
+  },
+  {
     // 0.37 (FUN-239): a row forgets its place when its page is taken out and put back (Back from a subpage onto a kept view)
     id: 'media-rail-back-lost',
     check: 'overlay', scenarios: ['media-rail-back'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],

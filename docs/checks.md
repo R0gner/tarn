@@ -122,6 +122,7 @@ A board that lives in its own repository checks itself with the tools of a kit c
   "clock": "2026-11-09T09:00:00Z",
   "snapshots": "verify/snapshots",
   "exceptions": "verify/exceptions.json",
+  "search": { "query": "backup" },
   "lint": { "dirs": ["."], "skip": ["vendor", "verify"], "allow": "verify/lint-allow.json", "messages": ["messages.js"] }
 }
 ```
@@ -132,6 +133,10 @@ A board that lives in its own repository checks itself with the tools of a kit c
   0.34), `sizes`, `themes` and `density` (narrower than the default: five sizes, dark and light, compact).
 - **`clock`** is the fixed time of the snapshots. `exceptions` and `lint.allow` have the format of the kit's `tools/verify/exceptions.json` and
   `tools/lint/allow.json` (each entry with a reason); a missing file means no exceptions. A mistake in the file is reported with the field name (exit 2).
+- **`search`** (0.38) is for a board with the global search (`createApp({ search })`): `query` is a text its fixtures answer with at least one hit,
+  `view` optionally the view the search starts on (default: the view of the shell page). The overlay scenarios `search-field` (from 600 px: the field
+  in the toolbar, hits in groups, the pop-up on top, Esc closes it and the address stays) and `search-phone` (the full-screen search, focus in it,
+  Back closes it and the address stays) type it; without `search` they do not run.
 - A board that uses `timeline()` with `onItem`, or `heatRow()` with clickable cells, needs the kit's two touch exceptions in its own file: copy the
   entries `timeline-bars-touch` and `heat-cells-touch` from `tools/verify/exceptions.json`.
 
@@ -149,7 +154,7 @@ node <kit>/tools/lint.mjs --board <board folder> [-v] [--write-known]           
 | `vendor` | `tools/vendor.mjs --check` on the board's copy (`kit`): local changes, missing or foreign files are findings; names the kit version found (and notes a newer checkout); the server must deliver the same `VERSION` under the kit URL |
 | `geometry` | the geometry and content rules above for every page, size, theme, view and detail |
 | `snapshots` | text outline of every view and state against `snapshots`, with the board's fixed `clock` |
-| `overlay` | the scenarios that are generic for any shell board: `sidebar` (below 1000 px), `detail` (the first `details` entry with `?open=`), `back` (0.34: that detail opened by a tap on its row or tile – `data-key` – else by its address; the browser's Back closes it and leaves the view where it was), `menu` (opened inside a sheet), `sheet`. They run on the first page without `views`; when every page lists its views (a board moving to the kit view by view), on the first of them that has the shell (looked up in the browser), started on the view its path names (`/#/trackers`) |
+| `overlay` | the scenarios that are generic for any shell board: `sidebar` (below 1000 px), `detail` (the first `details` entry with `?open=`), `back` (0.34: that detail opened by a tap on its row or tile – `data-key` – else by its address; the browser's Back closes it and leaves the view where it was), `menu` (opened inside a sheet), `sheet`, and with `search` in the file `search-field` and `search-phone` (0.38). They run on the first page without `views`; when every page lists its views (a board moving to the kit view by view), on the first of them that has the shell (looked up in the browser), started on the view its path names (`/#/trackers`) |
 | `tempo` | animation inventory: endless animations in every view and the animations of those scenarios |
 
 Not part of a board run: the kit's own unit tests, kit lint, types, the gallery and the mutants. `--only`, `--skip`, `--pages`, `--views`, `--sizes`,

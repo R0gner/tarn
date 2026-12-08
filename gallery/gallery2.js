@@ -112,11 +112,19 @@ export function viewFeedback() {
     { label: 'Remove job', icon: 'x', danger: true, onClick: () => toast('Removal cancelled', { tone: 'warn', action: { label: 'Undo', onClick: () => {} } }) },
   ]);
   const menuBtn2 = menu(button('Sort', { iconAfter: 'chevron-down' }), [{ label: 'Name', checked: true }, { label: 'Status', checked: false }, { label: 'Last run', checked: false }], { align: 'start' });
+  /* 0.38: a hint that does not fit beside its label goes below it (a description); the label is never cut for it, a short hint stays at the right */
+  const menuBtn3 = menu(button('Manage backup', { icon: 'settings' }), [
+    { label: 'Replace the target', icon: 'refresh', hint: 'Choose another disk and copy the last backup over to it', onClick: () => toast('Target replaced') },
+    { label: 'Verify archive', icon: 'check', hint: 'V', onClick: () => toast('Verification started') },
+    { label: 'Thin out old snapshots', icon: 'minus', disabled: true, hint: 'A job is still copying to this target' },
+    '-',
+    { label: 'Remove from the schedule', icon: 'x', danger: true, hint: 'The backups stay on the disk', onClick: () => toast('Removed', { tone: 'warn' }) },
+  ], { align: 'start' });
   return [
     h('p', { class: 'g-intro' }, 'Menus, toasts and data cards sit above open sheets (overlay layer); logs and usage bars show live state.'),
     h('div', { class: 'g-grid2' },
-      demo('menu()', `menu(iconButton('more', { label: 'Actions' }), [\n  { label: 'Run now', icon: 'refresh', onClick },\n  { label: 'Errors only', checked: true, onClick }, '-',\n  { label: 'Remove', danger: true, onClick }])`,
-        stage(state('icon button', menuBtn), state('button, left aligned', menuBtn2))),
+      demo('menu()', `menu(iconButton('more', { label: 'Actions' }), [\n  { label: 'Run now', icon: 'refresh', onClick },\n  { label: 'Open log', hint: 'L', onClick },              // a short hint stays at the right\n  { label: 'Replace', hint: 'Choose another disk …' },  // a long one goes below the label\n  { label: 'Errors only', checked: true, onClick }, '-',\n  { label: 'Remove', danger: true, onClick }])`,
+        stage(state('icon button', menuBtn), state('button, left aligned', menuBtn2), state('long hints below the label', menuBtn3))),
       demo('toast()', `toast('Saved', { tone: 'ok' })\ntoast('Removed', { tone: 'warn', action: { label: 'Undo', onClick } })   // max. 3, 4 s`,
         stage(button('ok', { onClick: () => toast('Run started', { tone: 'ok' }) }),
           button('error', { onClick: () => toast('Restart failed: timeout after 30 s', { tone: 'bad' }) }),

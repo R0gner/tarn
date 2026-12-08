@@ -19,6 +19,8 @@
 //     "clock": "2026-11-09T09:00:00Z",              fixed time for the snapshots (relative times stay stable)
 //     "snapshots": "verify/snapshots",              folder of the snapshot files (committed with the board)
 //     "exceptions": "verify/exceptions.json",       its own exceptions and known faults, same format as the kit's tools/verify/exceptions.json
+//     "search": { "query": "backup" },            the global search (createApp({ search }), 0.38): a query the board's fixtures answer with at least one
+//                                                   hit; the overlay scenarios search-field (from 600 px) and search-phone type it and check the result
 //     "lint": {
 //       "dirs": ["."],                              what lint walks (css, js, mjs, html)
 //       "skip": ["vendor", "verify"],               paths (relative) lint does not enter; the kit copy and dot folders are always skipped
@@ -32,7 +34,8 @@ import { SIZES, THEMES, parseSize } from '../verify/targets.mjs';
 
 export const BOARD_FILE = 'tarn-board.json';
 export const DEFAULT_CLOCK = '2026-11-09T09:00:00Z';
-const KEYS = ['name', 'pages', 'kit', 'kitUrl', 'clock', 'snapshots', 'exceptions', 'lint'];
+const KEYS = ['name', 'pages', 'kit', 'kitUrl', 'clock', 'snapshots', 'exceptions', 'lint', 'search'];
+const SEARCH_KEYS = ['query', 'view'];
 const PAGE_KEYS = ['id', 'path', 'details', 'views', 'sizes', 'themes', 'density'];
 const LINT_KEYS = ['dirs', 'skip', 'allow', 'messages'];
 
@@ -77,11 +80,19 @@ export function loadBoard(arg) {
   const lint = j.lint === undefined ? {} : j.lint;
   if (!isObj(lint)) bad('lint must be an object');
   for (const k of Object.keys(lint)) if (!LINT_KEYS.includes(k) && !k.startsWith('_')) bad(`lint: unknown field “${k}” (${LINT_KEYS.join(', ')})`);
+  let search = null;
+  if (j.search !== undefined) {
+    if (!isObj(j.search)) bad('search must be an object ({ "query": "…" })');
+    for (const k of Object.keys(j.search)) if (!SEARCH_KEYS.includes(k) && !k.startsWith('_')) bad(`search: unknown field “${k}” (${SEARCH_KEYS.join(', ')})`);
+    if (typeof j.search.query !== 'string' || j.search.query.trim().length < 2) bad('search.query is required (at least 2 characters the fixtures answer with a hit)');
+    if (j.search.view !== undefined && (typeof j.search.view !== 'string' || !j.search.view)) bad('search.view must be a view id (the view the search starts on)');
+    search = { query: j.search.query, view: j.search.view || null };
+  }
   const at = (k, d) => path.resolve(dir, str(k, d));
   const inside = (p, what) => { if (p !== dir && !p.startsWith(dir + path.sep)) bad(`${what} must stay inside the board folder`); return p; };
   const lintAllow = lint.allow === undefined ? path.join(dir, 'verify', 'lint-allow.json') : path.resolve(dir, String(lint.allow));
   return {
-    file, dir, name: j.name.trim(), pages, clock, clockMs, kitUrl,
+    file, dir, name: j.name.trim(), pages, clock, clockMs, kitUrl, search,
     kit: inside(at('kit', 'vendor/tarn'), 'kit'),
     snapshots: inside(at('snapshots', 'verify/snapshots'), 'snapshots'),
     exceptions: at('exceptions', 'verify/exceptions.json'),

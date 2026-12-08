@@ -73,10 +73,17 @@
 @media (hover: hover) { .tn-menu-item:hover { background: var(--tn-hover); outline: none; } }
 .tn-menu-item.is-down { background: var(--tn-press); }
 .tn-menu-item[aria-disabled="true"] { cursor: default; }
-.tn-menu-item[aria-disabled="true"] > :not(.tn-menu-hint) { opacity: .45; }   /* the reason stays readable */
+.tn-menu-item[aria-disabled="true"] > :not(.tn-menu-hint, .tn-menu-text), .tn-menu-item[aria-disabled="true"] .tn-menu-label { opacity: .45; }   /* the reason stays readable */
 .tn-menu-item.is-danger { color: var(--tn-bad-text); }
 .tn-menu-ic { display: inline-grid; place-items: center; width: var(--tn-s4); color: var(--tn-text-2); flex: none; }
 .tn-menu-hint { margin-left: auto; padding-left: var(--tn-s3); color: var(--tn-text-3); font-size: var(--tn-fs-label); }
+/* 0.38: label and hint of a menu() item; the hint does not shrink the label: where both do not fit side by side the item is stacked (hint below) */
+.tn-menu-text { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
+.tn-menu-text > .tn-menu-hint { flex: none; white-space: nowrap; }
+.tn-menu-item.is-stacked { padding-block: var(--tn-s1); }
+.tn-menu-item.is-stacked > .tn-menu-text { flex-direction: column; align-items: flex-start; }
+.tn-menu-item.is-stacked .tn-menu-label { max-width: 100%; }
+.tn-menu-item.is-stacked .tn-menu-hint { margin-left: 0; padding-left: 0; white-space: normal; }
 .tn-menu-sep { height: var(--tn-sz-1); margin: var(--tn-s1); background: var(--tn-sep); }
 
 /* ============ Charts: colours ============ */

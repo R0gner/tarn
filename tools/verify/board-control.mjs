@@ -28,6 +28,7 @@ export function makeForeignBoard(dir) {
   fs.writeFileSync(file, JSON.stringify({
     name: 'Foreign sample',
     pages: [{ id: 'main', path: '/?lang=en', details: ['jobs?open=offsite-sync'], sizes: ['phone', 'desktop'], themes: ['dark'] }],
+    search: { query: 'backup' },     // 0.38: the global search with a query the sample data answers (scenarios search-field, search-phone)
     lint: { dirs: ['.'], skip: ['vendor', 'verify'], messages: ['messages.js'] },
   }, null, 2));
   return file;

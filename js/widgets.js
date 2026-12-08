@@ -157,11 +157,18 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
           class: cls('tn-menu-item', it.danger && 'is-danger'), type: 'button', role: it.checked != null ? 'menuitemcheckbox' : 'menuitem',
           'aria-checked': it.checked != null ? String(!!it.checked) : null, 'aria-disabled': it.disabled ? 'true' : null,
           onclick: () => { if (it.disabled) return; close(true); it.onClick?.(); },
-        }, h('span', { class: 'tn-menu-ic' }, it.checked ? icon('check') : it.icon ? icon(it.icon) : null), h('span', { class: 'tn-ellipsis' }, it.label), it.hint && h('span', { class: 'tn-menu-hint' }, it.hint));
+        }, h('span', { class: 'tn-menu-ic' }, it.checked ? icon('check') : it.icon ? icon(it.icon) : null),
+        h('span', { class: 'tn-menu-text' }, h('span', { class: 'tn-ellipsis tn-menu-label' }, it.label), it.hint && h('span', { class: 'tn-menu-hint' }, it.hint)));
         btns.push(b);   // a disabled item stays reachable with the arrow keys and is read with its reason (`hint`)
         return b;
       }));
     showOverlay(el, undefined, anchor);
+    /* 0.38: a hint never takes the label's room – where label and hint do not fit side by side, the hint goes below the label (a description:
+       “Replace release / Search another release and replace the file”); a short hint (a key, a reason) stays at the right end */
+    for (const b of btns) {
+      const l = /** @type {HTMLElement} */ (b.querySelector('.tn-menu-label'));
+      if (b.querySelector('.tn-menu-hint') && l.scrollWidth > l.clientWidth + 0.5) b.classList.add('is-stacked');
+    }
     placeOverlay(el, anchor.getBoundingClientRect(), { align });
     anchor.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;
