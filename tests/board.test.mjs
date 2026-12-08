@@ -128,13 +128,15 @@ test('vendor check of a board: the copy, local changes, the version found', asyn
   } finally { rm(dir); }
 });
 
-test('generic overlay scenarios: sidebar, detail, sheet, menu on a shell page; none without a shell', () => {
+test('generic overlay scenarios: sidebar, detail, back, sheet, menu on a shell page; none without a shell; a page with views when named as the shell page', () => {
   const dir = tmp();
   try {
     board(dir);
     const b = loadBoard(dir);
     const { scenarios, notes } = boardScenarios(b);
-    assert.deepEqual(scenarios.map((s) => s.id), ['sidebar', 'detail', 'sheet', 'menu']);
+    assert.deepEqual(scenarios.map((s) => s.id), ['sidebar', 'detail', 'back', 'sheet', 'menu']);
+    assert.equal(scenarios.find((s) => s.id === 'back').hash, 'jobs');
+    assert.ok(scenarios.find((s) => s.id === 'back').assert, 'back checks what Back does');
     assert.deepEqual(notes, []);
     assert.equal(scenarios.find((s) => s.id === 'detail').hash, 'jobs');
     assert.equal(scenarios[0].pg.id, 'main');
@@ -143,12 +145,21 @@ test('generic overlay scenarios: sidebar, detail, sheet, menu on a shell page; n
     put(dir, BOARD_FILE, JSON.stringify({ name: 'T', pages: [{ id: 'main', path: '/' }] }));
     const r = boardScenarios(loadBoard(dir));
     assert.deepEqual(r.scenarios.map((s) => s.id), ['sidebar', 'sheet', 'menu']);
-    assert.match(r.notes[0], /no detail with \?open=/);
+    assert.match(r.notes[0], /no detail with \?open=.*detail and back skipped/);
     // a page without shell navigation (views given): nothing generic to check
     put(dir, BOARD_FILE, JSON.stringify({ name: 'T', pages: [{ id: 'site', path: '/', views: ['page'] }] }));
     const none = boardScenarios(loadBoard(dir));
     assert.deepEqual(none.scenarios, []);
     assert.match(none.notes[0], /no page with a shell navigation/);
+    // 0.34: a board moving view by view lists views on every page; the page runBoard found with the shell gets the scenarios, started on the view
+    // its path names (the path is loaded without the hash)
+    put(dir, BOARD_FILE, JSON.stringify({ name: 'T', pages: [{ id: 'tracker', path: '/#/trackers', views: ['trackers'], details: ['trackers?open=a'] }] }));
+    const v = boardScenarios(loadBoard(dir), undefined, { shellPage: 'tracker' });
+    assert.deepEqual(v.scenarios.map((s) => s.id), ['sidebar', 'detail', 'back', 'sheet', 'menu']);
+    assert.equal(v.scenarios[0].pg.path, '/');
+    assert.equal(v.scenarios[0].hash, 'trackers');
+    assert.equal(v.scenarios.find((s) => s.id === 'back').hash, 'trackers');
+    assert.deepEqual(boardScenarios(loadBoard(dir)).scenarios, [], 'without the shell page found in the browser: none');
   } finally { rm(dir); }
 });
 

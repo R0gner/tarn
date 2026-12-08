@@ -33,6 +33,21 @@ export function makeForeignBoard(dir) {
   return file;
 }
 
+/** The same copy described as a board that moves view by view (0.34): its one page lists its views and names one in its path – the generic
+    overlay scenarios must still run there (they need the shell, not a page without `views`). */
+export function viewsBoardFile(file) {
+  const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+  j.pages = [{ id: 'main', path: '/?lang=en#/overview', views: ['overview'], details: ['jobs?open=offsite-sync'], sizes: ['phone', 'desktop'], themes: ['dark'] }];
+  fs.writeFileSync(file, JSON.stringify(j, null, 2));
+}
+
+/** A board whose Back does not close a detail: a listener that runs before the shell's swallows popstate (the generic scenario back must be red). */
+export function injectBackFault(dir) {
+  fs.writeFileSync(path.join(dir, 'fault-back.js'), "window.addEventListener('popstate', (e) => { e.stopImmediatePropagation(); }, true);\n");
+  const idx = path.join(dir, 'index.html');
+  fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace('</head>', '  <script src="fault-back.js"></script>\n</head>'));
+}
+
 /** Faults in the copy: a hard-coded colour and a card wider than the page (lint + geometry), innerHTML in an own script (lint), a changed vendor file (vendor). */
 export function injectFaults(dir) {
   fs.writeFileSync(path.join(dir, 'fault.css'), '.tn-card { width: 3000px; border-color: #ff00ff; }\n');
@@ -75,16 +90,22 @@ export async function boardControl({ chrome, ci, attach } = {}) {
     const shootOk = sh.status === 0 && fs.readdirSync(shotDir).some((f) => f.endsWith('.png')) && /fetched by Node/.test(sh.stdout);
     const shootDetail = shootOk ? '' : `shoot: exit ${sh.status} ${(sh.stdout + sh.stderr).trim().split('\n').slice(-6).join(' | ')}`;
     fs.rmSync(shotDir, { recursive: true, force: true });
+    // 0.34: every page lists its views – the generic scenarios still run (on the page with the shell); a Back that does not close the detail is red
+    viewsBoardFile(file);
+    const vGreen = await runBoard({ ...common, only: ['overlay'] });
+    injectBackFault(dir);
+    const vRed = await runBoard({ ...common, only: ['overlay'], scenarios: ['back'] });
+    const viewsOk = vGreen.code === 0 && (vGreen.report?.stats?.overlayScenarios || 0) >= 4 && vRed.code === 1 && (vRed.report?.findings || []).some((f) => f.view === 'back' && f.rule === 'overlay-behaviour');
     injectFaults(dir);
     const red = await runBoard({ ...common, only: ['lint', 'vendor', 'geometry'], views: ['overview'] });
     const checks = new Set((red.report?.findings || []).map((f) => f.check));
     const rules = new Set((red.report?.findings || []).map((f) => f.rule));
     const redOk = red.code === 1 && ['lint', 'vendor', 'geometry'].every((c) => checks.has(c)) && rules.has('html') && rules.has('color');
-    const ok = greenOk && redOk && shootOk;
+    const ok = greenOk && redOk && shootOk && viewsOk;
     return {
       ok,
-      line: `selftest: board outside the kit: foreign copy ${greenOk ? 'green' : 'NOT GREEN'} (kit ${kit || '?'}, ${st.geometryStates || 0} states, ${st.overlayScenarios || 0} scenarios, ${st.snapshotStates || 0} snapshots), injected faults ${redOk ? 'red' : 'NOT RED'} (${[...checks].join(', ') || 'none'}), shoot through Node ${shootOk ? 'ok' : 'FAILED'}`,
-      detail: ok ? '' : `${shootDetail} · green: ${green.lines.slice(0, 3).join(' | ')} · red: ${red.lines.slice(0, 3).join(' | ')}`,
+      line: `selftest: board outside the kit: foreign copy ${greenOk ? 'green' : 'NOT GREEN'} (kit ${kit || '?'}, ${st.geometryStates || 0} states, ${st.overlayScenarios || 0} scenarios, ${st.snapshotStates || 0} snapshots), injected faults ${redOk ? 'red' : 'NOT RED'} (${[...checks].join(', ') || 'none'}), pages with views ${viewsOk ? `scenarios run (${vGreen.report?.stats?.overlayScenarios || 0}), broken Back red` : 'NOT CHECKED RIGHT'}, shoot through Node ${shootOk ? 'ok' : 'FAILED'}`,
+      detail: ok ? '' : `${shootDetail} · green: ${green.lines.slice(0, 3).join(' | ')} · red: ${red.lines.slice(0, 3).join(' | ')} · views: ${vGreen.lines.slice(0, 2).join(' | ')} · back fault: ${vRed.lines.slice(0, 2).join(' | ')}`,
     };
   } finally {
     await server?.close().catch(() => {});

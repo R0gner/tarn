@@ -127,8 +127,9 @@ A board that lives in its own repository checks itself with the tools of a kit c
 ```
 
 - **`pages`** as in the kit's `tools/verify/targets.mjs`: `id` (used in findings and snapshot paths), `path` (URL path and query; pin the language with
-  `?lang=`), `details` (hashes without `#/`, checked as extra states, e.g. an open detail), `views` (only for a page without shell navigation, otherwise
-  the views are read from the sidebar), `sizes`, `themes` and `density` (narrower than the default: five sizes, dark and light, compact).
+  `?lang=`), `details` (hashes without `#/`, checked as extra states, e.g. an open detail), `views` (the views to check; without it they are read from the
+  sidebar – a page without shell navigation needs it, a board moving view by view names only its new views and the generic overlay scenarios still run,
+  0.34), `sizes`, `themes` and `density` (narrower than the default: five sizes, dark and light, compact).
 - **`clock`** is the fixed time of the snapshots. `exceptions` and `lint.allow` have the format of the kit's `tools/verify/exceptions.json` and
   `tools/lint/allow.json` (each entry with a reason); a missing file means no exceptions. A mistake in the file is reported with the field name (exit 2).
 - A board that uses `timeline()` with `onItem`, or `heatRow()` with clickable cells, needs the kit's two touch exceptions in its own file: copy the
@@ -148,7 +149,7 @@ node <kit>/tools/lint.mjs --board <board folder> [-v] [--write-known]           
 | `vendor` | `tools/vendor.mjs --check` on the board's copy (`kit`): local changes, missing or foreign files are findings; names the kit version found (and notes a newer checkout); the server must deliver the same `VERSION` under the kit URL |
 | `geometry` | the geometry and content rules above for every page, size, theme, view and detail |
 | `snapshots` | text outline of every view and state against `snapshots`, with the board's fixed `clock` |
-| `overlay` | the scenarios that are generic for any shell board: `sidebar` (below 1000 px), `detail` (the first `details` entry with `?open=`), `menu` (opened inside a sheet), `sheet` |
+| `overlay` | the scenarios that are generic for any shell board: `sidebar` (below 1000 px), `detail` (the first `details` entry with `?open=`), `back` (0.34: that detail opened by a tap on its row or tile – `data-key` – else by its address; the browser's Back closes it and leaves the view where it was), `menu` (opened inside a sheet), `sheet`. They run on the first page without `views`; when every page lists its views (a board moving to the kit view by view), on the first of them that has the shell (looked up in the browser), started on the view its path names (`/#/trackers`) |
 | `tempo` | animation inventory: endless animations in every view and the animations of those scenarios |
 
 Not part of a board run: the kit's own unit tests, kit lint, types, the gallery and the mutants. `--only`, `--skip`, `--pages`, `--views`, `--sizes`,

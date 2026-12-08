@@ -6,7 +6,8 @@
 //   vendor     tools/vendor.mjs --check on the board's copy of the kit; names the version found; the server must deliver the same VERSION
 //   geometry   overflow, truncation, overlap, touch targets, missing translations (i18n), favicon/title (identity), console errors
 //   snapshots  text outline of every view and state against the board's own snapshot folder, with its fixed clock (--update rewrites)
-//   overlay    the generic shell scenarios: sidebar, detail, menu over a sheet, sheet (on top, not inert, focus, behaviour)
+//   overlay    the generic shell scenarios: sidebar, detail, menu over a sheet, sheet, Back from a detail (on top, not inert, focus, behaviour);
+//              on the first page without `views`, else (0.34) on the first page with `views` that has a shell (a board moving view by view checks only its new views)
 //   tempo      animation inventory: endless animations of every view and the animations of those overlay scenarios (properties, token durations)
 // Not part of a board run: the kit's own unit tests, kit lint, types, the gallery and the kit's mutants.
 // Snapshots live in the board folder; images, diffs and report.json land in --out (default <board folder>/.tarn-verify), never in the kit.
@@ -21,7 +22,7 @@ import { treeIdentity } from '../lib/tree.mjs';
 import { DEFAULT_SIZES, QUICK_SIZES, THEMES, parseSize } from './targets.mjs';
 import { geometryTask, geometryTasks, mergeGeometry, load, settle, goHash, readViews } from './geometry.mjs';
 import { snapshotTask, mergeSnapshots, SNAP_SIZES } from './snapshots.mjs';
-import { overlayTask, mergeOverlay, makeIO, kitModule, OVERLAY_SIZES } from './overlay.mjs';
+import { overlayTask, mergeOverlay, makeIO, kitModule, browserBack, OVERLAY_SIZES } from './overlay.mjs';
 import { loadRules, classify, groups, groupLine } from './rules.mjs';
 import { makeShot, collectShots } from './shots.mjs';
 import { runBoardLint, lintFindings } from '../lint.mjs';
@@ -30,31 +31,65 @@ import { HARNESS, checkInventory } from '../tempo.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const BOARD_CHECKS = ['lint', 'vendor', 'geometry', 'overlay', 'snapshots', 'tempo'];
 
+const DETAIL = 'dialog.tn-sheet[open], .tn-inspector:not([hidden])';
+
 /**
  * The overlay scenarios that are generic for any shell board: they use only kit parts and the board's own pages/details.
+ * They run on the first page without `views` (its navigation is the shell's); a board that lists `views` on every page (0.34: a board moving to the
+ * kit view by view checks only its new views) names the page with a shell in `shellPage` (runBoard finds it in the browser).
+ * A page path that carries the hash of its view (`/#/trackers`) is loaded without it, and the scenarios start on that view.
  * → { scenarios, notes }   (a board without a shell page or without a detail gets fewer scenarios, with a note)
+ * @param {any} board @param {any[]} [pages] @param {{ shellPage?: string | null }} [o]
  */
-export function boardScenarios(board, pages = board.pages) {
+export function boardScenarios(board, pages = board.pages, { shellPage = null } = {}) {
   const MOD = kitModule(board.kitUrl);
   const notes = [];
-  const shell = pages.find((p) => !p.views);
-  if (!shell) return { scenarios: [], notes: ['overlay: no page with a shell navigation, no scenarios'] };
+  const shell = shellPage ? pages.find((p) => p.id === shellPage) : pages.find((p) => !p.views);
+  if (!shell) return { scenarios: [], notes: [pages.some((p) => p.views) ? 'overlay: no page with a shell navigation (checked in the browser), no scenarios' : 'overlay: no page with a shell navigation, no scenarios'] };
   const scenarios = [];
-  scenarios.push({ id: 'sidebar', page: shell.id, pg: shell, hash: '', overlay: '.tn-sidebar', when: (sz) => sz.w < 1000, budget: 'panel',
+  const [path, at = ''] = shell.path.split('#');
+  const home = at.replace(/^\/?/, '');   // the view the page path names (`/#/trackers` → trackers), else the default view
+  const pg = { ...shell, path };
+  scenarios.push({ id: 'sidebar', page: shell.id, pg, hash: home, overlay: '.tn-sidebar', when: (sz) => sz.w < 1000, budget: 'panel',
     open: (io) => io.press('.tn-sb-toggle') });
   const detail = shell.details?.find((d) => d.includes('open='));
   if (detail) {
     // opened the way a tap does it: the router gets the hash with ?open=…, the shell chooses inspector or sheet
-    scenarios.push({ id: 'detail', page: shell.id, pg: shell, hash: detail.split('?')[0], overlay: 'dialog.tn-sheet[open], .tn-inspector:not([hidden])', focus: 'modal',
+    scenarios.push({ id: 'detail', page: shell.id, pg, hash: detail.split('?')[0], overlay: DETAIL, focus: 'modal',
       budget: { phone: 'panel', 'tablet-s': 'panel', desktop: 'desk' },
       open: async (io) => { await io.eval(`(() => { location.hash = ${JSON.stringify('#/' + detail)}; return true; })()`); await io.settle(); } });
-  } else notes.push(`overlay: page ${shell.id} has no detail with ?open=…, scenario detail skipped`);
-  scenarios.push({ id: 'sheet', page: shell.id, pg: shell, hash: '', overlay: 'dialog.tn-sheet[open]', focus: true, budget: 'panel',
+    // 0.34: Back from a detail – opened by a tap on its row or tile where the view has one (data-key), else by its address; the browser's Back closes
+    // it and leaves the view where it was (address without ?open=, the same navigation entry marked)
+    const view = detail.split('?')[0];
+    const id = new URLSearchParams(detail.split('?')[1] || '').get('open') || '';
+    const row = `.tn-content [data-key=${JSON.stringify(id)}]`;
+    scenarios.push({ id: 'back', page: shell.id, pg, hash: view, overlay: DETAIL, focus: 'modal',
+      budget: { phone: 'panel', 'tablet-s': 'panel', desktop: 'desk' },
+      open: async (io) => {
+        if (await io.count(row)) await io.press(row);
+        else await io.eval(`(() => { location.hash = ${JSON.stringify('#/' + detail)}; return true; })()`);
+        await io.until(`[...document.querySelectorAll(${JSON.stringify(DETAIL)})].some((e) => e.checkVisibility())`, 1500); await io.settle();
+      },
+      assert: async (io) => {
+        const left = [];
+        const nav = () => io.eval(`document.querySelector('.tn-nav-item.is-active')?.getAttribute('href') || null`);
+        const nav0 = await nav();
+        await browserBack(io); await io.gone(DETAIL, 800);
+        if (await io.count(DETAIL)) left.push('Back does not close the detail');
+        const hash = await io.eval('location.hash');
+        if (hash !== '#/' + view) left.push(`Back from the detail shows ${hash} instead of #/${view}`);
+        const nav1 = await nav();
+        if (nav1 !== nav0) left.push(`Back from the detail marks ${nav1} in the navigation instead of ${nav0}`);
+        if (!(await io.count('.tn-content > *'))) left.push('Back from the detail leaves the view empty');
+        return left;
+      } });
+  } else notes.push(`overlay: page ${shell.id} has no detail with ?open=…, scenarios detail and back skipped`);
+  scenarios.push({ id: 'sheet', page: shell.id, pg, hash: home, overlay: 'dialog.tn-sheet[open]', focus: true, budget: 'panel',
     open: async (io) => {
       await io.eval(`${MOD}.then((m) => { m.openSheet({ title: 'Check', body: [m.button('Action')] }); return true; })`);
       await io.settle();
     } });
-  scenarios.push({ id: 'menu', page: shell.id, pg: shell, hash: '', overlay: '.tn-menu', focus: true, budget: 'overlay',
+  scenarios.push({ id: 'menu', page: shell.id, pg, hash: home, overlay: '.tn-menu', focus: true, budget: 'overlay',
     // a menu opened from inside a sheet must sit above it (overlay layer), take the focus and be reachable
     setup: async (io) => {
       await io.eval(`${MOD}.then((m) => { m.openSheet({ title: 'Check', body: [m.menu(m.iconButton('more', { label: 'Actions' }), [{ label: 'First', onClick() {} }, { label: 'Second', onClick() {} }])] }); return true; })`);
@@ -86,6 +121,15 @@ export async function vendorCheck(board, base) {
     } catch (e) { notes.push(`vendor: served version not compared (${e.message})`); }
   }
   return { findings, version, notes, summary: `kit ${version ? `tarn ${version}` : 'unknown'} · vendor ${findings.length ? 'RED' : 'ok'}` };
+}
+
+/** Whether a page has the shell's navigation (a board page with `views` may have it: a board moving view by view). */
+async function hasShell(w, pg, base) {
+  const { page } = w;
+  await emulate(page, { name: 'desktop', w: 1440, h: 900, dpr: 1, mobile: false }, 'dark');
+  await load(page, base + pg.path, { push: () => {} });
+  await settle(page);
+  return evaluate(page, `!!document.querySelector('.tn-app .tn-nav .tn-nav-item')`);
 }
 
 /** Endless animations of every view (desktop, dark): only transform/opacity, durations are tokens. */
@@ -200,7 +244,14 @@ export async function runBoard(o) {
         if (started.retried) notes.push(`Chrome did not start at the first attempt (${started.retried}); the second attempt worked`);
       } catch (e) { throw Object.assign(e, { env: true }); }
       const shot = o.shots === false ? null : makeShot({ outDir, rules });
-      const { scenarios, notes: scNotes } = doOv || doInv ? boardScenarios(board, pages) : { scenarios: [], notes: [] };
+      /* every page lists its views (a board moving view by view): the generic scenarios run on the first of them that has the shell (0.34) */
+      let shellPage = null;
+      if ((doOv || doInv) && !pages.some((p) => !p.views)) {
+        const cands = pages.filter((p) => p.views);
+        const found = await pool.run(cands.map((pg) => ({ kind: 'shell', pg, label: `shell ${pg.id}` })), (t, w) => hasShell(w, t.pg, base));
+        shellPage = cands[found.findIndex(Boolean)]?.id ?? null;
+      }
+      const { scenarios, notes: scNotes } = doOv || doInv ? boardScenarios(board, pages, { shellPage }) : { scenarios: [], notes: [] };
       const picked = scenarios.filter((sc) => !o.scenarios || o.scenarios.includes(sc.id));
       const ovSizes = (o.sizes || o.quick ? sizeObjs : OVERLAY_SIZES.map(parseSize));
       const tasks = [];

@@ -8,7 +8,8 @@
 //       { "id": "main",                             short name (letters, digits, -), used in findings and snapshot paths
 //         "path": "/?lang=en",                      URL path and query on the running server (pin the language with ?lang=)
 //         "details": ["jobs?open=a1"],              hashes (without #/) checked as additional states with an open detail
-//         "views": ["page"],                        only for a page without shell navigation; with a shell the views are read from it
+//         "views": ["page"],                        the views to check (default: read from the shell navigation); a page without a shell needs it,
+//                                                   a board moving view by view lists its new ones (the overlay scenarios still run, 0.34)
 //         "sizes": ["phone", "desktop"],            narrower than the default (phone, desktop, phone-s, tablet-s, desktop-s or WxH[@DPR][t])
 //         "themes": ["dark"],                       narrower than the default (dark, light)
 //         "density": "compact" }                    compact (default) | comfortable

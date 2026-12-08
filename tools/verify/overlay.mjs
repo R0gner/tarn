@@ -23,7 +23,7 @@ export const kitModule = (url) => `import(new URL(${JSON.stringify(url)}, locati
 const MOD = kitModule('../js/tarn.js');
 /* The browser's own Back (Alt+Left goes through the browser like the Android back button): unlike history.back() it skips the entries Chrome's
    history-manipulation intervention marks (added without a user activation), so the deep-link and view scenarios see what a user sees. */
-const browserBack = async (io) => {
+export const browserBack = async (io) => {
   for (const type of ['rawKeyDown', 'keyUp']) await io.page.send('Input.dispatchKeyEvent', { type, modifiers: 1, key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37, nativeVirtualKeyCode: 37 });
   await sleep(150);
 };
