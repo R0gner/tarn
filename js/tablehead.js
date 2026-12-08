@@ -112,7 +112,7 @@ export function tableHead(opts) {
      or type size change (the ruler), the wide line, the search line, the chips – not from an observer of the head itself (see the ruler) */
   let headH = -1;
   const setHeight = () => { const p = el.parentElement, hh = el.offsetHeight; if (p && hh !== headH) { headH = hh; p.style.setProperty('--tn-thead-h', `${hh}px`); } };
-  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { fit(); setHeight(); }).observe(ruler);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { fit(); fitSort(); setHeight(); }).observe(ruler);
   if (wantWide) document.fonts?.ready.then(() => fit(true));
 
   let wide = false, lastW = -1;
@@ -203,6 +203,15 @@ export function tableHead(opts) {
     sortBtn.setAttribute('aria-label', s && c ? t('thead.sortedBy', { col: name, dir: t(s.dir === 'desc' ? 'table.desc' : 'table.asc') }) : t('table.sort'));
     const shown = !opts.layout || !!tbl?.isConnected;   // with a layout switch: while the table is not shown (another layout) the button sorts
     sortBtn.hidden = !!tbl && shown && !tbl.isList() && !!c && !c.hidden;   // a table sorts by its column headers – unless the sort key has no column (hidden)
+    fitSort();
+  }
+  /** A crowded narrow line (0.37, FUN-239): the sort name gives way to the count; with no room left even for one letter and “…” the button shows
+   * only its arrow (its name stays in aria-label) instead of a sliver of text. */
+  function fitSort() {
+    sortBtn.classList.remove('is-short');
+    if (wide || sortBtn.hidden || !el.isConnected) return;
+    const w = sortText.clientWidth;
+    if (sortText.scrollWidth > w + 0.5 && w < 2 * (parseFloat(getComputedStyle(sortText).fontSize) || 13)) sortBtn.classList.add('is-short');
   }
   function openSort() {
     if (!tbl && !listSort) return;

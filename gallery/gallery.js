@@ -459,6 +459,7 @@ const head = tableHead({ table: tbl, placeholder: 'Search jobs', filters: [
   onChange: (s) => { tbl.update({ rows: filter(s), resort: true }); head.refresh(); } })
 card({ flush: true, bleed: true }, head, tbl)   // the head sits in the card, straight above its table`),
     section('A list with a sort: tableHead({ sort })', { className: 'g-lsort' }, listSortDemo(ctx, base)),
+    section('A crowded head in a narrow card: the count keeps its width', { className: 'g-thead-narrow' }, h('div', { class: 'g-narrow-em' }, narrowHeadDemo(ctx, base))),
     code(`// a list that is not a table (metricRow, mediaRow, groups below one head): the same sort button and sheet, the board sorts (0.23)
 const head = tableHead({ search: false, count: () => '12 jobs', sort: {
   options: [{ key: 'name', label: 'Name' }, { key: 'last', label: 'Last run', firstDir: 'desc' }, { key: 'duration', label: 'Duration', align: 'right' }],
@@ -611,6 +612,23 @@ function listSortDemo(ctx, jobs) {
     search: false, label: 'Jobs: sort', count: () => '6 jobs',
     sort: { options: [{ key: 'name', label: 'Name' }, { key: 'last', label: 'Last run', firstDir: 'desc' }, { key: 'duration', label: 'Duration', align: 'right' }],
       value: sort, onChange: (s) => { sort = s; draw(); } },
+  });
+  draw();
+  return card({ flush: true }, head, box);
+}
+
+/* a crowded head line (0.37, FUN-239): a short count beside a long sort name, the layout switch, search and filter in a narrow card – the count is
+   what the line says and keeps its width, the sort name shortens with “…” (before: the count “52” was drawn as “5”, without “…”) */
+function narrowHeadDemo(ctx, jobs) {
+  let sort = { key: 'added', dir: 'desc' }, layout = 'list';
+  const get = { added: (j) => lastAt(j), name: (j) => j.name };
+  const box = h('div', { class: 'g-lsort-rows' });
+  const draw = () => box.replaceChildren(list(sortRows(jobs.slice(0, 3), get[sort.key], sort.dir), (j) => metricRow({ title: j.name, sub: j.host, status: j.status, onClick: () => ctx.app.open(j.id) })));
+  const head = tableHead({
+    label: 'Jobs: search, filter, sort, layout', placeholder: 'Search jobs', count: () => '52',
+    filters: [{ key: 'status', label: 'Status', options: [{ value: 'ok', label: 'OK' }, { value: 'bad', label: 'Failed' }] }],
+    sort: { options: [{ key: 'added', label: 'Date added to the schedule', firstDir: 'desc' }, { key: 'name', label: 'Name' }], value: sort, onChange: (s) => { sort = s; draw(); } },
+    layout: { value: layout, options: [{ value: 'grid', icon: 'grid', label: 'Grid' }, { value: 'list', icon: 'list', label: 'List' }], onChange: (v) => { layout = v; } },
   });
   draw();
   return card({ flush: true }, head, box);

@@ -792,6 +792,12 @@ th.is-sorted { color: var(--tn-text); }
 .tn-thead-row { display: flex; align-items: center; gap: var(--tn-s1); min-height: var(--tn-sz-44); padding: var(--tn-sp-2) var(--tn-s1) var(--tn-sp-2) var(--tn-s3); min-width: 0; }
 .tn-thead-row[hidden] { display: none; }
 .tn-thead-text { flex: 1; min-width: 0; display: grid; }
+/* the narrow line (0.37, FUN-239): the count is what the line says – it keeps its own width and the sort name shortens first (its shrink weight is a
+   million times the count's: the count gives way only once the sort is down to its arrow, then with “…”); before, the count only got what the sort
+   left and “52” was drawn as “5” with no room for “…”. The free room stays after the count. */
+.tn-thead:not(.is-wide) .tn-thead-text { flex: 0 1 auto; margin-right: auto; }
+.tn-thead:not(.is-wide) .tn-thead-sort { flex-shrink: 1000000; min-width: max(var(--tn-hit), var(--tn-target-min)); }
+.tn-thead-sort.is-short .tn-thead-sorttext { display: none; }   /* tablehead.js fitSort: no room for a letter and “…” – the arrow alone */
 .tn-thead-count, .tn-thead-info { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tn-thead-count { font-size: var(--tn-fs-body); font-weight: var(--tn-fw-strong); color: var(--tn-text); }
 .tn-thead-info { font-size: var(--tn-fs-label); color: var(--tn-text-2); }
@@ -818,9 +824,14 @@ th.is-sorted { color: var(--tn-text); }
    buttons in the line, sort, layout switch and count on the right. .is-measure is only set for one synchronous measurement (no frame is drawn with it):
    the values of active filters off and the flexible parts at their smallest, so a choice in the head never decides between wide and narrow. */
 .tn-thead.is-wide > .tn-thead-row { gap: var(--tn-s2); padding-left: var(--tn-s3); padding-right: var(--tn-s3); }
-.tn-thead-field { flex: 0 1 var(--tn-sz-260); min-width: var(--tn-sz-180); }
+/* the search field gives way first (down to its 180 px), the filter buttons only after it (0.37, FUN-239): a chosen filter's count badge is not part of
+   the measurement, and the buttons shrinking with the field cut a yes/no label and an options button's chevron */
+.tn-thead-field { flex: 0 1000 var(--tn-sz-260); min-width: var(--tn-sz-180); }
 .tn-thead-filters { display: flex; align-items: center; gap: var(--tn-sp-6); flex: 0 1 auto; min-width: 0; }
 .tn-thead-fbtn { flex: 0 1 auto; min-width: 0; max-width: var(--tn-sz-280); white-space: nowrap; }
+/* a yes/no filter has no value that could shorten: it keeps its width, the chosen values of the other buttons shorten (0.37, FUN-239: at a medium
+   tablet width the label of a yes/no button stuck out 3 px – the wide line is only chosen when every button fits at its smallest, see .is-measure) */
+.tn-thead-fbtn[aria-pressed] { flex-shrink: 0; }
 .tn-thead-fbtn[aria-haspopup] > .tn-icon { display: block; color: var(--tn-text-3); }   /* the chevron; a toggle keeps the pill's tick (only when on) */
 .tn-thead-fbtn.is-on { color: var(--tn-text); }
 .tn-thead-flabel { flex: none; }

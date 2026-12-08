@@ -216,6 +216,15 @@
     }
   }
 
+  /* the width of the first character of a text and “…” in the font of el (what an ellipsis needs at least to be seen) */
+  const measureCv = document.createElement('canvas').getContext('2d');
+  const ellipsisRoom = (el, text) => {
+    const cs = S(el);
+    measureCv.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const first = [...text.trim()][0] || '';
+    return measureCv.measureText(first + '\u2026').width + (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+  };
+
   /* ---- clip: text cut off without an ellipsis ---- */
   const textNodes = [];
   {
@@ -250,6 +259,12 @@
         if (!/^inline/.test(es.display)) break;
       }
       const clamp = s.webkitLineClamp && s.webkitLineClamp !== 'none';
+      /* an ellipsis needs room: a box narrower than one character and “…” shows a cut piece of the text and no “…” at all (0.37, FUN-239: the count
+         “12” of a phone table head was drawn as “1”) */
+      if (overX && ell && el.clientWidth + o.tol < ellipsisRoom(el, n.nodeValue)) {
+        push(findings, { rule: 'clip', sel: `${desc(el.parentElement)} > ${desc(el)}`, where: where(el), px: Math.round(ellipsisRoom(el, n.nodeValue) - el.clientWidth), text: `text cut off, no room for “…”: “${n.nodeValue.trim().slice(0, 40)}” in ${Math.round(el.clientWidth)} px`, rect: R(box), el });
+        break;
+      }
       if ((overX && ell) || (overY && !overX && clamp)) continue;
       push(findings, { rule: 'clip', sel: `${desc(el.parentElement)} > ${desc(el)}`, where: where(el), text: `text cut off without “…”: “${n.nodeValue.trim().slice(0, 40)}”`, rect: R(box), el });
       break;

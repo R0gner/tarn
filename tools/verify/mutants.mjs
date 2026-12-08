@@ -59,6 +59,24 @@ export const MUTANTS = [
     patch: [{ file: 'js/table.js', from: "statusDot(st || 'unknown', stName ? { title: stName } : undefined)", to: "statusDot(st || 'unknown')" }],
   },
   {
+    // 0.37 (FUN-239): the narrow head's count gets only what the sort leaves (before 0.37) – “52” drawn as “5”, no room for “…”
+    id: 'thead-count-squeezed',
+    page: 'gallery', views: ['table'], sizes: ['desktop'], expect: ['clip'],
+    css: '.tn-thead:not(.is-wide) .tn-thead-text { flex: 1 1 0% !important; margin-right: 0 !important; } .tn-thead:not(.is-wide) .tn-thead-sort { flex-shrink: 1 !important; }',
+  },
+  {
+    // 0.37 (FUN-239): a sort name with no room left keeps a sliver of text instead of showing the arrow alone
+    id: 'thead-sort-sliver',
+    page: 'gallery-comfortable', views: ['media'], sizes: ['phone'], expect: ['clip'],
+    css: '.tn-thead-sort.is-short .tn-thead-sorttext { display: block !important; }',
+  },
+  {
+    // 0.37 (FUN-239): the wide head's filter buttons shrink with the search field – an options button's chevron sticks out (and a yes/no label)
+    id: 'thead-filters-shrink',
+    page: 'gallery', views: ['density'], sizes: ['tablet-s'], expect: ['overflow', 'clip'],
+    css: '.tn-thead-field { flex-shrink: 1 !important; }',
+  },
+  {
     id: 'tile-overlap',
     page: 'gallery', views: ['cards'], sizes: ['phone', 'desktop'], expect: ['overlap'],
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',
