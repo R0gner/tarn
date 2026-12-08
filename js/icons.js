@@ -21,6 +21,9 @@ export function icon(name, { size = 16, label } = {}) {
     stroke: 'currentColor', 'stroke-width': +(36 / size).toFixed(3), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', // 1.5 px absolute
     'aria-hidden': label ? null : 'true', role: label ? 'img' : null, 'aria-label': label || null, focusable: 'false',
   });
-  for (const [tag, attrs] of ICONS[name] || []) svg.append(s(tag, attrs));
+  const shapes = ICONS[name];
+  /* an unknown name draws nothing (0.37, FUN-239: “trash” gave an empty button); the mark lets verify name it (geometry rule icon) */
+  if (!shapes) svg.setAttribute('data-icon-missing', String(name));
+  for (const [tag, attrs] of shapes || []) svg.append(s(tag, attrs));
   return svg;
 }

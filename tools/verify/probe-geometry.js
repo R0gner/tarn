@@ -9,6 +9,7 @@
 //   touch      touch target < minTouch px (hit area via elementFromPoint, only with opts.touch)
 //   tiles-ragged  a row of tiles() does not end at the grid's right edge (empty cell, narrow last tile)
 //   wrap-sub   a row sub line with wrapSub is cut off or ends in an ellipsis
+//   icon       a symbol drawn with a name the kit does not have (icon() marks it data-icon-missing; it would be an empty box)
 //   first-line a list row's toggle (table column mobile: 'action') is not centred on the title's first line (0.37: a two-line title's toggle sat under it)
 //   metric-cut a measurement (label or value, .tn-lv-k / .tn-lv-v) is cut: its content is wider than its box
 //   toolbar-title  phone 360–599 px: the toolbar's view title is cut off (the toolbar is crowded)
@@ -106,6 +107,13 @@
     if (ignored(el) || !visible(el)) continue;
     const cs = getComputedStyle(el);
     if (el.scrollWidth > el.clientWidth + o.tol || el.scrollHeight > el.clientHeight + o.tol || cs.textOverflow === 'ellipsis' || cs.whiteSpace === 'nowrap') push(findings, { rule: 'wrap-sub', sel: path(el), where: where(el), px: el.scrollWidth - el.clientWidth, text: `a sub line that wraps is cut off or ends in “…” (“${el.textContent.trim().slice(0, 40)}”)`, rect: R(el.getBoundingClientRect()), el });
+  }
+
+  /* ---- icon: a symbol whose name the kit does not know draws nothing – an empty button, a row without its sign (0.37, FUN-239) ---- */
+  for (const svg of document.querySelectorAll('svg.tn-icon[data-icon-missing]')) {
+    if (ignored(svg)) continue;
+    const host = svg.closest('button, a, [role], .tn-row, tr, li') || svg.parentElement;
+    push(findings, { rule: 'icon', sel: `${desc(svg.parentElement)} > svg.tn-icon`, where: where(svg), text: `unknown symbol “${svg.getAttribute('data-icon-missing')}”${host?.getAttribute?.('aria-label') ? ` in “${host.getAttribute('aria-label').slice(0, 30)}”` : ''}`, rect: R(svg.getBoundingClientRect()), el: svg });
   }
 
   /* ---- first-line: in a table's list row the toggle (mobile: 'action') stands at the title's first line – its centre on the centre of that line,

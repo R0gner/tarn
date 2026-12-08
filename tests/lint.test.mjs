@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lintCss, lintJs, lintHtml, lintLegacy, lintClassified, lintLayers, lintStarter } from '../tools/lint.mjs';
+import { lintCss, lintJs, lintHtml, lintLegacy, lintClassified, lintLayers, lintStarter, iconNames } from '../tools/lint.mjs';
 
 function run(fn, name, src, opts) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tn-lint-'));
@@ -48,6 +48,14 @@ test('JS: innerHTML, timer literals, emoji', () => {
   const r = run(lintJs, 'x.js', `// innerHTML in a comment does not count
 el.innerHTML = s; setTimeout(done, 200); setTimeout(done, ms); const t = 'Fertig ✅';`);
   assert.deepEqual(r.sort(), ['emoji „✅“', 'html innerHTML', 'timer setTimeout(…, 200)'].sort());
+});
+
+test('JS: unknown symbol names as literals (0.37: an unknown name draws an empty symbol)', () => {
+  const icons = iconNames(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'));
+  assert.ok(icons && icons.has('check') && !icons.has('trash'));
+  const r = run(lintJs, 'x.js', `iconButton('trash', { label: 'x' }); icon('check'); button(t('a'), { icon: 'plus', iconAfter: 'nope' });\nconst v = { icon: 'server', iconPressed: "heart-filled", iconMixed: 'gone' }; icon(name);`, { icons });
+  assert.deepEqual(r.filter((x) => x.startsWith('icon')).sort(), ['icon unknown symbol “gone” (node tools/icons.mjs add <lucide-name>)', 'icon unknown symbol “nope” (node tools/icons.mjs add <lucide-name>)', 'icon unknown symbol “trash” (node tools/icons.mjs add <lucide-name>)']);
+  assert.deepEqual(run(lintJs, 'y.js', `iconButton('trash', { label: 'x' })`).filter((x) => x.startsWith('icon')), []);   // without names: no rule
 });
 
 test('JS: native title tooltips', () => {

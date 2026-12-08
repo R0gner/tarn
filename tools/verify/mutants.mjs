@@ -77,6 +77,12 @@ export const MUTANTS = [
     css: '.tn-thead-field { flex-shrink: 1 !important; }',
   },
   {
+    // 0.37 (FUN-239): a symbol name the kit does not have (the Heimkino board asked for “trash”) – an empty button, no word about it
+    id: 'icon-unknown',
+    page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['icon'],
+    patch: [{ file: 'gallery/gallery.js', from: "render: (r) => iconButton('check', { label: `Seen: ${r.title}`", to: "render: (r) => iconButton('trash', { label: `Seen: ${r.title}`" }],
+  },
+  {
     id: 'tile-overlap',
     page: 'gallery', views: ['cards'], sizes: ['phone', 'desktop'], expect: ['overlap'],
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',

@@ -132,7 +132,7 @@ export function globalSearch(cfg, { storeKey }) {
     const long = wantsRun(q, minOf(mode));
     if (failed) return h('div', { class: 'tn-gs-status is-error', role: 'status' }, h('span', null, t('search.failed')),
       button(t('common.retry'), { variant: 'ghost', small: true, onClick: () => { start(q); cur().focus({ preventScroll: true }); } }));
-    if (pending && long) return h('div', { class: 'tn-gs-status', role: 'status' }, icon('loader-circle'), h('span', null, t('search.searching')));
+    if (pending && long) return h('div', { class: 'tn-gs-status', role: 'status' }, icon('spinner'), h('span', null, t('search.searching')));
     if (long && shownQ === q && !shown.rows.length) return h('div', { class: 'tn-gs-status', role: 'status' }, t('search.none', { q: q.trim() }));
     return null;
   }
