@@ -31,10 +31,14 @@ div.tn-app @0,0 1424x900
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
       h1.tn-toolbar-title.tn-ellipsis "Jobs" @252,12 32x20
-      div.tn-toolbar-spacer @288,20 584x0
-      button.tn-fresh {expanded=false} "Updated 2 min. ago" @876,8 128x28
-      button.tn-iconbtn.tn-hide-phone "Reload" @1004,8 28x28
-        svg.tn-icon @1012,12 16x16
+      div.tn-toolbar-spacer @288,20 320x0
+      button.tn-fresh {expanded=false} "Updated 2 min. ago" @612,8 128x28
+      button.tn-iconbtn.tn-hide-phone "Reload" @740,8 28x28
+        svg.tn-icon @748,12 16x16
+      div.tn-gs.is-yielding @772,8 260x28
+        label.tn-search.tn-gs-field @772,8 260x28
+          svg.tn-icon @780,12 16x16
+          input.tn-input [combobox] {expanded=false} "Search jobs and hosts" @772,8 260x28
     main.tn-content @208,44 836x588
       div.tn-filterbar.is-main @224,52 804x68
         div.tn-filter-row @224,60 804x28

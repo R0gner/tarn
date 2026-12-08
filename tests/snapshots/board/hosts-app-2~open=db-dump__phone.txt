@@ -31,8 +31,11 @@ div.tn-app @0,0 392x844
       button.tn-iconbtn.tn-toolbar-back "Back" @4,4 40x40
         svg.tn-icon @16,16 16x16
       h1.tn-toolbar-title.tn-ellipsis "app-2" @52,16 36x20
-      div.tn-toolbar-spacer @92,24 208x0
-      button.tn-fresh {expanded=false} "2 min. ago" @308,4 76x40
+      div.tn-toolbar-spacer @92,24 164x0
+      button.tn-fresh {expanded=false} "2 min. ago" @264,4 76x40
+      div.tn-gs @344,4 40x40
+        button.tn-iconbtn.tn-gs-btn "Search jobs and hosts" @344,4 40x40
+          svg.tn-icon @356,16 16x16
     main.tn-content @0,48 392x704
       div.tn-banner.tn-banner-bad [alert] @12,60 368x36
         svg.tn-icon @24,72 16x16
