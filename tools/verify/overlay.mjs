@@ -2253,7 +2253,7 @@ export const SCENARIOS = [
       const q0 = await io.eval(`${C}.querySelector('.tn-thead-field input').value`);
       if (q0 || (await n()) !== all) left.push('Escape does not clear the search field');
       await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-layout .tn-seg-btn[data-value="grid"]'); await sleep(150);
-      const g = await io.eval(`({ tiles: ${C}.querySelectorAll('.tn-tiles > *').length, rows: ${C}.querySelectorAll('tbody tr[data-key]').length, sort: !${C}.querySelector('.tn-thead-sort').hidden })`);
+      const g = await io.eval(`({ tiles: ${C}.querySelectorAll('.tn-tiles > :not([data-tn-ruler])').length, rows: ${C}.querySelectorAll('tbody tr[data-key]').length, sort: !${C}.querySelector('.tn-thead-sort').hidden })`);
       if (g.tiles !== all || g.rows) left.push(`the layout switch does not draw the rows as a grid (${g.tiles} tiles, ${g.rows} rows)`);
       if (!g.sort) left.push('the grid has no sort button (the table headers are gone)');
       await io.press('.g-whead-demos > .tn-card:first-child .tn-thead-layout .tn-seg-btn[data-value="table"]'); await sleep(150);

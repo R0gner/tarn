@@ -1,5 +1,5 @@
 # gallery #/density · phone 390×844 · dunkel
-div.tn-app @0,0 392x3064
+div.tn-app @0,0 392x3080
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -83,7 +83,7 @@ div.tn-app @0,0 392x3064
         svg.tn-icon @-268,1052 16x16
         span.tn-ellipsis "Buy a switch" @-244,1052 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x3064
+  div.tn-main @0,0 392x3080
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
@@ -93,7 +93,7 @@ div.tn-app @0,0 392x3064
       div.tn-gs @344,4 40x40
         button.tn-iconbtn.tn-gs-btn "Search views, books and authors" @344,4 40x40
           svg.tn-icon @356,16 16x16
-    main.tn-content @0,48 392x3016
+    main.tn-content @0,48 392x3032
       div.tn-tiles @16,256 360x188
         div.tn-stat @16,256 172x88
           div.tn-stat-label @32,268 140x20
@@ -112,8 +112,8 @@ div.tn-app @0,0 392x3064
         div.tn-card-body @0,468 392x296
           div.tn-thead.is-sticky [group] "List head: search, sort, filter" @0,468 392x168
             div.tn-thead-row @0,468 392x52
-              div.tn-thead-text @16,480 168x24
-                div.tn-thead-count.tn-num "2 of 12 jobs" @16,480 168x24
+              div.tn-thead-text @16,480 100x24
+                div.tn-thead-count.tn-num "2 of 12 jobs" @16,480 100x24
               button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Name, Ascending – change" @188,468 88x48
                 span.tn-thead-sorttext "Name" @200,484 44x20
                 span.tn-thead-sortdir @252,484 16x16
@@ -154,21 +154,21 @@ div.tn-app @0,0 392x3064
                 span.tn-sep-dot "·" @248,732 12x20
               td.tn-td-go @356,720 20x20
                 svg.tn-icon @356,720 20x20
-      section.tn-section @16,784 360x700
+      section.tn-section @16,784 360x720
         header.tn-section-head @16,784 360x24
           h2.tn-section-title "Things with measurements" @20,784 356x20
-        section.tn-card.tn-card-flush @16,820 360x664
-          div.tn-card-body @16,820 356x664
-            div.tn-table-wrap.tn-table-click.is-list @16,820 356x664
+        section.tn-card.tn-card-flush @16,820 360x684
+          div.tn-card-body @16,820 356x680
+            div.tn-table-wrap.tn-table-click.is-list @16,820 356x680
               div.tn-table-sortbar @16,820 356x60
                 button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sorted by CPU" @120,824 184x48
                   svg.tn-icon @132,840 20x20
                   svg.tn-icon @276,840 20x20
                 button.tn-iconbtn.tn-table-dir "Descending" @312,824 48x48
                   svg.tn-icon @328,840 20x20
-              table.tn-table @16,880 356x604
+              table.tn-table @16,880 356x620
                 caption.tn-sr "Host services, comfortable" @16,880 0x0
-                td.tn-td-status @32,912 12x12
+                td.tn-td-status @32,904 12x24
                   span.tn-dot.tn-s-ok [img] "OK" @36,912 12x12
                 td.tn-mono.tn-td-title "tv-layout-heal-watch" @60,904 188x20
                 button.tn-iconbtn "Watch tv-layout-heal-watch" @264,892 48x48
@@ -183,9 +183,9 @@ div.tn-app @0,0 392x3064
                   span.tn-lv @280,944 76x24
                     span.tn-lv-k "Restarts" @280,944 60x20
                     span.tn-lv-v "0" @344,944 12x24
-                td.tn-td-go @336,908 20x20
+                td.tn-td-go @336,904 20x24
                   svg.tn-icon @336,908 20x20
-                td.tn-td-status @32,1036 12x12
+                td.tn-td-status @32,1028 12x24
                   span.tn-dot.tn-s-ok [img] "OK" @36,1036 12x12
                 td.tn-mono.tn-td-title "victoria-metrics" @60,1032 188x20
                 button.tn-iconbtn "Watch victoria-metrics" @264,1020 48x48
@@ -200,9 +200,9 @@ div.tn-app @0,0 392x3064
                   span.tn-lv @280,1068 76x24
                     span.tn-lv-k "Restarts" @280,1072 60x20
                     span.tn-lv-v "0" @344,1068 12x24
-                td.tn-td-go @336,1032 20x20
+                td.tn-td-go @336,1028 20x24
                   svg.tn-icon @336,1032 20x20
-                td.tn-td-status @32,1140 12x12
+                td.tn-td-status @32,1132 12x24
                   span.tn-dot.tn-s-ok [img] "OK" @36,1140 12x12
                 td.tn-mono.tn-td-title "caddy" @60,1132 188x20
                 button.tn-iconbtn "Watch caddy" @264,1120 48x48
@@ -217,137 +217,137 @@ div.tn-app @0,0 392x3064
                   span.tn-lv @280,1168 76x24
                     span.tn-lv-k "Restarts" @280,1172 60x20
                     span.tn-lv-v "1" @344,1168 12x24
-                td.tn-td-go @336,1132 20x20
+                td.tn-td-go @336,1132 20x24
                   svg.tn-icon @336,1132 20x20
-                td.tn-td-status @32,1240 12x12
+                td.tn-td-status @32,1232 12x24
                   span.tn-dot.tn-s-bad [img] "Error" @36,1240 12x12
-                td.tn-mono.tn-td-title "homelab-board-updater" @60,1224 188x44
+                td.tn-mono.tn-td-title "homelab-board-updater" @60,1236 188x44
                 button.tn-iconbtn "Watch homelab-board-updater" @264,1220 48x48
                   svg.tn-icon @280,1236 20x20
-                td.tn-td-metrics @60,1272 296x48
-                  span.tn-lv @60,1272 84x24
-                    span.tn-lv-k "CPU" @60,1272 32x20
-                    span.tn-lv-v "–" @100,1272 8x24
-                  span.tn-lv @160,1272 104x24
-                    span.tn-lv-k "RAM" @160,1272 32x20
-                    span.tn-lv-v "312 MB" @200,1272 64x24
-                  span.tn-lv @280,1272 76x48
-                    span.tn-lv-k "Restarts" @280,1272 60x20
-                    span.tn-lv-v "14" @280,1296 24x24
-                td.tn-td-m @60,1320 296x24
-                  span.tn-badge.tn-badge-bad "failed" @60,1320 52x24
-                td.tn-td-go @336,1236 20x20
+                td.tn-td-metrics @60,1280 296x48
+                  span.tn-lv @60,1280 84x24
+                    span.tn-lv-k "CPU" @60,1284 32x20
+                    span.tn-lv-v "–" @100,1280 8x24
+                  span.tn-lv @160,1280 104x24
+                    span.tn-lv-k "RAM" @160,1284 32x20
+                    span.tn-lv-v "312 MB" @200,1280 64x24
+                  span.tn-lv @280,1284 76x48
+                    span.tn-lv-k "Restarts" @280,1284 60x20
+                    span.tn-lv-v "14" @280,1304 24x24
+                td.tn-td-m @60,1332 296x24
+                  span.tn-badge.tn-badge-bad "failed" @60,1332 52x24
+                td.tn-td-go @336,1232 20x24
                   svg.tn-icon @336,1236 20x20
-                td.tn-td-status @32,1388 12x12
-                  span.tn-dot.tn-s-off [img] "Off" @36,1388 12x12
-                td.tn-mono.tn-td-title "backup-offsite-rclone-nightly" @60,1372 188x44
-                button.tn-iconbtn "Watch backup-offsite-rclone-nightly" @264,1372 48x48
-                  svg.tn-icon @280,1384 20x20
-                td.tn-td-metrics @60,1420 296x24
-                  span.tn-lv @60,1420 84x24
-                    span.tn-lv-k "CPU" @60,1424 32x20
-                    span.tn-lv-v "–" @100,1420 8x24
-                  span.tn-lv @160,1420 104x24
-                    span.tn-lv-k "RAM" @160,1424 32x20
-                    span.tn-lv-v "–" @200,1420 8x24
-                  span.tn-lv @280,1420 76x24
-                    span.tn-lv-k "Restarts" @280,1424 60x20
-                    span.tn-lv-v "2" @344,1420 12x24
-                td.tn-td-m @60,1448 296x24
-                  span.tn-badge.tn-badge-off "stopped" @60,1448 68x24
-                td.tn-td-go @336,1384 20x20
-                  svg.tn-icon @336,1384 20x20
-      section.tn-section @16,1504 360x1052
-        header.tn-section-head @16,1504 360x24
-          h2.tn-section-title "Shelf" @20,1508 356x20
-        div.tn-grow @16,1540 360x1016
-          div.tn-mgrid [list] @16,1540 360x1016
-            div.tn-mcard [listitem] @16,1540 172x320
-              button.tn-mcard-body.tn-mcard-btn @16,1540 172x320
-                span.tn-mcard-media @16,1540 172x260
-                  img.tn-mcard-img @16,1540 172x256
-                span.tn-mcard-cap @16,1812 168x48
-                  span.tn-mcard-title.tn-clamp "The Quiet Harbour" @16,1812 168x24
-                  span.tn-mcard-line.tn-ellipsis "1951" @16,1840 168x20
-              span.tn-mcard-action @136,1548 48x48
-                button.tn-iconbtn "Bookmark The Quiet Harbour" @136,1548 48x48
-                  svg.tn-icon @148,1560 20x20
-            div.tn-mcard [listitem] @200,1540 172x344
-              button.tn-mcard-body.tn-mcard-btn @200,1540 172x344
-                span.tn-mcard-media @200,1540 172x260
-                  img.tn-mcard-img @204,1540 172x256
-                  span.tn-mcard-corner "3.5 / 5" @208,1768 56x24
-                span.tn-mcard-cap @200,1812 168x72
-                  span.tn-mcard-title.tn-clamp "The Northern Machine" @200,1812 168x48
-                  span.tn-mcard-line.tn-ellipsis "1988" @200,1864 168x20
-              span.tn-mcard-action @320,1548 48x48
-                button.tn-iconbtn "Bookmark The Northern Machine" @320,1548 48x48
-                  svg.tn-icon @336,1560 20x20
-            div.tn-mcard [listitem] @16,1900 172x320
-              button.tn-mcard-body.tn-mcard-btn @16,1900 172x320
-                span.tn-mcard-media @16,1900 172x260
-                  img.tn-mcard-img @16,1904 172x256
-                  span.tn-mcard-corner "5 / 5" @24,2128 44x24
-                span.tn-mcard-cap @16,2172 168x48
-                  span.tn-mcard-title.tn-clamp "The Paper Atlas" @16,2172 168x24
-                  span.tn-mcard-line.tn-ellipsis "2025" @16,2200 168x20
-              span.tn-mcard-action @136,1908 48x48
-                button.tn-iconbtn "Bookmark The Paper Atlas" @136,1908 48x48
-                  svg.tn-icon @148,1920 20x20
-            div.tn-mcard [listitem] @200,1900 172x320
-              button.tn-mcard-body.tn-mcard-btn @200,1900 172x320
-                span.tn-mcard-media @200,1900 172x260
-                  img.tn-mcard-img @204,1904 172x256
-                  span.tn-mcard-badge @208,1908 64x24
-                    span.tn-badge.tn-badge-warn "On loan" @208,1908 64x24
-                  span.tn-mcard-corner "3 / 5" @208,2128 44x24
-                span.tn-mcard-cap @200,2172 168x48
-                  span.tn-mcard-title.tn-clamp "The Salt Road" @200,2172 168x24
-                  span.tn-mcard-line.tn-ellipsis "1987" @200,2200 168x20
-              span.tn-mcard-action @320,1908 48x48
-                button.tn-iconbtn "Bookmark The Salt Road" @320,1908 48x48
-                  svg.tn-icon @336,1920 20x20
-            div.tn-mcard [listitem] @16,2236 172x320
-              button.tn-mcard-body.tn-mcard-btn @16,2236 172x320
-                span.tn-mcard-media @16,2236 172x260
-                  img.tn-mcard-img @16,2236 172x256
-                  span.tn-mcard-corner "4.5 / 5" @24,2464 56x24
-                span.tn-mcard-cap @16,2508 168x48
-                  span.tn-mcard-title.tn-clamp "The Glass Letters" @16,2508 168x24
-                  span.tn-mcard-line.tn-ellipsis "2024" @16,2536 168x20
-              span.tn-mcard-action @136,2244 48x48
-                button.tn-iconbtn "Bookmark The Glass Letters" @136,2244 48x48
-                  svg.tn-icon @148,2256 20x20
-            div.tn-mcard [listitem] @200,2236 172x320
-              button.tn-mcard-body.tn-mcard-btn @200,2236 172x320
-                span.tn-mcard-media @200,2236 172x260
-                  img.tn-mcard-img @204,2236 172x256
-                  span.tn-mcard-corner "2.5 / 5" @208,2464 56x24
-                span.tn-mcard-cap @200,2508 168x48
-                  span.tn-mcard-title.tn-clamp "The Hidden Archive" @200,2508 168x24
-                  span.tn-mcard-line.tn-ellipsis "1986" @200,2536 168x20
-              span.tn-mcard-action @320,2244 48x48
-                button.tn-iconbtn "Bookmark The Hidden Archive" @320,2244 48x48
-                  svg.tn-icon @336,2256 20x20
-          div.tn-grow-end @16,2556 360x0
-      section.tn-card @16,2576 360x468
-        header.tn-card-head @16,2580 356x48
-          div.tn-card-heading @32,2592 324x24
-            h3.tn-card-title "What opens from the view" @32,2592 324x24
-        div.tn-card-body @16,2628 356x420
-          button.tn-iconbtn {expanded=false} "Actions" @32,2644 48x48
-            svg.tn-icon @48,2660 20x20
-          button.tn-btn.tn-btn-default @96,2644 116x48
-          button.tn-btn.tn-btn-danger @228,2644 96x48
-          button.tn-iconbtn "Hint" @32,2712 48x48
-            svg.tn-icon @48,2728 20x20
-          div.tn-seg [radiogroup] "Period" @96,2708 220x60
-            button.tn-seg-btn [radio] {checked=false} @100,2712 60x48
-            button.tn-seg-btn [radio] {checked=true} @164,2712 72x48
-            button.tn-seg-btn [radio] {checked=false} @236,2712 80x48
-          label.tn-tick.tn-toggle @32,2784 108x52
-            input.tn-tick-input [switch] @32,2784 0x0
-            span.tn-toggle-track @32,2792 48x28
-              span.tn-toggle-thumb @56,2796 20x20
-            span.tn-tick-text @92,2796 48x24
-              span.tn-tick-label "Alerts" @92,2796 48x24
+                td.tn-td-status @32,1392 12x24
+                  span.tn-dot.tn-s-off [img] "Off" @36,1400 12x12
+                td.tn-mono.tn-td-title "backup-offsite-rclone-nightly" @60,1392 188x44
+                button.tn-iconbtn "Watch backup-offsite-rclone-nightly" @264,1380 48x48
+                  svg.tn-icon @280,1392 20x20
+                td.tn-td-metrics @60,1440 296x24
+                  span.tn-lv @60,1440 84x24
+                    span.tn-lv-k "CPU" @60,1440 32x20
+                    span.tn-lv-v "–" @100,1440 8x24
+                  span.tn-lv @160,1440 104x24
+                    span.tn-lv-k "RAM" @160,1440 32x20
+                    span.tn-lv-v "–" @200,1440 8x24
+                  span.tn-lv @280,1440 76x24
+                    span.tn-lv-k "Restarts" @280,1440 60x20
+                    span.tn-lv-v "2" @344,1440 12x24
+                td.tn-td-m @60,1464 296x24
+                  span.tn-badge.tn-badge-off "stopped" @60,1464 68x24
+                td.tn-td-go @336,1392 20x24
+                  svg.tn-icon @336,1392 20x20
+      section.tn-section @16,1520 360x1052
+        header.tn-section-head @16,1520 360x24
+          h2.tn-section-title "Shelf" @20,1524 356x20
+        div.tn-grow @16,1556 360x1016
+          div.tn-mgrid [list] @16,1556 360x1016
+            div.tn-mcard [listitem] @16,1556 172x320
+              button.tn-mcard-body.tn-mcard-btn @16,1556 172x320
+                span.tn-mcard-media @16,1556 172x260
+                  img.tn-mcard-img @16,1560 172x256
+                span.tn-mcard-cap @16,1828 168x48
+                  span.tn-mcard-title.tn-clamp "The Quiet Harbour" @16,1828 168x24
+                  span.tn-mcard-line.tn-ellipsis "1951" @16,1856 168x20
+              span.tn-mcard-action @136,1564 48x48
+                button.tn-iconbtn "Bookmark The Quiet Harbour" @136,1564 48x48
+                  svg.tn-icon @148,1576 20x20
+            div.tn-mcard [listitem] @200,1556 172x344
+              button.tn-mcard-body.tn-mcard-btn @200,1556 172x344
+                span.tn-mcard-media @200,1556 172x260
+                  img.tn-mcard-img @204,1560 172x256
+                  span.tn-mcard-corner "3.5 / 5" @208,1788 56x24
+                span.tn-mcard-cap @200,1828 168x72
+                  span.tn-mcard-title.tn-clamp "The Northern Machine" @200,1828 168x48
+                  span.tn-mcard-line.tn-ellipsis "1988" @200,1880 168x20
+              span.tn-mcard-action @320,1564 48x48
+                button.tn-iconbtn "Bookmark The Northern Machine" @320,1564 48x48
+                  svg.tn-icon @336,1576 20x20
+            div.tn-mcard [listitem] @16,1920 172x320
+              button.tn-mcard-body.tn-mcard-btn @16,1920 172x320
+                span.tn-mcard-media @16,1920 172x260
+                  img.tn-mcard-img @16,1920 172x256
+                  span.tn-mcard-corner "5 / 5" @24,2148 44x24
+                span.tn-mcard-cap @16,2188 168x48
+                  span.tn-mcard-title.tn-clamp "The Paper Atlas" @16,2188 168x24
+                  span.tn-mcard-line.tn-ellipsis "2025" @16,2216 168x20
+              span.tn-mcard-action @136,1924 48x48
+                button.tn-iconbtn "Bookmark The Paper Atlas" @136,1924 48x48
+                  svg.tn-icon @148,1940 20x20
+            div.tn-mcard [listitem] @200,1920 172x320
+              button.tn-mcard-body.tn-mcard-btn @200,1920 172x320
+                span.tn-mcard-media @200,1920 172x260
+                  img.tn-mcard-img @204,1920 172x256
+                  span.tn-mcard-badge @208,1924 64x24
+                    span.tn-badge.tn-badge-warn "On loan" @208,1924 64x24
+                  span.tn-mcard-corner "3 / 5" @208,2148 44x24
+                span.tn-mcard-cap @200,2188 168x48
+                  span.tn-mcard-title.tn-clamp "The Salt Road" @200,2188 168x24
+                  span.tn-mcard-line.tn-ellipsis "1987" @200,2216 168x20
+              span.tn-mcard-action @320,1924 48x48
+                button.tn-iconbtn "Bookmark The Salt Road" @320,1924 48x48
+                  svg.tn-icon @336,1940 20x20
+            div.tn-mcard [listitem] @16,2256 172x320
+              button.tn-mcard-body.tn-mcard-btn @16,2256 172x320
+                span.tn-mcard-media @16,2256 172x260
+                  img.tn-mcard-img @16,2256 172x256
+                  span.tn-mcard-corner "4.5 / 5" @24,2484 56x24
+                span.tn-mcard-cap @16,2524 168x48
+                  span.tn-mcard-title.tn-clamp "The Glass Letters" @16,2524 168x24
+                  span.tn-mcard-line.tn-ellipsis "2024" @16,2552 168x20
+              span.tn-mcard-action @136,2260 48x48
+                button.tn-iconbtn "Bookmark The Glass Letters" @136,2260 48x48
+                  svg.tn-icon @148,2276 20x20
+            div.tn-mcard [listitem] @200,2256 172x320
+              button.tn-mcard-body.tn-mcard-btn @200,2256 172x320
+                span.tn-mcard-media @200,2256 172x260
+                  img.tn-mcard-img @204,2256 172x256
+                  span.tn-mcard-corner "2.5 / 5" @208,2484 56x24
+                span.tn-mcard-cap @200,2524 168x48
+                  span.tn-mcard-title.tn-clamp "The Hidden Archive" @200,2524 168x24
+                  span.tn-mcard-line.tn-ellipsis "1986" @200,2552 168x20
+              span.tn-mcard-action @320,2260 48x48
+                button.tn-iconbtn "Bookmark The Hidden Archive" @320,2260 48x48
+                  svg.tn-icon @336,2276 20x20
+          div.tn-grow-end @16,2576 360x0
+      section.tn-card @16,2596 360x468
+        header.tn-card-head @16,2596 356x48
+          div.tn-card-heading @32,2608 324x24
+            h3.tn-card-title "What opens from the view" @32,2608 324x24
+        div.tn-card-body @16,2644 356x420
+          button.tn-iconbtn {expanded=false} "Actions" @32,2660 48x48
+            svg.tn-icon @48,2676 20x20
+          button.tn-btn.tn-btn-default @96,2660 116x48
+          button.tn-btn.tn-btn-danger @228,2660 96x48
+          button.tn-iconbtn "Hint" @32,2732 48x48
+            svg.tn-icon @48,2744 20x20
+          div.tn-seg [radiogroup] "Period" @96,2724 220x60
+            button.tn-seg-btn [radio] {checked=false} @100,2732 60x48
+            button.tn-seg-btn [radio] {checked=true} @164,2732 72x48
+            button.tn-seg-btn [radio] {checked=false} @236,2732 80x48
+          label.tn-tick.tn-toggle @32,2800 108x52
+            input.tn-tick-input [switch] @32,2800 0x0
+            span.tn-toggle-track @32,2812 48x28
+              span.tn-toggle-thumb @56,2816 20x20
+            span.tn-tick-text @92,2812 48x24
+              span.tn-tick-label "Alerts" @92,2812 48x24

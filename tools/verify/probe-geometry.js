@@ -92,7 +92,7 @@
   /* ---- tiles-ragged: the rows of a tile grid close: every row ends at the right edge of the grid and starts at the left one (no empty cell, no narrow last tile) ---- */
   for (const el of document.querySelectorAll('.tn-tiles')) {
     if (ignored(el) || !visible(el)) continue;
-    const g = el.getBoundingClientRect(), kids = [...el.children].filter((c) => c.checkVisibility && c.checkVisibility());
+    const g = el.getBoundingClientRect(), kids = [...el.children].filter((c) => !c.hasAttribute('data-tn-ruler') && c.checkVisibility && c.checkVisibility());
     const rowsMap = new Map();
     for (const k of kids) { const r = k.getBoundingClientRect(), top = Math.round(r.top / 4); (rowsMap.get(top) || rowsMap.set(top, []).get(top)).push(r); }
     if (rowsMap.size < 2) continue;

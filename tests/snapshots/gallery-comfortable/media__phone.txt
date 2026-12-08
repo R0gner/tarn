@@ -425,12 +425,11 @@ div.tn-app @0,0 392x12104
             div.tn-card-body @36,4168 324x3796
               div.tn-thead.is-sticky [group] "Books: search, filter, sort, layout" @36,4168 324x64
                 div.tn-thead-row @36,4168 324x64
-                  div.tn-thead-text @52,4188 0x24
-                    div.tn-thead-count.tn-num "120 books" @52,4188 0x24
-                  button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Title, Ascending – change" @56,4176 76x48
-                    span.tn-thead-sorttext "Title" @68,4188 32x20
-                    span.tn-thead-sortdir @108,4192 16x16
-                      svg.tn-icon @108,4192 16x16
+                  div.tn-thead-text @52,4188 28x24
+                    div.tn-thead-count.tn-num "120 books" @52,4188 28x24
+                  button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Title, Ascending – change" @84,4176 48x48
+                    span.tn-thead-sortdir @100,4192 16x16
+                      svg.tn-icon @100,4192 16x16
                   div.tn-seg.tn-seg-sm.tn-thead-layout [radiogroup] "Layout" @140,4172 104x60
                     button.tn-seg-btn [radio] {checked=true} "Covers" @140,4176 48x48
                       svg.tn-icon @156,4188 20x20

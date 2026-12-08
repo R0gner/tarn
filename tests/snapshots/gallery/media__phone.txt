@@ -425,8 +425,8 @@ div.tn-app @0,0 392x8052
             div.tn-card-body @28,2748 340x1852
               div.tn-thead.is-sticky [group] "Books: search, filter, sort, layout" @28,2748 340x48
                 div.tn-thead-row @28,2748 340x48
-                  div.tn-thead-text @40,2760 80x20
-                    div.tn-thead-count.tn-num "120 books" @40,2760 80x20
+                  div.tn-thead-text @40,2760 68x20
+                    div.tn-thead-count.tn-num "120 books" @40,2760 68x20
                   button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Title, Ascending – change" @120,2752 60x36
                     span.tn-thead-sorttext "Title" @128,2760 24x16
                     span.tn-thead-sortdir @160,2764 16x16
