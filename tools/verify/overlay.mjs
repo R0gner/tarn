@@ -1115,10 +1115,12 @@ export const SCENARIOS = [
         await io.page.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' });
         await io.page.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
         if (!(await io.until(`location.hash.includes('open=media-scan')`, 1000))) left.push(`Enter on the focused card does not open its detail (${await io.eval('location.hash')})`);
-        await io.eval('(() => { window.tnApp.closeDetail(); return true; })()'); await io.gone('dialog.tn-sheet[open], .tn-inspector:not([hidden])', 600);
+        await io.eval('(() => { window.tnApp.closeDetail(); return true; })()'); await io.gone('dialog.tn-sheet[open], .tn-inspector:not([hidden])', 1500);
       }
+      // the content takes its full width again once the detail is closed (the inspector beside it): tap the menu only when the layout stands still
+      await io.settle();
       await io.press('.g-card-click-menu [aria-label="Media scan actions"]');
-      const menu = await io.until(`!!document.querySelector('.tn-menu:not([hidden])')`, 800);
+      const menu = await io.until(`!!document.querySelector('.tn-menu:not([hidden])')`, 1500);
       if (!menu) left.push('the menu inside the card does not open on a tap');
       if ((await io.eval('location.hash')).includes('open=media-scan')) left.push('a tap on the menu inside the card opens the detail of the card');
       return left;
