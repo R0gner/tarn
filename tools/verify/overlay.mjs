@@ -1070,6 +1070,29 @@ export const SCENARIOS = [
     } },
   { id: 'sheet', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open]', focus: true,
     open: (io) => io.press('.tn-btn', 'Open sheet') },
+  { id: 'segmented-disabled', page: 'gallery', hash: 'controls', overlay: '.tn-tooltip:not([hidden])', focus: false,
+    // 0.34 (K7, FUN-227): an option that cannot be chosen – a tap on it changes nothing and shows its reason in the hint; it is aria-disabled with the
+    // reason as its description; the arrow keys step over it
+    open: async (io) => { await io.press('.g-seg-locked .tn-seg-btn', 'After seeding'); await io.until(`!!document.querySelector('.tn-tooltip:not([hidden])')`, 600); },
+    assert: async (io) => {
+      const left = [];
+      const st = await io.eval(`(() => { const b = [...document.querySelectorAll('.g-seg-locked .tn-seg-btn')]; const d = b.find((x) => x.textContent.includes('After seeding'));
+        const why = d && document.getElementById(d.getAttribute('aria-describedby') || '');
+        return { checked: b.map((x) => x.getAttribute('aria-checked')).join(','), disabled: d?.getAttribute('aria-disabled'), why: why?.textContent || null,
+          out: document.querySelector('.g-seg-locked-out')?.textContent, tip: document.querySelector('.tn-tooltip:not([hidden])')?.textContent || null }; })()`);
+      if (st.checked !== 'true,false,false') left.push(`a tap on the locked option changed the choice (${st.checked})`);
+      if (st.out !== 'Order: now') left.push(`a tap on the locked option called onChange (${st.out})`);
+      if (st.disabled !== 'true') left.push('the locked option is not aria-disabled');
+      if (!st.why?.includes('H&R')) left.push('the locked option has no description with its reason');
+      if (!st.tip?.includes('H&R')) left.push(`a tap on the locked option does not show its reason (hint: ${st.tip})`);
+      if (!io.mobile) {
+        await io.eval(`(() => { document.querySelector('.g-seg-locked .tn-seg-btn[aria-checked="true"]').focus(); return true; })()`);
+        await io.key('ArrowRight', 39); await sleep(60);
+        const k = await io.eval(`[...document.querySelectorAll('.g-seg-locked .tn-seg-btn')].map((x) => x.getAttribute('aria-checked')).join(',') + ' ' + document.querySelector('.g-seg-locked-out').textContent`);
+        if (k !== 'false,false,true Order: night') left.push(`ArrowRight from the first option does not step over the locked one (${k})`);
+      }
+      return left;
+    } },
   { id: 'sheet-foot-wrap', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open] .tn-sheet-foot', focus: false,
     // 0.34 (K7, FUN-227): three long buttons in a sheet's foot – on a phone they wrap onto rows that fill the width, wider they stand on the right;
     // no button runs out of the sheet or the screen

@@ -19,6 +19,7 @@ import { swipeAxis, paneOffset, paneRelease, paneProgress, scrollsSideways } fro
  * @property {(from: number, to: number, p: number, animate: boolean) => void} marker the marker between option `from` and `to` at progress p
  * @property {(i: number, slide: HTMLElement | null) => void} commit switch to part i (slide: its drawn content, null with reduced motion)
  * @property {() => void} rest the marker back to the plain look (no gesture)
+ * @property {(i: number) => boolean} [allowed] whether part i can be reached (0.34: a disabled segmented option is an end, like the last part)
  */
 
 /** Whether a touch on `target` belongs to something inside `area` that takes sideways gestures itself. @param {EventTarget | null} target @param {HTMLElement} area */
@@ -86,7 +87,7 @@ export function paneSwipe(area, track, on) {
     g.dir = dir;
     const { index, n } = on.at();
     const i = index + dir;
-    if (!dir || i < 0 || i >= n) return;
+    if (!dir || i < 0 || i >= n || on.allowed?.(i) === false) return;   // a disabled neighbour (segmented option, 0.34) is an end
     const sl = on.render(i);
     sl.classList.add('tn-segpane-next');
     sl.style.left = `${dir * 100}%`;

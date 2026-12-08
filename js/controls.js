@@ -9,7 +9,7 @@ import { markerAt } from './swipe-data.js';
 
 /** @typedef {import('./dom.js').Child} Child */
 /** @typedef {import('./primitives.js').Status} Status */
-/** @typedef {{ value: any, label?: string, icon?: string, title?: string, count?: number | string | null, tone?: Status }} SegmentedOption An option without a label is icon-only and needs a title (aria-label and hint). count shows a counter behind the label, coloured by tone (as in the sidebar). */
+/** @typedef {{ value: any, label?: string, icon?: string, title?: string, count?: number | string | null, tone?: Status, disabled?: boolean, reason?: string }} SegmentedOption An option without a label is icon-only and needs a title (aria-label and hint). count shows a counter behind the label, coloured by tone (as in the sidebar). disabled (0.34): the option cannot be chosen (muted, skipped by the arrow keys and the swipe); reason says why – the hint on hover, focus and on a tap, and its description for screen readers. */
 /** @typedef {{ options: SegmentedOption[], value?: any, onChange?: (value: any) => void, label?: string, small?: boolean, className?: string, pane?: (value: any) => Child, swipe?: boolean }} SegmentedOptions pane: draws the content of an option – segmented() then returns the control with the content below it; swipe (with pane): on touch a sideways swipe on the content switches to the neighbour. */
 /** @typedef {HTMLElement & { setValue: (value: any) => void, readonly value: any }} SegmentedElement setValue() fires no onChange. */
 /** @typedef {{ id: string, label: Child, count?: number | string | null, tone?: Status, render?: () => Child }} TabDef */
@@ -32,13 +32,18 @@ import { markerAt } from './swipe-data.js';
 export function segmented({ options, value, onChange, label, small, className, pane, swipe }) {
   let cur = value ?? options[0]?.value;
   const btns = options.map((o) => {
+    /* a disabled option stays focusable (aria-disabled, not disabled) so that its reason can be read: hint on hover and focus, on a tap at once */
+    const why = o.disabled && o.reason ? h('span', { id: nextId('tn-seg-why'), hidden: true }, o.reason) : null;
     const b = h('button', {
       class: 'tn-seg-btn', type: 'button', role: 'radio', 'data-value': String(o.value), 'aria-label': !o.label ? (o.title || String(o.value)) : null,
-      onclick: () => set(o.value, true),
+      'aria-disabled': o.disabled ? 'true' : null, 'aria-describedby': why ? why.id : null,
+      onclick: () => { if (o.disabled) { if (o.reason) flashTooltip(b, o.reason); return; } set(o.value, true); },
     }, o.icon && icon(o.icon), o.label && h('span', null, o.label),
-    o.count != null && o.count !== '' && h('span', { class: cls('tn-badge', 'tn-badge-' + (o.tone || 'neutral'), 'tn-badge-count') }, String(o.count)));
+    o.count != null && o.count !== '' && h('span', { class: cls('tn-badge', 'tn-badge-' + (o.tone || 'neutral'), 'tn-badge-count') }, String(o.count)), why);
+    if (o.disabled && o.reason) return tooltip(b, o.label ? o.reason : `${o.title || String(o.value)}: ${o.reason}`);
     return o.label ? b : tooltip(b, o.title || String(o.value)); // icon-only button: hint
   });
+  const allowed = (/** @type {number} */ i) => !options[i]?.disabled;
   const marker = pane && swipe ? h('span', { class: 'tn-seg-marker', 'aria-hidden': 'true' }) : null;
   const ctl = h('div', { class: cls('tn-seg', small && 'tn-seg-sm', !pane && className), role: 'radiogroup', 'aria-label': label || null, onkeydown: key }, marker, btns);
   /** the content of the current option (only with pane) */
@@ -65,6 +70,7 @@ export function segmented({ options, value, onChange, label, small, className, p
     const span = (/** @type {number} */ i) => ({ x: btns[i].offsetLeft, w: btns[i].offsetWidth });
     paneSwipe(area, track, {
       at: () => ({ index: idx(), n: options.length }),
+      allowed,
       render: (i) => h('div', { class: 'tn-segpane-body' }, draw(options[i].value)),
       marker: (from, to, p, animate) => {
         const a = span(from), m = markerAt(a, span(to), p);
@@ -86,7 +92,10 @@ export function segmented({ options, value, onChange, label, small, className, p
     const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!d) return;
     e.preventDefault();
-    const i = (options.findIndex((o) => o.value === cur) + d + options.length) % options.length;
+    /* the next option that can be chosen (a disabled one is skipped); none: stay */
+    let i = options.findIndex((o) => o.value === cur);
+    for (let k = 0; k < options.length; k++) { i = (i + d + options.length) % options.length; if (allowed(i)) break; }
+    if (!allowed(i)) return;
     set(options[i].value, true); btns[i].focus();
   }
   sync();
@@ -211,6 +220,11 @@ function showTooltip(target, text) {
   tipEl.textContent = t;
   showOverlay(tipEl, undefined, target);
   placeAbove(tipEl, target.getBoundingClientRect());
+}
+/** The hint of a target at once, held as after a long press (a tap on a disabled segment shows why). @param {HTMLElement} target @param {string} text */
+function flashTooltip(target, text) {
+  clearTimeout(tipTimer); showTooltip(target, text);
+  clearTimeout(tipHold); tipHold = setTimeout(hideTooltip, TIP_TOUCH_HOLD);
 }
 export function hideTooltip() { clearTimeout(tipTimer); clearTimeout(tipHold); if (tipEl) hideOverlay(tipEl); tipFor = null; }
 window.addEventListener('scroll', () => { if (tipFor) hideTooltip(); }, { capture: true, passive: true });

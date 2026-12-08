@@ -164,6 +164,10 @@
 .tn-seg-btn.is-down { background: var(--tn-press); }
 .tn-seg-btn[aria-checked="true"] { background: var(--tn-card); color: var(--tn-text); box-shadow: 0 0 0 1px var(--tn-border); }
 .tn-seg-sm .tn-seg-btn { min-height: var(--tn-seg-sm-h); padding: 0 var(--tn-s2); }
+/* an option that cannot be chosen (0.34): muted, no hover or press; a tap shows the reason in the hint */
+.tn-seg-btn[aria-disabled="true"] { color: var(--tn-text-3); cursor: not-allowed; }
+.tn-seg-btn[aria-disabled="true"].is-down { background: transparent; }
+@media (hover: hover) { .tn-seg-btn[aria-disabled="true"]:hover { background: transparent; color: var(--tn-text-3); } }
 /* segmented with its content (segmented({ pane })): the control above the content of the chosen option, the same gap as stack() */
 .tn-segset { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s4); align-content: start; min-width: 0; }
 .tn-segbar { display: flex; min-width: 0; }

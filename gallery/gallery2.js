@@ -44,17 +44,21 @@ const SWIPE_PHOTOS = ['./img/photo-1.svg', './img/photo-2.svg', './img/photo-3.s
 export function viewControls() {
   const out = h('span', { class: 'g-state-l' }, 'Selection: 24h');
   const seg = segmented({ options: [{ value: '24h', label: '24 h' }, { value: '7d', label: '7 days' }, { value: '30d', label: '30 days' }], value: '24h', label: 'Time range', onChange: (v) => { out.textContent = `Selection: ${v}`; } });
+  const lockedOut = h('span', { class: 'g-state-l g-seg-locked-out' }, 'Order: now');
+  const locked = segmented({ className: 'g-seg-locked', label: 'Order', value: 'now', onChange: (v) => { lockedOut.textContent = `Order: ${v}`; },
+    options: [{ value: 'now', label: 'Swap now' }, { value: 'seeded', label: 'After seeding', disabled: true, reason: 'The old release is under H&R for 3 more days' }, { value: 'night', label: 'Tonight' }] });
   const runsFor = (n, seed, failEvery = 0) => runs(n, seed, failEvery);
   const logEntries = null; // log() lives in the feedback view
   void logEntries;
   return [
     h('p', { class: 'g-intro' }, 'Primitives are small, self-contained controls. All keyboard operable, touch targets at least 40 px, animation only via transform/opacity.'),
     h('div', { class: 'g-grid2' },
-      demo('segmented()', `segmented({ options: [{ value: '24h', label: '24 h' }, …], value, label: 'Time range',\n  onChange: (v) => … })   // arrow keys switch; el.setValue(v)\n// an option with { count: 2, tone: 'bad' } shows a counter like the sidebar`,
+      demo('segmented()', `segmented({ options: [{ value: '24h', label: '24 h' }, …], value, label: 'Time range',\n  onChange: (v) => … })   // arrow keys switch; el.setValue(v)\n// an option with { count: 2, tone: 'bad' } shows a counter like the sidebar\n// { disabled: true, reason } (0.34): cannot be chosen, the keys and the swipe skip it; a tap, hover or focus shows the reason`,
         h('div', { class: 'g-stage-col' }, state('normal', seg), out,
           state('small', segmented({ small: true, options: [{ value: 'a', label: 'All' }, { value: 'f', label: 'Errors' }, { value: 'w', label: 'Warnings' }], value: 'f' })),
           state('with icons', segmented({ options: [{ value: 'l', icon: 'list', title: 'List' }, { value: 'g', icon: 'grid', title: 'Tiles' }], value: 'l', label: 'Layout' })),
-          state('with counters', segmented({ small: true, options: [{ value: 'j', label: 'Jobs' }, { value: 't', label: 'Timers', count: 2, tone: 'bad' }, { value: 'c', label: 'Cron', count: 1, tone: 'warn' }], value: 'j', label: 'Kind' })))),
+          state('with counters', segmented({ small: true, options: [{ value: 'j', label: 'Jobs' }, { value: 't', label: 'Timers', count: 2, tone: 'bad' }, { value: 'c', label: 'Cron', count: 1, tone: 'warn' }], value: 'j', label: 'Kind' })),
+          state('an option locked, with its reason', locked), lockedOut)),
       demo('tooltip() and hint', `iconButton('info', { label: 'Info', hint: 'Longer explanation' })   // icon-only buttons have the hint built in; tooltip(el, text) for others\n// mouse: hover 350 ms · keyboard: focus · touch: long press, stays after release\n// truncated text (.tn-ellipsis) shows its full text automatically; fully visible text gets no hint`,
         stage(state('icon button', iconButton('info', { label: 'Info', hint: 'Runs daily at 04:15, takes about 30 s' })),
           state('tooltip() on any element', tooltip(h('button', { class: 'tn-iconbtn', type: 'button', 'aria-label': 'More' }, icon('more')), 'Any element with a hint')),

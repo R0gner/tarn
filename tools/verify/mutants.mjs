@@ -38,6 +38,24 @@ export const MUTANTS = [
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',
   },
   {
+    // 0.34 (K7, FUN-227): a locked segmented option can still be chosen by a tap
+    id: 'seg-disabled-selectable',
+    check: 'overlay', scenarios: ['segmented-disabled'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/controls.js', from: 'if (o.disabled) { if (o.reason) flashTooltip(b, o.reason); return; } set(o.value, true);', to: 'if (o.disabled && o.reason) flashTooltip(b, o.reason); set(o.value, true);' }],
+  },
+  {
+    // 0.34 (K7): a tap on a locked option says nothing – the reason only on hover
+    id: 'seg-disabled-silent',
+    check: 'overlay', scenarios: ['segmented-disabled'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/controls.js', from: 'if (o.disabled) { if (o.reason) flashTooltip(b, o.reason); return; }', to: 'if (o.disabled) { return; }' }],
+  },
+  {
+    // 0.34 (K7): the arrow keys land on a locked option
+    id: 'seg-disabled-keys',
+    check: 'overlay', scenarios: ['segmented-disabled'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/controls.js', from: 'if (allowed(i)) break; }', to: 'break; }' }],
+  },
+  {
     // 0.34 (K7, FUN-227): a sheet's foot keeps three long buttons in one row – on a phone they run out of the sheet
     id: 'sheet-foot-nowrap',
     check: 'overlay', scenarios: ['sheet-foot-wrap'], sizes: ['phone'], expect: ['overlay-behaviour'],
