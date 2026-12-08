@@ -3,6 +3,55 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.34.0
+
+Gaps found by the first views moved onto the kit (FUN-230, Heimkino board move; K7): a whole tile as a button, counters from a view's own data,
+decimal sizes, names without spaces that break, a sheet's foot that wraps, a locked option with its reason, and `verify --board` for boards that move
+view by view.
+
+### Added
+- **`card({ onClick, go, label, key, selected })`**: the whole card is one button – a tile of a thing that is more than one row (name, bar, trend, marks).
+  A transparent button under the content takes the tap anywhere on the card, Enter and Space, and draws the focus ring around the card; the symbol of
+  `go` sits top right (chevron for the detail); `label` names it (default: the title, else the content); `key`/`selected` as on `metricRow` (the shell
+  marks the card whose detail is open: aria-current, the tint beside an inspector). Controls inside the card (a menu, a link) keep their own tap.
+- **`count(ctx)`, `hidden(ctx)` and `entries(ctx)` see the view's own `source`** (merged with the app's, as `render` sees it) also while another view is
+  shown; **`ViewDef.countEvery`** (ms) loads that source in the background while the view is not shown (first right after the start). A counter from the
+  view's data needs no second source and no `app.setCount` any more.
+- **`createApp({ bytes: 'decimal' })` / `setByteUnits('decimal')`**: `fmtBytes` counts 1000 (1 GB = 10⁹ B, as `df -H` and most command-line tools);
+  default stays binary. `getByteUnits()`.
+- **`segmented()` option `{ disabled, reason }`**: an option that exists but cannot be chosen now – muted, `aria-disabled` with the reason as its
+  description; a tap changes nothing and shows the reason in the hint (also on hover and focus); the arrow keys and the swipe step over it.
+- **`breakable(text)`** and the pure `softParts(text)`: break opportunities after `.`, `_`, `/`, `\` in words of more than 20 characters (a release,
+  a file, a path); `metricRow({ wrapTitle })`, `mediaRow` titles and `facts` titles use it themselves. Copy, hint and accessible name keep the text.
+- Gallery: `card({ onClick })` (a tile with bar, trend and marks; a card with a menu; selected), a release-name row and `breakable()` under *Rows and
+  facts*, a locked segmented option under *Controls*, a sheet with three long buttons under *States and sheets*; *Data sources* counts its nodes from
+  its own source (`count` + `countEvery`).
+- verify: overlay scenarios `card-click`, `count-view-source`, `segmented-disabled`, `sheet-foot-wrap`; mutants `card-click-content-eats`,
+  `card-click-no-ring`, `card-click-inner-dead`, `count-without-view-source`, `count-every-late`, `seg-disabled-selectable`, `seg-disabled-silent`,
+  `seg-disabled-keys`, `sheet-foot-nowrap`, `row-title-unbreakable`. Tests: `tests/format.test.mjs` (decimal bytes, rounding into the next unit,
+  softParts), `tests/contrast.test.mjs` (tag text on a selected row), `tests/board.test.mjs` (scenarios on a page with views).
+- **`verify --board`: generic scenario `back`** – the first detail opened by a tap on its row or tile (`data-key`), else by its address; the browser's
+  Back closes it and leaves the view where it was (address without `?open=`, the same navigation entry marked).
+- Docs: components.md (card, segmented, wrapTitle/breakable, fmtBytes), shell.md (`bytes`, counters from the view's data), data.md, checks.md (board
+  overlay scenarios, `views`), AGENTS.md (block table: a tile of a thing).
+
+### Changed
+- **`verify --board` on a board whose pages all list their `views`** (a board moving to the kit view by view checks only its new views): the generic
+  overlay scenarios (sidebar, detail, back, sheet, menu) run on the first such page that has the shell (looked up in the browser), loaded without the
+  hash of its path and started on the view it names (`/#/trackers`). Before: “overlay 0 scenarios”. The selftest's board control checks it (the
+  sample copy as a views board runs them; a swallowed `popstate` makes `back` red). found by: board (Heimkino tracker page, FUN-229)
+- `fmtBytes`: a value that rounds up to the next step is shown in it (1023.7 KB → “1 MB”, 99.97 GB → “100 GB”) instead of “1,024 KB”.
+- Snapshots gallery and gallery-comfortable rewritten (intended): every view (the Data sources entry carries its counter), rows, cards, controls, states.
+
+### Fixed
+- Tag text in the light theme on a selected row (a category tag in the marked tile or row) was 4.38–4.47:1; the twelve `--tn-<hue>-text` tokens are
+  0.005–0.01 darker in light, ≥ 4.5:1 there too. found by: verify contrast/tracker/– (board run, warning)
+- A sheet's foot with several long buttons ran out of the sheet on a phone; the buttons now wrap onto rows that fill the width. found by: board (FUN-227)
+- A wrapping row title without spaces (a release name) was cut off at the right instead of breaking; `.tn-clamp` and `.tn-facts-title` break such a
+  word as a last resort, `breakable()` first after its dots. found by: board (FUN-227)
+- verify `detail-current-row`: a thing listed twice in one view (a failing job that is also up next, on some days) was a false finding; every row of
+  the open thing carries aria-current and no other. found by: verify overlay-behaviour/detail-current-row/–
+
 ## 0.33.0
 
 Rating and switches with a name: stars to rate a thing and the switches of a thing's page – Watchlist, Seen, Favourite (FUN-228, Heimkino board move; K5).
