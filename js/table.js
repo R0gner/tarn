@@ -6,7 +6,7 @@
 //         | Tags (tags columns, side by side, no separator – 0.21)
 //         | Subtitle (sub columns joined with ·)
 import './locales/shell.js';   // shell texts
-import { h, cls } from './dom.js';
+import { h, cls, widthRuler } from './dom.js';
 import { icon } from './icons.js';
 import { statusDot, button, iconButton, GO_ICONS, goOf } from './primitives.js';
 import { empty } from './components.js';
@@ -140,7 +140,10 @@ export function table(opts) {
   }
   /** A width change: measure every cell again (density, font or the room may have changed). */
   function refit() { metW = new WeakMap(); labelW = metrics.map(() => 0); inner = 0; fit(); }
-  new ResizeObserver(refit).observe(wrap);
+  /* the observer watches a ruler, not the wrap (FUN-239): turning into a list changes the wrap's height inside the callback – on a phone at the
+     first draw of a table that already has rows – and that was a ResizeObserver loop (dom.js widthRuler) */
+  const ruler = widthRuler();
+  new ResizeObserver(refit).observe(ruler);
 
   /** @param {TableColumn} c */
   function headCell(c) {
@@ -282,12 +285,12 @@ export function table(opts) {
     resort = false;
     order = shown.map(key);
     drawn = 0;
-    if (!shown.length) { io?.disconnect(); io = null; wrap.replaceChildren(empty({ title: opts.empty || t('common.noEntries'), compact: true })); return; }
+    if (!shown.length) { io?.disconnect(); io = null; wrap.replaceChildren(ruler, empty({ title: opts.empty || t('common.noEntries'), compact: true })); return; }
     tbody = h('tbody');
     more = h('div', { class: 'tn-table-more', hidden: true },
       h('span', { class: 'tn-table-more-n' }),
       button(t('table.more'), { variant: 'ghost', small: true, onClick: () => drawMore() }));
-    wrap.replaceChildren(...[sortBar()].filter((x) => x != null), h('table', { class: 'tn-table' },
+    wrap.replaceChildren(ruler, ...[sortBar()].filter((x) => x != null), h('table', { class: 'tn-table' },
       opts.caption && h('caption', { class: 'tn-sr' }, opts.caption),
       h('thead', null, h('tr', null, opts.status && h('th', { class: 'tn-td-status', 'aria-label': 'Status' }), cols.map(headCell), metrics.length ? h('th', { class: 'tn-td-metrics' }) : null, tagCols.length ? h('th', { class: 'tn-td-tags' }) : null, h('th', { class: 'tn-td-m' }), opts.onRow && h('th', { class: 'tn-td-go' }))),
       tbody), more);

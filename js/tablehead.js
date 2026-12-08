@@ -23,7 +23,7 @@
 // without the values of active filters (they shorten with “…”), so choosing a filter never flips the head; only a width change does.
 // `layout: { value, options: [{ value, icon, label }], onChange }` adds a switch between two or more layouts of the same rows (gallery and table).
 import './locales/shell.js';   // shell texts
-import { h, cls, mount } from './dom.js';
+import { h, cls, mount, widthRuler } from './dom.js';
 import { icon } from './icons.js';
 import { iconButton } from './primitives.js';
 import { segmented } from './controls.js';
@@ -103,12 +103,16 @@ export function tableHead(opts) {
   const field = searchField ? h('label', { class: 'tn-search tn-thead-field' }, icon('search')) : null;
   const tail = h('div', { class: 'tn-thead-tail' });
   const chips = h('div', { class: 'tn-chips tn-thead-chips', 'aria-label': t('filter.active'), hidden: true });
-  const el = h('div', { class: cls('tn-thead', opts.sticky !== false && 'is-sticky'), role: 'group', 'aria-label': opts.label || t('thead.label') }, row, qrow, chips);
+  /* the observer follows a ruler, not the head: wide or narrow changes the head's height inside the callback (a ResizeObserver loop, FUN-239;
+     the Heimkino board had to keep a head of its own narrow for it, FUN-232) */
+  const ruler = widthRuler();
+  const el = h('div', { class: cls('tn-thead', opts.sticky !== false && 'is-sticky'), role: 'group', 'aria-label': opts.label || t('thead.label') }, ruler, row, qrow, chips);
 
-  /* height for the sticky column headers below (table mode): they stick under the head; the wide head decides on every width change */
-  if (typeof ResizeObserver === 'function') {
-    new ResizeObserver(() => { fit(); const p = el.parentElement; if (p) p.style.setProperty('--tn-thead-h', `${el.offsetHeight}px`); }).observe(el);
-  }
+  /* height for the sticky column headers below (table mode): they stick under the head. Written whenever the head can change its height – a width
+     or type size change (the ruler), the wide line, the search line, the chips – not from an observer of the head itself (see the ruler) */
+  let headH = -1;
+  const setHeight = () => { const p = el.parentElement, hh = el.offsetHeight; if (p && hh !== headH) { headH = hh; p.style.setProperty('--tn-thead-h', `${hh}px`); } };
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { fit(); setHeight(); }).observe(ruler);
   if (wantWide) document.fonts?.ready.then(() => fit(true));
 
   let wide = false, lastW = -1;
@@ -162,6 +166,7 @@ export function tableHead(opts) {
     row.hidden = on;
     qrow.hidden = !on;
     el.classList.toggle('is-searching', on);
+    if (el.isConnected) setHeight();
   }
   /** Open the search line; the focus goes in at once (inside the tap, so a phone opens its keyboard). */
   function openSearch() {
@@ -230,6 +235,7 @@ export function tableHead(opts) {
     chips.replaceChildren(...chipButtons(defs, state, a, emit));
     chips.hidden = !a.length || (wide && !!fbtns);   // the wide line's filter buttons show the choice themselves
     paintSort();
+    if (el.isConnected) setHeight();
   }
   function emit() {
     refresh();

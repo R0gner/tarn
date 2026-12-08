@@ -113,6 +113,15 @@ export function tokenMs(name) {
   return v.endsWith('ms') ? parseFloat(v) : v.endsWith('s') ? parseFloat(v) * 1000 : parseFloat(v) || 0;
 }
 
+/**
+ * A ruler for a ResizeObserver that must only follow the width (and the type size) of its container (FUN-239): one line high, as wide as the
+ * container, taken out of the layout by its negative margin (base.css `[data-tn-ruler]`). Observing the container itself is a ResizeObserver
+ * loop when the callback changes the container's height (a table turning into a list, a timeline drawing its rows): the error event of that loop
+ * reached every board page with such a block on a phone. Put it first into the container and keep it there when the content is replaced.
+ * @returns {HTMLElement}
+ */
+export const widthRuler = () => h('div', { 'data-tn-ruler': '', 'aria-hidden': 'true' });
+
 let uid = 0;
 /** Unique element id with a prefix. @param {string} [p] */
 export const nextId = (p = 'tn') => `${p}-${++uid}`;

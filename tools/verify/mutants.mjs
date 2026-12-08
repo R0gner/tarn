@@ -33,6 +33,19 @@ export const MUTANTS = [
     patch: [{ file: 'js/notifications-data.js', from: 'await backend.events(sub.endpoint, chosen(model.events) || []);', to: '' }],
   },
   {
+    // 0.37 (FUN-239): the table watches its wrap again – turning into a list at the first draw on a phone changes the wrap's height inside the
+    // observer's callback, a ResizeObserver loop (only an error event on window; verify reports it as a console error since 0.37)
+    id: 'table-resize-loop',
+    page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['console'],
+    patch: [{ file: 'js/table.js', from: 'new ResizeObserver(refit).observe(ruler);', to: 'new ResizeObserver(refit).observe(wrap);' }],
+  },
+  {
+    // 0.37 (FUN-239): the tile grid watches itself again – a new column count changes its height inside the callback (tablet, tiles with charts)
+    id: 'tiles-resize-loop',
+    page: 'gallery', views: ['themes'], sizes: ['tablet-s'], expect: ['console'],
+    patch: [{ file: 'js/components.js', from: '  new ResizeObserver(fit).observe(ruler);', to: '  new ResizeObserver(fit).observe(el);' }],
+  },
+  {
     id: 'tile-overlap',
     page: 'gallery', views: ['cards'], sizes: ['phone', 'desktop'], expect: ['overlap'],
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',

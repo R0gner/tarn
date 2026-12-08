@@ -2,7 +2,7 @@
 // tarn · shell components: card, section, statTile, metricRow, list, kv, facts, banner, empty/error/loading and the layout helpers.
 // The primitives (statusDot, badge, button, iconButton) live in primitives.js and are re-exported by the barrel.
 import './locales/shell.js';   // shell texts
-import { h, cls, nextId } from './dom.js';
+import { h, cls, nextId, widthRuler } from './dom.js';
 import { icon } from './icons.js';
 import { statusDot, button, goMark, goOf, breakable } from './primitives.js';
 import { t } from './i18n.js';
@@ -346,8 +346,12 @@ function tileGrid(kids, className) {
   const el = h('div', { class: cls('tn-tiles', className) }, kids);
   if (typeof ResizeObserver === 'undefined') return el;
   let last = '';
+  /* the observer follows a ruler, not the grid: a new column count changes the grid's height inside the callback (a ResizeObserver loop, FUN-239);
+     in a grid the ruler lies on top (position: absolute), a cell of its own would move the tiles */
+  const ruler = widthRuler();
+  el.append(ruler);
   const fit = () => {
-    const cs = getComputedStyle(el), items = /** @type {HTMLElement[]} */ ([...el.children].filter((c) => c instanceof HTMLElement));
+    const cs = getComputedStyle(el), items = /** @type {HTMLElement[]} */ ([...el.children].filter((c) => c instanceof HTMLElement && c !== ruler));
     const gap = parseFloat(cs.columnGap) || 8, min = parseFloat(cs.getPropertyValue('--tn-sz-150')) || 150;
     const r = fitTiles(items.length, el.clientWidth, { min, gap });
     const key = `${items.length}/${r.grid}/${r.spans.join('')}`;
@@ -357,7 +361,7 @@ function tileGrid(kids, className) {
     items.forEach((c, i) => c.style.setProperty('--tn-tile-span', String(r.spans[i])));
     el.dataset.fit = String(r.cols);
   };
-  new ResizeObserver(fit).observe(el);
+  new ResizeObserver(fit).observe(ruler);
   return el;
 }
 

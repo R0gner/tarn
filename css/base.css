@@ -64,6 +64,8 @@ html.tn-locked { overflow: hidden; overscroll-behavior: none; }
 html.tn-locked body { overscroll-behavior: none; }
 
 /* helper classes */
+/* the width a ResizeObserver follows (dom.js widthRuler, FUN-239): one line high, out of the layout by its negative margin, never seen */
+[data-tn-ruler] { display: block; height: var(--tn-sz-1em); margin-bottom: calc(-1 * var(--tn-sz-1em)); visibility: hidden; pointer-events: none; }
 .tn-sr { position: absolute; width: var(--tn-sz-1); height: var(--tn-sz-1); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tn-muted { color: var(--tn-text-2); }
 .tn-mono { font-family: var(--tn-mono); font-size: var(--tn-fs-label); }

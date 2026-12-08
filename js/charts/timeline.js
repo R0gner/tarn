@@ -2,7 +2,7 @@
 // tarn · schedule/Gantt: rows with bars on a time axis, band for frequent runs,
 // maintenance windows in the background, now line, conflict marking. HTML instead of SVG (text, click, scroll).
 import '../locales/shell.js';   // shell texts
-import { h } from '../dom.js';
+import { h, widthRuler } from '../dom.js';
 import { fmtTime, fmtDate, fmtWhen, fmtDuration } from '../format.js';
 import { timeTicks, findConflicts } from './scale.js';
 import { dataCard } from '../datacard.js';
@@ -112,18 +112,21 @@ export function timeline(o) {
   };
 
   let lastW = 0;
+  /* the observer follows a ruler, not the host: drawing the rows changes the host's height inside the callback (a ResizeObserver loop, FUN-239) */
+  const ruler = widthRuler();
+  host.append(ruler);
   const ro = new ResizeObserver(() => {
     const w = Math.round(host.clientWidth);
     if (!w || w === lastW) return;
-    const sc = /** @type {HTMLElement | null} */ (host.firstChild)?.scrollLeft || 0;
-    lastW = w; host.replaceChildren(build(w));
-    const scroller = /** @type {HTMLElement} */ (host.firstChild);
+    const sc = /** @type {HTMLElement | null} */ (host.lastElementChild !== ruler ? host.lastElementChild : null)?.scrollLeft || 0;
+    lastW = w; host.replaceChildren(ruler, build(w));
+    const scroller = /** @type {HTMLElement} */ (host.lastElementChild);
     if (o.minPxPerHour) { // Opt-in scrolling: first to the now line, later keep position
       if (!sc && o.now != null && o.now > a && o.now < b) scroller.scrollLeft = Math.max(0, ((o.now - a) / (b - a)) * scroller.scrollWidth - w / 3);
       else scroller.scrollLeft = sc;
     }
   });
-  ro.observe(host);
+  ro.observe(ruler);
   host.conflicts = conflicts;
   return host;
 }

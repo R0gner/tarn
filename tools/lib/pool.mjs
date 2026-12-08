@@ -30,6 +30,13 @@ export async function startWithRetry(start, retry) {
   }
 }
 
+/**
+ * A ResizeObserver loop (a callback that changes the size of what it observes, e.g. a table that turns into a list and gets taller) only reaches
+ * `window.onerror`; Chrome writes nothing to the console, so the console rule never saw it (FUN-239: the table on a phone, first draw with rows).
+ * Every page of verify reports it as a console error.
+ */
+export const RESIZE_LOOP_WATCH = `addEventListener('error', (e) => { if (/^ResizeObserver loop/.test(String(e.message))) console.error('ResizeObserver loop: ' + e.message); });`;
+
 /** Default number of parallel workers: min(4, cores / 2), at least 1. */
 export const defaultJobs = () => Math.max(1, Math.min(4, Math.floor((os.availableParallelism?.() ?? os.cpus().length) / 2)));
 
@@ -77,6 +84,7 @@ export async function createPool({ attach, base, proxy, chrome, noSandbox, jobs,
     for (const w of workers) {
       w.con = consoleCollector(w.page);
       await w.page.send('Page.enable'); await w.page.send('Runtime.enable'); await w.page.send('Log.enable');
+      await w.page.send('Page.addScriptToEvaluateOnNewDocument', { source: RESIZE_LOOP_WATCH });
       await w.page.send('Emulation.setTimezoneOverride', { timezoneId: 'Europe/Berlin' }).catch(() => {});
       await w.page.send('Emulation.setLocaleOverride', { locale: 'en-US' }).catch(() => {});
       w.page.enabled = true;
