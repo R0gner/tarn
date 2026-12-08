@@ -3,6 +3,20 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.36.1
+
+Back from a subpage under the board's own router returns to the page as it was left (FUN-237, Heimkino board move; B9).
+
+### Added
+- **`app.show(view, { back })`** (`router: 'board'`): what the toolbar's Back on that subpage does. A board whose router pushed the subpage onto the
+  page it came from passes `back: () => history.back()`; the toolbar's Back then calls it and the board's router shows the origin with its scroll
+  position and open detail. Without `back` (a deep link, nothing below) Back sets `#/<origin>` as before. The choice is the pure `boardBack` in
+  `js/levels.js` (tests/levels.test.mjs); docs shell.md “Own router”.
+
+### Fixed
+- Under `router: 'board'` the toolbar's Back on a subpage always set a new `#/<origin>` entry, so the origin started at its top instead of where it
+  was left (the Heimkino gallery lost its scroll position from a film page). found by: board
+
 ## 0.36.0
 
 One search over everything in the toolbar (FUN-235, Heimkino board move; K6): the board says what is found, the kit draws it, on every view and
