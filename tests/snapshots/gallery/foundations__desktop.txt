@@ -62,6 +62,7 @@ div.tn-app @0,0 1424x1544
       a.tn-nav-item @8,600 176x28
         svg.tn-icon @16,604 16x16
         span.tn-ellipsis "Data sources" @40,604 80x20
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @156,604 24x20
       button.tn-nav-group.tn-nav-group-btn {expanded=true} @8,628 176x32
         span.tn-ellipsis "Shell · App frame" @16,640 96x16
         svg.tn-icon @164,640 16x16

@@ -1,5 +1,5 @@
 # gallery #/controls · phone 390×844 · dunkel
-div.tn-app @0,0 392x2076
+div.tn-app @0,0 392x2228
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -62,6 +62,7 @@ div.tn-app @0,0 392x2076
       a.tn-nav-item @-276,796 264x40
         svg.tn-icon @-268,808 16x16
         span.tn-ellipsis "Data sources" @-244,808 80x20
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-44,808 24x20
       button.tn-nav-group.tn-nav-group-btn {expanded=true} @-276,836 264x40
         span.tn-ellipsis "Shell · App frame" @-268,852 96x16
         svg.tn-icon @-36,852 16x16
@@ -82,19 +83,19 @@ div.tn-app @0,0 392x2076
         svg.tn-icon @-268,1052 16x16
         span.tn-ellipsis "Buy a switch" @-244,1052 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x2076
+  div.tn-main @0,0 392x2228
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
       h1.tn-toolbar-title.tn-ellipsis "Controls" @52,16 52x20
       div.tn-toolbar-spacer @108,24 228x0
       button.tn-fresh {expanded=false} "now" @344,4 40x40
-    main.tn-content @0,48 392x2028
-      section.tn-card @12,132 368x512
+    main.tn-content @0,48 392x2180
+      section.tn-card @12,132 368x664
         header.tn-card-head @12,132 364x40
           div.tn-card-heading @24,140 340x20
             h3.tn-card-title "segmented()" @24,140 340x20
-        div.tn-card-body @12,172 364x468
+        div.tn-card-body @12,172 364x624
           div.tn-seg [radiogroup] "Time range" @24,184 192x44
             button.tn-seg-btn [radio] {checked=true} @28,188 48x36
             button.tn-seg-btn [radio] {checked=false} @80,188 60x36
@@ -114,122 +115,126 @@ div.tn-app @0,0 392x2076
               span.tn-badge.tn-badge-bad.tn-badge-count "2" @128,448 24x20
             button.tn-seg-btn [radio] {checked=false} @160,440 72x36
               span.tn-badge.tn-badge-warn.tn-badge-count "1" @200,448 24x20
-      section.tn-card @12,660 368x356
-        header.tn-card-head @12,660 364x40
-          div.tn-card-heading @24,668 340x20
-            h3.tn-card-title "tooltip() and hint" @24,668 340x20
-        div.tn-card-body @12,700 364x316
-          button.tn-iconbtn "Info" @24,712 40x40
-            svg.tn-icon @36,724 16x16
-          button.tn-iconbtn "More" @96,712 40x40
-            svg.tn-icon @108,724 16x16
-          span.tn-ellipsis "offsite-sync-archive-nas-b-daily-04-15" @24,784 140x20
-          span.tn-ellipsis "Short" @176,784 32x20
-      section.tn-card @12,1032 368x216
-        header.tn-card-head @12,1032 364x40
-          div.tn-card-heading @24,1044 340x20
-            h3.tn-card-title "tabs()" @24,1044 340x20
-        div.tn-card-body @12,1072 364x176
-          div.tn-tabset @24,1084 340x72
-            div.tn-tabs [tablist] @24,1084 340x40
-              button.tn-tab [tab] {selected=true} @24,1084 56x40
-                span.tn-tab-count "7" @68,1096 8x16
-              button.tn-tab [tab] {selected=false} @88,1084 52x40
-                span.tn-tab-count "6" @124,1096 8x16
-              button.tn-tab [tab] {selected=false} @140,1084 64x40
-                span.tn-tab-count.tn-t-bad "3" @192,1096 8x16
-              button.tn-tab [tab] {selected=false} @208,1084 64x40
-                span.tn-tab-count "0" @260,1096 8x16
-            div.tn-tabpanel [tabpanel] @24,1136 340x20
-              div.tn-heat.is-lg [img] "30 runs, 3 failed" @24,1136 340x20
-                span.tn-heat-cell.tn-s-ok @24,1136 8x20
-                span.tn-heat-cell.tn-s-ok @36,1136 8x20
-                span.tn-heat-cell.tn-s-ok @48,1136 8x20
-                span.tn-heat-cell.tn-s-ok @60,1136 8x20
-                span.tn-heat-cell.tn-s-bad @72,1136 8x20
-                span.tn-heat-cell.tn-s-ok @84,1136 8x20
-                span.tn-heat-cell.tn-s-ok @92,1136 8x20
-                span.tn-heat-cell.tn-s-ok @104,1136 8x20
-                span.tn-heat-cell.tn-s-ok @116,1136 8x20
-                span.tn-heat-cell.tn-s-ok @128,1136 8x20
-                span.tn-heat-cell.tn-s-ok @140,1136 8x20
-                span.tn-heat-cell.tn-s-ok @152,1136 8x20
-                span.tn-heat-cell.tn-s-ok @164,1136 8x20
-                span.tn-heat-cell.tn-s-ok @172,1136 8x20
-                span.tn-heat-cell.tn-s-ok @184,1136 8x20
-                span.tn-heat-cell.tn-s-warn @196,1136 8x20
-                span.tn-heat-cell.tn-s-ok @208,1136 8x20
-                span.tn-heat-cell.tn-s-ok @220,1136 8x20
-                span.tn-heat-cell.tn-s-ok @232,1136 8x20
-                span.tn-heat-cell.tn-s-ok @244,1136 8x20
-                span.tn-heat-cell.tn-s-bad @252,1136 8x20
-                span.tn-heat-cell.tn-s-ok @264,1136 8x20
-                span.tn-heat-cell.tn-s-ok @276,1136 8x20
-                span.tn-heat-cell.tn-s-ok @288,1136 8x20
-                span.tn-heat-cell.tn-s-ok @300,1136 8x20
-                span.tn-heat-cell.tn-s-ok @312,1136 8x20
-                span.tn-heat-cell.tn-s-ok @324,1136 8x20
-                span.tn-heat-cell.tn-s-bad @332,1136 8x20
-                span.tn-heat-cell.tn-s-ok @344,1136 8x20
-                span.tn-heat-cell.tn-s-ok @356,1136 8x20
-      section.tn-card @12,1264 368x468
-        header.tn-card-head @12,1268 364x40
-          div.tn-card-heading @24,1276 340x20
-            h3.tn-card-title "segmented() with panes and swipe" @24,1276 340x20
-        div.tn-card-body @12,1308 364x428
-          div.tn-segset @24,1320 340x192
-            div.tn-segbar @24,1320 340x44
-              div.tn-seg [radiogroup] "Parts" @24,1320 212x44
-                button.tn-seg-btn [radio] {checked=true} @28,1324 80x36
-                  span.tn-badge.tn-badge-neutral.tn-badge-count "3" @76,1332 24x20
-                button.tn-seg-btn [radio] {checked=false} @112,1324 64x36
-                button.tn-seg-btn [radio] {checked=false} @176,1324 56x36
-            div.tn-segpane.tn-segpane-swipe @24,1376 340x136
-              div.tn-segpane-track @24,1376 340x136
-                div.tn-segpane-body @24,1376 340x136
-                  section.tn-card.tn-card-flush @24,1376 340x136
-                    div.tn-card-body @28,1376 340x132
-                      div.tn-list [list] @28,1376 340x132
-                        div.tn-row [listitem] @28,1376 340x44
-                          span.tn-row-status @40,1396 8x8
-                            span.tn-dot.tn-s-ok [img] "OK" @40,1396 8x8
-                          span.tn-row-main @60,1392 296x20
-                            span.tn-row-title.tn-ellipsis "Start rsync to nas-b:/archive (3 targets)" @60,1392 296x20
-                        div.tn-row [listitem] @28,1420 340x44
-                          span.tn-row-status @40,1440 8x8
-                            span.tn-dot.tn-s-ok [img] "OK" @40,1440 8x8
-                          span.tn-row-main @60,1436 296x20
-                            span.tn-row-title.tn-ellipsis "sending incremental file list" @60,1436 296x20
-                        div.tn-row [listitem] @28,1464 340x44
-                          span.tn-row-status @40,1484 8x8
-                            span.tn-dot.tn-s-ok [img] "OK" @40,1484 8x8
-                          span.tn-row-main @60,1480 296x20
-                            span.tn-row-title.tn-ellipsis "Connection slow: 1.2 MB/s (threshold 5 MB/s)" @60,1480 296x20
-      section.tn-card @12,1752 368x312
-        header.tn-card-head @12,1752 364x40
-          div.tn-card-heading @24,1764 340x20
-            h3.tn-card-title "progress()" @24,1764 340x20
-        div.tn-card-body @12,1792 364x272
-          div.tn-progress-wrap @24,1804 340x28
-            div.tn-progress-head @24,1804 340x16
-              span.tn-ellipsis "Offsite upload" @24,1804 80x16
-              span.tn-num "42%" @336,1804 28x16
-            div.tn-progress [progressbar] "Offsite upload" @24,1828 340x8
-              span.tn-progress-fill @24,1828 144x8
-          div.tn-progress-wrap @24,1844 340x28
-            div.tn-progress-head @24,1844 340x16
-              span.tn-ellipsis "Error rate" @24,1844 52x16
-              span.tn-num "93%" @336,1844 28x16
-            div.tn-progress.tn-tone-bad [progressbar] "Error rate" @24,1868 340x8
-              span.tn-progress-fill @24,1868 316x8
-          div.tn-progress-wrap @24,1884 340x28
-            div.tn-progress-head @24,1884 340x16
-              span.tn-ellipsis "Indexing …" @24,1884 64x16
-            div.tn-progress.is-indeterminate [progressbar] "Indexing …" @24,1908 340x8
-              span.tn-progress-fill @-316,1908 104x8
-          div.tn-progress-wrap @24,1928 340x28
-            div.tn-progress-head @24,1928 340x16
-              span.tn-ellipsis "Empty" @24,1928 36x16
-              span.tn-num "0%" @344,1928 20x16
-            div.tn-progress [progressbar] "Empty" @24,1948 340x8
-              span.tn-progress-fill @24,1948 0x8
+          div.tn-seg [radiogroup] "Order" @24,512 228x44
+            button.tn-seg-btn [radio] {checked=true} @28,516 52x36
+            button.tn-seg-btn [radio] {checked=false} @80,516 100x36
+            button.tn-seg-btn [radio] {checked=false} @184,516 68x36
+      section.tn-card @12,812 368x356
+        header.tn-card-head @12,812 364x40
+          div.tn-card-heading @24,824 340x20
+            h3.tn-card-title "tooltip() and hint" @24,824 340x20
+        div.tn-card-body @12,852 364x316
+          button.tn-iconbtn "Info" @24,864 40x40
+            svg.tn-icon @36,876 16x16
+          button.tn-iconbtn "More" @96,864 40x40
+            svg.tn-icon @108,876 16x16
+          span.tn-ellipsis "offsite-sync-archive-nas-b-daily-04-15" @24,936 140x20
+          span.tn-ellipsis "Short" @176,936 32x20
+      section.tn-card @12,1184 368x216
+        header.tn-card-head @12,1184 364x40
+          div.tn-card-heading @24,1196 340x20
+            h3.tn-card-title "tabs()" @24,1196 340x20
+        div.tn-card-body @12,1224 364x176
+          div.tn-tabset @24,1236 340x72
+            div.tn-tabs [tablist] @24,1236 340x40
+              button.tn-tab [tab] {selected=true} @24,1236 56x40
+                span.tn-tab-count "7" @68,1248 8x16
+              button.tn-tab [tab] {selected=false} @88,1236 52x40
+                span.tn-tab-count "6" @124,1248 8x16
+              button.tn-tab [tab] {selected=false} @140,1236 64x40
+                span.tn-tab-count.tn-t-bad "3" @192,1248 8x16
+              button.tn-tab [tab] {selected=false} @208,1236 64x40
+                span.tn-tab-count "0" @260,1248 8x16
+            div.tn-tabpanel [tabpanel] @24,1288 340x20
+              div.tn-heat.is-lg [img] "30 runs, 3 failed" @24,1288 340x20
+                span.tn-heat-cell.tn-s-ok @24,1288 8x20
+                span.tn-heat-cell.tn-s-ok @36,1288 8x20
+                span.tn-heat-cell.tn-s-ok @48,1288 8x20
+                span.tn-heat-cell.tn-s-ok @60,1288 8x20
+                span.tn-heat-cell.tn-s-bad @72,1288 8x20
+                span.tn-heat-cell.tn-s-ok @84,1288 8x20
+                span.tn-heat-cell.tn-s-ok @92,1288 8x20
+                span.tn-heat-cell.tn-s-ok @104,1288 8x20
+                span.tn-heat-cell.tn-s-ok @116,1288 8x20
+                span.tn-heat-cell.tn-s-ok @128,1288 8x20
+                span.tn-heat-cell.tn-s-ok @140,1288 8x20
+                span.tn-heat-cell.tn-s-ok @152,1288 8x20
+                span.tn-heat-cell.tn-s-ok @164,1288 8x20
+                span.tn-heat-cell.tn-s-ok @172,1288 8x20
+                span.tn-heat-cell.tn-s-ok @184,1288 8x20
+                span.tn-heat-cell.tn-s-warn @196,1288 8x20
+                span.tn-heat-cell.tn-s-ok @208,1288 8x20
+                span.tn-heat-cell.tn-s-ok @220,1288 8x20
+                span.tn-heat-cell.tn-s-ok @232,1288 8x20
+                span.tn-heat-cell.tn-s-ok @244,1288 8x20
+                span.tn-heat-cell.tn-s-bad @252,1288 8x20
+                span.tn-heat-cell.tn-s-ok @264,1288 8x20
+                span.tn-heat-cell.tn-s-ok @276,1288 8x20
+                span.tn-heat-cell.tn-s-ok @288,1288 8x20
+                span.tn-heat-cell.tn-s-ok @300,1288 8x20
+                span.tn-heat-cell.tn-s-ok @312,1288 8x20
+                span.tn-heat-cell.tn-s-ok @324,1288 8x20
+                span.tn-heat-cell.tn-s-bad @332,1288 8x20
+                span.tn-heat-cell.tn-s-ok @344,1288 8x20
+                span.tn-heat-cell.tn-s-ok @356,1288 8x20
+      section.tn-card @12,1416 368x468
+        header.tn-card-head @12,1420 364x40
+          div.tn-card-heading @24,1428 340x20
+            h3.tn-card-title "segmented() with panes and swipe" @24,1428 340x20
+        div.tn-card-body @12,1460 364x428
+          div.tn-segset @24,1472 340x192
+            div.tn-segbar @24,1472 340x44
+              div.tn-seg [radiogroup] "Parts" @24,1472 212x44
+                button.tn-seg-btn [radio] {checked=true} @28,1476 80x36
+                  span.tn-badge.tn-badge-neutral.tn-badge-count "3" @76,1484 24x20
+                button.tn-seg-btn [radio] {checked=false} @112,1476 64x36
+                button.tn-seg-btn [radio] {checked=false} @176,1476 56x36
+            div.tn-segpane.tn-segpane-swipe @24,1528 340x136
+              div.tn-segpane-track @24,1528 340x136
+                div.tn-segpane-body @24,1528 340x136
+                  section.tn-card.tn-card-flush @24,1528 340x136
+                    div.tn-card-body @28,1528 340x132
+                      div.tn-list [list] @28,1528 340x132
+                        div.tn-row [listitem] @28,1528 340x44
+                          span.tn-row-status @40,1548 8x8
+                            span.tn-dot.tn-s-ok [img] "OK" @40,1548 8x8
+                          span.tn-row-main @60,1544 296x20
+                            span.tn-row-title.tn-ellipsis "Start rsync to nas-b:/archive (3 targets)" @60,1544 296x20
+                        div.tn-row [listitem] @28,1572 340x44
+                          span.tn-row-status @40,1592 8x8
+                            span.tn-dot.tn-s-ok [img] "OK" @40,1592 8x8
+                          span.tn-row-main @60,1588 296x20
+                            span.tn-row-title.tn-ellipsis "sending incremental file list" @60,1588 296x20
+                        div.tn-row [listitem] @28,1616 340x44
+                          span.tn-row-status @40,1636 8x8
+                            span.tn-dot.tn-s-ok [img] "OK" @40,1636 8x8
+                          span.tn-row-main @60,1632 296x20
+                            span.tn-row-title.tn-ellipsis "Connection slow: 1.2 MB/s (threshold 5 MB/s)" @60,1632 296x20
+      section.tn-card @12,1904 368x312
+        header.tn-card-head @12,1904 364x40
+          div.tn-card-heading @24,1916 340x20
+            h3.tn-card-title "progress()" @24,1916 340x20
+        div.tn-card-body @12,1944 364x272
+          div.tn-progress-wrap @24,1956 340x28
+            div.tn-progress-head @24,1956 340x16
+              span.tn-ellipsis "Offsite upload" @24,1956 80x16
+              span.tn-num "42%" @336,1956 28x16
+            div.tn-progress [progressbar] "Offsite upload" @24,1980 340x8
+              span.tn-progress-fill @24,1980 144x8
+          div.tn-progress-wrap @24,1996 340x28
+            div.tn-progress-head @24,1996 340x16
+              span.tn-ellipsis "Error rate" @24,1996 52x16
+              span.tn-num "93%" @336,1996 28x16
+            div.tn-progress.tn-tone-bad [progressbar] "Error rate" @24,2020 340x8
+              span.tn-progress-fill @24,2020 316x8
+          div.tn-progress-wrap @24,2036 340x28
+            div.tn-progress-head @24,2036 340x16
+              span.tn-ellipsis "Indexing …" @24,2036 64x16
+            div.tn-progress.is-indeterminate [progressbar] "Indexing …" @24,2060 340x8
+              span.tn-progress-fill @-316,2060 104x8
+          div.tn-progress-wrap @24,2080 340x28
+            div.tn-progress-head @24,2080 340x16
+              span.tn-ellipsis "Empty" @24,2080 36x16
+              span.tn-num "0%" @344,2080 20x16
+            div.tn-progress [progressbar] "Empty" @24,2100 340x8
+              span.tn-progress-fill @24,2100 0x8
