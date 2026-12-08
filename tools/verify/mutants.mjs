@@ -38,6 +38,12 @@ export const MUTANTS = [
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',
   },
   {
+    // 0.34 (K7, FUN-227): a sheet's foot keeps three long buttons in one row – on a phone they run out of the sheet
+    id: 'sheet-foot-nowrap',
+    check: 'overlay', scenarios: ['sheet-foot-wrap'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-sheet-foot { flex-wrap: nowrap !important; }',
+  },
+  {
     // 0.34 (K7): a wrapping title without spaces (a release name) is cut off at the right instead of breaking after its dots
     id: 'row-title-unbreakable',
     page: 'gallery', views: ['rows'], sizes: ['phone'], expect: ['clip'],

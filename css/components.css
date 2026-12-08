@@ -838,7 +838,8 @@ dialog.tn-confirm::backdrop { background: var(--tn-scrim); }
 /* sub as a node (0.22): the chips of the thing under its title (state, area, source), as in its list row */
 .tn-sheet-sub > .tn-tags { display: flex; margin-top: var(--tn-sp-3); }
 .tn-sheet-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: var(--tn-s4); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s4); align-content: start; padding-bottom: max(var(--tn-s4), env(safe-area-inset-bottom)); }
-.tn-sheet-foot { display: flex; justify-content: flex-end; gap: var(--tn-s2); padding: var(--tn-s2) var(--tn-s3); border-top: 1px solid var(--tn-sep); flex: none; }
+/* several long buttons do not fit side by side (a phone, three choices): they wrap onto the next row instead of running out of the sheet (0.34) */
+.tn-sheet-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--tn-s2); padding: var(--tn-s2) var(--tn-s3); border-top: 1px solid var(--tn-sep); flex: none; }
 .tn-sheet-foot:empty { display: none; }
 
 @media (max-width: 699px) {
@@ -855,7 +856,8 @@ dialog.tn-confirm::backdrop { background: var(--tn-scrim); }
   .tn-sheet-head { padding-top: 0; min-height: 0; }
   .tn-sheet-body { padding: var(--tn-s3) var(--tn-s4) max(var(--tn-s4), env(safe-area-inset-bottom)); }
   .tn-sheet-foot { padding-bottom: max(var(--tn-s2), env(safe-area-inset-bottom)); }
-  .tn-sheet-foot .tn-btn { flex: 1; }
+  /* the buttons share a row; one that does not fit starts the next row, and every row fills the width */
+  .tn-sheet-foot .tn-btn { flex: 1 1 auto; }
 }
 
 /* ============ Images (images.js): strip of thumbnails and the viewer ============

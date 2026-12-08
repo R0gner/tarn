@@ -708,7 +708,9 @@ openImageViewer(images, { index: 2, onClose: (reason, index) => … })   // caro
         sub: tags(statusDot('info', { label: 'Loading' }), tag('Fund', { color: 'magenta' }), tag('alpha.example', { color: categoryColor(0) })),
         body: detailDemo() }) }))),
     demo('openSheet() directly', `openSheet({ title, sub, body, footer: [button(…)], onClose })   // for non-detail dialogs (e.g. filter)`,
-      stage(button('Open sheet', { onClick: () => { const sh = openSheet({ title: 'Example sheet', sub: 'Phone: swipe down closes; wider: panel from the right', body: [kv([['Width', '< 700 px bottom sheet'], ['otherwise', 'panel from the right']]), loading({ rows: 8 })], footer: [button('Close', { variant: 'primary', onClick: () => sh.close() })] }); } }))),
+      stage(button('Open sheet', { onClick: () => { const sh = openSheet({ title: 'Example sheet', sub: 'Phone: swipe down closes; wider: panel from the right', body: [kv([['Width', '< 700 px bottom sheet'], ['otherwise', 'panel from the right']]), loading({ rows: 8 })], footer: [button('Close', { variant: 'primary', onClick: () => sh.close() })] }); } }),
+        // 0.34: three long buttons in the foot – on a phone they wrap onto two rows that fill the width
+        button('Sheet with three long buttons', { onClick: () => { const sh = openSheet({ title: 'Cancel the job?', body: [kv([['Job', 'Replace release'], ['Torrents', '3, one still under H&R']])], footer: [button('Keep the job running', { onClick: () => sh.close() }), button('Cancel, keep the torrents', { onClick: () => sh.close() }), button('Cancel and remove everything', { variant: 'danger', onClick: () => sh.close() })] }); } }))),
   ];
 }
 

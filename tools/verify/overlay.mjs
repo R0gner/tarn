@@ -1070,6 +1070,21 @@ export const SCENARIOS = [
     } },
   { id: 'sheet', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open]', focus: true,
     open: (io) => io.press('.tn-btn', 'Open sheet') },
+  { id: 'sheet-foot-wrap', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open] .tn-sheet-foot', focus: false,
+    // 0.34 (K7, FUN-227): three long buttons in a sheet's foot – on a phone they wrap onto rows that fill the width, wider they stand on the right;
+    // no button runs out of the sheet or the screen
+    open: (io) => io.press('.tn-btn', 'Sheet with three long buttons'),
+    assert: async (io, size) => {
+      const left = [];
+      const st = await io.eval(`(() => { const f = document.querySelector('dialog.tn-sheet[open] .tn-sheet-foot'); const s = f.closest('.tn-sheet').getBoundingClientRect();
+        const b = [...f.querySelectorAll('.tn-btn')].map((x) => { const r = x.getBoundingClientRect(); return { name: x.textContent.trim(), l: r.left, r: r.right, t: Math.round(r.top) }; });
+        const fr = f.getBoundingClientRect(), pad = parseFloat(getComputedStyle(f).paddingRight);
+        return { sl: s.left, sr: s.right, w: innerWidth, fr: fr.right - pad, b, rows: [...new Set(b.map((x) => x.t))].length }; })()`);
+      for (const x of st.b) if (x.l < st.sl - 1 || x.r > st.sr + 1 || x.r > st.w + 1) left.push(`“${x.name}” runs out of the sheet (${Math.round(x.l)}…${Math.round(x.r)} of ${Math.round(st.sl)}…${Math.round(st.sr)})`);
+      if (size.w < 700 && st.rows < 2) left.push('three long buttons stand in one row on a phone');
+      if (size.w < 700 && st.b.some((x) => x.r < st.fr - 2 && !st.b.some((y) => y.t === x.t && y.l > x.r))) left.push('a row of buttons does not fill the width on a phone');
+      return left;
+    } },
   { id: 'sheet-menu', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true,
     open: (io) => io.press('dialog.tn-sheet[open] [aria-label="More actions"], .tn-inspector [aria-label="More actions"]') },
   { id: 'sheet-toast', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-toast:last-child',
