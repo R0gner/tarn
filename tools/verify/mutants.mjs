@@ -783,6 +783,17 @@ export const MUTANTS = [
     css: '.tn-content > .tn-segset > .tn-segbar, .tn-content > .tn-filterbar.is-main { margin-top: calc(-1 * var(--tn-s2)) !important; }',
   },
   {
+    // 0.43: a table in a wrapper below a table head (a grid/table switch) loses the rule that lifts its head row over the head – it sticks at the
+    // head's own height again and slides behind it
+    id: 'thead-wrapped-under-head',
+    check: 'overlay', scenarios: ['sticky-top'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [
+      { file: 'css/components.css', from: ',\n.tn-thead ~ * .tn-table-wrap .tn-table th', to: '' },
+      { file: 'css/components.css', from: ',\n.tn-content .tn-thead ~ * .tn-table-wrap .tn-table th', to: '' },
+      { file: 'css/components.css', from: ',\n.tn-card .tn-thead ~ * .tn-table-wrap .tn-table thead th', to: '' },
+    ],
+  },
+  {
     // 0.41 mediaRail(): mandatory snapping on touch ends a flick's coast at the next card (about half as far) – the row feels as if it stopped
     id: 'media-rail-snaps-touch',
     check: 'overlay', scenarios: ['media-rail'], sizes: ['phone'], expect: ['overlay-behaviour'],

@@ -220,7 +220,8 @@ card({ flush: true, bleed: true }, head, tbl);   // the head sits in the card, s
 `tableHead()` (0.20) is the head of a table or list in **one line**: on the left what the rows are and add up to (`count`, optionally a second line `info`),
 on the right the sort (column + arrow), a search icon and a filter icon (with the number of active filters). It is the head of its table – in the same card,
 above the rows, with the table's own column headers below it on a wide screen – and it stays on top while the list scrolls (`sticky: false` to let it
-scroll away). Built for the phone: no search field, no filter bar, no tiles above the list; the rows start right under one line.
+scroll away). The table may also stand in a wrapper element below the head (a grid/table switch, 0.43); its head row sticks right below the head too.
+Built for the phone: no search field, no filter bar, no tiles above the list; the rows start right under one line.
 
 - **Search:** the icon turns the line into a search field (focus at once, so a phone opens its keyboard); the rows filter while typing and the line shows
   the `count` (e.g. “12 of 104”); ✕ or Escape clears and closes it. Not inside the filter sheet: there the result is hidden behind the sheet.

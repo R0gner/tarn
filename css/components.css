@@ -889,10 +889,13 @@ th.is-sorted { color: var(--tn-text); }
 .tn-thead-hits { flex: 0 1 auto; max-width: 40%; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--tn-fs-label); color: var(--tn-text-2); }
 .tn-thead-chips { padding: 0 var(--tn-s3) var(--tn-s2); }
 .tn-thead-chips[hidden] { display: none; }
-/* column headers (table mode) stick right under the head */
-.tn-thead ~ .tn-table-wrap .tn-table th { top: calc(var(--tn-thead-at, 0px) + var(--tn-thead-h, 0px)); }
-.tn-content .tn-thead ~ .tn-table-wrap .tn-table th { top: calc(var(--tn-toolbar-h) + var(--tn-stick, 0px) + var(--tn-thead-h, 0px)); }
-.tn-card .tn-thead ~ .tn-table-wrap .tn-table thead th { border-radius: 0; }
+/* column headers (table mode) stick right under the head – also when the table sits in a wrapper element below the head (a grid/table switch, 0.43) */
+.tn-thead ~ .tn-table-wrap .tn-table th,
+.tn-thead ~ * .tn-table-wrap .tn-table th { top: calc(var(--tn-thead-at, 0px) + var(--tn-thead-h, 0px)); }
+.tn-content .tn-thead ~ .tn-table-wrap .tn-table th,
+.tn-content .tn-thead ~ * .tn-table-wrap .tn-table th { top: calc(var(--tn-toolbar-h) + var(--tn-stick, 0px) + var(--tn-thead-h, 0px)); }
+.tn-card .tn-thead ~ .tn-table-wrap .tn-table thead th,
+.tn-card .tn-thead ~ * .tn-table-wrap .tn-table thead th { border-radius: 0; }
 
 /* The wide head (0.28, tableHead({ search: 'field', filtersShown: 'auto' }) where the line has room): the search field on the left, the filters as
    buttons in the line, sort, layout switch and count on the right. .is-measure is only set for one synchronous measurement (no frame is drawn with it):

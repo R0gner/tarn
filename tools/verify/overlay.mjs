@@ -1147,6 +1147,22 @@ export const SCENARIOS = [
           const rows = Array.from({ length: 30 }, (_, i) => ({ id: 'r' + i, name: 'Host ' + (i + 1), cpu: i / 30 }));
           c.replaceChildren(k.card({ flush: true }, k.table({ columns: [{ key: 'name', label: 'Host' }, { key: 'cpu', label: 'CPU', align: 'right' }], rows, rowKey: (r) => r.id, caption: 'Hosts' })), sp); return null; })()`);
         await same('a table first in the content', ['.tn-content .tn-table thead th']);
+        // a table in a wrapper element below a table head (a grid/table switch, 0.43): its head row sticks right below the head
+        await io.eval(`(async () => { const k = await import('/js/tarn.js'); const c = document.querySelector('.tn-content'), sp = c.lastElementChild;
+          const rows = Array.from({ length: 30 }, (_, i) => ({ id: 'r' + i, name: 'Host ' + (i + 1), cpu: i / 30 }));
+          const tbl = k.table({ columns: [{ key: 'name', label: 'Host' }, { key: 'cpu', label: 'CPU', align: 'right' }], rows, rowKey: (r) => r.id, sortBar: false, caption: 'Hosts' });
+          const w = document.createElement('div'); w.append(tbl);
+          c.replaceChildren(k.card({ flush: true, bleed: true }, k.tableHead({ table: tbl, count: () => rows.length + ' hosts' }), w), sp); return null; })()`);
+        await io.settle();
+        const gap = (y) => io.eval(`new Promise((r) => { scrollTo(0, ${y}); requestAnimationFrame(() => requestAnimationFrame(() => {
+          const head = document.querySelector('.tn-content .tn-thead'), th = document.querySelector('.tn-content .tn-table thead th');
+          r(head && th && head.checkVisibility() && th.checkVisibility() ? Math.round((th.getBoundingClientRect().top - head.getBoundingClientRect().bottom) * 10) / 10 : null); })); })`);
+        const g0 = await gap(0), g200 = await gap(200);
+        if (g0 == null || g200 == null) left.push('a table in a wrapper below a table head: the table head or its head row is not shown');
+        else if (Math.abs(g0) > 0.5 || Math.abs(g200) > 0.5) {
+          const off = Math.abs(g0) > 0.5 ? g0 : g200;
+          left.push(`a table in a wrapper below a table head: its head row sticks ${off} px ${off < 0 ? 'above' : 'below'} the table head (0 px expected)`);
+        }
       }
       return left;
     } },
