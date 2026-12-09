@@ -228,6 +228,9 @@ scroll away). Built for the phone: no search field, no filter bar, no tiles abov
   filters stand as removable chips in a second line of the head.
 - `head.state` is `{ q, f }` as in `filterBar`; `head.set(state)`, `head.refresh()` (after new rows: count, info, chips), `head.openSearch()`, `head.closeSearch()`.
 - Inside the shell the head sticks under the toolbar; the shell's toolbar search belongs to `filterBar` – a view uses one of the two.
+- **At the top of the content** (0.41) the head starts where it sticks: when its card is the first thing in the content (below a tab bar too, also inside
+  a wrapper of the board's own) the shell pulls the card up over the room above it and its own top border (`.tn-card.is-pulled`, `--tn-pull`), so the
+  head does not slide a few px up before it sticks. The same for a table's own head row first in a card. verify scenario `sticky-top`.
 
 **The wide head** (0.28): `tableHead({ search: 'field', filtersShown: 'auto', layout })` for a view whose filters a reader should see at a glance on a
 wide screen (a library, a big list with five or more filters). Where the line has room, it reads from left to right:

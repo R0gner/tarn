@@ -724,6 +724,8 @@ export function createApp(cfg0) {
   }
   /** The content's controls that stay under the toolbar while it scrolls: the view's tab bar and its main filter bar (css: “Fixed controls”). */
   const STICK = ':scope > .tn-segset > .tn-segbar, :scope > .tn-tabset > .tn-tabs, .tn-filterbar.is-main';
+  /** @type {HTMLElement | null} the card whose sticky table head starts where it sticks (css: .tn-card.is-pulled, pullHead below) */
+  let pulled = null;
   const stickRo = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => scheduleControls());
   /** stacks them: each one's offset under the toolbar (--tn-stick-at), the total for the table head in the content (--tn-stick) */
   function stack() {
@@ -735,6 +737,38 @@ export function createApp(cfg0) {
       stickRo?.observe(el);
     }
     content.style.setProperty('--tn-stick', `${acc}px`);
+    pullHead(acc);
+  }
+  /** Whether nothing that scrolls away lies above `el` in the content: every box before it (and before each of its ancestors) is sticky or takes no room. @param {Element} el */
+  function atTop(el) {
+    for (let /** @type {Element | null} */ e = el; e && e !== content; e = e.parentElement) {
+      for (let s = e.previousElementSibling; s; s = s.previousElementSibling) {
+        if (!(s instanceof HTMLElement) || !s.offsetHeight) continue;
+        const pos = getComputedStyle(s).position;
+        if (pos !== 'sticky' && pos !== 'absolute' && pos !== 'fixed') return false;
+      }
+    }
+    return true;
+  }
+  /**
+   * A sticky table head at the top of the content (0.41): the first card of the content starts with one (tableHead, or a table's head row) and
+   * nothing lies above the card but the fixed controls. The head would start below the room above the content, the gap below a tab bar and the
+   * card's top border, and slide up by that much before it sticks; the card is pulled up over it instead, so the head starts where it sticks.
+   * @param {number} acc the height of the fixed controls the head sticks under
+   */
+  function pullHead(acc) {
+    const card = /** @type {HTMLElement | null} */ (content.querySelector('.tn-card'));
+    const first = card?.firstElementChild?.classList.contains('tn-card-body') ? card.firstElementChild.firstElementChild : null;
+    const head = first?.matches('.tn-thead.is-sticky') ? first : first?.matches('.tn-table-wrap') ? first.querySelector(':scope > .tn-table > thead th') : null;
+    const ok = !!card && head instanceof HTMLElement && head.offsetHeight > 0 && getComputedStyle(head).position === 'sticky' && atTop(card);
+    if (pulled && (pulled !== card || !ok)) { pulled.classList.remove('is-pulled'); pulled.style.removeProperty('--tn-pull'); stickRo?.unobserve(pulled); pulled = null; }
+    if (!ok || !card) return;
+    const was = card.classList.contains('is-pulled') ? parseFloat(card.style.getPropertyValue('--tn-pull')) || 0 : 0;
+    const gap = Math.round((card.getBoundingClientRect().top + was - content.getBoundingClientRect().top + parseFloat(getComputedStyle(card).borderTopWidth) - acc) * 100) / 100;
+    if (gap < 0.5) { if (was) { card.classList.remove('is-pulled'); card.style.removeProperty('--tn-pull'); } return; }
+    if (gap !== was) card.style.setProperty('--tn-pull', `${gap}px`);
+    card.classList.add('is-pulled');
+    if (pulled !== card) { pulled = card; stickRo?.observe(card); }   // its height follows density and width: measured again
   }
   function syncControls() {
     const fb = /** @type {HTMLElement | undefined} */ ([...content.querySelectorAll('.tn-filterbar:not([data-inline])')].find((el) => !el.closest('.tn-card'))) || null;

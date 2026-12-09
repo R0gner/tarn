@@ -1110,6 +1110,58 @@ export const SCENARIOS = [
       if (!(await io.until(`location.hash.startsWith('#/media?open=book-') && !!document.querySelector('.tn-inspector .tn-figs, dialog.tn-sheet[open] .tn-figs')`, 1500))) left.push(`a tap on a card does not open its detail in the view (${await io.eval('location.hash')})`);
       return left;
     } },
+  { id: 'sticky-top', page: 'gallery', hash: 'viewtabs', overlay: '.tn-content > .tn-segset > .tn-segbar', focus: false,
+    // what sticks at the top of the content starts where it sticks (0.41): measured below the toolbar at the top of the page and scrolled by 200 px
+    // – the same place, else it slides a few px up before it sticks. A tab bar first in the content; a table head (tableHead in a card) first in the
+    // tab's pane, below a wrapper of the board's own; a table head first in the content; a table's head row first in the content
+    open: (io) => io.eval(`(() => { const sp = document.createElement('div'); sp.style.height = '1600px'; sp.setAttribute('data-verify-ignore', ''); document.querySelector('.tn-content').append(sp); return null; })()`),
+    assert: async (io) => {
+      const left = [];
+      const at = (sels, y) => io.eval(`new Promise((r) => { scrollTo(0, ${y}); requestAnimationFrame(() => requestAnimationFrame(() => { const tb = document.querySelector('.tn-toolbar').getBoundingClientRect().bottom;
+        r(${JSON.stringify(sels)}.map((s) => { const e = document.querySelector(s); return e && e.checkVisibility() ? Math.round((e.getBoundingClientRect().top - tb) * 10) / 10 : null; })); })); })`);
+      const same = async (what, sels) => {
+        await io.settle();
+        const a = await at(sels, 0), b = await at(sels, 200);
+        sels.forEach((s, i) => {
+          if (a[i] == null) left.push(`${what}: ${s} is not shown`);
+          else if (Math.abs(a[i] - (b[i] ?? NaN)) > 0.5 || !(Math.abs(a[i] - (b[i] ?? NaN)) <= 0.5)) left.push(`${what}: ${s} starts ${a[i]} px below the toolbar and sticks at ${b[i]} px (it slides before it sticks)`);
+        });
+      };
+      await same('a tab bar first in the content', ['.tn-content > .tn-segset > .tn-segbar']);
+      // a list with tableHead first in the shown tab's pane (in a wrapper of the board's own), built with the kit
+      const built = await io.eval(`(async () => { const k = await import('/js/tarn.js');
+        const rows = Array.from({ length: 30 }, (_, i) => ({ id: 'r' + i, name: 'Host ' + (i + 1), cpu: i / 30 }));
+        const mk = () => { const tbl = k.table({ columns: [{ key: 'name', label: 'Host', mobile: 'title' }, { key: 'cpu', label: 'CPU', align: 'right', mobile: 'value' }], rows, rowKey: (r) => r.id, sortBar: false, caption: 'Hosts' });
+          return k.card({ flush: true, bleed: true }, k.tableHead({ table: tbl, count: () => rows.length + ' hosts' }), tbl); };
+        window.__tnStickyMk = mk;
+        const body = document.querySelector('.tn-content .tn-segpane-body'); if (!body) return false;
+        const w = document.createElement('div'); w.append(mk()); body.prepend(w); return true; })()`);
+      if (!built) return [...left, 'the tab pane of the view is missing'];
+      await same('a table head first in a tab pane', ['.tn-content > .tn-segset > .tn-segbar', '.tn-content .tn-segpane-body .tn-thead']);
+      // a table head first in the content
+      await io.eval(`(() => { const c = document.querySelector('.tn-content'), sp = c.lastElementChild; c.replaceChildren(window.__tnStickyMk(), sp); return null; })()`);
+      await same('a table head first in the content', ['.tn-content .tn-thead']);
+      // a table's head row first in the content (a wide table; on a phone it is a list without a head row)
+      if (!io.mobile) {
+        await io.eval(`(async () => { const k = await import('/js/tarn.js'); const c = document.querySelector('.tn-content'), sp = c.lastElementChild;
+          const rows = Array.from({ length: 30 }, (_, i) => ({ id: 'r' + i, name: 'Host ' + (i + 1), cpu: i / 30 }));
+          c.replaceChildren(k.card({ flush: true }, k.table({ columns: [{ key: 'name', label: 'Host' }, { key: 'cpu', label: 'CPU', align: 'right' }], rows, rowKey: (r) => r.id, caption: 'Hosts' })), sp); return null; })()`);
+        await same('a table first in the content', ['.tn-content .tn-table thead th']);
+      }
+      return left;
+    } },
+  { id: 'sticky-top-filter', page: 'board', hash: 'jobs', overlay: '.tn-filterbar.is-main', focus: false, when: (sz) => sz.w >= 600,
+    // the main filter bar first in the content and the table below it: both start where they stick (0.41; on a phone the bar sits in place)
+    open: (io) => io.eval(`(() => { const sp = document.createElement('div'); sp.style.height = '1600px'; sp.setAttribute('data-verify-ignore', ''); document.querySelector('.tn-content').append(sp); return null; })()`),
+    assert: async (io) => {
+      await io.settle();
+      const sels = ['.tn-content > .tn-filterbar.is-main', '.tn-content .tn-table thead th'];
+      const at = (y) => io.eval(`new Promise((r) => { scrollTo(0, ${y}); requestAnimationFrame(() => requestAnimationFrame(() => { const tb = document.querySelector('.tn-toolbar').getBoundingClientRect().bottom;
+        r(${JSON.stringify(sels)}.map((s) => { const e = document.querySelector(s); return e && e.checkVisibility() ? Math.round((e.getBoundingClientRect().top - tb) * 10) / 10 : null; })); })); })`);
+      const a = await at(0), b = await at(200);
+      // the table's head row only where the table is wide (narrower it is a list without one)
+      return sels.flatMap((s, i) => (a[i] == null ? (i ? [] : [`${s} is not shown`]) : !(Math.abs(a[i] - (b[i] ?? NaN)) <= 0.5) ? [`${s} starts ${a[i]} px below the toolbar and sticks at ${b[i]} px (it slides before it sticks)`] : []));
+    } },
   { id: 'media-rail-back', page: 'gallery', hash: 'media', overlay: '.g-rail-new', focus: false,
     // a row keeps its place when the page it stands on is taken out and put back (0.37, FUN-239: a board keeps its view's node, a subpage replaces it,
     // Back shows the same node – the Heimkino rows started at 0): scrolled, the section removed and put back, the row stands where it was
@@ -1159,6 +1211,17 @@ export const SCENARIOS = [
         await io.swipe(r.x, r.y, -160); await sleep(400);
         s = await st('.g-rail-dev');
         if (!(s.x > 0)) left.push('a sideways swipe on the row does not scroll it');
+        // a flick coasts on after the finger lifts, like the page vertically (0.41): no snapping on touch – mandatory snapping ended the coast at
+        // the next snap point, about half as far (120 px in 60 ms: 405 px with it, 756 px without), and a slow swipe jumped a whole card
+        const rail = `document.querySelector('.g-rail-new .tn-mrail-track')`;
+        await io.eval(`(() => { const t = ${rail}; t.scrollLeft = 0; t.scrollIntoView({ block: 'center', behavior: 'instant' }); return null; })()`);
+        await io.settle();
+        const f = await io.eval(`(() => { const t = ${rail}, b = t.getBoundingClientRect(); return { x: Math.round(b.left + b.width * 0.8), y: Math.round(b.top + b.height * 0.4), snap: getComputedStyle(t).scrollSnapType, max: t.scrollWidth - t.clientWidth }; })()`);
+        await io.flick(f.x, f.y, -120, 60);
+        await io.until(`(() => { const t = ${rail}; const x = t.scrollLeft; return new Promise((r) => setTimeout(() => r(x > 0 && t.scrollLeft === x), 150)); })()`, 3000);
+        const coast = Math.round(await io.eval(`${rail}.scrollLeft`)) - 120;
+        if (f.snap !== 'none') left.push(`on touch the row snaps (scroll-snap-type ${f.snap}): a flick stops at the next card instead of coasting on`);
+        if (f.max > 1000 && coast < 600) left.push(`a flick of 120 px coasts on only ${coast} px after the finger lifts (600 px expected, like the page vertically)`);
         // room below (the gallery may end soon after the demo): a vertical swipe on the row must scroll the page
         await io.eval(`(() => { const sp = document.createElement('div'); sp.style.height = '1200px'; sp.setAttribute('data-verify-ignore', ''); document.querySelector('.tn-content').append(sp); return null; })()`);
         const y0 = await io.eval('scrollY');
@@ -1211,17 +1274,6 @@ export const SCENARIOS = [
     // a row's state with the board's own name (0.37, FUN-239: the Heimkino torrent list said “OK” on the phone where its column says “Seeding”):
     // table({ status: (r) => ({ tone, label }) }) – the list row's dot is named by the label, a plain tone keeps the kit's name
     open: (io) => io.until(`(document.querySelector('.g-bleed .tn-table-wrap tbody')?.rows.length || 0) >= 3`, 3000),
-        // a flick coasts on after the finger lifts, like the page vertically (0.41): no snapping on touch – mandatory snapping ended the coast at
-        // the next snap point, about half as far (120 px in 60 ms: 405 px with it, 756 px without), and a slow swipe jumped a whole card
-        const rail = `document.querySelector('.g-rail-new .tn-mrail-track')`;
-        await io.eval(`(() => { const t = ${rail}; t.scrollLeft = 0; t.scrollIntoView({ block: 'center', behavior: 'instant' }); return null; })()`);
-        await io.settle();
-        const f = await io.eval(`(() => { const t = ${rail}, b = t.getBoundingClientRect(); return { x: Math.round(b.left + b.width * 0.8), y: Math.round(b.top + b.height * 0.4), snap: getComputedStyle(t).scrollSnapType, max: t.scrollWidth - t.clientWidth }; })()`);
-        await io.flick(f.x, f.y, -120, 60);
-        await io.until(`(() => { const t = ${rail}; const x = t.scrollLeft; return new Promise((r) => setTimeout(() => r(x > 0 && t.scrollLeft === x), 150)); })()`, 3000);
-        const coast = Math.round(await io.eval(`${rail}.scrollLeft`)) - 120;
-        if (f.snap !== 'none') left.push(`on touch the row snaps (scroll-snap-type ${f.snap}): a flick stops at the next card instead of coasting on`);
-        if (f.max > 1000 && coast < 600) left.push(`a flick of 120 px coasts on only ${coast} px after the finger lifts (600 px expected, like the page vertically)`);
     assert: async (io) => {
       const r = await io.eval(`(() => { const w = document.querySelector('.g-bleed .tn-table-wrap');
         const named = [...w.querySelectorAll('tbody tr')].map((tr) => [tr.querySelector('.tn-td-status .tn-dot')?.getAttribute('aria-label') || '', tr.querySelector('.tn-td-status .tn-dot')?.className || '']);
@@ -2654,6 +2706,13 @@ export function makeIO(page, size) {
       for (let i = 1; i <= 8; i++) { await touch('touchMove', { x: x + (dx * i) / 8, y }); await sleep(16); }
       await touch('touchEnd', { x: x + dx, y });
     },
+    async flick(x, y, dx, ms) { // a short fast sideways flick: dx px in ms, with event times (the browser's fling speed comes from them, not from the wall clock)
+      const t0 = Date.now() / 1000, n = 6;
+      const ev = (type, i) => page.send('Input.dispatchTouchEvent', { type, timestamp: t0 + (ms * i) / n / 1000, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x + (dx * i) / n), y, id: 0 }] });
+      await ev('touchStart', 0);
+      for (let i = 1; i <= n; i++) { await sleep(ms / n); await ev('touchMove', i); }
+      await ev('touchEnd', n);
+    },
     // a scenario script that reaches for an element the page does not have (a mutant removed it, the gallery moved it) reports it as missing
     // instead of aborting the whole measurement
     eval: (js) => evaluate(page, js).catch((e) => { if (/Cannot read properties of (null|undefined)/.test(e.message)) e.missing = true; throw e; }),
@@ -2706,13 +2765,6 @@ const STATE_JS = (sel, focus) => `(() => {
   const modal = [...document.querySelectorAll('dialog:modal')].pop();   // the topmost one is the one opened last
   const d = (e) => e ? e.tagName.toLowerCase() + (e.classList.length ? '.' + [...e.classList].slice(0, 2).join('.') : '') : 'nothing';
   el.setAttribute('data-verify-hit', 'overlay');
-    async flick(x, y, dx, ms) { // a short fast sideways flick: dx px in ms, with event times (the browser's fling speed comes from them, not from the wall clock)
-      const t0 = Date.now() / 1000, n = 6;
-      const ev = (type, i) => page.send('Input.dispatchTouchEvent', { type, timestamp: t0 + (ms * i) / n / 1000, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x + (dx * i) / n), y, id: 0 }] });
-      await ev('touchStart', 0);
-      for (let i = 1; i <= n; i++) { await sleep(ms / n); await ev('touchMove', i); }
-      await ev('touchEnd', n);
-    },
   return {
     top: !!hit && (hit === el || el.contains(hit)), hit: d(hit),
     inert: !!el.closest('[inert]') || (!!modal && !modal.contains(el)), modal: modal ? d(modal) : null,

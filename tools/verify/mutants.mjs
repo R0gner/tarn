@@ -764,6 +764,18 @@ export const MUTANTS = [
     patch: [{ file: 'js/media.js', from: '  lazyAlong(track);\n', to: '' }],
   },
   {
+    // 0.41: a table head at the top of the content starts below the room above it and the card's border, slides up and only then sticks
+    id: 'sticky-head-gap',
+    check: 'overlay', scenarios: ['sticky-top'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/shell.js', from: '    pullHead(acc);\n', to: '' }],
+  },
+  {
+    // 0.41: a tab bar or the main filter bar first in the content keeps the room above it at the top of the page and slides up before it sticks
+    id: 'sticky-bar-gap',
+    check: 'overlay', scenarios: ['sticky-top', 'sticky-top-filter'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-content > .tn-segset > .tn-segbar, .tn-content > .tn-filterbar.is-main { margin-top: calc(-1 * var(--tn-s2)) !important; }',
+  },
+  {
     // 0.41 mediaRail(): mandatory snapping on touch ends a flick's coast at the next card (about half as far) – the row feels as if it stopped
     id: 'media-rail-snaps-touch',
     check: 'overlay', scenarios: ['media-rail'], sizes: ['phone'], expect: ['overlay-behaviour'],

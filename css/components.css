@@ -114,7 +114,8 @@
 .tn-banners:empty { display: none; }
 .tn-banners { display: grid; gap: var(--tn-s2); padding: var(--tn-s3) var(--tn-s4) 0; }
 .tn-content {
-  padding: var(--tn-s4) var(--tn-page-x);
+  --tn-content-top: var(--tn-s4);   /* the room above the first block; a fixed control or a sticky table head at the top takes it over (below) */
+  padding: var(--tn-content-top) var(--tn-page-x);
   padding-bottom: max(var(--tn-s8), env(safe-area-inset-bottom));
   display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s5); align-content: start;
 }
@@ -128,6 +129,12 @@
   margin-block: calc(-1 * var(--tn-s2)); padding-block: var(--tn-s2);
 }
 .tn-content > .tn-tabset > .tn-tabs { padding-bottom: 0; margin-bottom: 0; }   /* the tabs' separator line is their lower edge */
+/* At the top of the content a fixed control starts where it sticks: its band reaches up to the toolbar, so it does not slide a few px up before it
+   sticks (0.41). A sticky table head at the top (tableHead in the first card) does the same: js/shell.js pulls its card up over the gap
+   (--tn-pull: the room above, the gap below a tab bar, the card's top border), the card's top corners go square. */
+.tn-content > .tn-segset:first-child > .tn-segbar, .tn-content > .tn-tabset:first-child > .tn-tabs { margin-top: calc(-1 * var(--tn-content-top)); }
+@media (min-width: 600px) { .tn-content > .tn-filterbar.is-main:first-child { margin-top: calc(-1 * var(--tn-content-top)); } }   /* the phone shows it in place */
+.tn-content .tn-card.is-pulled { margin-top: calc(-1 * var(--tn-pull, 0px)); border-top-left-radius: 0; border-top-right-radius: 0; }
 .tn-content .tn-table th { top: calc(var(--tn-toolbar-h) + var(--tn-stick, 0px)); }
 /* phone: the main filter bar's search and filter button live in the toolbar (search icon, filter icon with count); chips and count stay here */
 .tn-tsearch-btn, .tn-tsearch { display: none; }
@@ -255,7 +262,7 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
   .tn-hide-phone { display: none; }
   .tn-range-long { display: none; }
   .tn-range-short { display: inline; }
-  .tn-content { padding: var(--tn-s3) var(--tn-page-x); gap: var(--tn-s4); }
+  .tn-content { --tn-content-top: var(--tn-s3); padding: var(--tn-content-top) var(--tn-page-x); gap: var(--tn-s4); }
   .tn-banners { padding: var(--tn-s2) var(--tn-s3) 0; }
   .tn-toolbar { padding-left: max(var(--tn-s1), env(safe-area-inset-left)); padding-right: max(var(--tn-s2), env(safe-area-inset-right)); }
   .tn-toolbar > .tn-tsearch-btn { display: inline-grid; }   /* the filter icon sits in the open field's row (.tn-tsearch) */
@@ -967,6 +974,7 @@ dialog.tn-confirm::backdrop { background: var(--tn-scrim); }
   overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--tn-sp-3); scrollbar-width: thin;
 }
 .tn-imgstrip-item { flex: none; scroll-snap-align: start; }
+@media (pointer: coarse) { .tn-imgstrip { scroll-snap-type: none; } }   /* touch: a flick coasts on, as in mediaRail() */
 .tn-imgstrip-btn {
   display: block; padding: 0; height: var(--tn-sz-96); aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in;
   border: 1px solid var(--tn-border); border-radius: var(--tn-r); background: var(--tn-bg-sunken);
@@ -974,7 +982,6 @@ dialog.tn-confirm::backdrop { background: var(--tn-scrim); }
 .tn-imgstrip-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tn-imgstrip-img.is-broken { visibility: hidden; }
 
-@media (pointer: coarse) { .tn-imgstrip { scroll-snap-type: none; } }   /* touch: a flick coasts on, as in mediaRail() */
 dialog.tn-viewer {
   color-scheme: dark; box-sizing: border-box; inset: 0; margin: 0; padding: 0; border: 0; width: auto; height: auto; max-width: none; max-height: none;   /* inset 0: the viewport without a reserved scrollbar gutter (100vw would reach under it) */
   overflow: hidden; background: var(--tn-bg-sunken); color: var(--tn-text);
