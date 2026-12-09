@@ -150,6 +150,7 @@
     "js/media.js",
     "js/notifications-data.js",
     "js/notifications.js",
+    "js/overlay-data.js",
     "js/overlay.js",
     "js/press.js",
     "js/primitives.js",

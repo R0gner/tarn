@@ -20,7 +20,7 @@ import { t } from './i18n.js';
 /** @typedef {{ value: number, label: string, color?: string }} UsageSegment */
 /** @typedef {{ used: number, total: number, label?: Child, format?: (n: number) => string, warnAt?: number, badAt?: number, sub?: Child, segments?: UsageSegment[] }} UsageBarOptions */
 /** @typedef {{ label: string, hint?: string, icon?: string, onClick?: () => void, danger?: boolean, disabled?: boolean, checked?: boolean }} MenuItem */
-/** @typedef {{ align?: 'start' | 'end', label?: string }} MenuOptions */
+/** @typedef {{ align?: 'start' | 'end', label?: string }} MenuOptions align: the preferred edge (start, the default: the anchor's left edge) */
 
 /**
  * Event list (monospace). log(entries, { max = 200, wrap = false, newestFirst = true, empty })
@@ -108,7 +108,7 @@ export function swallowClick() {
 /** @typedef {{ b: HTMLButtonElement, it: MenuItem }} MenuRow */
 
 /**
- * Menu on a button. menu(anchor, items, { align = 'end', label }). From 700 px a dropdown; below that a bottom sheet (the same entries as a list,
+ * Menu on a button. menu(anchor, items, { align = 'start', label }). From 700 px a dropdown; below that a bottom sheet (the same entries as a list,
  * titled with `label` or the anchor's name) – the reason of a disabled entry (`hint`) then has a line of its own and wraps instead of squeezing
  * the label. A text button as anchor carries one symbol only: it gets the chevron (chevron-down) and an icon it brought goes (icon-only triggers
  * like “more” stay as they are).
@@ -123,7 +123,7 @@ export function swallowClick() {
  * @param {MenuOptions} [o]
  * @returns {T}
  */
-export function menu(anchor, items, { align = 'end', label } = {}) {
+export function menu(anchor, items, { align = 'start', label } = {}) {
   const mid = nextId('menu');
   /* a trigger with text reads as a selector: it gets the chevron unless it brings one (icon-only triggers like “more” stay as they are). One
      symbol only: an icon the button brought already (e.g. settings) would compete with the chevron's meaning (0.46) */
@@ -230,7 +230,7 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
     showOverlay(el, undefined, anchor);
     /* place first: the measurement wants a laid-out box (0.46: scrollWidth read before placeOverlay gave stale values, the hint stayed beside a
        cut label) */
-    placeOverlay(el, anchor.getBoundingClientRect(), { align });
+    placeOverlay(el, anchor.getBoundingClientRect(), { align, within: anchor });
     void el.offsetWidth;
     /* 0.38: a hint never takes the label's room – where label and hint do not fit side by side, the hint goes below the label (a description:
        “Replace release / Search another release and replace the file”); a short hint (a key, a reason) stays at the right end. The whole item is
@@ -240,7 +240,7 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
       const l = /** @type {HTMLElement} */ (b.querySelector('.tn-menu-label'));
       if (l.scrollWidth > l.clientWidth + 0.5 || b.scrollWidth > b.clientWidth + 0.5) b.classList.add('is-stacked');
     }
-    placeOverlay(el, anchor.getBoundingClientRect(), { align });   // a stacked hint may narrow the menu
+    placeOverlay(el, anchor.getBoundingClientRect(), { align, within: anchor });   // a stacked hint may narrow the menu
     anchor.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;
     document.addEventListener('pointerdown', outside, true);

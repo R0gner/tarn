@@ -184,7 +184,7 @@ export function globalSearch(cfg, { storeKey }) {
     if (!pop) return;
     const r = field.getBoundingClientRect();
     pop.style.setProperty('--tn-gs-w', `${Math.round(r.width)}px`);
-    placeOverlay(pop, r, { align: 'end' });
+    placeOverlay(pop, r, { align: 'end', within: field });
   }
   /** @param {number} i @param {boolean} scroll */
   function mark(i, scroll) {

@@ -151,7 +151,7 @@ export function boardSwitcher(anchor, opts) {
   }
   function place() {
     if (!el) return;
-    placeOverlay(el, anchor.getBoundingClientRect(), { fit: 'clamp' });
+    placeOverlay(el, anchor.getBoundingClientRect(), { fit: 'clamp', within: anchor });
   }
 
   /** @param {Event} e */

@@ -121,8 +121,20 @@ export function viewFeedback() {
     '-',
     { label: 'Remove from the schedule', icon: 'x', danger: true, hint: 'The backups stay on the disk', onClick: () => toast('Removed', { tone: 'warn' }) },
   ], { align: 'start' });
+  /* 0.47: a menu on a button at the left edge of the content stays in the main column – it begins at the button's left edge and never runs over
+     the sidebar, although it is wider than the button (the fault: right-aligned at the button it reached into the sidebar). */
+  const menuLeft = menu(button('Manage release'), [
+    { label: 'Replace release', hint: 'Search another release and replace the file', onClick: () => toast('Release replaced') },
+    { label: 'Verify archive', hint: 'Checks the copy against its checksums', onClick: () => toast('Verification started') },
+    { label: 'Restore', disabled: true, hint: 'A job for this release is already running' },
+    '-',
+    { label: 'Remove from the schedule', icon: 'x', danger: true, hint: 'The files stay on the disk', onClick: () => toast('Removed', { tone: 'warn' }) },
+  ]);
+  menuLeft.classList.add('g-menu-left');
   return [
     h('p', { class: 'g-intro' }, 'Menus, toasts and data cards sit above open sheets (overlay layer); logs and usage bars show live state.'),
+    demo('menu() at the left edge of the content', 'menu(button(\'Manage release\'), [{ label, hint }, …])   // begins at the button\'s left edge and stays in the main column; wider than its area (the sidebar), it goes to the viewport',
+      stage(state('left edge of the content', menuLeft))),
     h('div', { class: 'g-grid2' },
       demo('menu()', `menu(iconButton('more', { label: 'Actions' }), [\n  { label: 'Run now', icon: 'refresh', onClick },\n  { label: 'Open log', hint: 'L', onClick },              // a short hint stays at the right\n  { label: 'Replace', hint: 'Choose another disk …' },  // a long one goes below the label\n  { label: 'Restore', disabled: true, hint: 'A job for this backup is already running' },\n  { label: 'Errors only', checked: true, onClick }, '-',\n  { label: 'Remove', danger: true, onClick }])\n// a phone shows the same entries as a bottom sheet; a text trigger carries the chevron only`,
         stage(state('icon button', menuBtn), state('button, left aligned', menuBtn2), state('long hints below the label', menuBtn3))),

@@ -127,7 +127,10 @@ applies without exceptions.
   They sit above open sheets, are not inert and refer to the viewport (a sheet has a `transform`).
   Where the browser lacks the Popover API (`showPopover()` is feature-detected) they stay ordinary positioned elements in the host, without the top layer. Esc closes the topmost. Never build your own popups.
   Every anchored overlay (tooltip, data card, menu, info popover, combobox list, board switcher) is placed by one function, `placeOverlay()`, which keeps
-  it 4 px inside the laid-out page: the viewport without the scrollbar and without the reserved gutter (below).
+  it 4 px inside the laid-out page: the viewport without the scrollbar and without the reserved gutter (below). `align` names the preferred edge – `'start'`
+  (the trigger's left edge, the default of `menu()`) while that side has room, otherwise the trigger's right edge, otherwise the overlay is pushed into the
+  area with a 4 px margin. `within` (the trigger) keeps it in the layout area the trigger stands in (`anchor.closest('dialog, .tn-sidebar, .tn-inspector,
+  .tn-main')`): a menu on a button at the left edge of the content never runs over the sidebar. Only an overlay wider than its area goes to the viewport.
 - **Two kinds of hover, in the same card style.** The **data card** (`dataCard()`: line and area charts, bars, heat map, timeline bars, usage segments)
   shows content you only see by pointing: with a mouse instantly and gone on leave; on touch a tap shows it, a drag scrubs, a tap elsewhere or scrolling
   closes it, and if the element has an action the second tap triggers it. The **hint** (`tooltip()`, automatic for `.tn-ellipsis`) is smaller and delayed

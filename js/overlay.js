@@ -9,6 +9,7 @@
 // relative to the viewport. Without the Popover API it stays with position: fixed on the host.
 import { scopeDensity } from './density.js';
 import { edgeBlocked } from './swipe-data.js';
+import { overlayX } from './overlay-data.js';
 
 const POPOVER = typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype;
 
@@ -122,20 +123,37 @@ export function viewWidth() {
   return w > 0 ? Math.min(d.clientWidth, Math.floor(w)) : d.clientWidth;
 }
 
-/** @typedef {{ side?: 'below' | 'above', align?: 'start' | 'center' | 'end', gap?: number, fit?: 'flip' | 'clamp' }} PlaceOptions */
+/** @typedef {{ side?: 'below' | 'above', align?: 'start' | 'center' | 'end', gap?: number, fit?: 'flip' | 'clamp', within?: Element | null }} PlaceOptions */
+/**
+ * The horizontal area an anchored overlay belongs to: the layout area its anchor stands in – the main column (with the toolbar), the sidebar, the
+ * inspector, an open sheet or dialog – cut with the viewport. A page without the shell keeps the viewport.
+ * @param {Element} anchor
+ * @returns {{ left: number, right: number }}
+ */
+export function overlayBounds(anchor) {
+  const vw = viewWidth();
+  const region = anchor.closest('dialog, .tn-sidebar, .tn-inspector, .tn-main');
+  if (!region) return { left: 0, right: vw };
+  const r = region.getBoundingClientRect();
+  return { left: Math.max(0, r.left), right: Math.min(vw, r.right) };
+}
+
 /**
  * The one placement of every anchored overlay (tooltip, data card, menu, info popover, combobox list, board switcher): at the anchor, kept 4 px
  * inside viewWidth() and the viewport height. side 'below' (default) flips above when there is no room below and room above (fit 'flip') or is
  * pushed up into the viewport (fit 'clamp'); side 'above' goes below when there is no room above.
+ * `align` is the preferred edge (start: the anchor's left edge, end: its right edge, center). With `within` (the anchor) the overlay stays in the
+ * area the anchor stands in – a menu of a button in the main column never runs over the sidebar; only an overlay wider than that area goes to the
+ * viewport. See overlayX() in js/overlay-data.js.
  * @param {HTMLElement} el
  * @param {DOMRect} r anchor rect
  * @param {PlaceOptions} [o]
  */
-export function placeOverlay(el, r, { side = 'below', align = 'start', gap = 4, fit = 'flip' } = {}) {
+export function placeOverlay(el, r, { side = 'below', align = 'start', gap = 4, fit = 'flip', within = null } = {}) {
   const vw = viewWidth(), vh = window.innerHeight;
   const w = el.offsetWidth, ht = el.offsetHeight;
-  let x = align === 'center' ? r.left + r.width / 2 - w / 2 : align === 'end' ? r.right - w : r.left;
-  x = Math.max(4, Math.min(vw - w - 4, x));
+  const bounds = within ? overlayBounds(within) : { left: 0, right: vw };
+  const x = overlayX({ anchor: { left: r.left, right: r.right }, width: w, bounds, align, view: vw });
   let y;
   if (side === 'above') { y = r.top - ht - gap; if (y < 4) y = r.bottom + gap; }
   else {

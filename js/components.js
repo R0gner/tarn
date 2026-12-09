@@ -74,7 +74,7 @@ export function infoButton(text) {
       typeof text === 'string' ? h('p', { class: 'tn-info-text' }, text) : text);
     showOverlay(el, undefined, btn);
     unlock = holdScroll();
-    placeOverlay(el, btn.getBoundingClientRect());
+    placeOverlay(el, btn.getBoundingClientRect(), { within: btn });
     btn.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;
     document.addEventListener('pointerdown', outside, true);

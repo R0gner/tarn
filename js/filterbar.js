@@ -332,7 +332,7 @@ export function filterButtons(defs, state, emit) {
     popFor = b; popRun = g.run;
     popUnlock = holdScroll();
     showOverlay(pop, undefined, b);
-    placeOverlay(pop, b.getBoundingClientRect(), { align: 'start' });
+    placeOverlay(pop, b.getBoundingClientRect(), { align: 'start', within: b });
     b.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;
     document.addEventListener('pointerdown', outside, true);

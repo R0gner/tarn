@@ -9,6 +9,9 @@
 //                    width change; Esc closes the menu inside a sheet first; a tooltip stays on touch after
 //                    release and closes by tapping elsewhere; data card appears (mouse/touch); hint only
 //                    on truncated text
+//   overlay-anchor   an anchored dropdown (menu, info, filter popover, combobox, board switcher, source pop-up, global search) lies in the
+//                    layout area of its trigger and hangs on it (0.47): at the trigger's left edge when that side has room, else at its right edge,
+//                    else pushed into the area; never over the sidebar. Wider than its area, it stays in the viewport
 //   overlay-shift    a scenario marked `steady` (its control does not change what the view contains: a menu, a range choice) moved or
 //                    resized a block of the view: the boxes of the view's blocks are recorded every frame and on every DOM change from
 //                    before the first click until the assert is done
@@ -58,8 +61,12 @@ const TAP_IN_BOX = (sel) => `(() => { const el = [...document.querySelectorAll($
 
 /* Scenarios: page, hash, open(io) opens the overlay, overlay = selector of the expected overlay, focus = check focus. */
 export const SCENARIOS = [
-  { id: 'menu', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true, locks: true, locksTouch: true,
+  { id: 'menu', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true, locks: true, locksTouch: true, anchored: true,
     open: (io) => io.press('button[aria-label="Actions"]') },
+  { id: 'menu-left', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true, anchored: true,
+    // 0.47: a menu on a text button at the left edge of the content – wider than the button, it begins at the button's left edge and stays in the
+    // main column instead of running over the sidebar (found by: board)
+    open: (io) => io.press('.g-menu-left') },
   { id: 'toast', page: 'gallery', hash: 'feedback', overlay: '.tn-toast:last-child',
     open: (io) => io.press('.tn-btn', 'with action') },
   { id: 'tooltip', page: 'gallery', hash: 'controls', overlay: '.tn-tooltip:not([hidden])',
@@ -1607,7 +1614,7 @@ export const SCENARIOS = [
       if (size.w < 700 && st.b.some((x) => x.r < st.fr - 2 && !st.b.some((y) => y.t === x.t && y.l > x.r))) left.push('a row of buttons does not fill the width on a phone');
       return left;
     } },
-  { id: 'sheet-menu', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true, locks: true, locksTouch: true,
+  { id: 'sheet-menu', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true, locks: true, locksTouch: true, anchored: true,
     open: (io) => io.press('dialog.tn-sheet[open] [aria-label="More actions"], .tn-inspector [aria-label="More actions"]') },
   { id: 'sheet-toast', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-toast:last-child',
     open: (io) => io.press('dialog.tn-sheet[open] .tn-btn, .tn-inspector .tn-btn', 'Run now') },
@@ -1620,7 +1627,7 @@ export const SCENARIOS = [
       return io.hint('#verify-tip');
     } },
   // ---- Behaviour ----
-  { id: 'board-switcher', page: 'board', hash: 'overview', overlay: '.tn-boards-body', focus: false, locks: true, locksTouch: true,
+  { id: 'board-switcher', page: 'board', hash: 'overview', overlay: '.tn-boards-body', focus: false, locks: true, locksTouch: true, anchored: true,
     // Board switcher (popover ≥ 700 px, bottom sheet below): on top, tiles are links, exactly one current board,
     // arrow keys move through the grid, Esc closes and returns the focus to the title
     open: async (io) => { if (io.size.w < 1000) await io.press('.tn-sb-toggle'); await io.press('.tn-brand-btn'); },
@@ -1697,7 +1704,7 @@ export const SCENARIOS = [
       if (await open()) left.push('Back does not close the panel');
       return left;
     } },
-  { id: 'info', page: 'gallery', hash: 'cards', overlay: '.tn-info', focus: true, locks: true,
+  { id: 'info', page: 'gallery', hash: 'cards', overlay: '.tn-info', focus: true, locks: true, anchored: true,
     open: (io) => io.press('.tn-card .tn-card-head .tn-info-btn') },
   { id: 'sheet-info', page: 'gallery', hash: 'cards', overlay: '.tn-info', focus: true, locks: true,
     open: async (io) => {
@@ -1716,7 +1723,7 @@ export const SCENARIOS = [
       return left;
     } },
   // ---- time range (0.7.0): the control in the toolbar is a kit menu; a choice replaces the history entry and never shows the old range's data under the new label ----
-  { id: 'range-menu', page: 'gallery', hash: 'datasources', overlay: '.tn-menu', focus: true, steady: true, locks: true, locksTouch: true,
+  { id: 'range-menu', page: 'gallery', hash: 'datasources', overlay: '.tn-menu', focus: true, steady: true, locks: true, locksTouch: true, anchored: true,
     open: (io) => io.press('.tn-range-btn') },
   { id: 'range-change', page: 'gallery', hash: 'datasources', overlay: '.tn-menu', focus: true, steady: true,
     open: async (io) => { await io.until(`!!document.querySelector('[aria-label^="Busy CPU"]')`, 3000); await io.press('.tn-range-btn'); },
@@ -1742,7 +1749,7 @@ export const SCENARIOS = [
     } },
   // ---- freshness text (0.8.0): a click opens the source list of the view (every source with age and interval, the note); reload turns visibly
   //      for at least ~0.5 s even when the answer is instant, then the text shows the new age; the view's blocks do not move ----
-  { id: 'fresh-sources', page: 'gallery', hash: 'datasources', overlay: '.tn-pop', focus: true, steady: true, locks: true,
+  { id: 'fresh-sources', page: 'gallery', hash: 'datasources', overlay: '.tn-pop', focus: true, steady: true, locks: true, anchored: true,
     open: async (io) => { await io.until(`!!document.querySelector('[aria-label^="Busy CPU"]')`, 3000); await io.press('.tn-fresh'); },
     assert: async (io) => {
       const left = [];
@@ -2389,7 +2396,7 @@ export const SCENARIOS = [
   // ---- Inputs, filters, forms (stage D) ----
   /* Global search (0.35, createApp({ search }), gallery/gallery-search.js). gs* helpers: the active field (the toolbar's, or the full-screen one), set
      its text as typing does, the shown hits */
-  { id: 'global-search', page: 'gallery', hash: 'foundations', overlay: '.tn-gs-pop', focus: false, when: (sz) => sz.w >= 600, locks: true,
+  { id: 'global-search', page: 'gallery', hash: 'foundations', overlay: '.tn-gs-pop', focus: false, when: (sz) => sz.w >= 600, locks: true, anchored: true, anchor: '.tn-gs-field',
     // the field in the toolbar: “/” focuses it; groups in the board's order; arrows mark a hit (aria-activedescendant), Enter picks it (the search
     // closes, the hit's view opens, the query becomes a recent one); hits of a fast source show while a slow one still runs; a late answer of an older
     // query never replaces a newer one; a failing search says so with Try again; nothing found is one line; Esc closes, clears, leaves
@@ -2528,7 +2535,7 @@ export const SCENARIOS = [
       if (await io.count('.tn-gs')) left.push('after closing a mode, a view with search: false shows the global search');
       return left;
     } },
-  { id: 'combobox', page: 'gallery', hash: 'inputs', overlay: '.tn-combo-pop', focus: false, locks: true,
+  { id: 'combobox', page: 'gallery', hash: 'inputs', overlay: '.tn-combo-pop', focus: false, locks: true, anchored: true,
     // popover in the overlay layer: on top, inside the viewport, search field with focus (not on touch: the keyboard would cover the list),
     // arrow keys + Enter choose, the choice closes it and the focus returns to the button; Esc closes first
     open: (io) => io.press('.tn-combo-btn'),
@@ -2657,7 +2664,7 @@ export const SCENARIOS = [
       if (await io.count('dialog.tn-sheet[open]:not([data-kind]), .tn-inspector:not([hidden])')) left.push('a tap on the backdrop opens the row behind it');
       return left;
     } },
-  { id: 'thead-wide', page: 'gallery', hash: 'table', overlay: '.tn-fpop', focus: true, when: (sz) => sz.w >= 1400, locks: true,
+  { id: 'thead-wide', page: 'gallery', hash: 'table', overlay: '.tn-fpop', focus: true, when: (sz) => sz.w >= 1400, locks: true, anchored: true,
     // 0.28 (FUN-223): the wide head. Where the line has room: the search field on the left, the filters as buttons in the line, the count on the right, no
     // filter icon. A filter button opens its popover (on top, focus inside); a tap on a value filters the rows at once, the popover stays open, the button
     // names the choice (one value) or counts it (several); Escape closes it and gives the focus back; a yes/no filter is a toggle; “Clear” brings all rows
@@ -3043,6 +3050,46 @@ const holdFindings = async (io, sc, touch) => {
   return left;
 };
 
+/* ---- Anchored dropdowns (0.47) ---- */
+/* A dropdown hangs on its trigger and stays in the layout area that trigger stands in: the main column (with its toolbar), the sidebar, the
+   inspector or an open sheet. The area is computed here on its own (the kit's overlayBounds() makes the same definition), 1 px tolerance. Below
+   700 px the menu and the board switcher are bottom sheets, not dropdowns: nothing to anchor. */
+const ANCHOR_JS = (sel, anchorSel) => `(() => {
+  const ovs = [...document.querySelectorAll(${JSON.stringify(sel)})].filter((e) => e.checkVisibility({ opacityProperty: true }));
+  const ov = ovs[ovs.length - 1]; if (!ov) return { missing: true };
+  const a = ${anchorSel ? `[...document.querySelectorAll(${JSON.stringify(anchorSel)})].find((e) => e.checkVisibility())` : `[...document.querySelectorAll('[aria-expanded="true"]')].find((e) => e !== ov && !ov.contains(e) && e.checkVisibility() && (e.hasAttribute('aria-haspopup') || (!!ov.id && e.getAttribute('aria-controls') === ov.id)))`};
+  if (!a) return { anchor: true };
+  const d = document.documentElement, w = d.getBoundingClientRect().width;
+  const vw = w > 0 ? Math.min(d.clientWidth, Math.floor(w)) : d.clientWidth;
+  const region = a.closest('dialog, .tn-sidebar, .tn-inspector, .tn-main');
+  const rr = region ? region.getBoundingClientRect() : null;
+  const o = ov.getBoundingClientRect(), r = a.getBoundingClientRect();
+  return { vw, region: !!region, left: o.left, right: o.right, width: o.width, al: r.left, ar: r.right,
+    bl: rr ? Math.max(0, rr.left) : 0, br: rr ? Math.min(vw, rr.right) : vw };
+})()`;
+const ANCHOR_TOL = 1;
+/** @returns {Promise<string[]>} */
+const anchorFindings = async (io, sc, size) => {
+  if (!sc.anchored || size.w < 700) return [];
+  const o = await io.eval(ANCHOR_JS(sc.overlay, sc.anchor || null));
+  if (o.missing || o.anchor) return [];
+  const left = [], n = (x) => Math.round(x);
+  if (o.width > o.br - o.bl + 0.5) {
+    // wider than its area: the viewport, 4 px inside, as anchored overlays were kept before there were areas
+    if (o.left < 4 - ANCHOR_TOL || o.right > o.vw - 4 + ANCHOR_TOL) left.push(`a dropdown wider than its area does not stay 4 px inside the viewport (${n(o.left)}…${n(o.right)} of ${o.vw})`);
+    return left;
+  }
+  if (o.left < o.bl - ANCHOR_TOL || o.right > o.br + ANCHOR_TOL) left.push(`the dropdown runs over the area of its trigger (${n(o.left)}…${n(o.right)} of ${n(o.bl)}…${n(o.br)})`);
+  const startFits = o.al + o.width <= o.br + ANCHOR_TOL;
+  const endFits = o.ar - o.width >= o.bl - ANCHOR_TOL;
+  if (startFits) {
+    if (Math.abs(o.left - o.al) > ANCHOR_TOL) left.push(`the dropdown starts at ${n(o.left)} although the left edge of its trigger (${n(o.al)}) fits`);
+  } else if (endFits) {
+    if (Math.abs(o.right - o.ar) > ANCHOR_TOL) left.push(`the dropdown ends at ${n(o.right)} although only the right edge of its trigger (${n(o.ar)}) fits`);
+  }
+  return left;
+};
+
 const STATE_JS = (sel, focus) => `(() => {
   const els = [...document.querySelectorAll(${JSON.stringify(sel)})].filter((e) => e.checkVisibility({ opacityProperty: true }));
   const el = els[els.length - 1];
@@ -3115,8 +3162,10 @@ export async function overlayTask(w, task, opts = {}) {
   await sleep(80);
   if (!release) await settle(page);
   const st = await evaluate(page, STATE_JS(sc.overlay, sc.focus));
-  if (typeof release === 'function') await release();
   const add = (rule, text) => findings.push({ ...ctx, rule, where: sc.hash, text });
+  try { for (const text of await anchorFindings(io, sc, size)) add('overlay-anchor', text); }
+  catch (e) { if (!e.missing) throw scenarioError(e, sc, size, 'anchor'); }
+  if (typeof release === 'function') await release();
   const holdMode = !sc.locks ? null : !size.mobile ? 'wheel' : sc.locksTouch && size.w < 700 ? 'touch' : null;
   if (holdMode) { for (const text of await holdFindings(io, sc, holdMode === 'touch')) add('overlay-scroll', text); }
   if (sc.assert) {

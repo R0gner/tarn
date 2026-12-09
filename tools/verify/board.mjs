@@ -90,7 +90,7 @@ export function boardScenarios(board, pages = board.pages, { shellPage = null } 
       await io.settle();
     } });
   /* 0.46: below 700 px menu() is a bottom sheet with the sheet's animation (panel budget), from 700 px the dropdown (overlay budget) */
-  scenarios.push({ id: 'menu', page: shell.id, pg, hash: home, overlay: '.tn-menu', focus: true, budget: { phone: 'panel', 'tablet-s': 'overlay', desktop: 'overlay' },
+  scenarios.push({ id: 'menu', page: shell.id, pg, hash: home, overlay: '.tn-menu', focus: true, budget: { phone: 'panel', 'tablet-s': 'overlay', desktop: 'overlay' }, anchored: true,
     // a menu opened from inside a sheet must sit above it (overlay layer), take the focus and be reachable
     setup: async (io) => {
       await io.eval(`${MOD}.then((m) => { m.openSheet({ title: 'Check', body: [m.menu(m.iconButton('more', { label: 'Actions' }), [{ label: 'First', onClick() {} }, { label: 'Second', onClick() {} }])] }); return true; })`);

@@ -579,7 +579,7 @@ export function createApp(cfg0) {
     renderPop();
     popUnlock = holdScroll();
     showOverlay(pop, undefined, fresh);
-    placeOverlay(pop, fresh.getBoundingClientRect(), { align: 'end' });
+    placeOverlay(pop, fresh.getBoundingClientRect(), { within: fresh });
     fresh.setAttribute('aria-expanded', 'true');
     popW = document.documentElement.clientWidth;
     document.addEventListener('pointerdown', popOutside, true);

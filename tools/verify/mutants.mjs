@@ -120,6 +120,16 @@ export const MUTANTS = [
     patch: [{ file: 'js/search.js', from: '      popUnlock = holdScroll();', to: '' }],
   },
   {
+    // 0.47: the dropdown of a menu on a button at the left edge of the content is right-aligned at the button and ignores the area of its
+    // trigger again – it runs over the sidebar; the new default (start, inside the area) is lost
+    id: 'menu-crosses-sidebar',
+    check: 'overlay', scenarios: ['menu-left'], sizes: ['desktop'], expect: ['overlay-anchor'],
+    patch: [
+      { file: 'js/widgets.js', from: "export function menu(anchor, items, { align = 'start', label } = {}) {", to: "export function menu(anchor, items, { align = 'end', label } = {}) {" },
+      { file: 'js/overlay.js', from: '  const bounds = within ? overlayBounds(within) : { left: 0, right: vw };', to: '  const bounds = { left: 0, right: vw };' },
+    ],
+  },
+  {
     // 0.37 (FUN-239): a row forgets its place when its page is taken out and put back (Back from a subpage onto a kept view)
     id: 'media-rail-back-lost',
     check: 'overlay', scenarios: ['media-rail-back'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
@@ -940,7 +950,7 @@ export const MUTANTS = [
     // the explanation hangs on the body instead of in the sheet and is not lifted into the top layer → under the sheet, inert
     id: 'info-below-sheet',
     check: 'overlay', scenarios: ['sheet-info'], sizes: ['phone', 'desktop'], expect: ['overlay-missing', 'overlay-top', 'overlay-inert', 'overlay-behaviour'],
-    patch: [{ file: 'js/components.js', from: "    showOverlay(el, undefined, btn);\n    unlock = holdScroll();\n    placeOverlay(el, btn.getBoundingClientRect());", to: "    document.body.append(el);\n    unlock = holdScroll();\n    placeOverlay(el, btn.getBoundingClientRect());" }],
+    patch: [{ file: 'js/components.js', from: "    showOverlay(el, undefined, btn);\n    unlock = holdScroll();\n    placeOverlay(el, btn.getBoundingClientRect(), { within: btn });", to: "    document.body.append(el);\n    unlock = holdScroll();\n    placeOverlay(el, btn.getBoundingClientRect(), { within: btn });" }],
   },
   {
     // an explanation under a list on the overview (docs/dashboard-guidelines.md rule 2): always-visible running text beyond the section limit

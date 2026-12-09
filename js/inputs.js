@@ -588,7 +588,7 @@ export function combobox({ options = [], value, multiple, placeholder, searchPla
     renderList();
     const r = btn.getBoundingClientRect();
     pop.style.setProperty('min-width', `${Math.round(r.width)}px`);
-    placeOverlay(pop, r);
+    placeOverlay(pop, r, { within: btn });
     btn.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;
     document.addEventListener('pointerdown', outside, true);
