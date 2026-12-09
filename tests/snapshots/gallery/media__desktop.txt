@@ -1021,7 +1021,5 @@ div.tn-app @0,0 1424x6988
             div.tn-hero-in @824,6368 572x352
               button.tn-hero-media.tn-hero-btn.is-empty "Show photos" @824,6368 572x320
           div.tn-toolrow @236,6756 1160x28
-            button.tn-btn.tn-btn-default @236,6756 200x28
-              svg.tn-icon @408,6760 16x16
-            button.tn-btn.tn-btn-default @444,6756 220x28
-              svg.tn-icon @636,6760 16x16
+            button.tn-btn.tn-btn-default @236,6756 180x28
+            button.tn-btn.tn-btn-default @424,6756 196x28
