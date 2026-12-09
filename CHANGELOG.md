@@ -3,6 +3,30 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.41.0
+
+Rows that scroll sideways coast on after a flick on touch, and what sticks at the top of a page starts where it sticks.
+
+### Changed
+- **mediaRail() and imageStrip() do not snap on touch** (`pointer: coarse`): a flick coasts on like the page does vertically. With mandatory
+  snapping the coast ended at the next snap point – measured with a touch flick of 120 px in 60 ms on a long row: 405 px after the finger lifted
+  with snapping, 756 px without – and a slow swipe jumped a whole card; on a phone the row felt as if it stopped right after release. A mouse
+  keeps the snap (arrows, wheel). verify scenario `media-rail` measures a flick on touch, mutant `media-rail-snaps-touch`.
+  found by: user
+- **Sticky controls and table heads at the top of the content start where they stick.** At the top of the page the tab bar and the main filter
+  bar sat a few px lower (the content's top room: 4 px on a phone, 8 px from 600 px) and a sticky table head below that room and its card's
+  border (13 px on a phone, 17 px from 600 px, 13 px below a tab bar): scrolling, they slid up by that much and only then stuck. Now the tab bar
+  and the main filter bar reach up to the toolbar, and the shell pulls the first card of the content up over the gap when it starts with a sticky
+  table head (`tableHead()` or a table's head row) and nothing but fixed controls lies above it – also inside a wrapper of the board's own in a
+  tab pane (`.tn-card.is-pulled`, `--tn-pull`; its top corners square). verify scenarios `sticky-top` and `sticky-top-filter` compare the
+  place below the toolbar at the top of the page and 200 px down; mutants `sticky-head-gap`, `sticky-bar-gap`.
+  found by: user
+
+### Fixed
+- verify `overflow`: a sticky table cell is no longer reported as sticking out of its row. A page opened scrolled to a section further down
+  showed the head row of a table above it moved down by sticky positioning – inside its table, on purpose; a board needed an exception for it.
+  found by: board
+
 ## 0.40.0
 
 Back as in a native app: it goes back the way the user came – a detail on a detail, a jump into another view and back again – instead of one
