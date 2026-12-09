@@ -3,6 +3,27 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.50.0
+
+Every exported building block has a documentation entry, and lint keeps it that way; the kit's texts, demos and commit messages carry no board's vocabulary or ticket numbers.
+
+### Added
+- **Lint rule `docs`** (kit only): every block exported from `js/tarn.js` needs an entry in `docs/*.md` – an inline code span that begins with its
+  name (`keyFigures({ … })`, `CATEGORY_COLORS`); fenced code blocks do not count. Exceptions per module in `tools/lint/allow.json` `docsModules`
+  (empty). Together with `gallery` it means: a new block without a gallery entry or without a docs entry is red.
+- **Positive control** of both rules in `verify --selftest` (`tools/verify/coverage.mjs`, no browser): on a temp copy a removed docs entry, a removed
+  gallery call and a new block without either must each be found.
+- **Rule `commit-message`** in verify's lint stage (`tools/lib/commits.mjs`): the messages of the commits since the last release tag must not
+  carry a ticket number of a board's project (`FUN-1`, `W2C-1`, `HL-1`) or a board's name; skipped without git or without a tag (a shallow clone).
+- Docs entries for `backLayer()`, `promValue()`, `DENSITIES`, `getDensity()`, `resolveLocale()`, `softParts()`, `getByteUnits()`,
+  `collator` and `errorState()`.
+- AGENTS.md: section “Commits” – messages, comments, demos and docs in the kit's own words, without ticket numbers, board names or one board's details.
+
+### Changed
+- Gallery demos, docs examples and source comments use neutral examples (hosts, books, archives, backups) instead of one board's trackers, films
+  and areas. No code changed. The gallery's locked segmented option reads “After backup”; verify scenario `segmented-disabled` reads its new texts.
+  Snapshots of the gallery pages whose demo texts changed were rewritten.
+
 ## 0.49.0
 
 The two arrow buttons of a sideways row and of an image strip stand over the row's edges again: round, 44 px (48 comfortable), vertically on the first picture, faded in while a mouse hovers the row and always there on touch.
