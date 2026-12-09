@@ -3,7 +3,7 @@
 // and the zoom: double-tap steps, pan limits, zooming about a point and the hand-over to the next image at the edge.
 // js/images.js (imageStrip, openImageViewer) draws with them; unit tests in tests/images.test.mjs.
 
-/** @typedef {{ src: string, thumb?: string, alt?: string }} ImageItem src: the full image; thumb: a smaller file for the strip (else src); alt: what the image shows (data, not translated). */
+/** @typedef {{ src: string, thumb?: string, alt?: string, width?: number, height?: number }} ImageItem src: the full image; thumb: a smaller file for the strip (else src); alt: what the image shows (data, not translated); width/height: the image's pixel size when known, reserved before it loads. */
 /** @typedef {string | ImageItem | null | undefined} ImageInput */
 /** @typedef {'next' | 'prev' | 'close' | null} SwipeResult */
 
@@ -22,6 +22,8 @@ export function normalizeImages(list) {
     const it = { src: x.src };
     if (typeof x.thumb === 'string' && x.thumb.trim()) it.thumb = x.thumb;
     if (typeof x.alt === 'string' && x.alt.trim()) it.alt = x.alt.trim();
+    if (Number.isFinite(x.width) && /** @type {number} */ (x.width) > 0) it.width = /** @type {number} */ (x.width);
+    if (Number.isFinite(x.height) && /** @type {number} */ (x.height) > 0) it.height = /** @type {number} */ (x.height);
     out.push(it);
   }
   return out;

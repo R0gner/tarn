@@ -50,7 +50,7 @@ There is no `innerHTML` anywhere; text is set as text.
 | `stack(...kids)` | vertical stack with the default spacing |
 | `toolbarRow(...kids)` | button group inside a card or detail |
 | `card({ title, sub, actions, flush, bleed, footer, info, className, onClick, go, label, key, selected }, ...kids)` | the container; `onClick` (0.34) makes the whole card one button – a tile of a thing (a tracker, a host) that is more than one row: a tap anywhere on it, Enter or Space, the focus ring around the card, the symbol of `go` top right (chevron for its detail); `label` names it (default: the title), `key`/`selected` as on `metricRow` (the shell marks the card whose detail is open); controls inside (a menu, a link) keep their own tap; put no row with its own `onClick` inside; `flush: true` removes the padding for lists and tables; `bleed: true` (0.19): the view's main list reaches the screen edges on a phone (< 600 px: no page padding, border and radius beside the rows; the rows keep `--tn-page-x` as inner padding, so their text lines up with the content above) – only at page level, never in a sheet or another card; also inside a page-level `segmented({ pane, swipe: true })` (0.23: the swipe pane reaches the screen edges itself); `footer` is one quiet line under the content (“+13 frequent runs hidden”); `info` see below |
-| `section(title, { count, actions, footer, info, className, fold }, ...kids)` | a titled group without a box, optional counter; `fold: 'id'` (folded) or `{ id, open: true }` makes the title row a button that folds the content, the state survives redraws by id (0.12.0). Sections one under the other have a 16 px gap above every heading but the first, in a grid (`stack()`) or a plain wrapper alike (0.26.1; also nested in a section or fold, where the parent gap of 8 px is topped up to 16 px, 0.26.2) |
+| `section(title, { count, actions, footer, info, className, fold, onTitle, go }, ...kids)` | a titled group without a box, optional counter; `fold: 'id'` (folded) or `{ id, open: true }` makes the title row a button that folds the content, the state survives redraws by id (0.12.0). `onTitle` makes the title the way to all of the section's things (a cast, all images, a whole catalog) – the same heading button as `mediaRail()`, the counter stays beside it and `actions` on the right; `go: 'sub'` shows the arrow onto a subpage, `go: 'view'` the link symbol into another view. With `fold` the title row already folds and `onTitle` is ignored. Sections one under the other have a 16 px gap above every heading but the first, in a grid (`stack()`) or a plain wrapper alike (0.26.1; also nested in a section or fold, where the parent gap of 8 px is topped up to 16 px, 0.26.2) |
 
 **`info`: an explanation behind a small “i”.** For a display that cannot be read without a key (what a colour, an edge or an axis means): a string or node
 (boards pass `t()` text), a few plain sentences, at most `INFO_MAX` (280) characters. The “i” sits next to the title; a tap, Enter or Space opens the text
@@ -305,11 +305,18 @@ scroll would otherwise move the parent page. Swiping a bottom sheet down still c
 
 ### Images
 
-`imageStrip(images, { label, onOpen, className })` draws a row of thumbnails of the same size (4:3, cropped) that scrolls sideways, with scroll snap for a mouse (0.41: none on touch, a flick coasts on).
-`images` are URLs or `{ src, thumb?, alt? }` (`thumb`: a smaller file for the row; `alt`: what the image shows, data, not translated); entries
+`imageStrip(images, { label, onOpen, className, column })` draws a row of thumbnails of the same size (4:3, cropped) that scrolls sideways, with scroll snap for a mouse (0.41: none on touch, a flick coasts on).
+`images` are URLs or `{ src, thumb?, alt?, width?, height? }` (`thumb`: a smaller file for the row; `alt`: what the image shows, data, not translated;
+`width`/`height`: the image's pixel size when known, which reserves its place before it loads); entries
 without `src` are dropped, and **an empty list draws nothing** (`imageStrip()` returns `null`, `h()` skips it). The row is a list named "Images"; every
 thumbnail is a button "Image n of m" (with `alt`: "Front view, image n of m"), the arrow keys, Home and End move along the row. A tap opens the viewer
 at that image; `onOpen(index, images)` replaces that.
+
+`column: true` makes the strip an image page: the images lie large one under the other at the full content width, each in its own aspect ratio and
+never cropped (a 2:3 poster beside a 16:9 still), with the strip's corners and a token gap between them. A known `width`/`height` reserves the space
+before the image loads, otherwise a calm 16:9 surface holds it until the image is there; from the third image on they load lazily. The large `src` is
+used (never `thumb`), Up and Down (instead of Left and Right), Home and End move the focus, and a tap opens the viewer at that image. On a wide screen
+the column stops at the width at which a 16:9 image still fits the window's height and stays left-aligned with the content around it.
 
 `openImageViewer(images, { index, label, onChange, onClose, returnFocus, back })` → `{ el, show(i), close(reason), index() }` (or `null` for an empty
 list) shows the images large above everything: a modal dialog over the whole screen, always dark, with the counter "n / m" (hidden for one image), *x*
@@ -410,7 +417,7 @@ Pure parts (axis, rubber band, release, marker, sideways scrollers) in `js/swipe
 ## Where a tap leads (`go`)
 
 A tap on a row or tile opens the detail **in the view you are in**: the chevron (`go: 'detail'`, the default with `onClick`). A tap that leads
-**into another view** shows the link symbol (`arrow-up-right`) instead: `go: 'view'` on `metricRow`, `statTile`, `mediaRow`, `mediaCard`, the title of `mediaRail`, `table` (all
+**into another view** shows the link symbol (`arrow-up-right`) instead: `go: 'view'` on `metricRow`, `statTile`, `mediaRow`, `mediaCard`, the title of `mediaRail` and `section`, `table` (all
 rows) and `button` (after the text, e.g. “Open in Jobs” at the bottom of a detail; `detailOf(…, { link: true })` sets it by itself). `go` is
 never guessed from `onClick`; set it where the handler calls `app.go()`. A tap that opens a **[subpage](shell.md#subpages)** – the page of one thing,
 one level deeper, Back returns here – shows the arrow (`arrow-right`): `go: 'sub'` on the same elements (0.32; the toolbar's Back on the subpage is the

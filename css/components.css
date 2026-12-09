@@ -1064,6 +1064,13 @@ dialog.tn-confirm::backdrop { background: var(--tn-scrim); }
 }
 .tn-imgstrip-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tn-imgstrip-img.is-broken { visibility: hidden; }
+/* Image page (imageStrip({ column: true })): large images one under the other, each in its own aspect ratio and never cropped; a known size
+   reserves the place, otherwise a calm 16:9 surface holds it until the image loads. On a wide screen the column stops at the width at which a
+   16:9 image still fits the window's height, left-aligned with the content around it (its edge stays where the text's edge is). */
+.tn-imgstrip-col { flex-direction: column; align-items: flex-start; gap: var(--tn-s3); padding: 0; overflow: visible; scroll-snap-type: none; }
+.tn-imgstrip-col .tn-imgstrip-item { width: min(100%, calc((100vh - var(--tn-toolbar-h) - var(--tn-s4)) * 16 / 9)); scroll-snap-align: none; }
+.tn-imgstrip-col .tn-imgstrip-btn { width: 100%; height: auto; aspect-ratio: var(--tn-imgratio, 16 / 9); }
+.tn-imgstrip-col .tn-imgstrip-img { width: 100%; height: 100%; object-fit: contain; }
 
 dialog.tn-viewer {
   color-scheme: dark; box-sizing: border-box; inset: 0; margin: 0; padding: 0; border: 0; width: auto; height: auto; max-width: none; max-height: none;   /* inset 0: the viewport without a reserved scrollbar gutter (100vw would reach under it) */

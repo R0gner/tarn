@@ -1,5 +1,5 @@
 # gallery #/states · phone 390×844 · dunkel
-div.tn-app @0,0 392x3136
+div.tn-app @0,0 392x4432
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 392x3136
         svg.tn-icon @-268,1096 16x16
         span.tn-ellipsis "Buy a switch" @-244,1092 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x3136
+  div.tn-main @0,0 392x4432
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
@@ -96,7 +96,7 @@ div.tn-app @0,0 392x3136
       div.tn-gs @344,4 40x40
         button.tn-iconbtn.tn-gs-btn "Search views, books and authors" @344,4 40x40
           svg.tn-icon @356,16 16x16
-    main.tn-content @0,48 392x3088
+    main.tn-content @0,48 392x4384
       section.tn-card @12,60 368x280
         header.tn-card-head @12,60 364x40
           div.tn-card-heading @24,72 340x20
@@ -164,11 +164,11 @@ div.tn-app @0,0 392x3136
           div.tn-banner.tn-banner-warn [status] @24,1256 340x68
             svg.tn-icon @40,1268 16x16
             div.tn-banner-text "A very long notice with an-unbreakable-path/opt/stack/compos" @64,1264 292x52
-      section.tn-card @12,1432 368x720
+      section.tn-card @12,1432 368x2020
         header.tn-card-head @12,1432 364x40
           div.tn-card-heading @24,1444 340x20
             h3.tn-card-title "imageStrip() and openImageViewer()" @24,1444 340x20
-        div.tn-card-body @12,1472 364x680
+        div.tn-card-body @12,1472 364x1980
           ul.tn-imgstrip [list] "Images" @24,1484 340x104
             li.tn-imgstrip-item @28,1488 128x96
               button.tn-imgstrip-btn "Front view, image 1 of 6" @28,1488 128x96
@@ -188,42 +188,55 @@ div.tn-app @0,0 392x3136
             li.tn-imgstrip-item @708,1488 128x96
               button.tn-imgstrip-btn "Label with a long description that a screen reader reads in " @708,1488 128x96
                 img.tn-imgstrip-img @708,1488 128x96
-          ul.tn-imgstrip [list] "Images" @24,1636 136x104
-            li.tn-imgstrip-item @28,1640 128x96
-              button.tn-imgstrip-btn "Front view, image 1 of 1" @28,1640 128x96
-                img.tn-imgstrip-img @28,1640 128x96
-          ul.tn-imgstrip [list] "Images" @24,1772 272x104
-            li.tn-imgstrip-item @28,1776 128x96
-              button.tn-imgstrip-btn "Side view, image 1 of 2" @28,1776 128x96
-                img.tn-imgstrip-img @28,1776 128x96
-            li.tn-imgstrip-item @164,1776 128x96
-              button.tn-imgstrip-btn "Image 2 of 2" @164,1776 128x96
-                img.tn-imgstrip-img.is-broken @164,1776 128x96
-          button.tn-btn.tn-btn-default @24,1936 132x40
-      section.tn-card @12,2172 368x280
-        header.tn-card-head @12,2172 364x52
-          div.tn-card-heading @24,2180 340x36
-            h3.tn-card-title "A detail with chips and key figures: openSheet({ sub: tags(…" @24,2180 340x36
-        div.tn-card-body @12,2224 364x228
-          button.tn-btn.tn-btn-default @24,2236 100x40
-      section.tn-card @12,2468 368x184
-        header.tn-card-head @12,2468 364x40
-          div.tn-card-heading @24,2480 340x20
-            h3.tn-card-title "openSheet() directly" @24,2480 340x20
-        div.tn-card-body @12,2508 364x144
-          button.tn-btn.tn-btn-default @24,2520 92x40
-          button.tn-btn.tn-btn-default @128,2520 196x40
-      section.tn-card @12,2668 368x204
-        header.tn-card-head @12,2672 364x40
-          div.tn-card-heading @24,2680 340x20
-            h3.tn-card-title "A board's own layer: backLayer(close)" @24,2680 340x20
-        div.tn-card-body @12,2712 364x160
-          div.tn-toolrow @24,2724 192x40
-            button.tn-btn.tn-btn-default @24,2724 116x40
-            button.tn-btn.tn-btn-default @148,2724 68x40
-      section.tn-card @12,2888 368x236
-        header.tn-card-head @12,2888 364x40
-          div.tn-card-heading @24,2900 340x20
-            h3.tn-card-title "A detail on another detail: Back in its head" @24,2900 340x20
-        div.tn-card-body @12,2928 364x192
-          button.tn-btn.tn-btn-default @24,2940 128x40
+          ul.tn-imgstrip.tn-imgstrip-col [list] "Images" @24,1636 340x1184
+            li.tn-imgstrip-item @24,1636 340x512
+              button.tn-imgstrip-btn "Poster, image 1 of 4" @24,1636 340x512
+                img.tn-imgstrip-img @28,1636 340x508
+            li.tn-imgstrip-item @24,2160 340x192
+              button.tn-imgstrip-btn "Missing photo, image 2 of 4" @24,2160 340x192
+                img.tn-imgstrip-img.is-broken @28,2160 340x188
+            li.tn-imgstrip-item @24,2360 340x192
+              button.tn-imgstrip-btn "Wide scene, image 3 of 4" @24,2360 340x192
+                img.tn-imgstrip-img @28,2364 340x188
+            li.tn-imgstrip-item @24,2564 340x256
+              button.tn-imgstrip-btn "Living room, image 4 of 4" @24,2564 340x256
+                img.tn-imgstrip-img @28,2568 340x252
+          ul.tn-imgstrip [list] "Images" @24,2868 136x104
+            li.tn-imgstrip-item @28,2872 128x96
+              button.tn-imgstrip-btn "Front view, image 1 of 1" @28,2872 128x96
+                img.tn-imgstrip-img @28,2872 128x96
+          ul.tn-imgstrip [list] "Images" @24,3004 272x104
+            li.tn-imgstrip-item @28,3008 128x96
+              button.tn-imgstrip-btn "Side view, image 1 of 2" @28,3008 128x96
+                img.tn-imgstrip-img @28,3008 128x96
+            li.tn-imgstrip-item @164,3008 128x96
+              button.tn-imgstrip-btn "Image 2 of 2" @164,3008 128x96
+                img.tn-imgstrip-img.is-broken @164,3008 128x96
+          button.tn-btn.tn-btn-default @24,3168 132x40
+      section.tn-card @12,3468 368x280
+        header.tn-card-head @12,3472 364x52
+          div.tn-card-heading @24,3480 340x36
+            h3.tn-card-title "A detail with chips and key figures: openSheet({ sub: tags(…" @24,3480 340x36
+        div.tn-card-body @12,3524 364x228
+          button.tn-btn.tn-btn-default @24,3536 100x40
+      section.tn-card @12,3768 368x184
+        header.tn-card-head @12,3768 364x40
+          div.tn-card-heading @24,3776 340x20
+            h3.tn-card-title "openSheet() directly" @24,3776 340x20
+        div.tn-card-body @12,3808 364x144
+          button.tn-btn.tn-btn-default @24,3820 92x40
+          button.tn-btn.tn-btn-default @128,3820 196x40
+      section.tn-card @12,3968 368x204
+        header.tn-card-head @12,3968 364x40
+          div.tn-card-heading @24,3980 340x20
+            h3.tn-card-title "A board's own layer: backLayer(close)" @24,3980 340x20
+        div.tn-card-body @12,4008 364x160
+          div.tn-toolrow @24,4020 192x40
+            button.tn-btn.tn-btn-default @24,4020 116x40
+            button.tn-btn.tn-btn-default @148,4020 68x40
+      section.tn-card @12,4184 368x236
+        header.tn-card-head @12,4188 364x40
+          div.tn-card-heading @24,4196 340x20
+            h3.tn-card-title "A detail on another detail: Back in its head" @24,4196 340x20
+        div.tn-card-body @12,4228 364x192
+          button.tn-btn.tn-btn-default @24,4240 128x40

@@ -25,7 +25,7 @@ import {
 /** @typedef {'x' | 'esc' | 'scrim' | 'swipe' | 'api' | 'back'} ViewerCloseReason */
 /** @typedef {{ index?: number, label?: string, onChange?: (index: number) => void, onClose?: (reason: ViewerCloseReason, index: number) => void, returnFocus?: (index: number) => HTMLElement | null | undefined, back?: boolean }} ViewerOptions index: the image to start with; label: the dialog's name (default "Image viewer"); returnFocus: the element that gets the focus once the viewer has gone (default: the one focused before, e.g. the thumbnail that opened it); back: false = no history entry. */
 /** @typedef {{ el: HTMLDialogElement, show: (index: number) => void, close: (reason?: ViewerCloseReason) => void, index: () => number }} Viewer */
-/** @typedef {{ label?: string, onOpen?: (index: number, images: ImageItem[]) => void, className?: string }} ImageStripOptions label: the list's name (default "Images"); onOpen replaces the viewer (e.g. a board that opens something else). */
+/** @typedef {{ label?: string, onOpen?: (index: number, images: ImageItem[]) => void, className?: string, column?: boolean }} ImageStripOptions label: the list's name (default "Images"); onOpen replaces the viewer (e.g. a board that opens something else); column: the images large one under the other at the full content width, each in its own aspect ratio (an image page), Up/Down move the focus, tap opens the viewer at that image. */
 
 /** Distance in px from which a press becomes a drag (not a tap). */
 const DRAG_START = 6;
@@ -35,7 +35,11 @@ const WHEEL_ZOOM = 0.002;
 /**
  * A row of thumbnails that scrolls sideways. Every thumbnail is a button "Image n of m" that opens the viewer at that image; arrow keys move the
  * focus along the row. An empty list draws nothing (returns null).
- * @param {ImageInput[] | null | undefined} images strings (URLs) or `{ src, thumb?, alt? }`
+ * With `column: true` the images lie large one under the other at the full content width, each in its own aspect ratio and never cropped (an image
+ * page): a known `width`/`height` reserves its space before it loads, otherwise a calm 16:9 surface does until the image is there; from the third
+ * image on they load lazily. Up/Down move the focus, a tap opens the viewer at that image. On a wide screen the column stops at the width at which
+ * a 16:9 image still fits the window's height, left-aligned with the content around it.
+ * @param {ImageInput[] | null | undefined} images strings (URLs) or `{ src, thumb?, alt?, width?, height? }`
  * @param {ImageStripOptions} [opts]
  * @returns {HTMLElement | null}
  */
@@ -43,6 +47,7 @@ export function imageStrip(images, opts = {}) {
   const list = normalizeImages(images);
   if (!list.length) return null;
   const m = list.length;
+  const column = !!opts.column;
   /** @type {HTMLButtonElement[]} */
   const btns = [];
   const focusAt = (/** @type {number} */ i) => {
@@ -54,20 +59,32 @@ export function imageStrip(images, opts = {}) {
     if (opts.onOpen) { opts.onOpen(i, list); return; }
     openImageViewer(list, { index: i, returnFocus: (last) => (ul.isConnected ? btns[clampIndex(last, m)] : null) });
   };
-  const ul = h('ul', { class: ['tn-imgstrip', opts.className], role: 'list', 'aria-label': opts.label || t('images.strip') },
+  const ul = h('ul', { class: ['tn-imgstrip', column && 'tn-imgstrip-col', opts.className], role: 'list', 'aria-label': opts.label || t('images.strip') },
     list.map((img, i) => {
       const n = i + 1;
       const name = img.alt ? t('images.itemAlt', { alt: img.alt, n: fmtNum(n, 0), m: fmtNum(m, 0) }) : t('images.item', { n: fmtNum(n, 0), m: fmtNum(m, 0) });
-      const pic = h('img', { class: 'tn-imgstrip-img', src: img.thumb || img.src, alt: '', loading: 'lazy', decoding: 'async', draggable: 'false' });
+      const sized = column && img.width && img.height;
+      const pic = h('img', {
+        class: 'tn-imgstrip-img', src: column ? img.src : img.thumb || img.src, alt: '', decoding: 'async', draggable: 'false',
+        loading: column && i < 2 ? null : 'lazy', width: sized ? img.width : null, height: sized ? img.height : null,
+      });
+      const b = h('button', {
+        class: 'tn-imgstrip-btn', type: 'button', 'aria-label': name, onclick: () => open(i),
+        style: sized ? { '--tn-imgratio': `${img.width} / ${img.height}` } : null,
+      }, pic);
+      // an unknown aspect ratio: the calm 16:9 surface holds the place until the image knows its own (then the column settles to it)
+      if (column && !sized) pic.addEventListener('load', () => {
+        if (pic.naturalWidth > 0 && pic.naturalHeight > 0) b.style.setProperty('--tn-imgratio', `${pic.naturalWidth} / ${pic.naturalHeight}`);
+      });
       pic.addEventListener('error', () => pic.classList.add('is-broken'), { once: true });
-      const b = h('button', { class: 'tn-imgstrip-btn', type: 'button', 'aria-label': name, onclick: () => open(i) }, pic);
       btns.push(b);
       return h('li', { class: 'tn-imgstrip-item' }, b);
     }));
   ul.addEventListener('keydown', (e) => {
     const i = btns.indexOf(/** @type {HTMLButtonElement} */ (document.activeElement));
     if (i < 0) return;
-    const to = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? m - 1 : null;
+    const back = column ? 'ArrowUp' : 'ArrowLeft', fwd = column ? 'ArrowDown' : 'ArrowRight';
+    const to = e.key === fwd ? i + 1 : e.key === back ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? m - 1 : null;
     if (to == null) return;
     e.preventDefault();
     focusAt(to);

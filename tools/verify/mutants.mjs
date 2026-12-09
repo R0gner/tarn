@@ -658,6 +658,12 @@ export const MUTANTS = [
     patch: [{ file: 'css/components.css', from: 'padding: calc((var(--tn-viewer-btn) - var(--tn-sz-36)) / 2); background-clip: content-box;', to: '' }],
   },
   {
+    // an image column whose viewer always starts at the first image, whatever image was tapped
+    id: 'image-column-opens-first',
+    check: 'overlay', scenarios: ['image-column'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/images.js', from: 'openImageViewer(list, { index: i, returnFocus:', to: 'openImageViewer(list, { index: 0, returnFocus:' }],
+  },
+  {
     // a viewer whose arrow keys wrap round from the last image to the first
     id: 'viewer-wraps',
     check: 'overlay', scenarios: ['image-viewer'], sizes: ['desktop'], expect: ['overlay-behaviour'],

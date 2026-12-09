@@ -12,7 +12,7 @@ import { fitTiles, keyFigureItems } from './tiles-data.js';
 
 /** @import { Status, Go } from './primitives.js' */
 /** @typedef {{ title?: Child, sub?: Child, actions?: Child, flush?: boolean, bleed?: boolean, footer?: Child, info?: Child, className?: string, onClick?: (e: MouseEvent) => void, go?: Go, label?: string, key?: string, selected?: boolean }} CardOptions bleed: on a phone the card reaches the screen edges (a page-level list); footer: a quiet line under the content ("+13 frequent runs hidden"); info: an optional explanation behind a small "i" next to the title (closed by default, at most INFO_MAX characters). onClick (0.34): the whole card is one button (a tile of a thing: tap, Enter, Space, focus ring around the card; the symbol of `go` top right); label: its name (default: the title); key and selected as on metricRow (the shell marks the card whose detail is open). Controls inside keep their own taps. */
-/** @typedef {{ count?: number | string | null, actions?: Child, footer?: Child, info?: Child, className?: string, fold?: string | { id: string, open?: boolean } }} SectionOptions footer: a quiet line under the content; info: an optional explanation behind a small "i" next to the title; fold: the title becomes a button that folds the content (id: stable name, the state survives redraws while the page lives; open: start open, default folded). */
+/** @typedef {{ count?: number | string | null, actions?: Child, footer?: Child, info?: Child, className?: string, fold?: string | { id: string, open?: boolean }, onTitle?: (e: MouseEvent) => void, go?: Go }} SectionOptions footer: a quiet line under the content; info: an optional explanation behind a small "i" next to the title; fold: the title becomes a button that folds the content (id: stable name, the state survives redraws while the page lives; open: start open, default folded); onTitle: the title becomes a button to all of the section's things (a cast, all images, a whole catalog), go: 'view' when it leads into another view, 'sub' when it opens a subpage; with fold the title row already folds and onTitle is ignored. */
 /** @typedef {{ label?: Child, value?: Child, unit?: Child, sub?: Child, status?: Status, onClick?: (e: MouseEvent) => void, go?: Go, className?: string }} StatTileOptions go: 'view' – the tile stands for a view and opens it (link symbol instead of the chevron). */
 /** @typedef {{ label?: Child, value?: Child, sub?: Child, tone?: Status }} KeyFigure one key figure: label above, value, an optional quiet sub line (what it is based on, the total behind it); tone colours the value (the text says it too). */
 /** @typedef {{ lead?: KeyFigure | null, items?: Array<KeyFigure | null | undefined | false>, label?: string, className?: string }} KeyFiguresOptions lead: the one answer of the detail in large type over the whole width ("14 h 50 min left", sub "done tomorrow 12:18"); items: up to four figures side by side (in one row, also on a phone). Items without a value are left out. */
@@ -111,17 +111,31 @@ export function card({ title, sub, actions, flush, bleed, footer, info, classNam
 }
 
 /**
+ * The title of a section as a button that leads to all of its things: used by `section({ onTitle })` and `mediaRail({ onTitle })`.
+ * The title stays a quiet heading, the way symbol of `go` follows it (chevron, link symbol or arrow), the counter stays beside the button.
+ * @param {Child} title
+ * @param {{ onTitle: (e: MouseEvent) => void, go?: Go }} o
+ * @returns {HTMLButtonElement}
+ */
+function sectionTitleButton(title, { onTitle, go }) {
+  return h('button', { class: 'tn-mrail-more', type: 'button', onclick: onTitle, 'data-go': goOf(go) },
+    h('span', { class: 'tn-ellipsis' }, title), goMark(goOf(go)));
+}
+
+/**
  * Section with a small heading (11.5/600), optional counter and actions; `footer`: a quiet line under the content; `info`: an explanation behind a small "i".
+ * `onTitle` makes the title the way to all of its things (like mediaRail's heading); with `fold` it is ignored, the title row already folds.
  * @param {Child} title
  * @param {SectionOptions | undefined} o
  * @param {...Child} kids
  * @returns {HTMLElement}
  */
-export function section(title, { count, actions, footer, info, className, fold } = {}, ...kids) {
+export function section(title, { count, actions, footer, info, className, fold, onTitle, go } = {}, ...kids) {
   if (fold) return foldSection(title, { count, actions, footer, info, className, fold }, kids);
+  const heading = onTitle ? sectionTitleButton(title, { onTitle, go }) : title;
   return h('section', { class: cls('tn-section', className) },
     h('header', { class: 'tn-section-head' },
-      h('h2', { class: 'tn-section-title' }, title, count != null && h('span', { class: 'tn-section-count' }, count)),
+      h('h2', { class: 'tn-section-title' }, heading, count != null && h('span', { class: 'tn-section-count' }, count)),
       info ? infoButton(info) : null,
       actions && h('div', { class: 'tn-section-actions' }, actions)),
     kids, footer ? h('div', { class: 'tn-foot tn-foot-plain' }, footer) : null);

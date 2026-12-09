@@ -17,6 +17,11 @@ test('normalizeImages: strings become { src }, entries without src are dropped, 
   assert.deepEqual(normalizeImages([{ src: 3 }, 7]), []);
 });
 
+test('normalizeImages: width and height are kept when they are usable, dropped otherwise', () => {
+  assert.deepEqual(normalizeImages([{ src: 'a.jpg', width: 1600, height: 900 }, { src: 'b.jpg', width: 0, height: -2 }, { src: 'c.jpg', width: 'wide' }]),
+    [{ src: 'a.jpg', width: 1600, height: 900 }, { src: 'b.jpg' }, { src: 'c.jpg' }]);
+});
+
 test('clampIndex: inside 0 … n-1, 0 for an empty list or no number', () => {
   assert.equal(clampIndex(2, 5), 2);
   assert.equal(clampIndex(-1, 5), 0);

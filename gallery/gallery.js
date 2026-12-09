@@ -186,6 +186,16 @@ section('Recently failed', { count: 3, info: t('board.info.failed') }, card(…)
           card({ flush: true }, list(jobs.slice(0, 2), (j) => jobRow(j, ctx))))),
         state('infoButton() on its own', toolbarRow(h('span', null, 'Retention'), infoButton('Days a backup is kept before it is pruned.'))),
         state('inside a sheet', stage(button('Open sheet with an explanation', { onClick: () => openSheet({ title: 'Run history', body: [card({ title: 'Last 30 runs', info: 'Each square is one run, oldest on the left. Red failed, grey did not run.' }, h('p', { class: 'tn-muted' }, 'Content of the card.'))] }) }))))),
+    demo('section({ onTitle, go })', `section('Cast', { count: 6, onTitle: () => app.go('cast'), go: 'sub', actions: iconButton(…) }, …)
+// the title is a button to all of the section's things: go 'sub' shows the arrow, go 'view' the link symbol; count and actions stay beside it
+// with fold the title row already folds; onTitle is ignored`,
+      h('div', { class: 'g-stage-col' },
+        state('go sub: the page of this thing', section('Cast', { count: 6, onTitle: noop, go: 'sub', actions: iconButton('more', { label: 'Cast actions' }) },
+          card({}, h('p', { class: 'tn-muted' }, 'The people in this film.')))),
+        state('go view: all of them in another view', section('Photos', { count: 12, onTitle: noop, go: 'view', actions: button('All', { variant: 'ghost', small: true }) },
+          card({}, h('p', { class: 'tn-muted' }, 'The photos of this listing.')))),
+        state('with fold: the title folds, onTitle is ignored', section('Runs', { count: 3, fold: 'g-section-ontitle-fold', onTitle: noop, go: 'view' },
+          card({}, h('p', { class: 'tn-muted' }, 'Hidden until the title is tapped.')))))),
     demo('tiles() with any number of tiles', `tiles(a, b, c, d, e)               // wide: 5 in a row · medium: 3 + 2 · phone: 2 + 2 + 1 – every row ends at the same edge
 tiles({ className: 'my-tiles' }, …)   // an own class next to tn-tiles`,
       h('div', { class: 'g-stack' }, [3, 5, 7].map((n) => state(`${n} tiles`, tiles({ className: 'g-tiles-demo' }, ...Array.from({ length: n }, (_, i) => statTile({ label: `Tile ${i + 1}`, value: String(10 * (i + 1)), sub: i % 3 === 0 ? 'with a sub line' : null, status: i === 1 ? 'warn' : 'ok' }))))))),
@@ -739,6 +749,12 @@ const PHOTOS = [
   { src: './img/photo-1.svg', alt: 'Front view' }, { src: './img/photo-2.svg', alt: 'Side view' }, { src: './img/photo-3.svg', alt: 'Panorama' },
   './img/photo-4.svg', './img/photo-5.svg', { src: './img/photo-6.svg', alt: 'Label with a long description that a screen reader reads in full' },
 ];
+const COLUMN_PHOTOS = [
+  { src: './img/book-1.svg', width: 400, height: 600, alt: 'Poster' },
+  { src: 'data:image/png;base64,AA==', alt: 'Missing photo' },
+  { src: './img/scene-1.svg', width: 1600, height: 900, alt: 'Wide scene' },
+  { src: './img/photo-1.svg', width: 1200, height: 900, alt: 'Living room' },
+];
 function viewStates() {
   return [
     h('div', { class: 'g-grid2' },
@@ -754,10 +770,12 @@ function viewStates() {
           banner('Update failed, showing the last data.', { tone: 'warn' }),
           banner('New data format, display may be incomplete.', { tone: 'info' }),
           banner('A very long notice with an-unbreakable-path/opt/stack/compose/services/something/backup.yml that has to wrap.', { tone: 'warn' })))),
-    demo('imageStrip() and openImageViewer()', `imageStrip(item.images.map((p) => ({ src: '/api/img/' + p, alt })))   // [] or null draws nothing (returns null)
+    demo('imageStrip() and openImageViewer()', `imageStrip(item.images.map((p) => ({ src: '/api/img/' + p, alt, width, height })))   // [] or null draws nothing (returns null)
+imageStrip(item.images, { column: true })   // the image page: large one under the other, own aspect ratio, Up/Down, tap opens the viewer there
 openImageViewer(images, { index: 2, onClose: (reason, index) => … })   // carousel swipe, arrow keys; pinch, double tap 1×/2×/3.5×; x, Esc, tap beside, swipe down, Back close`,
       h('div', { class: 'g-stage-col' },
         state('several images: scrolls sideways (a flick coasts on), tap opens the viewer', imageStrip(PHOTOS)),
+        state('as a column: mixed formats (poster, photo, wide scene) at the full width, a broken one keeps its place', imageStrip(COLUMN_PHOTOS, { column: true, className: 'g-imgcol' })),
         state('one image', imageStrip(PHOTOS.slice(0, 1))),
         state('a thumbnail that does not load', imageStrip([PHOTOS[1], 'data:image/png;base64,AA=='])),
         state(`empty list: nothing (${normalizeImages([]).length} images)`, imageStrip([])),

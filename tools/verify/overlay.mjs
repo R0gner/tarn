@@ -875,6 +875,38 @@ export const SCENARIOS = [
       if (await io.count('dialog.tn-viewer[open]')) left.push(`a tap beside the image (on ${edge.hit}) does not close the viewer`);
       return left;
     } },
+  { id: 'image-column', page: 'gallery', hash: 'states', overlay: 'dialog.tn-viewer[open]', focus: true,
+    // the image page (imageStrip({ column: true })): a tap on the third image opens the viewer there, the images lie one under the other and are
+    // never wider than the content, and Back closes the viewer while the page stays where it was
+    open: async (io) => {
+      const p = await io.eval(`(() => { const b = [...document.querySelectorAll('.g-imgcol .tn-imgstrip-btn')][2]; if (!b) return null;
+        b.scrollIntoView({ block: 'center', behavior: 'instant' });
+        const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
+      if (!p) throw Object.assign(new Error('the gallery has no image column'), { missing: true });
+      await io.tapAt(p.x, p.y);
+      await io.until(`!!document.querySelector('dialog.tn-viewer[open]')`, 1000);
+    },
+    assert: async (io) => {
+      const left = [];
+      const st = await io.eval(`(() => { const d = document.querySelector('dialog.tn-viewer[open]'); if (!d) return null; const sl = d.querySelector('.tn-viewer-slide.is-current');
+        return { count: d.querySelector('.tn-viewer-count').textContent, src: sl ? sl.querySelector('.tn-viewer-img').getAttribute('src') : '' }; })()`);
+      if (!st) return ['a tap on the third image does not open the viewer'];
+      if (st.count !== '3 / 4' || !/scene-1/.test(st.src)) left.push(`the third image opens ${st.count} (${st.src})`);
+      const layout = await io.eval(`(() => { const u = document.querySelector('.g-imgcol'), ur = u.getBoundingClientRect();
+        return { left: Math.round(ur.left), right: Math.round(ur.right), width: Math.round(ur.width),
+          imgs: [...u.querySelectorAll('.tn-imgstrip-btn')].map((b) => { const r = b.getBoundingClientRect(); return { l: Math.round(r.left), t: Math.round(r.top + scrollY), w: Math.round(r.width) }; }) }; })()`);
+      for (const [i, b] of layout.imgs.entries()) {
+        if (b.l < layout.left - 1 || b.l + b.w > layout.right + 1 || b.w > layout.width + 1) left.push(`image ${i + 1} is wider than the content (${b.w} of ${layout.width} px)`);
+        if (i && b.l !== layout.imgs[0].l) left.push(`image ${i + 1} does not stand under the first one (left ${b.l} against ${layout.imgs[0].l})`);
+        if (i && b.t <= layout.imgs[i - 1].t) left.push(`image ${i + 1} does not stand below image ${i} (top ${b.t} against ${layout.imgs[i - 1].t})`);
+      }
+      const y0 = await io.eval('Math.round(scrollY)');
+      await browserBack(io); await io.gone('dialog.tn-viewer[open]', 600);
+      if (await io.count('dialog.tn-viewer[open]')) left.push('Back does not close the viewer');
+      const y = await io.eval('Math.round(scrollY)');
+      if (Math.abs(y - y0) > 1) left.push(`the page moves from ${y0} to ${y} when the viewer closes`);
+      return left;
+    } },
   { id: 'image-zoom', page: 'gallery', hash: 'states', overlay: 'dialog.tn-viewer[open]', focus: true,
     open: (io) => io.press('.tn-imgstrip-btn'),
     // the carousel and the zoom, on image 2 of 6 (neighbours on both sides): a double tap steps 1× → 2× → 3.5× → 1× and never closes; on touch

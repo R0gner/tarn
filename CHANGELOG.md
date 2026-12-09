@@ -5,7 +5,7 @@ While the major version is 0, minor versions may change the API; every change is
 
 ## 0.45.0
 
-The big picture of a page is the page's head: no title above it and no second title below it.
+A thing's page: its big picture is the page's head, a section's heading leads to all of its things, and its pictures get a page of their own.
 
 ### Added
 - **`hero({ head: true, … })`** (js/media.js, docs/shell.md “A hero as the page head”): the hero is the head of its page. It must start the
@@ -18,6 +18,16 @@ The big picture of a page is the page's head: no title above it and no second ti
   without a picture).
 - verify: overlay scenario `hero-head` (phone and desktop, plus the fallback page); mutants `hero-head-title-visible`, `hero-head-gap`,
   `hero-head-back-no-veil`.
+- **`section(title, { onTitle, go })`**: the title becomes a button to all of the section's things (a cast, all images, a whole catalog) – the
+  same heading button as `mediaRail({ onTitle })` (shared `sectionTitleButton()`), the counter stays beside it, `actions` on the right; `go: 'sub'`
+  shows the arrow, `go: 'view'` the link symbol. With `fold` the title row already folds and `onTitle` is ignored. verify (`go-symbol`, `touch`)
+  covers the new button; gallery: Cards › “section({ onTitle, go })”.
+- **`imageStrip(images, { column: true })`**: the image page of a thing – large images one under the other at the full content width, each in its
+  own aspect ratio and never cropped, the strip's corners and a token gap; a known `width`/`height` reserves the place, otherwise a calm 16:9
+  surface until the image loads, from the third image on lazily. The large `src`, Up/Down for the focus, a tap opens the viewer at that image; on a
+  wide screen the column stops where a 16:9 image still fits the window. Gallery: States › “imageStrip() and openImageViewer()”. verify: overlay
+  scenario `image-column` (the third image opens the viewer at 3 / 4, Back closes it and leaves the page where it was, no image wider than the
+  content, the images stacked), mutant `image-column-opens-first`.
 
 ## 0.43.0
 

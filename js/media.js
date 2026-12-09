@@ -219,12 +219,8 @@ export function mediaRail(items, card, o = {}) {
   const { title, count, info, onTitle, go, width, bleed, className } = o;
   const name = o.label || plain(title) || t('media.rail');
   const list = items || [];
-  const heading = onTitle
-    ? h('button', { class: 'tn-mrail-more', type: 'button', onclick: onTitle, 'data-go': goOf(go) },
-      h('span', { class: 'tn-ellipsis' }, title), goMark(goOf(go)))
-    : title;
   if (!list.length) {
-    return section(heading, { count, info, className: cls('tn-mrail', className) }, empty({ title: o.empty ?? t('common.noEntries'), compact: true }));
+    return section(title, { count, info, onTitle, go, className: cls('tn-mrail', className) }, empty({ title: o.empty ?? t('common.noEntries'), compact: true }));
   }
   const track = h('div', { class: 'tn-mrail-track', role: 'list', 'aria-label': name, style: width ? { '--tn-mrail-w': `${width}px` } : null },
     list.map((it, i) => { const el = card(it, i); el.setAttribute('role', 'listitem'); return el; }));
@@ -262,5 +258,5 @@ export function mediaRail(items, card, o = {}) {
     e.preventDefault();
     focusCard(cards[to]);
   });
-  return section(heading, { count, info, actions: nav, className: cls('tn-mrail', bleed && 'tn-mrail-bleed', className) }, track);
+  return section(title, { count, info, onTitle, go, actions: nav, className: cls('tn-mrail', bleed && 'tn-mrail-bleed', className) }, track);
 }
