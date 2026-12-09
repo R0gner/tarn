@@ -1,5 +1,5 @@
 # gallery #/colours · phone 390×844 · dunkel
-div.tn-app @0,0 392x3516
+div.tn-app @0,0 392x4384
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 392x3516
         svg.tn-icon @-268,1096 16x16
         span.tn-ellipsis "Buy a switch" @-244,1092 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x3516
+  div.tn-main @0,0 392x4384
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
@@ -96,7 +96,7 @@ div.tn-app @0,0 392x3516
       div.tn-gs @344,4 40x40
         button.tn-iconbtn.tn-gs-btn "Search views, books and authors" @344,4 40x40
           svg.tn-icon @356,16 16x16
-    main.tn-content @0,48 392x3468
+    main.tn-content @0,48 392x4336
       section.tn-section @12,60 368x1128
         header.tn-section-head @12,60 368x24
           h2.tn-section-title "Category palette" @16,64 364x16
@@ -285,3 +285,92 @@ div.tn-app @0,0 392x3516
                   span.tn-tag.tn-tag-teal "Archive" @124,3280 52x20
                 td.tn-td-go @348,3268 16x16
                   svg.tn-icon @348,3268 16x16
+      section.tn-section @12,3520 368x460
+        header.tn-section-head @12,3520 368x24
+          h2.tn-section-title "A dense row: a suffix, a value, measurements, chips" @16,3524 364x16
+        section.tn-card.tn-card-flush @12,3552 368x428
+          div.tn-card-body @12,3552 364x424
+            div.tn-table-wrap.tn-table-click.is-list @12,3552 364x424
+              div.tn-table-sortbar @12,3552 364x44
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sort" @284,3556 84x36
+                  svg.tn-icon @292,3564 16x16
+                  svg.tn-icon @344,3564 16x16
+              table.tn-table @12,3596 364x380
+                caption.tn-sr "Books" @12,3596 0x0
+                td.tn-td-title "The Quiet Harbour" @24,3608 212x20
+                  span.tn-td-suffix.tn-list-only "1987" @148,3612 32x16
+                td.tn-right @248,3608 40x20
+                  span.tn-tags @248,3608 40x20
+                    span.tn-mark.tn-tone-rating [img] "Rating 4.5" @248,3612 16x16
+                      svg.tn-icon @248,3612 16x16
+                    span.tn-num "4.5" @268,3608 20x20
+                span.tn-mark.tn-tone-ok [img] "Read" @308,3612 16x16
+                  svg.tn-icon @308,3612 16x16
+                td.tn-td-metrics @24,3636 340x20
+                  span.tn-lv @24,3636 156x20
+                    span.tn-lv-k "Pages" @24,3636 36x16
+                    span.tn-lv-v "412" @64,3636 24x20
+                  span.tn-lv @192,3636 172x20
+                    span.tn-lv-k "Size" @192,3636 24x16
+                    span.tn-lv-v "2.1 MB" @220,3636 44x20
+                td.tn-td-tags @24,3656 340x24
+                  span.tn-tag.tn-tag-blue "alpha.example" @24,3660 88x20
+                  span.tn-tag.tn-tag-teal "Hardcover" @116,3660 68x20
+                td.tn-td-go @348,3608 16x20
+                  svg.tn-icon @348,3612 16x16
+                td.tn-td-title "Northern Letters from a Lighthouse Keeper, Collected and Ann" @24,3700 252x36
+                  span.tn-td-suffix.tn-list-only "2003" @236,3720 32x16
+                td.tn-right @288,3700 0x20
+                td.tn-td-metrics @24,3740 340x20
+                  span.tn-lv @24,3740 156x20
+                    span.tn-lv-k "Pages" @24,3740 36x16
+                    span.tn-lv-v "968" @64,3740 24x20
+                  span.tn-lv @192,3740 172x20
+                    span.tn-lv-k "Size" @192,3740 24x16
+                    span.tn-lv-v "6.4 MB" @220,3740 44x20
+                td.tn-td-tags @24,3760 340x24
+                  span.tn-tag.tn-tag-orange "beta.example" @24,3764 84x20
+                  span.tn-tag.tn-tag-cyan "Paperback" @112,3764 68x20
+                  span.tn-badge.tn-badge-warn "On loan" @184,3764 52x20
+                td.tn-td-go @348,3700 16x20
+                  svg.tn-icon @348,3704 16x16
+                td.tn-td-title "Salt Atlas" @24,3804 224x20
+                  span.tn-td-suffix.tn-list-only "1962" @92,3808 32x16
+                td.tn-right @260,3804 28x20
+                  span.tn-tags @260,3804 28x20
+                    span.tn-mark.tn-tone-rating [img] "Rating 3" @260,3808 16x16
+                      svg.tn-icon @260,3808 16x16
+                    span.tn-num "3" @280,3804 8x20
+                span.tn-mark.tn-tone-ok [img] "Read" @308,3808 16x16
+                  svg.tn-icon @308,3808 16x16
+                td.tn-td-metrics @24,3832 340x20
+                  span.tn-lv @24,3832 156x20
+                    span.tn-lv-k "Pages" @24,3832 36x16
+                    span.tn-lv-v "188" @64,3832 24x20
+                  span.tn-lv @192,3832 172x20
+                    span.tn-lv-k "Size" @192,3832 24x16
+                    span.tn-lv-v "640 KB" @220,3832 48x20
+                td.tn-td-tags @24,3852 340x24
+                  span.tn-tag.tn-tag-purple "gamma.example" @24,3856 100x20
+                  span.tn-tag.tn-tag-magenta "Audio" @128,3856 44x20
+                td.tn-td-go @348,3804 16x20
+                  svg.tn-icon @348,3808 16x16
+                td.tn-td-title "Copper Season" @24,3896 224x20
+                  span.tn-td-suffix.tn-list-only "2019" @128,3900 32x16
+                td.tn-right @260,3896 28x20
+                  span.tn-tags @260,3896 28x20
+                    span.tn-mark.tn-tone-rating [img] "Rating 5" @260,3900 16x16
+                      svg.tn-icon @260,3900 16x16
+                    span.tn-num "5" @280,3896 8x20
+                td.tn-td-metrics @24,3924 340x20
+                  span.tn-lv @24,3924 156x20
+                    span.tn-lv-k "Pages" @24,3924 36x16
+                    span.tn-lv-v "301" @64,3924 24x20
+                  span.tn-lv @192,3924 172x20
+                    span.tn-lv-k "Size" @192,3924 24x16
+                    span.tn-lv-v "1.4 MB" @220,3924 44x20
+                td.tn-td-tags @24,3944 340x24
+                  span.tn-tag.tn-tag-brown "archive.example" @24,3948 96x20
+                  span.tn-tag.tn-tag-teal "Hardcover" @128,3948 68x20
+                td.tn-td-go @348,3896 16x20
+                  svg.tn-icon @348,3900 16x16
