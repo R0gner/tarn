@@ -3,6 +3,49 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.46.0
+
+A button carries at most one symbol, a menu opens as a sheet from below on a phone, and an open menu or popover holds the page behind it.
+
+### Changed
+- **`button({ go })` draws no arrow any more.** `go: 'view' | 'sub'` only marks where the button leads (`data-go`): a view change is what a reader
+  expects of a button, its text names the target. Rows, tiles, tables, the titles of `mediaRail` and `section` and text links keep their symbol.
+  With both `icon` and `iconAfter` only `icon` is drawn: a button carries at most one symbol.
+- **`menu()` below 700 px opens a bottom sheet** (`openSheet({ kind: 'menu' })`, titled with `label` or the anchor's name) instead of the dropdown:
+  the same entries as full-width rows, the label wraps, every hint (the reason of a disabled entry) is a line of its own under it. Swipe down, Esc and
+  Back close it; a real width change closes it like the dropdown. From 700 px the dropdown stays. Opened by a tap the list holds the focus (no ring
+  on an entry), by a key the first or checked entry.
+- **A text trigger of `menu()` carries the chevron only**: an icon the button brought goes (`menu(button('Manage backup', { icon: 'settings' }))` →
+  “Manage backup ⌄”). The kit's own sort trigger of a phone table and the range selector in the toolbar lost their leading icon as well.
+- **Menu entries are separated by a hairline** (`--tn-sep`, on the entry's edge, no height change), in the dropdown and in the sheet, as the kit's
+  lists do. An explicit `'-'` separator keeps its air above and below and stays the stronger break between groups.
+- **The scroll lock lives in the core**: `holdScroll()` (js/overlay.js) returns a release; counted, so a menu inside a sheet and the sheet share
+  it. `lockScroll(on)` of js/sheet.js stays and uses it.
+
+### Added
+- verify rule **`one-icon`**: a visible text button with more than one symbol. Rule `go-symbol`: a button with `go` that still shows an arrow.
+  Mutant `button-two-icons`. Lint rule **`one-icon`**: a `button()` call whose options literal sets both `icon` and `iconAfter` (kit and boards).
+- verify scenarios **`menu-sheet`** (phone: a bottom sheet at the screen's bottom edge, a disabled entry's reason under its label and uncut, Back
+  closes only the menu sheet; wide: a dropdown) and **`menu-sheet-toast`** (a toast of a menu item stays after the sheet is gone).
+- verify **`overlay-scroll`**: with an input overlay open (menu, sheet menu, range menu, filter popover, combobox list, board switcher, info
+  explanation) a wheel outside it on a desktop size, a swipe outside on a phone, leaves `scrollY` and the overlay at its anchor unchanged, while a
+  long list inside the overlay still scrolls. Mutant `menu-scrolls-page`.
+- Gallery: Buttons › “button() with go”; Feedback › the menu demos with a disabled entry and a long reason. Sample board: the job's “More actions”
+  menu has a disabled “Restore” with its reason.
+
+### Fixed
+- **The page behind an open menu or popover scrolled**: a swipe beside an open menu moved the page and left the menu hanging over other content.
+  The menu dropdown, filter popovers, the combobox list, the board switcher and the info explanation now hold the page while they are open, like the
+  sheet always did; tooltip, data card and toast take no input and hold nothing.
+  found by: board
+- **A toast shown by a menu item while its sheet closes** went with the closing dialog: `overlayHost()` skips a dialog that is closing
+  (`data-closing`).
+  found by: review
+- **The kit's sort trigger and range selector** showed an icon and the chevron, two symbols in one button.
+  found by: verify one-icon/gallery table/–
+- **`verify --board`**: the generic menu scenario measures a phone's menu with the sheet's budget (`panel`), since it is a sheet there.
+  found by: board
+
 ## 0.45.0
 
 A thing's page: its big picture is the page's head, a section's heading leads to all of its things, and its pictures get a page of their own.
