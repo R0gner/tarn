@@ -21,7 +21,7 @@ export { CATEGORY_COLORS, categoryColor, categoryColorFor, categoryPalette } fro
 /** @typedef {'accent' | 'ok' | 'warn' | 'bad' | 'info' | 'pending' | 'rating' | 'love' | CategoryColor} ActionTone The colour a toggle wears while on (0.39): the accent (default), a status, rating (yellow stars), love (pink heart) or a category colour. */
 /** @typedef {{ color?: CategoryColor | string, key?: string | number, label?: string, progress?: number | null }} TagOptions key (0.39): without color the chip takes the key's stable colour (categoryColorFor(key)); color: a category colour name (unknown names fall back to the neutral tag); label: the full name for assistive technology when the text is an abbreviation ('CZ' for 'CZTeam'); progress: 0..1 fills the chip from the left in a stronger tint (a download's “51 %” is its own bar). */
 /** @typedef {'detail' | 'view' | 'sub'} Go Where a tap leads: 'detail' = the detail opens in the view you are in (chevron), 'view' = into another view (link symbol), 'sub' = a subpage one level deeper (0.32, arrow). */
-/** @typedef {{ variant?: 'default' | 'primary' | 'ghost' | 'danger', icon?: string, iconAfter?: string, go?: 'view', onClick?: (e: MouseEvent) => void, disabled?: boolean, type?: 'button' | 'submit' | 'reset', title?: string, small?: boolean, className?: string }} ButtonOptions */
+/** @typedef {{ variant?: 'default' | 'primary' | 'ghost' | 'danger', icon?: string, iconAfter?: string, go?: 'view' | 'sub', onClick?: (e: MouseEvent) => void, disabled?: boolean, type?: 'button' | 'submit' | 'reset', title?: string, small?: boolean, className?: string }} ButtonOptions A button carries at most one symbol (with both icon and iconAfter only icon is drawn); go marks the target only (data-go), it draws no arrow. */
 /** @typedef {{ label: string, hint?: string, onClick?: (e: MouseEvent) => void, disabled?: boolean, pressed?: boolean | null, className?: string, onToggle?: (pressed: boolean, e: MouseEvent) => (void | boolean | Promise<unknown>), iconPressed?: string, tone?: ActionTone }} IconButtonOptions tone (0.39): the colour of the symbol while pressed (a green check for “seen”); without it a pressed button is only a quiet surface. onToggle makes it a toggle that flips its own state (aria-pressed) and icon (iconPressed while pressed) on a click; returning false or a promise that rejects (or resolves to false) puts it back; inside a table row it does not open the row. */
 
 /** @typedef {{ icon: string, label: string, iconPressed?: string, iconMixed?: string, pressed?: boolean | 'mixed', onToggle?: (pressed: boolean, e: MouseEvent) => (void | boolean | Promise<unknown>), disabled?: boolean, className?: string, tone?: ActionTone }} ToggleButtonOptions toggleButton() (0.33): tone (0.39) = its colour while on (default the accent; 'love' for a heart, 'ok' for seen); icon off, iconPressed on (default: icon), iconMixed partly on (default: icon); pressed true, false or 'mixed'. onToggle(pressed, e) gets the new state (a click on 'mixed' turns it on); false or a promise that rejects (or resolves to false) puts it back. */
@@ -131,14 +131,14 @@ export function goMark(go) {
 }
 
 /**
- * Button. variant: 'default' | 'primary' | 'ghost' | 'danger'. go: 'view' – the button leads into another view: the link symbol after the text
- * (instead of iconAfter), e.g. “Open in Jobs” at the bottom of a detail.
+ * Button. variant: 'default' | 'primary' | 'ghost' | 'danger'. At most one symbol: with both icon and iconAfter only icon is drawn.
+ * go: 'view' | 'sub' marks where the button leads (data-go) – the button names its target in its text and shows no arrow.
  * @param {Child} label
  * @param {ButtonOptions} [o]
  * @returns {HTMLButtonElement}
  */
 export function button(label, { variant = 'default', icon: ic, iconAfter, go, onClick, disabled, type = 'button', title, small, className } = {}) {
-  const after = go === 'view' || go === 'sub' ? GO_ICONS[go] : iconAfter;
+  const after = ic ? null : iconAfter;
   const b = h('button', {
     class: cls('tn-btn', `tn-btn-${variant}`, small && 'tn-btn-sm', !label && 'tn-btn-icononly', className),
     type, disabled: !!disabled, 'aria-label': !label ? (title || null) : null, onclick: onClick || null, 'data-go': go === 'view' || go === 'sub' ? go : null,

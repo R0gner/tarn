@@ -58,6 +58,15 @@ test('JS: unknown symbol names as literals (0.37: an unknown name draws an empty
   assert.deepEqual(run(lintJs, 'y.js', `iconButton('trash', { label: 'x' })`).filter((x) => x.startsWith('icon')), []);   // without names: no rule
 });
 
+test('JS: one-icon – a button() literal with icon and iconAfter carries two symbols', () => {
+  const r = run(lintJs, 'x.js', `button(t('a'), { icon: 'plus', iconAfter: 'external', onClick });
+button('B', { iconAfter: 'chevron-down' }); button('C', { icon: 'download' });
+const o = { icon: 'grid', iconAfter: 'chevron-down' }; button('D', o);
+button('E', { variant: 'ghost', icon: 'grid', onClick: () => toast('x', { icon: 'check' }) });
+iconButton('refresh', { label: 'x', iconPressed: 'check' });`);
+  assert.deepEqual(r.filter((x) => x.startsWith('one-icon')), ['one-icon button() with icon and iconAfter – a button carries at most one symbol']);
+});
+
 test('JS: native title tooltips', () => {
   const r = run(lintJs, 'x.js', `h('button', { class: 'a', title: label }, x); el.title = 'x'; document.title = 'ok'; a.setAttribute('title', t);
 s('title', null, 'Segment'); card({ title: 'Kartentitel' }); const o = { title: 'Detail' };`);

@@ -24,10 +24,11 @@
 //   page        HTML page without <link rel="icon"> or without a non-empty <title> (every board has a favicon and a title)
 //   icon        a symbol name the kit does not have, written as a literal: icon('…'), iconButton('…'), { icon | iconPressed | iconMixed | iconAfter: '…' }
 //               (0.37: an unknown name draws an empty symbol without a word; names in variables are found by verify's geometry rule icon)
+//   one-icon    a button() call whose options literal sets both icon and iconAfter: a button carries at most one symbol
 //
 // --board: the board's own files (folders from its board file, never its vendored kit copy) against its own allow file: rules color, size,
 // radius, duration, transition, keyframes, html, timer, i18n (texts via t(); catalogues are exempt), title, emoji, density, icon (against the names of its
-// kit copy) and page (favicon + title).
+// kit copy), one-icon and page (favicon + title).
 // The kit-only rules (gallery, legacy, classified, layers, starter) do not apply to a board.
 //
 // Checked: kit (css/, js/), sample board (example/) and starter page (starter/); html and emoji also gallery/.
@@ -188,12 +189,63 @@ export function lintIcons(code, names, f, add) {
   }
 }
 
+/** The text of an object literal at its own level, nested values and strings blanked (so only its own keys remain). @param {string} t */
+function objectKeys(t) {
+  let flat = '', depth = 0;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (c === '\'' || c === '"' || c === '`') {
+      let j = i + 1;
+      for (; j < t.length && t[j] !== c; j++) if (t[j] === '\\') j++;
+      flat += ' '.repeat(j - i + 1); i = j;
+      continue;
+    }
+    if ('([{'.includes(c)) { depth++; flat += depth === 1 ? c : ' '; }
+    else if (')]}'.includes(c)) { depth--; flat += depth === 1 ? c : ' '; }
+    else flat += depth === 1 ? c : ' ';
+  }
+  return flat;
+}
+
+/** Calls of button() whose options object literal sets both icon and iconAfter (rule one-icon: a button carries at most one symbol). @param {string} code @param {string} f @param {(x: any) => void} add */
+export function lintOneIcon(code, f, add) {
+  for (const m of code.matchAll(/\bbutton\s*\(/g)) {
+    // the call's text up to its own closing parenthesis
+    let depth = 0, end = m.index + m[0].length - 1;
+    for (; end < code.length; end++) {
+      const c = code[end];
+      if ('([{'.includes(c)) depth++;
+      else if (')]}'.includes(c)) { depth--; if (depth === 0) break; }
+    }
+    // its top-level arguments: an options literal is one that starts with '{' and ends with '}'
+    const inner = code.slice(m.index + m[0].length, end);
+    let d = 0, start = 0;
+    const args = [];
+    for (let i = 0; i < inner.length; i++) {
+      const c = inner[i];
+      if ('([{'.includes(c)) d++;
+      else if (')]}'.includes(c)) d--;
+      else if (c === ',' && d === 0) { args.push(inner.slice(start, i)); start = i + 1; }
+    }
+    args.push(inner.slice(start));
+    for (const a of args) {
+      const t = a.trim();
+      if (!t.startsWith('{') || !t.endsWith('}')) continue;
+      const keys = objectKeys(t);
+      if (/\bicon\s*:/.test(keys) && /\biconAfter\s*:/.test(keys)) {
+        add({ rule: 'one-icon', file: f, line: lineOf(code, m.index), text: 'button() with icon and iconAfter – a button carries at most one symbol' });
+      }
+    }
+  }
+}
+
 export function lintJs(file, add, { timers = true, i18n = false, root = ROOT, icons = null } = {}) {
   const opts = { i18n };
   const src = fs.readFileSync(file, 'utf8');
   const code = stripComments(src);
   const f = rel2(root, file);
   if (icons) lintIcons(code, icons, f, add);
+  lintOneIcon(code, f, add);
   for (const m of code.matchAll(/\b(innerHTML|outerHTML|insertAdjacentHTML)\b/g)) add({ rule: 'html', file: f, line: lineOf(code, m.index), text: m[1] });
   // density (0.31): code never sets or asks for the density attribute itself – a view says ViewDef.density, the kit passes it on (js/density.js);
   // theme-init.js applies the stored choice before the first paint

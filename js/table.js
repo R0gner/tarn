@@ -179,7 +179,8 @@ export function table(opts) {
     const choices = sortChoices(all, sort);
     if (choices.length < 2) return null;
     const cur = sort && all.find((c) => c.key === sort?.key);
-    const btn = button(cur ? t('table.sortedBy', { col: String(listName(cur) ?? '') }) : t('table.sort'), { variant: 'ghost', small: true, icon: 'list' });
+    /* a selector, not status: the text plus the chevron menu() adds – one symbol, no leading icon */
+    const btn = button(cur ? t('table.sortedBy', { col: String(listName(cur) ?? '') }) : t('table.sort'), { variant: 'ghost', small: true });
     btn.setAttribute('aria-label', cur ? t('table.sortedBy', { col: String(listName(cur) ?? '') }) : t('table.sort'));
     menu(btn, choices.map((o) => {
       const c = /** @type {TableColumn} */ (all.find((x) => x.key === o.key));

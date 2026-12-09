@@ -931,6 +931,12 @@ export const MUTANTS = [
     patch: [{ file: 'js/primitives.js', from: "view: 'arrow-up-right', sub:", to: "view: 'chevron-right', sub:" }],
   },
   {
+    // a button with go draws the arrow of the view it opens behind its own symbol again – two symbols in one button
+    id: 'button-two-icons',
+    page: 'gallery', views: ['buttons'], sizes: ['phone', 'desktop'], expect: ['one-icon'],
+    patch: [{ file: 'js/primitives.js', from: 'const after = ic ? null : iconAfter;', to: "const after = go === 'view' || go === 'sub' ? GO_ICONS[go] : ic ? null : iconAfter;" }],
+  },
+  {
     // K3 (0.32): a subpage forgets where it was opened from – it always stands on its parent, Back from a host opened on the overview goes to Hosts
     id: 'sub-forgets-origin',
     check: 'overlay', scenarios: ['back-sub'], sizes: ['desktop'], expect: ['overlay-behaviour'],

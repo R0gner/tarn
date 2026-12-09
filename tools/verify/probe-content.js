@@ -5,10 +5,13 @@
 //                code, Markdown, key–value facts, form fields, buttons, badges, charts)
 //   banner-info  an info or neutral banner (tone info/off) on a view outside a detail: a note that is there regardless of the data
 //   info-length  the text behind an "i" (card/section info) is longer than INFO_MAX characters
-//   go-symbol    an element marked as a jump into another view (data-go="view": metricRow/statTile/mediaRow/table/button with go: 'view') does
+//   go-symbol    an element marked as a jump into another view (data-go="view": metricRow/statTile/mediaRow/table with go: 'view') does
 //                not show the visible link symbol (arrow-up-right) or still shows the chevron; an element that stays in the view
 //                (data-go="detail") shows the link symbol; one that opens a subpage (data-go="sub", 0.32) shows the chevron or the link symbol,
-//                or – unless it is a picture (mediaRow, mediaCard) – no arrow. Symbols are found by their path, not by a class the same code sets
+//                or – unless it is a picture (mediaRow, mediaCard) – no arrow. Symbols are found by their path, not by a class the same code sets.
+//                A button (data-go on .tn-btn) shows no arrow at all: it names its target in its text.
+//   one-icon     a visible text button (.tn-btn, not .tn-btn-icononly) shows more than one symbol: a button carries at most one (icon before
+//                the text or iconAfter behind it, never both)
 //   primary-once more than one primary button (button({ variant: 'primary' })) in one area: a card, a section, a form, a sheet or dialog, the inspector,
 //                the view outside these (0.39). The accent marks the one thing to do there; the others are default or ghost. A gallery state demo (.g-state) does not count
 // Limits (opts): words, row, tile, card, section, info; measured on the gallery and the sample board (docs/checks.md "Content").
@@ -85,6 +88,15 @@
   for (const el of document.querySelectorAll('[data-go]')) {
     if (ignored(el) || !visible(el)) continue;
     const go = el.getAttribute('data-go'), link = marks(el, LINK).length, chev = marks(el, CHEVRON).length, sub = marks(el, SUB).length;
+    const name = norm(el.getAttribute('aria-label') || el.textContent || '').slice(0, 40);
+    /* a button names its target in its text and shows no arrow: the view change is what a reader expects of it */
+    if (el.matches('.tn-btn')) {
+      if (link || chev || sub) {
+        findings.push({ rule: 'go-symbol', sel: desc(el), where: name || desc(el), el,
+          text: `button “${name}” shows an arrow: a button names its target in its text` });
+      }
+      continue;
+    }
     /* a list row that opens a detail shows its chevron, also beside a toggle of its own (0.25; a phone row with measurements and the eye had none) */
     const listRow = el.matches('tr') && !!el.closest('.tn-table-wrap.is-list');
     /* a subpage arrow: a picture says by itself that it opens (no symbol, like its detail case); everything else shows the arrow */
@@ -94,9 +106,18 @@
       : link || sub ? 'stays in the view but shows the link symbol'
       : listRow && !chev ? 'opens a detail but shows no chevron' : '';
     if (!bad) continue;
-    const name = norm(el.getAttribute('aria-label') || el.textContent || '').slice(0, 40);
     findings.push({ rule: 'go-symbol', sel: desc(el), where: name || desc(el), el,
       text: `${go === 'view' ? 'jump into another view' : go === 'sub' ? 'way onto a subpage' : 'row/tile'} “${name}” ${bad} (go: '${go}')` });
+  }
+
+  /* ---- one-icon: a text button carries at most one symbol (icon or iconAfter, never both – a trigger of its own adds none) ---- */
+  for (const b of document.querySelectorAll('.tn-btn:not(.tn-btn-icononly)')) {
+    if (ignored(b) || !visible(b)) continue;
+    const syms = [...b.querySelectorAll('svg')].filter((s) => visible(s)).length;
+    if (syms < 2) continue;
+    const name = norm(b.textContent || '').slice(0, 40);
+    findings.push({ rule: 'one-icon', sel: desc(b), where: name || desc(b), el: b,
+      text: `text button “${name}” shows ${syms} symbols – a button carries at most one (icon or iconAfter, never both)` });
   }
 
   /* ---- primary-once: at most one primary action per area (0.39) – a card, a sheet or dialog, the inspector, the view outside its cards ---- */

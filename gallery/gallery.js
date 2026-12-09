@@ -80,6 +80,11 @@ function viewButtons() {
         state('disabled', button('Disabled', { variant: v, disabled: true })),
         state('small', button('Small', { variant: v, small: true })),
       ))),
+    demo('button() with go', `button('Search release', { icon: 'download', go: 'view', onClick })\n// one symbol, no arrow: a button names its target in its text (data-go stays for the checks)`,
+      stage(
+        state('jump into another view', button('Search release', { icon: 'download', go: 'view', onClick: noop })),
+        state('way onto a subpage', button('Open host', { variant: 'ghost', go: 'sub', onClick: noop })),
+        state('both given: icon wins', button('Download', { icon: 'download', iconAfter: 'external', onClick: noop })))),
     demo('iconButton()', `iconButton('refresh', { label: 'Reload', onClick })  // label is required\niconButton('sidebar', { label: 'Sidebar', pressed: true })`,
       stage(
         state('normal', iconButton('refresh', { label: 'Reload' })),
