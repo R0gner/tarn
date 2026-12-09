@@ -80,8 +80,8 @@ source.start();
   (the ⓘ shows it in full); verify's `toolbar-title` rule checks only the board's own labels (0.12.1).
   `infoIcon` (0.14.0) changes the button's icon when it opens the thing's details rather than an explanation, e.g. `infoIcon: 'file-text'`
   for an order's text and terms; the ⓘ stays for explanations.
-- **Global search on a view** (0.35): `search: false` hides it, `search: '<mode>'` makes the toolbar's field search in that mode here, see
-  [Global search](#global-search).
+- **Global search on a view** (0.35): `search: false` hides it (a mode opened with `app.search.open({ mode })` still shows it for that task, 0.39.1),
+  `search: '<mode>'` makes the toolbar's field search in that mode here, see [Global search](#global-search).
 - **Density of a view** (0.31): `density: 'comfortable'` makes this one view comfortable inside a compact page, see
   [Density per view](#density-per-view).
 - `count(ctx)` returns a number, `{ n, tone }` (tone is a status) or `null`; it is the counter in the sidebar and is derived from `ctx.data`, never set as
@@ -324,7 +324,11 @@ search open), `onPick`, `go` (`'view'` or `'sub'`: the symbol at the end, as on 
 - **One search per view in the toolbar.** A view's own list search stays where it is: a `tableHead` search lives in the list's head; a main filter bar
   (`filterBar()`) holds the toolbar's search icon on the phone, so the global search icon steps aside on that view (from 600 px the global field is in
   the toolbar, the filter bar in the content). `ViewDef.search: false` hides the global search on a view; `search: '<mode>'` makes the toolbar's field
-  search in that mode while the view is shown.
+  search in that mode while the view is shown. A board whose search over everything belongs to one view only gives every other view `search: false`:
+  then no view shows two searches.
+- **A mode on a view without the search** (0.39.1): `app.search.open({ mode })` still works on a view with `search: false` – e.g. its “Add …” button
+  next to its own list search. From 600 px the field appears in the toolbar for that task and goes again when the search closes; on the phone it is
+  the full-screen search as everywhere. `open()` without a mode does nothing there, and neither does “/”.
 - `app.search`: `open({ mode?, query? })`, `close()`, `refresh()`, `mode`, `isOpen` (`null` without `createApp({ search })`).
 - **Checks:** pure part `js/search-data.js` (`tests/search.test.mjs`); overlay scenarios `global-search` (desktop and tablet: `/`, groups, arrows,
   Enter, Esc, partial hits, a late answer of an old query, failure), `global-search-phone` (full screen, Back, a pick that leaves no entry behind) and

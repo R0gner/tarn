@@ -3,6 +3,17 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.39.1
+
+A board that keeps its search over everything on one view only.
+
+### Fixed
+- **`app.search.open({ mode })` works on a view with `search: false`**: from 600 px the call focused the field inside the hidden toolbar slot, so
+  nothing opened – an “Add …” button on a view that has only its own list search did nothing on a desktop (the phone's full-screen search
+  worked). The field now shows for that task and goes again when the search closes; `open()` without a mode and “/” still do nothing there.
+  docs/shell.md “Global search”. The overlay scenario `global-search-mode` opens a mode on the sample board's view without the search and checks
+  the field, its focus and that closing hides it; new mutants `gsearch-off-mode-hidden` and `gsearch-off-field-stays`. found by: board
+
 ## 0.39.0
 
 A colour concept: categories, statuses, ratings and actions each have their colour, so a page is no longer grey on grey with every action in the

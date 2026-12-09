@@ -2050,7 +2050,8 @@ export const SCENARIOS = [
     } },
   { id: 'global-search-mode', page: 'gallery', hash: 'media', overlay: '.tn-gs-pop, dialog.tn-gs-full[open]', focus: false,
     // modes: on Cards with pictures the toolbar searches the shelf (ViewDef.search: 'shelf': its placeholder, only books, a switch per row);
-    // app.search.open({ mode: 'reading' }) adds books and stays open after a pick; closing returns to the view's mode; a view with search: false has none
+    // app.search.open({ mode: 'reading' }) adds books and stays open after a pick; closing returns to the view's mode; a view with search: false has none,
+    // but its “Add …” button still opens a mode there (0.39: the field shows for that task and goes again when it closes; the phone's full screen)
     open: async (io) => {
       await io.press(io.size.w < 600 ? '.tn-gs-btn' : '.tn-gs-field input'); await sleep(100);
       await io.typeText('the');
@@ -2077,6 +2078,16 @@ export const SCENARIOS = [
       if ((await io.eval(`document.querySelector('.tn-gs-field input').placeholder`)) !== 'Search the shelf') left.push('after closing, the field does not return to the view\'s mode');
       await io.eval(`(() => { window.tnApp.go('chat'); return true; })()`); await sleep(200);
       if (await io.count('.tn-gs')) left.push('a view with search: false still shows the global search');
+      await io.eval(`(() => { window.tnApp.search.open({ mode: 'reading' }); return true; })()`); await sleep(150);
+      const off = await io.eval(`(() => { const d = document.querySelector('dialog.tn-gs-full[open] input'), i = document.querySelector('.tn-gs-field input');
+        const f = d || (i.checkVisibility() ? i : null); return f ? { ph: f.placeholder, focus: document.activeElement === f } : null; })()`);
+      if (!off) left.push('open({ mode }) on a view with search: false shows no search field');
+      else {
+        if (off.ph !== 'Add a book to the reading list') left.push(`open({ mode: 'reading' }) on a view with search: false shows the placeholder “${off.ph}”`);
+        if (!off.focus) left.push('open({ mode }) on a view with search: false leaves the focus outside its field');
+      }
+      await io.eval(`(() => { window.tnApp.search.close(); return true; })()`); await sleep(150);
+      if (await io.count('.tn-gs')) left.push('after closing a mode, a view with search: false shows the global search');
       return left;
     } },
   { id: 'combobox', page: 'gallery', hash: 'inputs', overlay: '.tn-combo-pop', focus: false,

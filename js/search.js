@@ -311,6 +311,7 @@ export function globalSearch(cfg, { storeKey }) {
       f.dialog.close(); f.dialog.remove();
       if (reason !== 'pick' && phoneBtn.isConnected && PHONE.matches) phoneBtn.focus({ preventScroll: true });
     }
+    slot.hidden = viewOff;   // a view without the global search showed the field only for a mode opened for one task (open() below)
     /* a mode opened for one task (app.search.open({ mode })) ends with it; the field shows the view's search again */
     mode = viewMode;
     input.value = queries.get(keyOf(viewMode)) || '';
@@ -388,6 +389,9 @@ export function globalSearch(cfg, { storeKey }) {
       else if (mode !== viewMode) queries.set(keyOf(mode), '');
       q = queries.get(keyOf(mode)) || '';
       face();
+      /* a view without the global search (search: false) still opens a mode for one task, e.g. its “Add …” button: the field shows for it
+         and goes again when it closes */
+      if (viewOff && !PHONE.matches) { slot.hidden = false; fit(); }
       if (PHONE.matches || compact) { openFull(); return; }
       input.value = q;
       input.placeholder = placeholderOf(mode); input.setAttribute('aria-label', labelOf(mode));

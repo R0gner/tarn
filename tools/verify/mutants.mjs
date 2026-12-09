@@ -954,6 +954,18 @@ export const MUTANTS = [
     patch: [{ file: 'js/search.js', from: "    mode = viewMode;\n    input.value = queries.get(keyOf(viewMode)) || '';\n", to: "    input.value = queries.get(keyOf(viewMode)) || '';\n" }],
   },
   {
+    // 0.39 global search: on a view with search: false the “Add …” button opens nothing on a desktop (the mode's field stays hidden)
+    id: 'gsearch-off-mode-hidden',
+    check: 'overlay', scenarios: ['global-search-mode'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/search.js', from: 'if (viewOff && !PHONE.matches) { slot.hidden = false; fit(); }', to: 'void 0;' }],
+  },
+  {
+    // 0.39 global search: the field a mode showed on a view with search: false stays after the search closed (two searches on that view)
+    id: 'gsearch-off-field-stays',
+    check: 'overlay', scenarios: ['global-search-mode'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/search.js', from: '    slot.hidden = viewOff;   // a view', to: '    void 0;   // a view' }],
+  },
+  {
     // round 11b: the phone toolbar search does not reach the filter bar (typing filters nothing)
     id: 'toolbar-search-deaf',
     check: 'overlay', scenarios: ['toolbar-search'], sizes: ['phone'], expect: ['overlay-behaviour'],
