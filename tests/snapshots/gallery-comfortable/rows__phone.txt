@@ -6,7 +6,7 @@ div.tn-app @0,0 392x10104
         span.tn-bicon @-260,16 24x24
           img.tn-bicon-img @-260,16 24x24
         span.tn-ellipsis "Tarn Gallery" @-224,16 100x24
-    nav.tn-nav "Views" @-272,56 256x1244
+    nav.tn-nav "Views" @-272,56 256x1296
       div.tn-nav-group [presentation] "Core · Tokens" @-272,56 256x32
       a.tn-nav-item @-272,88 256x48
         svg.tn-icon @-260,104 20x20
@@ -14,74 +14,77 @@ div.tn-app @0,0 392x10104
       a.tn-nav-item @-272,140 256x48
         svg.tn-icon @-260,152 20x20
         span.tn-ellipsis "Light and dark" @-228,148 116x24
-      div.tn-nav-group [presentation] "Core · Primitives" @-272,188 256x44
-      a.tn-nav-item @-272,232 256x48
-        svg.tn-icon @-260,244 20x20
-        span.tn-ellipsis "Buttons and status" @-228,244 152x24
+      a.tn-nav-item @-272,188 256x48
+        svg.tn-icon @-260,200 20x20
+        span.tn-ellipsis "Colours" @-228,200 64x24
+      div.tn-nav-group [presentation] "Core · Primitives" @-272,236 256x44
       a.tn-nav-item @-272,280 256x48
         svg.tn-icon @-260,292 20x20
-        span.tn-ellipsis "Controls" @-228,292 68x24
+        span.tn-ellipsis "Buttons and status" @-228,292 152x24
       a.tn-nav-item @-272,328 256x48
         svg.tn-icon @-260,344 20x20
-        span.tn-ellipsis "Inputs" @-228,340 52x24
+        span.tn-ellipsis "Controls" @-228,340 68x24
       a.tn-nav-item @-272,376 256x48
         svg.tn-icon @-260,392 20x20
-        span.tn-ellipsis "Forms" @-228,388 52x24
-      div.tn-nav-group [presentation] "Shell · Components" @-272,428 256x44
-      a.tn-nav-item @-272,468 256x48
-        svg.tn-icon @-260,484 20x20
-        span.tn-ellipsis "Cards and tiles" @-228,480 124x24
-      a.tn-nav-item.is-active {current=page} @-272,520 256x48
+        span.tn-ellipsis "Inputs" @-228,388 52x24
+      a.tn-nav-item @-272,428 256x48
+        svg.tn-icon @-260,440 20x20
+        span.tn-ellipsis "Forms" @-228,440 52x24
+      div.tn-nav-group [presentation] "Shell · Components" @-272,476 256x44
+      a.tn-nav-item @-272,520 256x48
         svg.tn-icon @-260,532 20x20
-        span.tn-ellipsis "Rows and facts" @-228,532 124x24
-      a.tn-nav-item @-272,568 256x48
+        span.tn-ellipsis "Cards and tiles" @-228,532 124x24
+      a.tn-nav-item.is-active {current=page} @-272,568 256x48
         svg.tn-icon @-260,580 20x20
-        span.tn-ellipsis "Cards with pictures" @-228,580 160x24
+        span.tn-ellipsis "Rows and facts" @-228,580 124x24
       a.tn-nav-item @-272,616 256x48
         svg.tn-icon @-260,632 20x20
-        span.tn-ellipsis "Table and filter" @-228,628 124x24
-        span.tn-badge.tn-badge-bad.tn-badge-count "1" @-56,628 24x24
+        span.tn-ellipsis "Cards with pictures" @-228,628 160x24
       a.tn-nav-item @-272,664 256x48
         svg.tn-icon @-260,680 20x20
-        span.tn-ellipsis "Confirm and actions" @-228,676 168x24
+        span.tn-ellipsis "Table and filter" @-228,676 124x24
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @-56,676 24x24
       a.tn-nav-item @-272,716 256x48
         svg.tn-icon @-260,728 20x20
-        span.tn-ellipsis "Menus and feedback" @-228,728 172x24
+        span.tn-ellipsis "Confirm and actions" @-228,728 168x24
       a.tn-nav-item @-272,764 256x48
         svg.tn-icon @-260,776 20x20
-        span.tn-ellipsis "Charts" @-228,776 56x24
+        span.tn-ellipsis "Menus and feedback" @-228,776 172x24
       a.tn-nav-item @-272,812 256x48
         svg.tn-icon @-260,828 20x20
-        span.tn-ellipsis "Markdown" @-228,824 88x24
+        span.tn-ellipsis "Charts" @-228,824 56x24
       a.tn-nav-item @-272,860 256x48
         svg.tn-icon @-260,876 20x20
-        span.tn-ellipsis "Chat" @-228,872 40x24
+        span.tn-ellipsis "Markdown" @-228,872 88x24
       a.tn-nav-item @-272,912 256x48
         svg.tn-icon @-260,924 20x20
-        span.tn-ellipsis "States and sheets" @-228,924 148x24
+        span.tn-ellipsis "Chat" @-228,924 40x24
       a.tn-nav-item @-272,960 256x48
         svg.tn-icon @-260,972 20x20
-        span.tn-ellipsis "Data sources" @-228,972 108x24
-        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-56,972 24x24
-      button.tn-nav-group.tn-nav-group-btn {expanded=true} @-272,1008 256x48
-        span.tn-ellipsis "Shell · App frame" @-260,1028 116x20
-        svg.tn-icon @-44,1032 16x16
-      a.tn-nav-item @-272,1056 256x48
-        svg.tn-icon @-260,1072 20x20
-        span.tn-ellipsis "Shell and boards" @-228,1068 136x24
+        span.tn-ellipsis "States and sheets" @-228,972 148x24
+      a.tn-nav-item @-272,1008 256x48
+        svg.tn-icon @-260,1024 20x20
+        span.tn-ellipsis "Data sources" @-228,1020 108x24
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-56,1020 24x24
+      button.tn-nav-group.tn-nav-group-btn {expanded=true} @-272,1056 256x48
+        span.tn-ellipsis "Shell · App frame" @-260,1076 116x20
+        svg.tn-icon @-44,1080 16x16
       a.tn-nav-item @-272,1108 256x48
         svg.tn-icon @-260,1120 20x20
-        span.tn-ellipsis "Tabs in a view" @-228,1120 116x24
+        span.tn-ellipsis "Shell and boards" @-228,1120 136x24
       a.tn-nav-item @-272,1156 256x48
         svg.tn-icon @-260,1168 20x20
-        span.tn-ellipsis "Density per view" @-228,1168 136x24
+        span.tn-ellipsis "Tabs in a view" @-228,1168 116x24
       a.tn-nav-item @-272,1204 256x48
         svg.tn-icon @-260,1220 20x20
-        span.tn-ellipsis "NAS for the storeroom" @-228,1216 164x24
-        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-56,1216 24x24
+        span.tn-ellipsis "Density per view" @-228,1216 136x24
       a.tn-nav-item @-272,1252 256x48
         svg.tn-icon @-260,1268 20x20
-        span.tn-ellipsis "Buy a switch" @-228,1264 104x24
+        span.tn-ellipsis "NAS for the storeroom" @-228,1264 164x24
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-56,1264 24x24
+      a.tn-nav-item @-272,1304 256x48
+        svg.tn-icon @-260,1316 20x20
+        span.tn-ellipsis "Buy a switch" @-228,1316 104x24
   div.tn-scrim @0,0 392x844
   div.tn-main @0,0 392x10104
     header.tn-toolbar @0,0 392x56

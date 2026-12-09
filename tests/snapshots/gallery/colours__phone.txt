@@ -1,0 +1,287 @@
+# gallery #/colours · phone 390×844 · dunkel
+div.tn-app @0,0 392x3516
+  aside.tn-sidebar @-284,0 280x844
+    div.tn-sidebar-head @-276,0 264x48
+      div.tn-brand @-268,12 108x24
+        span.tn-bicon @-268,12 24x24
+          img.tn-bicon-img @-268,12 24x24
+        span.tn-ellipsis "Tarn Gallery" @-236,16 76x20
+    nav.tn-nav "Views" @-276,48 264x1076
+      div.tn-nav-group [presentation] "Core · Tokens" @-276,48 264x24
+      a.tn-nav-item @-276,72 264x40
+        svg.tn-icon @-268,84 16x16
+        span.tn-ellipsis "Foundations" @-244,84 76x20
+      a.tn-nav-item @-276,116 264x40
+        svg.tn-icon @-268,128 16x16
+        span.tn-ellipsis "Light and dark" @-244,124 88x20
+      a.tn-nav-item.is-active {current=page} @-276,156 264x40
+        svg.tn-icon @-268,168 16x16
+        span.tn-ellipsis "Colours" @-244,168 48x20
+      div.tn-nav-group [presentation] "Core · Primitives" @-276,196 264x32
+      a.tn-nav-item @-276,228 264x40
+        svg.tn-icon @-268,240 16x16
+        span.tn-ellipsis "Buttons and status" @-244,240 116x20
+      a.tn-nav-item @-276,272 264x40
+        svg.tn-icon @-268,284 16x16
+        span.tn-ellipsis "Controls" @-244,280 52x20
+      a.tn-nav-item @-276,312 264x40
+        svg.tn-icon @-268,324 16x16
+        span.tn-ellipsis "Inputs" @-244,324 40x20
+      a.tn-nav-item @-276,352 264x40
+        svg.tn-icon @-268,364 16x16
+        span.tn-ellipsis "Forms" @-244,364 40x20
+      div.tn-nav-group [presentation] "Shell · Components" @-276,392 264x32
+      a.tn-nav-item @-276,428 264x40
+        svg.tn-icon @-268,440 16x16
+        span.tn-ellipsis "Cards and tiles" @-244,436 92x20
+      a.tn-nav-item @-276,468 264x40
+        svg.tn-icon @-268,480 16x16
+        span.tn-ellipsis "Rows and facts" @-244,480 96x20
+      a.tn-nav-item @-276,508 264x40
+        svg.tn-icon @-268,520 16x16
+        span.tn-ellipsis "Cards with pictures" @-244,520 120x20
+      a.tn-nav-item @-276,548 264x40
+        svg.tn-icon @-268,560 16x16
+        span.tn-ellipsis "Table and filter" @-244,560 92x20
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @-44,560 24x20
+      a.tn-nav-item @-276,592 264x40
+        svg.tn-icon @-268,604 16x16
+        span.tn-ellipsis "Confirm and actions" @-244,600 124x20
+      a.tn-nav-item @-276,632 264x40
+        svg.tn-icon @-268,644 16x16
+        span.tn-ellipsis "Menus and feedback" @-244,644 132x20
+      a.tn-nav-item @-276,672 264x40
+        svg.tn-icon @-268,684 16x16
+        span.tn-ellipsis "Charts" @-244,684 40x20
+      a.tn-nav-item @-276,712 264x40
+        svg.tn-icon @-268,724 16x16
+        span.tn-ellipsis "Markdown" @-244,724 64x20
+      a.tn-nav-item @-276,756 264x40
+        svg.tn-icon @-268,768 16x16
+        span.tn-ellipsis "Chat" @-244,764 28x20
+      a.tn-nav-item @-276,796 264x40
+        svg.tn-icon @-268,808 16x16
+        span.tn-ellipsis "States and sheets" @-244,808 112x20
+      a.tn-nav-item @-276,836 264x40
+        svg.tn-icon @-268,848 16x16
+        span.tn-ellipsis "Data sources" @-244,848 80x20
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-44,848 24x20
+      button.tn-nav-group.tn-nav-group-btn {expanded=true} @-276,876 264x40
+        span.tn-ellipsis "Shell · App frame" @-268,892 96x16
+        svg.tn-icon @-36,896 16x16
+      a.tn-nav-item @-276,920 264x40
+        svg.tn-icon @-268,932 16x16
+        span.tn-ellipsis "Shell and boards" @-244,928 104x20
+      a.tn-nav-item @-276,960 264x40
+        svg.tn-icon @-268,972 16x16
+        span.tn-ellipsis "Tabs in a view" @-244,972 88x20
+      a.tn-nav-item @-276,1000 264x40
+        svg.tn-icon @-268,1012 16x16
+        span.tn-ellipsis "Density per view" @-244,1012 104x20
+      a.tn-nav-item @-276,1040 264x40
+        svg.tn-icon @-268,1052 16x16
+        span.tn-ellipsis "NAS for the storeroom" @-244,1052 140x20
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @-44,1052 24x20
+      a.tn-nav-item @-276,1084 264x40
+        svg.tn-icon @-268,1096 16x16
+        span.tn-ellipsis "Buy a switch" @-244,1092 80x20
+  div.tn-scrim @0,0 392x844
+  div.tn-main @0,0 392x3516
+    header.tn-toolbar @0,0 392x48
+      button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
+        svg.tn-icon @16,16 16x16
+      h1.tn-toolbar-title.tn-ellipsis "Colours" @52,16 48x20
+      div.tn-toolbar-spacer @104,24 188x0
+      button.tn-fresh {expanded=false} "now" @300,4 40x40
+      div.tn-gs @344,4 40x40
+        button.tn-iconbtn.tn-gs-btn "Search views, books and authors" @344,4 40x40
+          svg.tn-icon @356,16 16x16
+    main.tn-content @0,48 392x3468
+      section.tn-section @12,60 368x1128
+        header.tn-section-head @12,60 368x24
+          h2.tn-section-title "Category palette" @16,64 364x16
+            span.tn-section-count "12" @116,64 16x16
+        section.tn-card @12,92 368x1096
+          div.tn-card-body @12,92 364x1092
+            div.tn-section-title "Dark" @44,124 308x16
+            span.tn-tag.tn-tag-blue "blue" @60,184 36x20
+            span.tn-tag.tn-tag-orange "orange" @212,184 48x20
+            span.tn-tag.tn-tag-purple "purple" @60,260 44x20
+            span.tn-tag.tn-tag-green "green" @216,260 44x20
+            span.tn-tag.tn-tag-red "red" @60,340 28x20
+            span.tn-tag.tn-tag-teal "teal" @216,340 32x20
+            span.tn-tag.tn-tag-pink "pink" @60,420 36x20
+            span.tn-tag.tn-tag-yellow "yellow" @216,420 44x20
+            span.tn-tag.tn-tag-cyan "cyan" @60,496 36x20
+            span.tn-tag.tn-tag-lime "lime" @216,496 32x20
+            span.tn-tag.tn-tag-brown "brown" @64,576 44x20
+            span.tn-tag.tn-tag-magenta "magenta" @216,576 56x20
+            div.tn-section-title "Light" @44,664 308x16
+            span.tn-tag.tn-tag-blue "blue" @60,724 36x20
+            span.tn-tag.tn-tag-orange "orange" @212,724 48x20
+            span.tn-tag.tn-tag-purple "purple" @60,804 44x20
+            span.tn-tag.tn-tag-green "green" @216,804 44x20
+            span.tn-tag.tn-tag-red "red" @60,884 28x20
+            span.tn-tag.tn-tag-teal "teal" @216,884 32x20
+            span.tn-tag.tn-tag-pink "pink" @60,960 36x20
+            span.tn-tag.tn-tag-yellow "yellow" @216,960 44x20
+            span.tn-tag.tn-tag-cyan "cyan" @60,1040 36x20
+            span.tn-tag.tn-tag-lime "lime" @216,1040 32x20
+            span.tn-tag.tn-tag-brown "brown" @64,1120 44x20
+            span.tn-tag.tn-tag-magenta "magenta" @216,1120 56x20
+      section.tn-card @12,1204 368x484
+        header.tn-card-head @12,1204 364x40
+          div.tn-card-heading @24,1216 340x20
+            h3.tn-card-title "A colour per key" @24,1216 340x20
+        div.tn-card-body @12,1244 364x444
+          span.tn-tag.tn-tag-blue "alpha.example" @24,1256 88x20
+          span.tn-tag.tn-tag-orange "beta.example" @124,1256 84x20
+          span.tn-tag.tn-tag-purple "gamma.example" @220,1256 100x20
+          span.tn-tag.tn-tag-green "delta.example" @24,1308 84x20
+          span.tn-tag.tn-tag-brown "archive.example" @124,1308 100x20
+          span.tn-tag.tn-tag-red "omega.example" @232,1308 96x20
+          span.tn-badge.tn-badge-cat.tn-tag-orange "12" @24,1360 28x20
+          span.tn-tag "unsorted" @120,1360 60x20
+      section.tn-card @12,1704 368x384
+        header.tn-card-head @12,1708 364x40
+          div.tn-card-heading @24,1716 340x20
+            h3.tn-card-title "Tones" @24,1716 340x20
+        div.tn-card-body @12,1748 364x344
+          span.tn-tags @24,1760 48x20
+            span.tn-badge.tn-badge-ok "OK" @24,1760 28x20
+            span.tn-mark.tn-tone-ok [img] "OK" @56,1760 16x16
+              svg.tn-icon @56,1760 16x16
+          span.tn-tags @84,1760 76x20
+            span.tn-badge.tn-badge-warn "Warning" @84,1760 56x20
+            span.tn-mark.tn-tone-warn [img] "Warning" @144,1760 16x16
+              svg.tn-icon @144,1760 16x16
+          span.tn-tags @172,1760 56x20
+            span.tn-badge.tn-badge-bad "Error" @172,1760 36x20
+            span.tn-mark.tn-tone-bad [img] "Error" @216,1760 16x16
+              svg.tn-icon @216,1760 16x16
+          span.tn-tags @244,1760 56x20
+            span.tn-badge.tn-badge-info "Note" @244,1760 36x20
+            span.tn-mark.tn-tone-info [img] "Note" @284,1760 16x16
+              svg.tn-icon @284,1760 16x16
+          span.tn-tags @24,1808 76x20
+            span.tn-badge.tn-badge-pending "Pending" @24,1808 56x20
+            span.tn-mark.tn-tone-pending [img] "Pending" @84,1812 16x16
+              svg.tn-icon @84,1812 16x16
+          span.tn-tags @24,1868 40x20
+            span.tn-mark.tn-tone-rating [img] "Rating" @24,1868 16x16
+              svg.tn-icon @24,1868 16x16
+            span.tn-num "4.5" @44,1868 20x20
+          span.tn-mark.tn-tone-love [img] "Liked" @76,1868 16x16
+            svg.tn-icon @76,1868 16x16
+          div.tn-rating.is-readonly @112,1860 160x32
+            div.tn-rating-stars [img] "Rating: 3.5 of 5 stars" @112,1860 132x32
+              span.tn-rating-star.is-on @112,1860 28x32
+                svg.tn-icon @112,1864 28x28
+              span.tn-rating-star.is-on @136,1860 28x32
+                svg.tn-icon @136,1864 28x28
+              span.tn-rating-star.is-on @164,1860 28x32
+                svg.tn-icon @164,1864 28x28
+              span.tn-rating-star.is-on @188,1860 28x32
+                svg.tn-icon @188,1864 28x28
+              span.tn-rating-star @216,1860 28x32
+                svg.tn-icon @216,1864 28x28
+            span.tn-rating-value.tn-num "3.5" @244,1868 24x20
+      section.tn-card @12,2104 368x428
+        header.tn-card-head @12,2108 364x40
+          div.tn-card-heading @24,2116 340x20
+            h3.tn-card-title "Toggles in their tone" @24,2116 340x20
+        div.tn-card-body @12,2148 364x384
+          button.tn-togglebtn.tn-tone-ok @24,2160 72x48
+            svg.tn-icon @52,2164 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Seen" @48,2184 28x16
+          button.tn-togglebtn.tn-tone-love @108,2160 72x48
+            svg.tn-icon @136,2164 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Favourite" @120,2184 52x16
+          button.tn-togglebtn.tn-tone-rating @192,2160 72x48
+            svg.tn-icon @220,2164 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Rated" @212,2184 32x16
+          button.tn-togglebtn @276,2160 72x48
+            svg.tn-icon @304,2164 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Watchlist" @288,2184 52x16
+          button.tn-togglebtn.tn-tone-love @24,2240 72x48
+            svg.tn-icon @52,2244 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Favourite" @36,2264 52x16
+          button.tn-togglebtn.tn-tone-ok @108,2240 72x48
+            svg.tn-icon @136,2244 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Seen" @132,2264 28x16
+          button.tn-iconbtn.tn-tone-ok "Seen" @192,2244 40x40
+            svg.tn-icon @204,2256 16x16
+      section.tn-card @12,2548 368x392
+        header.tn-card-head @12,2552 364x40
+          div.tn-card-heading @24,2560 340x20
+            h3.tn-card-title "One primary action per area" @24,2560 340x20
+        div.tn-card-body @12,2592 364x352
+          div.tn-toolrow @24,2604 284x40
+            button.tn-btn.tn-btn-primary @24,2604 104x40
+              svg.tn-icon @36,2616 16x16
+            button.tn-btn.tn-btn-default @136,2604 92x40
+              svg.tn-icon @148,2616 16x16
+            button.tn-btn.tn-btn-ghost @240,2604 72x40
+          div.tn-toolrow @24,2656 232x48
+            button.tn-togglebtn.tn-tone-ok @24,2656 72x48
+              svg.tn-icon @52,2660 16x16
+              span.tn-togglebtn-label.tn-ellipsis "Seen" @48,2680 28x16
+            button.tn-togglebtn.tn-tone-love @104,2656 72x48
+              svg.tn-icon @132,2660 16x16
+              span.tn-togglebtn-label.tn-ellipsis "Favourite" @116,2680 52x16
+            button.tn-togglebtn @184,2656 72x48
+              svg.tn-icon @212,2660 16x16
+              span.tn-togglebtn-label.tn-ellipsis "Watchlist" @196,2680 52x16
+      section.tn-section @12,2960 368x344
+        header.tn-section-head @12,2960 368x24
+          h2.tn-section-title "A list with coloured chips and a check" @16,2964 364x16
+        section.tn-card.tn-card-flush @12,2992 368x312
+          div.tn-card-body @12,2992 364x308
+            div.tn-table-wrap.tn-table-click.is-list @12,2992 364x308
+              div.tn-table-sortbar @12,2992 364x44
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sort" @284,2996 84x36
+                  svg.tn-icon @292,3008 16x16
+                  svg.tn-icon @344,3008 16x16
+              table.tn-table @12,3036 364x264
+                caption.tn-sr "Downloads" @12,3036 0x0
+                span.tn-mark.tn-tone-ok [img] "Done" @308,3056 16x16
+                  svg.tn-icon @308,3056 16x16
+                td.tn-td-title "survey-2026-north.tar" @24,3044 200x20
+                td.tn-right "61.9 GB" @240,3044 52x20
+                td.tn-td-tags @24,3060 264x24
+                  span.tn-tag.tn-tag-orange "beta.example" @24,3064 84x20
+                  span.tn-tag.tn-tag-teal "Archive" @112,3064 52x20
+                td.tn-td-go @348,3056 16x16
+                  svg.tn-icon @348,3056 16x16
+                td.tn-td-title "site-photos-october" @24,3096 200x20
+                td.tn-right "14.2 GB" @240,3096 52x20
+                td.tn-td-tags @24,3116 264x24
+                  span.tn-tag.tn-tag-blue "alpha.example" @24,3120 88x20
+                  span.tn-tag.tn-tag-magenta "Images" @116,3120 52x20
+                td.tn-td-go @348,3108 16x16
+                  svg.tn-icon @348,3108 16x16
+                span.tn-mark.tn-tone-ok [img] "Done" @308,3160 16x16
+                  svg.tn-icon @308,3160 16x16
+                td.tn-td-title "quarterly-report-q3.pdf" @24,3148 208x20
+                td.tn-right "7.5 MB" @244,3148 44x20
+                td.tn-td-tags @24,3168 264x24
+                  span.tn-tag.tn-tag-purple "gamma.example" @24,3172 100x20
+                  span.tn-tag.tn-tag-cyan "Document" @128,3172 68x20
+                td.tn-td-go @348,3160 16x16
+                  svg.tn-icon @348,3160 16x16
+                td.tn-td-title "sensor-log-1994.csv" @24,3204 208x20
+                td.tn-right "1.1 GB" @248,3204 44x20
+                td.tn-td-tags @24,3220 264x24
+                  span.tn-tag.tn-tag-brown "archive.example" @24,3224 96x20
+                  span.tn-tag.tn-tag-yellow "Table" @128,3224 40x20
+                td.tn-td-go @348,3216 16x16
+                  svg.tn-icon @348,3216 16x16
+                span.tn-mark.tn-tone-ok [img] "Done" @308,3268 16x16
+                  svg.tn-icon @308,3268 16x16
+                td.tn-td-title "backup-nas-b-weekly" @24,3256 200x20
+                td.tn-right "18.4 GB" @240,3256 52x20
+                td.tn-td-tags @24,3276 264x24
+                  span.tn-tag.tn-tag-red "omega.example" @24,3280 96x20
+                  span.tn-tag.tn-tag-teal "Archive" @124,3280 52x20
+                td.tn-td-go @348,3268 16x16
+                  svg.tn-icon @348,3268 16x16
