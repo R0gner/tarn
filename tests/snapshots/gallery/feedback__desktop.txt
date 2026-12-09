@@ -1,5 +1,5 @@
 # gallery #/feedback · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x1176
+div.tn-app @0,0 1424x1240
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 176x44
       div.tn-brand @16,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 1424x1176
         svg.tn-icon @16,812 16x16
         span.tn-ellipsis "Buy a switch" @40,812 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x1176
+  div.tn-main @208,0 1216x1240
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -99,19 +99,18 @@ div.tn-app @0,0 1424x1176
         label.tn-search.tn-gs-field @1152,8 260x28
           svg.tn-icon @1160,12 16x16
           input.tn-input [combobox] {expanded=false} "Search views, books and authors" @1152,8 260x28
-    main.tn-content @208,44 1216x1132
-      section.tn-card @224,116 384x292
+    main.tn-content @208,44 1216x1196
+      section.tn-card @224,116 384x360
         header.tn-card-head @224,116 384x40
           div.tn-card-heading @236,128 360x20
             h3.tn-card-title "menu()" @236,128 360x20
-        div.tn-card-body @224,156 384x252
+        div.tn-card-body @224,156 384x316
           button.tn-iconbtn {expanded=false} "Actions" @236,168 28x28
             svg.tn-icon @244,176 16x16
           button.tn-btn.tn-btn-default {expanded=false} @308,168 72x28
             svg.tn-icon @352,176 16x16
-          button.tn-btn.tn-btn-default {expanded=false} @416,168 164x28
-            svg.tn-icon @428,176 16x16
-            svg.tn-icon @548,176 16x16
+          button.tn-btn.tn-btn-default {expanded=false} @416,168 140x28
+            svg.tn-icon @528,176 16x16
       section.tn-card @624,116 384x172
         header.tn-card-head @624,116 384x40
           div.tn-card-heading @636,128 360x20
@@ -127,87 +126,87 @@ div.tn-app @0,0 1424x1176
         div.tn-card-body @1024,156 384x236
           button.tn-btn.tn-btn-ghost "Card" @1036,168 52x28
           button.tn-btn.tn-btn-default "Action" @1116,168 64x28
-      section.tn-card @224,428 384x352
-        header.tn-card-head @224,428 384x40
-          div.tn-card-heading @236,436 360x20
-            h3.tn-card-title "usageBar()" @236,436 360x20
-        div.tn-card-body @224,468 384x308
-          div.tn-usage @236,480 360x28
-            div.tn-progress-head @236,480 360x16
-              span.tn-usage-label.tn-ellipsis "nas-a /srv" @236,480 208x16
-              span.tn-usage-val.tn-num "384 GB of 931 GB" @452,480 144x16
-                span.tn-usage-pct "· 41%" @560,480 36x16
-            div.tn-progress.tn-tone-ok [progressbar] @236,504 360x8
-              span.tn-progress-fill @236,504 148x8
-          div.tn-usage @236,520 360x52
-            div.tn-progress-head @236,520 360x16
-              span.tn-usage-label.tn-ellipsis "nas-b /archive" @236,520 208x16
-              span.tn-usage-val.tn-num "793 GB of 931 GB" @452,520 144x16
-                span.tn-usage-pct.tn-t-warn "· 85%" @560,520 36x16
-            div.tn-progress.tn-tone-warn [progressbar] @236,544 360x8
-              span.tn-progress-fill @236,544 304x8
-            div.tn-usage-sub "grows about 4 GB/day, full in ~37 days" @236,556 360x16
-          div.tn-usage @236,584 360x44
-            div.tn-progress-head @236,584 360x32
-              span.tn-usage-label.tn-ellipsis "app-2 / (system, Docker, logs with a very long name)" @236,584 360x16
-              span.tn-usage-val.tn-num "220 GB of 233 GB" @452,600 144x16
-                span.tn-usage-pct.tn-t-bad "· 94%" @560,600 36x16
-            div.tn-progress.tn-tone-bad [progressbar] @236,620 360x8
-              span.tn-progress-fill @236,620 340x8
-          div.tn-usage @236,640 360x28
-            div.tn-progress-head @236,640 360x16
-              span.tn-usage-label.tn-ellipsis "Breakdown" @236,640 208x16
-              span.tn-usage-val.tn-num "568 GB of 931 GB" @452,640 144x16
-                span.tn-usage-pct "· 61%" @560,640 36x16
-            div.tn-progress.tn-usage-multi @236,664 360x8
-              span.tn-usage-seg.tn-c-blue @236,664 116x8
-              span.tn-usage-seg.tn-c-purple @352,664 32x8
-              span.tn-usage-seg.tn-c-orange @384,664 72x8
-      section.tn-card @224,796 1184x344
-        header.tn-card-head @224,800 1184x40
-          div.tn-card-heading @236,808 1160x20
-            h3.tn-card-title "log()" @236,808 1160x20
-        div.tn-card-body @224,840 1184x304
-          div.tn-log [log] @236,852 376x132
-            div.tn-log-line.tn-log-info @240,856 372x20
-              span.tn-log-t "09:59 AM" @252,856 56x20
-              span.tn-log-lv "INF" @316,856 20x20
-              span.tn-log-src "scheduler" @344,856 64x20
-              span.tn-log-msg "Next attempt in 15 min" @420,856 180x20
-            div.tn-log-line.tn-log-bad @240,876 372x20
-              span.tn-log-t "09:59 AM" @252,876 56x20
-              span.tn-log-lv "ERR" @316,876 20x20
-              span.tn-log-src "offsite-sync" @344,876 88x20
-              span.tn-log-msg "rsync: connection unexpectedly closed (0 bytes received so f" @440,876 160x20
-            div.tn-log-line.tn-log-warn @240,896 372x20
-              span.tn-log-t "09:59 AM" @252,896 56x20
-              span.tn-log-lv "WRN" @316,896 20x20
-              span.tn-log-src "offsite-sync" @344,896 88x20
-              span.tn-log-msg "Connection slow: 1.2 MB/s (threshold 5 MB/s)" @440,896 160x20
-            div.tn-log-line.tn-log-debug @240,916 372x20
-              span.tn-log-t "09:59 AM" @252,916 56x20
-              span.tn-log-lv "DBG" @316,916 20x20
-              span.tn-log-src "offsite-sync" @344,916 88x20
-              span.tn-log-msg "sending incremental file list" @440,916 160x20
-            div.tn-log-line.tn-log-info @240,936 372x20
-              span.tn-log-t "09:59 AM" @252,936 56x20
-              span.tn-log-lv "INF" @316,936 20x20
-              span.tn-log-src "offsite-sync" @344,936 88x20
-              span.tn-log-msg "Start rsync to nas-b:/archive (3 targets)" @440,936 160x20
-            div.tn-log-line.tn-log-ok @240,956 372x20
-              span.tn-log-t "07:00 AM" @252,956 56x20
-              span.tn-log-lv "OK" @316,956 20x20
-              span.tn-log-src "photo-backup" @344,956 88x20
-              span.tn-log-msg "finished in 21 min, 45 GB" @440,956 160x20
-          div.tn-log.tn-log-wrap [log] @628,852 376x196
-            div.tn-log-line.tn-log-bad @628,856 372x128
-              span.tn-log-t "09:59 AM" @640,856 56x128
-              span.tn-log-lv "ERR" @708,856 20x128
-              span.tn-log-src "offsite-sync" @736,856 88x128
-              span.tn-log-msg "rsync: connection unexpectedly closed (0 bytes received so f" @832,856 160x128
-            div.tn-log-line.tn-log-warn @628,984 372x56
-              span.tn-log-t "09:59 AM" @640,984 56x56
-              span.tn-log-lv "WRN" @708,984 20x56
-              span.tn-log-src "offsite-sync" @736,984 88x56
-              span.tn-log-msg "Connection slow: 1.2 MB/s (threshold 5 MB/s)" @832,984 160x56
-          div.tn-log.tn-log-empty "No runs yet" @1020,852 92x44
+      section.tn-card @224,492 384x352
+        header.tn-card-head @224,492 384x40
+          div.tn-card-heading @236,504 360x20
+            h3.tn-card-title "usageBar()" @236,504 360x20
+        div.tn-card-body @224,532 384x308
+          div.tn-usage @236,544 360x28
+            div.tn-progress-head @236,544 360x16
+              span.tn-usage-label.tn-ellipsis "nas-a /srv" @236,544 208x16
+              span.tn-usage-val.tn-num "384 GB of 931 GB" @452,544 144x16
+                span.tn-usage-pct "· 41%" @560,544 36x16
+            div.tn-progress.tn-tone-ok [progressbar] @236,568 360x8
+              span.tn-progress-fill @236,568 148x8
+          div.tn-usage @236,588 360x52
+            div.tn-progress-head @236,588 360x16
+              span.tn-usage-label.tn-ellipsis "nas-b /archive" @236,588 208x16
+              span.tn-usage-val.tn-num "793 GB of 931 GB" @452,588 144x16
+                span.tn-usage-pct.tn-t-warn "· 85%" @560,588 36x16
+            div.tn-progress.tn-tone-warn [progressbar] @236,608 360x8
+              span.tn-progress-fill @236,608 304x8
+            div.tn-usage-sub "grows about 4 GB/day, full in ~37 days" @236,620 360x16
+          div.tn-usage @236,648 360x44
+            div.tn-progress-head @236,648 360x32
+              span.tn-usage-label.tn-ellipsis "app-2 / (system, Docker, logs with a very long name)" @236,648 360x16
+              span.tn-usage-val.tn-num "220 GB of 233 GB" @452,664 144x16
+                span.tn-usage-pct.tn-t-bad "· 94%" @560,664 36x16
+            div.tn-progress.tn-tone-bad [progressbar] @236,688 360x8
+              span.tn-progress-fill @236,688 340x8
+          div.tn-usage @236,704 360x28
+            div.tn-progress-head @236,704 360x16
+              span.tn-usage-label.tn-ellipsis "Breakdown" @236,704 208x16
+              span.tn-usage-val.tn-num "568 GB of 931 GB" @452,704 144x16
+                span.tn-usage-pct "· 61%" @560,704 36x16
+            div.tn-progress.tn-usage-multi @236,728 360x8
+              span.tn-usage-seg.tn-c-blue @236,728 116x8
+              span.tn-usage-seg.tn-c-purple @352,728 32x8
+              span.tn-usage-seg.tn-c-orange @384,728 72x8
+      section.tn-card @224,864 1184x344
+        header.tn-card-head @224,864 1184x40
+          div.tn-card-heading @236,876 1160x20
+            h3.tn-card-title "log()" @236,876 1160x20
+        div.tn-card-body @224,904 1184x304
+          div.tn-log [log] @236,916 376x132
+            div.tn-log-line.tn-log-info @240,920 372x20
+              span.tn-log-t "09:59 AM" @252,924 56x20
+              span.tn-log-lv "INF" @316,924 20x20
+              span.tn-log-src "scheduler" @344,924 64x20
+              span.tn-log-msg "Next attempt in 15 min" @420,924 180x20
+            div.tn-log-line.tn-log-bad @240,940 372x20
+              span.tn-log-t "09:59 AM" @252,944 56x20
+              span.tn-log-lv "ERR" @316,944 20x20
+              span.tn-log-src "offsite-sync" @344,944 88x20
+              span.tn-log-msg "rsync: connection unexpectedly closed (0 bytes received so f" @440,944 160x20
+            div.tn-log-line.tn-log-warn @240,960 372x20
+              span.tn-log-t "09:59 AM" @252,964 56x20
+              span.tn-log-lv "WRN" @316,964 20x20
+              span.tn-log-src "offsite-sync" @344,964 88x20
+              span.tn-log-msg "Connection slow: 1.2 MB/s (threshold 5 MB/s)" @440,964 160x20
+            div.tn-log-line.tn-log-debug @240,980 372x20
+              span.tn-log-t "09:59 AM" @252,984 56x20
+              span.tn-log-lv "DBG" @316,984 20x20
+              span.tn-log-src "offsite-sync" @344,984 88x20
+              span.tn-log-msg "sending incremental file list" @440,984 160x20
+            div.tn-log-line.tn-log-info @240,1000 372x20
+              span.tn-log-t "09:59 AM" @252,1004 56x20
+              span.tn-log-lv "INF" @316,1004 20x20
+              span.tn-log-src "offsite-sync" @344,1004 88x20
+              span.tn-log-msg "Start rsync to nas-b:/archive (3 targets)" @440,1004 160x20
+            div.tn-log-line.tn-log-ok @240,1020 372x20
+              span.tn-log-t "07:00 AM" @252,1024 56x20
+              span.tn-log-lv "OK" @316,1024 20x20
+              span.tn-log-src "photo-backup" @344,1024 88x20
+              span.tn-log-msg "finished in 21 min, 45 GB" @440,1024 160x20
+          div.tn-log.tn-log-wrap [log] @628,916 376x196
+            div.tn-log-line.tn-log-bad @628,920 372x128
+              span.tn-log-t "09:59 AM" @640,924 56x128
+              span.tn-log-lv "ERR" @708,924 20x128
+              span.tn-log-src "offsite-sync" @736,924 88x128
+              span.tn-log-msg "rsync: connection unexpectedly closed (0 bytes received so f" @832,924 160x128
+            div.tn-log-line.tn-log-warn @628,1048 372x56
+              span.tn-log-t "09:59 AM" @640,1052 56x56
+              span.tn-log-lv "WRN" @708,1052 20x56
+              span.tn-log-src "offsite-sync" @736,1052 88x56
+              span.tn-log-msg "Connection slow: 1.2 MB/s (threshold 5 MB/s)" @832,1052 160x56
+          div.tn-log.tn-log-empty "No runs yet" @1020,916 92x44

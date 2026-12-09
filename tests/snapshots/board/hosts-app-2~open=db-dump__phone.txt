@@ -187,5 +187,4 @@ dialog.tn-sheet.is-open @0,204 392x640
       button.tn-iconbtn {expanded=false} "More actions" @120,732 40x40
         svg.tn-icon @132,744 16x16
     div.tn-toolrow @16,788 360x40
-      button.tn-btn.tn-btn-ghost @16,788 120x40
-        svg.tn-icon @108,800 16x16
+      button.tn-btn.tn-btn-ghost @16,788 100x40

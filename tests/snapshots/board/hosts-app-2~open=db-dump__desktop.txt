@@ -191,5 +191,4 @@ div.tn-app @0,0 1424x900
         button.tn-iconbtn {expanded=false} "More actions" @1168,512 28x28
           svg.tn-icon @1172,516 16x16
       div.tn-toolrow @1064,556 348x28
-        button.tn-btn.tn-btn-ghost @1064,556 120x28
-          svg.tn-icon @1156,560 16x16
+        button.tn-btn.tn-btn-ghost @1064,556 100x28

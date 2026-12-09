@@ -103,8 +103,7 @@ div.tn-app @0,0 392x10188
         div.tn-card-body @12,220 364x644
           div.tn-table-wrap.tn-table-click.is-list @12,220 364x644
             div.tn-table-sortbar @12,220 364x48
-              button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach Status" @196,224 128x36
-                svg.tn-icon @204,236 16x16
+              button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach Status" @216,224 108x36
                 svg.tn-icon @300,236 16x16
               button.tn-iconbtn.tn-table-dir "Aufsteigend" @328,224 40x40
                 svg.tn-icon @340,236 16x16
@@ -237,8 +236,7 @@ div.tn-app @0,0 392x10188
           div.tn-card-body @12,1408 364x436
             div.tn-table-wrap.tn-table-click.is-list @12,1408 364x436
               div.tn-table-sortbar @12,1408 364x48
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach CPU" @208,1412 120x36
-                  svg.tn-icon @216,1424 16x16
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach CPU" @228,1412 96x36
                   svg.tn-icon @300,1424 16x16
                 button.tn-iconbtn.tn-table-dir "Absteigend" @328,1412 40x40
                   svg.tn-icon @340,1424 16x16
@@ -340,8 +338,7 @@ div.tn-app @0,0 392x10188
           div.tn-card-body @12,1892 364x576
             div.tn-table-wrap.tn-table-click.is-list @12,1892 364x576
               div.tn-table-sortbar @12,1892 364x48
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach CPU" @208,1896 120x36
-                  svg.tn-icon @216,1908 16x16
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach CPU" @228,1896 96x36
                   svg.tn-icon @300,1908 16x16
                 button.tn-iconbtn.tn-table-dir "Absteigend" @328,1896 40x40
                   svg.tn-icon @340,1908 16x16
@@ -473,8 +470,7 @@ div.tn-app @0,0 392x10188
           div.tn-card-body @0,2928 392x352
             div.tn-table-wrap.tn-table-click.tn-status-list @0,2928 392x352
               div.tn-table-sortbar @0,2928 392x48
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach Rate" @216,2936 120x36
-                  svg.tn-icon @224,2944 16x16
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Nach Rate" @236,2936 96x36
                   svg.tn-icon @312,2944 16x16
                 button.tn-iconbtn.tn-table-dir "Absteigend" @340,2932 40x40
                   svg.tn-icon @352,2944 16x16
@@ -594,8 +590,7 @@ div.tn-app @0,0 392x10188
           div.tn-card-body @12,4264 364x236
             div.tn-table-wrap.tn-table-click.is-list @12,4264 364x236
               div.tn-table-sortbar @12,4264 364x44
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sortieren" @256,4268 112x36
-                  svg.tn-icon @264,4276 16x16
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sortieren" @280,4268 92x36
                   svg.tn-icon @344,4276 16x16
               table.tn-table @12,4308 364x192
                 td.tn-td-status @24,4328 8x8

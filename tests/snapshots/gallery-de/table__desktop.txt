@@ -526,8 +526,7 @@ div.tn-app @0,0 1424x6592
           div.tn-card-body @824,2316 380x224
             div.tn-table-wrap.tn-table-click.is-list @824,2316 380x224
               div.tn-table-sortbar @824,2316 380x32
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sortieren" @1084,2320 112x24
-                  svg.tn-icon @1092,2324 16x16
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sortieren" @1104,2320 92x24
                   svg.tn-icon @1172,2324 16x16
               table.tn-table @824,2348 380x192
                 td.tn-td-status @836,2368 8x8

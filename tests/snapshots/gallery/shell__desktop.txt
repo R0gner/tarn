@@ -105,14 +105,12 @@ div.tn-app @0,0 1424x4716
           div.tn-card-heading @236,144 1160x20
             h3.tn-card-title "boardSwitcher() and boardGrid()" @236,144 1160x20
         div.tn-card-body @224,176 1184x1072
-          button.tn-btn.tn-btn-default {expanded=false} @236,188 112x28
-            svg.tn-icon @252,192 16x16
-            svg.tn-icon @320,192 16x16
-          button.tn-btn.tn-btn-default {expanded=false} @360,188 184x28
-            svg.tn-icon @372,192 16x16
-            svg.tn-icon @512,192 16x16
-          button.tn-btn.tn-btn-default {expanded=false} @552,188 116x28
-            svg.tn-icon @568,192 16x16
+          button.tn-btn.tn-btn-default {expanded=false} @236,188 88x28
+            svg.tn-icon @296,192 16x16
+          button.tn-btn.tn-btn-default {expanded=false} @336,188 160x28
+            svg.tn-icon @468,192 16x16
+          button.tn-btn.tn-btn-default {expanded=false} @508,188 116x28
+            svg.tn-icon @524,192 16x16
           span.tn-bicon @236,252 44x44
             img.tn-bicon-img @236,252 44x44
           span.tn-bicon @380,252 44x44

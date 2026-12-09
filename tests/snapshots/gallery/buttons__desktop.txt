@@ -1,5 +1,5 @@
 # gallery #/buttons · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x1636
+div.tn-app @0,0 1424x1832
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 176x44
       div.tn-brand @16,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 1424x1636
         svg.tn-icon @16,812 16x16
         span.tn-ellipsis "Buy a switch" @40,812 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x1636
+  div.tn-main @208,0 1216x1832
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -99,7 +99,7 @@ div.tn-app @0,0 1424x1636
         label.tn-search.tn-gs-field @1152,8 260x28
           svg.tn-icon @1160,12 16x16
           input.tn-input [combobox] {expanded=false} "Search views, books and authors" @1152,8 260x28
-    main.tn-content @208,44 1216x1592
+    main.tn-content @208,44 1216x1788
       section.tn-card @224,60 1184x364
         header.tn-card-head @224,60 1184x40
           div.tn-card-heading @236,72 1160x20
@@ -131,104 +131,114 @@ div.tn-app @0,0 1424x1636
       section.tn-card @224,444 1184x180
         header.tn-card-head @224,444 1184x40
           div.tn-card-heading @236,452 1160x20
-            h3.tn-card-title "iconButton()" @236,452 1160x20
+            h3.tn-card-title "button() with go" @236,452 1160x20
         div.tn-card-body @224,484 1184x136
-          button.tn-iconbtn "Reload" @236,496 28x28
-            svg.tn-icon @244,500 16x16
-          button.tn-iconbtn.is-hover "More" @284,496 28x28
-            svg.tn-icon @292,500 16x16
-          button.tn-iconbtn.is-pressed "Filter" @328,496 28x28
-            svg.tn-icon @332,500 16x16
-          button.tn-iconbtn "Sidebar" @380,496 28x28
-            svg.tn-icon @388,500 16x16
-          button.tn-iconbtn "Close" @460,496 28x28
-            svg.tn-icon @464,500 16x16
-      section.tn-card @224,640 1184x296
+          button.tn-btn.tn-btn-default @236,496 132x28
+            svg.tn-icon @252,500 16x16
+          button.tn-btn.tn-btn-ghost @384,496 84x28
+          button.tn-btn.tn-btn-default @500,496 104x28
+            svg.tn-icon @512,500 16x16
+      section.tn-card @224,640 1184x180
         header.tn-card-head @224,640 1184x40
           div.tn-card-heading @236,652 1160x20
-            h3.tn-card-title "toggleButton()" @236,652 1160x20
-        div.tn-card-body @224,680 1184x252
-          button.tn-togglebtn @236,692 72x48
-            svg.tn-icon @264,700 16x16
-            span.tn-togglebtn-label.tn-ellipsis "Watchlist" @248,720 52x16
-          button.tn-togglebtn @320,692 72x48
-            svg.tn-icon @348,700 16x16
-            span.tn-togglebtn-label.tn-ellipsis "Favourite" @332,720 52x16
-          button.tn-togglebtn @404,692 72x48
-            svg.tn-icon @432,700 16x16
-            span.tn-togglebtn-label.tn-ellipsis "Seen" @428,720 28x16
-          button.tn-togglebtn.is-hover @488,692 72x48
-            svg.tn-icon @516,700 16x16
-            span.tn-togglebtn-label.tn-ellipsis "Notify" @508,720 36x16
-          button.tn-togglebtn.is-pressed @572,692 72x48
-            svg.tn-icon @600,700 16x16
-            span.tn-togglebtn-label.tn-ellipsis "Notify" @592,720 36x16
-          button.tn-togglebtn @656,692 72x48
-            svg.tn-icon @684,700 16x16
-            span.tn-togglebtn-label.tn-ellipsis "Seen" @680,720 28x16
-          button.tn-togglebtn @740,692 140x48
-            svg.tn-icon @804,700 16x16
-            span.tn-togglebtn-label.tn-ellipsis "Remember for the long weekend" @748,720 124x16
-          div.tn-toolrow @236,776 232x48
-            button.tn-togglebtn @236,776 72x48
-              svg.tn-icon @264,780 16x16
-              span.tn-togglebtn-label.tn-ellipsis "Watchlist" @248,800 52x16
-            button.tn-togglebtn @316,776 72x48
-              svg.tn-icon @344,780 16x16
-              span.tn-togglebtn-label.tn-ellipsis "Seen" @340,800 28x16
-            button.tn-togglebtn @396,776 72x48
-              svg.tn-icon @424,780 16x16
-              span.tn-togglebtn-label.tn-ellipsis "Favourite" @408,800 52x16
-      section.tn-card @224,956 1184x168
-        header.tn-card-head @224,956 1184x40
-          div.tn-card-heading @236,968 1160x20
-            h3.tn-card-title "statusDot()" @236,968 1160x20
-        div.tn-card-body @224,996 1184x128
-          span.tn-dotlabel @236,1008 32x20
-            span.tn-dot.tn-s-ok @236,1016 8x8
-          span.tn-dotlabel @280,1008 64x20
-            span.tn-dot.tn-s-warn @280,1016 8x8
-          span.tn-dotlabel @356,1008 44x20
-            span.tn-dot.tn-s-bad @356,1016 8x8
-          span.tn-dotlabel @412,1008 72x20
-            span.tn-dot.tn-s-unknown @412,1016 8x8
-          span.tn-dotlabel @496,1008 64x20
-            span.tn-dot.tn-s-pending @496,1016 8x8
-          span.tn-dotlabel @572,1008 44x20
-            span.tn-dot.tn-s-info @572,1016 8x8
-          span.tn-dotlabel @624,1008 32x20
-            span.tn-dot.tn-s-off @624,1016 8x8
-      section.tn-card @224,1144 1184x168
-        header.tn-card-head @224,1148 1184x40
-          div.tn-card-heading @236,1156 1160x20
-            h3.tn-card-title "badge()" @236,1156 1160x20
-        div.tn-card-body @224,1188 1184x128
-          span.tn-badge.tn-badge-neutral "Backup" @236,1200 52x20
-          span.tn-badge.tn-badge-ok "OK" @300,1200 28x20
-          span.tn-badge.tn-badge-warn "Warning" @340,1200 56x20
-          span.tn-badge.tn-badge-bad "Error" @408,1200 36x20
-          span.tn-badge.tn-badge-info "Note" @460,1200 36x20
-          span.tn-badge.tn-badge-pending "Pending" @508,1200 56x20
-          span.tn-badge.tn-badge-neutral.tn-badge-count "94" @576,1200 28x20
-          span.tn-badge.tn-badge-bad.tn-badge-count "3" @628,1200 24x20
-      section.tn-card @224,1332 1184x268
-        header.tn-card-head @224,1336 1184x40
-          div.tn-card-heading @236,1344 1160x20
-            h3.tn-card-title "tag()" @236,1344 1160x20
-        div.tn-card-body @224,1376 1184x228
-          span.tn-tag.tn-tag-blue "CZTeam" @236,1388 56x20
-          span.tn-tag.tn-tag-orange "SeedCore" @304,1388 64x20
-          span.tn-tag.tn-tag-purple "SpeedApp.io" @380,1388 80x20
-          span.tn-tag.tn-tag-green "nas-a" @472,1388 44x20
-          span.tn-tag.tn-tag-red "nas-b" @528,1388 44x20
-          span.tn-tag.tn-tag-teal "media-1" @580,1388 52x20
-          span.tn-tag.tn-tag-blue @648,1388 28x20
-            span.tn-sr "CZTeam" @652,1396 0x0
-          span.tn-tag "unknown" @724,1388 60x20
-          span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @832,1388 40x20
-          span.tn-tag.tn-tag-green.tn-tag-progress "100 %" @920,1388 44x20
-          span.tn-tags @1012,1388 196x20
-            span.tn-tag.tn-tag-teal "Library" @1012,1388 48x20
-            span.tn-tag.tn-tag-magenta "Fund" @1068,1388 40x20
-            span.tn-badge.tn-badge-warn "Hold until 28.11." @1108,1388 100x20
-          span.tn-tag.tn-tag-teal "a-really-long-tracker-name-that-does-not-fit.example.org" @236,1440 300x20
+            h3.tn-card-title "iconButton()" @236,652 1160x20
+        div.tn-card-body @224,680 1184x136
+          button.tn-iconbtn "Reload" @236,692 28x28
+            svg.tn-icon @244,700 16x16
+          button.tn-iconbtn.is-hover "More" @284,692 28x28
+            svg.tn-icon @292,700 16x16
+          button.tn-iconbtn.is-pressed "Filter" @328,692 28x28
+            svg.tn-icon @332,700 16x16
+          button.tn-iconbtn "Sidebar" @380,692 28x28
+            svg.tn-icon @388,700 16x16
+          button.tn-iconbtn "Close" @460,692 28x28
+            svg.tn-icon @464,700 16x16
+      section.tn-card @224,840 1184x296
+        header.tn-card-head @224,840 1184x40
+          div.tn-card-heading @236,852 1160x20
+            h3.tn-card-title "toggleButton()" @236,852 1160x20
+        div.tn-card-body @224,880 1184x252
+          button.tn-togglebtn @236,892 72x48
+            svg.tn-icon @264,900 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Watchlist" @248,916 52x16
+          button.tn-togglebtn @320,892 72x48
+            svg.tn-icon @348,900 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Favourite" @332,916 52x16
+          button.tn-togglebtn @404,892 72x48
+            svg.tn-icon @432,900 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Seen" @428,916 28x16
+          button.tn-togglebtn.is-hover @488,892 72x48
+            svg.tn-icon @516,900 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Notify" @508,916 36x16
+          button.tn-togglebtn.is-pressed @572,892 72x48
+            svg.tn-icon @600,900 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Notify" @592,916 36x16
+          button.tn-togglebtn @656,892 72x48
+            svg.tn-icon @684,900 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Seen" @680,916 28x16
+          button.tn-togglebtn @740,892 140x48
+            svg.tn-icon @804,900 16x16
+            span.tn-togglebtn-label.tn-ellipsis "Remember for the long weekend" @748,916 124x16
+          div.tn-toolrow @236,972 232x48
+            button.tn-togglebtn @236,972 72x48
+              svg.tn-icon @264,980 16x16
+              span.tn-togglebtn-label.tn-ellipsis "Watchlist" @248,1000 52x16
+            button.tn-togglebtn @316,972 72x48
+              svg.tn-icon @344,980 16x16
+              span.tn-togglebtn-label.tn-ellipsis "Seen" @340,1000 28x16
+            button.tn-togglebtn @396,972 72x48
+              svg.tn-icon @424,980 16x16
+              span.tn-togglebtn-label.tn-ellipsis "Favourite" @408,1000 52x16
+      section.tn-card @224,1156 1184x168
+        header.tn-card-head @224,1156 1184x40
+          div.tn-card-heading @236,1168 1160x20
+            h3.tn-card-title "statusDot()" @236,1168 1160x20
+        div.tn-card-body @224,1196 1184x128
+          span.tn-dotlabel @236,1208 32x20
+            span.tn-dot.tn-s-ok @236,1212 8x8
+          span.tn-dotlabel @280,1208 64x20
+            span.tn-dot.tn-s-warn @280,1212 8x8
+          span.tn-dotlabel @356,1208 44x20
+            span.tn-dot.tn-s-bad @356,1212 8x8
+          span.tn-dotlabel @412,1208 72x20
+            span.tn-dot.tn-s-unknown @412,1212 8x8
+          span.tn-dotlabel @496,1208 64x20
+            span.tn-dot.tn-s-pending @496,1212 8x8
+          span.tn-dotlabel @572,1208 44x20
+            span.tn-dot.tn-s-info @572,1212 8x8
+          span.tn-dotlabel @624,1208 32x20
+            span.tn-dot.tn-s-off @624,1212 8x8
+      section.tn-card @224,1344 1184x168
+        header.tn-card-head @224,1344 1184x40
+          div.tn-card-heading @236,1356 1160x20
+            h3.tn-card-title "badge()" @236,1356 1160x20
+        div.tn-card-body @224,1384 1184x128
+          span.tn-badge.tn-badge-neutral "Backup" @236,1396 52x20
+          span.tn-badge.tn-badge-ok "OK" @300,1396 28x20
+          span.tn-badge.tn-badge-warn "Warning" @340,1396 56x20
+          span.tn-badge.tn-badge-bad "Error" @408,1396 36x20
+          span.tn-badge.tn-badge-info "Note" @460,1396 36x20
+          span.tn-badge.tn-badge-pending "Pending" @508,1396 56x20
+          span.tn-badge.tn-badge-neutral.tn-badge-count "94" @576,1396 28x20
+          span.tn-badge.tn-badge-bad.tn-badge-count "3" @628,1396 24x20
+      section.tn-card @224,1532 1184x268
+        header.tn-card-head @224,1532 1184x40
+          div.tn-card-heading @236,1544 1160x20
+            h3.tn-card-title "tag()" @236,1544 1160x20
+        div.tn-card-body @224,1572 1184x228
+          span.tn-tag.tn-tag-blue "CZTeam" @236,1584 56x20
+          span.tn-tag.tn-tag-orange "SeedCore" @304,1584 64x20
+          span.tn-tag.tn-tag-purple "SpeedApp.io" @380,1584 80x20
+          span.tn-tag.tn-tag-green "nas-a" @472,1584 44x20
+          span.tn-tag.tn-tag-red "nas-b" @528,1584 44x20
+          span.tn-tag.tn-tag-teal "media-1" @580,1584 52x20
+          span.tn-tag.tn-tag-blue @648,1584 28x20
+            span.tn-sr "CZTeam" @652,1592 0x0
+          span.tn-tag "unknown" @724,1584 60x20
+          span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @832,1584 40x20
+          span.tn-tag.tn-tag-green.tn-tag-progress "100 %" @920,1584 44x20
+          span.tn-tags @1012,1584 196x20
+            span.tn-tag.tn-tag-teal "Library" @1012,1584 48x20
+            span.tn-tag.tn-tag-magenta "Fund" @1068,1584 40x20
+            span.tn-badge.tn-badge-warn "Hold until 28.11." @1108,1584 100x20
+          span.tn-tag.tn-tag-teal "a-really-long-tracker-name-that-does-not-fit.example.org" @236,1636 300x20

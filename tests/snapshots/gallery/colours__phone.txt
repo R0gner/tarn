@@ -239,8 +239,7 @@ div.tn-app @0,0 392x4384
           div.tn-card-body @12,2992 364x308
             div.tn-table-wrap.tn-table-click.is-list @12,2992 364x308
               div.tn-table-sortbar @12,2992 364x44
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sort" @284,2996 84x36
-                  svg.tn-icon @292,3008 16x16
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sort" @308,2996 60x36
                   svg.tn-icon @344,3008 16x16
               table.tn-table @12,3036 364x264
                 caption.tn-sr "Downloads" @12,3036 0x0
@@ -292,8 +291,7 @@ div.tn-app @0,0 392x4384
           div.tn-card-body @12,3552 364x424
             div.tn-table-wrap.tn-table-click.is-list @12,3552 364x424
               div.tn-table-sortbar @12,3552 364x44
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sort" @284,3556 84x36
-                  svg.tn-icon @292,3564 16x16
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sort" @308,3556 60x36
                   svg.tn-icon @344,3564 16x16
               table.tn-table @12,3596 364x380
                 caption.tn-sr "Books" @12,3596 0x0

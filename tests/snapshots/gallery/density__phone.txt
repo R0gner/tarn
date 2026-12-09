@@ -164,8 +164,7 @@ div.tn-app @0,0 392x3080
           div.tn-card-body @16,820 356x680
             div.tn-table-wrap.tn-table-click.is-list @16,820 356x680
               div.tn-table-sortbar @16,820 356x60
-                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sorted by CPU" @120,824 184x48
-                  svg.tn-icon @132,840 20x20
+                button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Sorted by CPU" @148,824 156x48
                   svg.tn-icon @276,840 20x20
                 button.tn-iconbtn.tn-table-dir "Descending" @312,824 48x48
                   svg.tn-icon @328,840 20x20

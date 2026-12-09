@@ -394,11 +394,9 @@ div.tn-app @0,0 1424x7904
               div.tn-stat-sub "opens a detail" @496,2620 100x20
               span.tn-go @596,2556 20x20
                 svg.tn-icon @596,2556 20x20
-          div.tn-toolrow @680,2544 344x108
-            button.tn-btn.tn-btn-ghost @680,2544 240x48
-              svg.tn-icon @884,2560 20x20
-            button.tn-btn.tn-btn-ghost @680,2604 116x48
-              svg.tn-icon @760,2620 20x20
+          div.tn-toolrow @680,2544 312x48
+            button.tn-btn.tn-btn-ghost @680,2544 212x48
+            button.tn-btn.tn-btn-ghost @904,2544 88x48
           div.tn-stack @1044,2544 144x120
             span.tn-go @1044,2544 20x20
               svg.tn-icon @1044,2544 20x20

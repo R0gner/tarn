@@ -53,8 +53,7 @@ div.tn-app @0,0 1424x900
         div.tn-card-body @224,124 804x612
           div.tn-table-wrap.tn-table-click.is-list @224,124 804x612
             div.tn-table-sortbar @224,124 804x36
-              button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Par Statut" @872,132 116x24
-                svg.tn-icon @880,136 16x16
+              button.tn-btn.tn-btn-ghost.tn-btn-sm {expanded=false} "Par Statut" @892,132 96x24
                 svg.tn-icon @964,136 16x16
               button.tn-iconbtn.tn-table-dir "Croissant" @992,128 28x28
                 svg.tn-icon @1000,136 16x16
