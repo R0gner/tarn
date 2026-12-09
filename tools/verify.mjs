@@ -8,7 +8,8 @@
 //
 // Checks (--only/--skip, comma list):
 //   tests     node --test tests/
-//   lint      tools/lint.mjs: tokens, transitions, no innerHTML, timers, gallery coverage, emoji, visible texts via t()
+//   lint      tools/lint.mjs: tokens, transitions, no innerHTML, timers, gallery and docs coverage, emoji, visible texts via t();
+//             commit texts since the last release tag without ticket numbers or board names (commit-message; skipped without git or tag)
 //   types     TypeScript as a pure type checker over the JSDoc types of js/ (jsconfig.json, pinned version, fetched with npx;
 //             skipped with a note when offline). Alias: --types = --only types
 //   geometry  DOM geometry per page × size × scheme × view: overflow, truncated text, overlap, misaligned siblings, words broken
@@ -77,6 +78,8 @@ import { runBoard } from './verify/board.mjs';
 import { isolationControl } from './verify/isolation.mjs';
 import { boardControl } from './verify/board-control.mjs';
 import { layersMutant } from './verify/layers.mjs';
+import { coverageMutant } from './verify/coverage.mjs';
+import { commitFindings } from './lib/commits.mjs';
 import { inventoryUnits, inventoryUnit, inventorySummary } from './tempo.mjs';
 
 const SELFTEST_BUDGET_S = 240;   // full selftest at --jobs 4 or more; flagged in the output and in report.json, never a failure
@@ -226,7 +229,13 @@ async function main() {
 
   if (o.update) { o.only = ['snapshots']; }
   if (run('tests') && !selftestOnly) { const r = runTests(); findings.push(...r.findings); summary.push(r.summary); }
-  if (run('lint') && !selftestOnly) { const r = lintFindings(); findings.push(...r.findings); summary.push(r.summary); }
+  if (run('lint') && !selftestOnly) {
+    const r = lintFindings();
+    findings.push(...r.findings);
+    const c = commitFindings(ROOT);
+    findings.push(...c.findings);
+    summary.push(r.summary, c.summary);
+  }
   if (run('types') && !selftestOnly) { const r = typesFindings(ROOT); findings.push(...r.findings); summary.push(r.summary); if (r.skipped) notes.push(`Type check skipped: ${r.skipped}`); }
 
   const tempoOn = run('tempo') && !o.views && !o.pages && !(scope && !scope.all);
@@ -302,12 +311,13 @@ async function main() {
         selftestResult = await selftest(pool, { rules, sizes: sizes.length ? sizes : [parseSize('phone')], themes, pages, viewFilter, only: o.mutants, base: baseRaw || reportBase, baseSource: baseRaw ? 'this run' : reportBase ? path.basename(o.baseReport) : 'own pass' });
         const tm = o.mutants ? null : typesMutant(ROOT); // positive control of the type check (temp copy, no browser)
         const lm = o.mutants ? null : layersMutant(ROOT); // positive control of the import-direction rule (temp copy, no browser)
+        const cm = o.mutants ? null : coverageMutant(ROOT); // positive control of the gallery/docs coverage rules (temp copy, no browser)
         const bm = o.mutants ? null : await boardControl({ chrome: o.chrome, ci: o.ci }).catch((e) => ({ ok: false, line: 'selftest: board outside the kit: control could not run', detail: e.message })); // positive control of the board run (own Chrome and server)
         const im = o.mutants ? null : await isolationControl(pool);   // positive control: stored state does not leak between pages
         const st = selftestResult;
-        st.ok = st.ok && (!tm || tm.ok) && (!lm || lm.ok) && (!bm || bm.ok) && (!im || im.ok);
+        st.ok = st.ok && (!tm || tm.ok) && (!lm || lm.ok) && (!cm || cm.ok) && (!bm || bm.ok) && (!im || im.ok);
         const took = `${Math.round((Date.now() - tVerifyEnd) / 1000)} s`;
-        st.lines = tm ? [...st.lines.slice(0, -1), tm.line, lm.line, bm.line, ...(bm.ok ? [] : [`  ${bm.detail}`.slice(0, 300)]), im.line, st.ok ? `selftest GREEN · ${took} · exit 0` : `selftest RED · ${took} · exit 1`] : [...st.lines.slice(0, -1), st.lines.at(-1).replace(' · exit', ` · ${took} · exit`)];
+        st.lines = tm ? [...st.lines.slice(0, -1), tm.line, lm.line, cm.line, bm.line, ...(bm.ok ? [] : [`  ${bm.detail}`.slice(0, 300)]), im.line, st.ok ? `selftest GREEN · ${took} · exit 0` : `selftest RED · ${took} · exit 1`] : [...st.lines.slice(0, -1), st.lines.at(-1).replace(' · exit', ` · ${took} · exit`)];
         fs.writeFileSync(path.join(outDir, 'selftest.json'), JSON.stringify(st.report, null, 1));
         if (selftestOnly) {
           lines.push(...st.lines, `Report: ${path.join(outDir, 'selftest.json')}`);

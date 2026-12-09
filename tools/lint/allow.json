@@ -11,6 +11,8 @@
   "js/version.js"
  ],
  "_galleryModules": "Helpers, not UI building blocks: pure input and filter logic (validation, number parsing, day presets, filter matching and chip texts; the controls that use it are in the gallery), DOM helpers, hash router, overlay layer (internal, used by menu/toast/tooltip/dataCard), i18n layer (t, setLocale …, visible in the gallery as the language switcher), formatting (formatting is described in the gallery under “Data source”, but not per function). js/version.js only exports the version string (no UI).",
+ "docsModules": [],
+ "_docsModules": "Blocks that need no documentation entry of their own: empty; every exported block is described in docs/*.md. A block whose documentation lives only in its gallery entry would be listed here.",
  "exceptions": [
   {
    "id": "haarlinie",

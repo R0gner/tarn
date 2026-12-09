@@ -17,6 +17,7 @@
 //               label/title/text/sub/placeholder/aria-label/h() children; everything goes through t()
 //   title       native title attribute or SVG <title> (tooltips come from the kit: tooltip(), dataCard(); name via aria-label)
 //   gallery     exported building block without a gallery entry (call in gallery/*.js)
+//   docs        exported building block without a documentation entry (inline code span in docs/*.md)
 //   emoji       emoji in UI texts
 //   legacy      the old name or prefix (renamed from dashkit) anywhere in the repo except the migration code and the CHANGELOG
 //   classified  a css/ or js/ file that is not in tools/lib/kit-files.mjs (core or shell), or a listed file that does not exist
@@ -29,7 +30,7 @@
 // --board: the board's own files (folders from its board file, never its vendored kit copy) against its own allow file: rules color, size,
 // radius, duration, transition, keyframes, html, timer, i18n (texts via t(); catalogues are exempt), title, emoji, density, icon (against the names of its
 // kit copy), one-icon and page (favicon + title).
-// The kit-only rules (gallery, legacy, classified, layers, starter) do not apply to a board.
+// The kit-only rules (gallery, docs, legacy, classified, layers, starter) do not apply to a board.
 //
 // Checked: kit (css/, js/), sample board (example/) and starter page (starter/); html and emoji also gallery/.
 // Output ≤ 10 lines, exit 0 green · 1 finding (new violations) · 2 tool error.
@@ -298,29 +299,58 @@ export function lintHtml(file, add, root = ROOT) {
   if (e) add({ rule: 'emoji', file: rel(file), line: lineOf(src, e.index), text: `„${e[0]}“` });
 }
 
-/* ---- Gallery coverage ---- */
-function moduleExports(file, seen = new Set()) {
+/* ---- Gallery and documentation coverage ---- */
+function moduleExports(file, root = ROOT, seen = new Set()) {
   if (seen.has(file)) return [];
   seen.add(file);
   const src = stripComments(fs.readFileSync(file, 'utf8'));
   const names = [];
-  for (const m of src.matchAll(/export\s+(?:async\s+)?(?:function\*?|const|let|class)\s+([\w$]+)/g)) names.push({ name: m[1], mod: rel(file) });
+  for (const m of src.matchAll(/export\s+(?:async\s+)?(?:function\*?|const|let|class)\s+([\w$]+)/g)) names.push({ name: m[1], mod: rel2(root, file) });
   for (const m of src.matchAll(/export\s*\{([^}]*)\}\s*(?:from\s*['"]([^'"]+)['"])?/g)) {
-    const from = m[2] ? rel(path.resolve(path.dirname(file), m[2])) : rel(file);
+    const from = m[2] ? rel2(root, path.resolve(path.dirname(file), m[2])) : rel2(root, file);
     for (const part of m[1].split(',').map((x) => x.trim()).filter(Boolean)) names.push({ name: part.split(/\s+as\s+/).pop(), mod: from });
   }
-  for (const m of src.matchAll(/export\s*\*\s*as\s+([\w$]+)\s+from\s*['"]([^'"]+)['"]/g)) names.push({ name: m[1], mod: rel(path.resolve(path.dirname(file), m[2])) });
-  for (const m of src.matchAll(/export\s*\*\s*from\s*['"]([^'"]+)['"]/g)) names.push(...moduleExports(path.resolve(path.dirname(file), m[1]), seen));
+  for (const m of src.matchAll(/export\s*\*\s*as\s+([\w$]+)\s+from\s*['"]([^'"]+)['"]/g)) names.push({ name: m[1], mod: rel2(root, path.resolve(path.dirname(file), m[2])) });
+  for (const m of src.matchAll(/export\s*\*\s*from\s*['"]([^'"]+)['"]/g)) names.push(...moduleExports(path.resolve(path.dirname(file), m[1]), root, seen));
   return names;
 }
-function lintGallery(add, allow) {
-  const entry = path.join(ROOT, 'js', 'tarn.js');
-  const exp = moduleExports(entry);
-  const gal = walk(path.join(ROOT, 'gallery'), ['.js']).map((f) => stripComments(fs.readFileSync(f, 'utf8')).replace(/^\s*import[\s\S]*?from\s*['"][^'"]+['"];?/gm, '')).join('\n');
+export function lintGallery(add, allow, root = ROOT) {
+  const entry = path.join(root, 'js', 'tarn.js');
+  const exp = moduleExports(entry, root);
+  const gal = walk(path.join(root, 'gallery'), ['.js']).map((f) => stripComments(fs.readFileSync(f, 'utf8')).replace(/^\s*import[\s\S]*?from\s*['"][^'"]+['"];?/gm, '')).join('\n');
   const skipMods = new Set(allow.galleryModules || []);
   for (const { name, mod } of exp) {
     if (skipMods.has(mod)) continue;
     if (!new RegExp(`(?<![\\w$.])${name.replace(/\$/g, '\\$')}\\s*[([.]`).test(gal)) add({ rule: 'gallery', file: mod, line: 0, text: name });
+  }
+}
+
+/** Inline code spans of the Markdown files in docs/ (single backticks, fenced code blocks left out): their trimmed text. @param {string} root */
+function docSpans(root) {
+  const spans = [];
+  for (const file of walk(path.join(root, 'docs'), ['.md'])) {
+    let inFence = false;
+    const text = [];
+    for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+      if (/^\s*(?:```|~~~)/.test(line)) { inFence = !inFence; continue; }
+      if (!inFence) text.push(line);
+    }
+    for (const m of text.join('\n').matchAll(/(?<!`)`([^`\n]+)`(?!`)/g)) spans.push(m[1].trim());
+  }
+  return spans;
+}
+/** Every exported building block needs a documentation entry: an inline code span that begins with its name (rule docs). @param {(x: any) => void} add @param {{ docsModules?: string[] }} allow @param {string} root */
+export function lintDocs(add, allow, root = ROOT) {
+  const entry = path.join(root, 'js', 'tarn.js');
+  const exp = moduleExports(entry, root);
+  const spans = docSpans(root);
+  const skipMods = new Set(allow.docsModules || []);
+  const seen = new Set();
+  for (const { name, mod } of exp) {
+    if (skipMods.has(mod) || seen.has(name)) continue;
+    seen.add(name);
+    const documented = spans.some((s) => s.startsWith(name) && !/^[\w$]/.test(s.slice(name.length)));
+    if (!documented) add({ rule: 'docs', file: mod, line: 0, text: name });
   }
 }
 
@@ -400,6 +430,7 @@ export function runLint({ allowFile = ALLOW } = {}) {
   for (const f of walk(path.join(ROOT, 'gallery'), ['.js'])) lintJs(f, (x) => (x.rule === 'html' || x.rule === 'emoji' || x.rule === 'icon') && add(x), { timers: false, icons });
   for (const f of [...walk(path.join(ROOT, 'gallery'), ['.html']), ...walk(path.join(ROOT, 'example'), ['.html']), ...walk(path.join(ROOT, 'starter'), ['.html']), path.join(ROOT, 'index.html')].filter((x) => fs.existsSync(x))) lintHtml(f, add);
   lintGallery(add, allow);
+  lintDocs(add, allow);
   lintLegacy(add);
   lintClassified(add);
   lintLayers(add);

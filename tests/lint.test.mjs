@@ -5,7 +5,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lintCss, lintJs, lintHtml, lintLegacy, lintClassified, lintLayers, lintStarter, iconNames, stringLiterals } from '../tools/lint.mjs';
+import { lintCss, lintJs, lintHtml, lintLegacy, lintClassified, lintLayers, lintStarter, lintDocs, applyAllow, iconNames, stringLiterals } from '../tools/lint.mjs';
+import { coverageMutant } from '../tools/verify/coverage.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function run(fn, name, src, opts) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tn-lint-'));
@@ -162,4 +165,41 @@ test('starter: the plain page may import and load only core files', () => {
     lintStarter((f) => out.push(`${f.file}:${f.line} ${f.text}`), dir);
     assert.deepEqual(out.sort(), ['starter/bad.js:1 starter page imports a non-core file: js/tarn.js', 'starter/bad.js:2 starter page imports a non-core file: js/components.js', 'starter/index.html:1 starter page loads a non-core file: css/components.css']);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('docs: every exported block needs an inline code span that begins with its name, not in a fenced code block', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tn-docs-'));
+  try {
+    fs.mkdirSync(path.join(dir, 'js'));
+    fs.mkdirSync(path.join(dir, 'docs'));
+    fs.writeFileSync(path.join(dir, 'js', 'tarn.js'), `export function alpha() {}\nexport function beta() {}\nexport function mediaRow() {}\nexport function mediaRowX() {}\nexport const $ = 1;\nexport const $$ = 2;\n`);
+    fs.writeFileSync(path.join(dir, 'docs', 'a.md'), '# A\n\nUse `alpha()` and `beta` and `$` and `$$`.\n\n```js\nmediaRow({})\n```\n\n`mediaRowX()` is a different block.\n');
+    const out = [];
+    lintDocs((f) => out.push(f), {}, dir);
+    assert.deepEqual(out, [{ rule: 'docs', file: 'js/tarn.js', line: 0, text: 'mediaRow' }]);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('docs: docsModules skips a module, allow exceptions drop a finding (rule docs)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tn-docs-allow-'));
+  try {
+    fs.mkdirSync(path.join(dir, 'js'));
+    fs.mkdirSync(path.join(dir, 'docs'));
+    fs.writeFileSync(path.join(dir, 'js', 'tarn.js'), "export { hidden } from './hidden.js';\nexport function alpha() {}\n");
+    fs.writeFileSync(path.join(dir, 'js', 'hidden.js'), 'export function hidden() {}\n');
+    const allow = {
+      docsModules: ['js/hidden.js'],
+      exceptions: [{ id: 'alpha-elsewhere', match: { rule: '^docs$', text: '^alpha$' }, reason: 'described in the gallery' }],
+    };
+    const raw = [];
+    lintDocs((f) => raw.push(f), allow, dir);
+    assert.deepEqual(raw.map((f) => f.text), ['alpha']);
+    assert.deepEqual(applyAllow(raw, allow).findings, []);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('selftest: the coverage mutants plant a missing gallery entry and a missing documentation entry', () => {
+  const r = coverageMutant(ROOT);
+  assert.equal(r.ok, true, r.line);
+  assert.match(r.line, /detected/);
 });
