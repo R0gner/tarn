@@ -19,7 +19,7 @@ import { openSheet } from './sheet.js';
 import { numberField, combobox, dateRange, checkbox, rangeSlider } from './inputs.js';
 import { t } from './i18n.js';
 import { matchQuery } from './format.js';
-import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
+import { showOverlay, removeOverlay, placeOverlay, holdScroll } from './overlay.js';
 import { swallowClick } from './widgets.js';
 import { kindOf, chipsOf, withoutChip, matchFilters, cleanValue, presetOn, topDefs } from './filters-data.js';
 
@@ -286,6 +286,8 @@ export function filterButtons(defs, state, emit) {
   /** @type {HTMLElement | null} */ let pop = null;
   /** @type {HTMLButtonElement | null} */ let popFor = null;
   /** @type {(() => void) | null} */ let popRun = null;
+  /** The filter popover takes input: the page behind it does not scroll while it is open (0.44, js/overlay.js holdScroll). */
+  /** @type {(() => void) | null} */ let popUnlock = null;
   let width0 = 0;
   /** @param {boolean} refocus */
   function close(refocus) {
@@ -293,6 +295,7 @@ export function filterButtons(defs, state, emit) {
     removeOverlay(pop);
     const b = popFor;
     pop = null; popFor = null; popRun = null;
+    popUnlock?.(); popUnlock = null;
     b?.setAttribute('aria-expanded', 'false');
     document.removeEventListener('pointerdown', outside, true);
     document.removeEventListener('keydown', esc, true);
@@ -327,6 +330,7 @@ export function filterButtons(defs, state, emit) {
       onfocusout: (/** @type {FocusEvent} */ e) => { const to = /** @type {Node | null} */ (e.relatedTarget); if (pop && to && !pop.contains(to) && !popFor?.contains(to)) close(false); },
     }, g.el);
     popFor = b; popRun = g.run;
+    popUnlock = holdScroll();
     showOverlay(pop, undefined, b);
     placeOverlay(pop, b.getBoundingClientRect(), { align: 'start' });
     b.setAttribute('aria-expanded', 'true');

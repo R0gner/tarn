@@ -102,6 +102,12 @@ export const MUTANTS = [
     patch: [{ file: 'js/widgets.js', from: "b.classList.add('is-stacked');", to: 'void 0;' }],
   },
   {
+    // 0.44: the dropdown of menu() no longer holds the page – a wheel outside it scrolls the page behind, the menu then hangs over foreign content
+    id: 'menu-scrolls-page',
+    check: 'overlay', scenarios: ['menu'], sizes: ['desktop'], expect: ['overlay-scroll'],
+    patch: [{ file: 'js/widgets.js', from: '    unlock = holdScroll();', to: '' }],
+  },
+  {
     // 0.37 (FUN-239): a row forgets its place when its page is taken out and put back (Back from a subpage onto a kept view)
     id: 'media-rail-back-lost',
     check: 'overlay', scenarios: ['media-rail-back'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
@@ -904,7 +910,7 @@ export const MUTANTS = [
     // the explanation hangs on the body instead of in the sheet and is not lifted into the top layer → under the sheet, inert
     id: 'info-below-sheet',
     check: 'overlay', scenarios: ['sheet-info'], sizes: ['phone', 'desktop'], expect: ['overlay-missing', 'overlay-top', 'overlay-inert', 'overlay-behaviour'],
-    patch: [{ file: 'js/components.js', from: "    showOverlay(el, undefined, btn);\n    placeOverlay(el, btn.getBoundingClientRect());", to: "    document.body.append(el);\n    placeOverlay(el, btn.getBoundingClientRect());" }],
+    patch: [{ file: 'js/components.js', from: "    showOverlay(el, undefined, btn);\n    unlock = holdScroll();\n    placeOverlay(el, btn.getBoundingClientRect());", to: "    document.body.append(el);\n    unlock = holdScroll();\n    placeOverlay(el, btn.getBoundingClientRect());" }],
   },
   {
     // an explanation under a list on the overview (docs/dashboard-guidelines.md rule 2): always-visible running text beyond the section limit

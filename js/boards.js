@@ -11,7 +11,7 @@ import { h, tokenMs } from './dom.js';
 import { icon } from './icons.js';
 import { empty, loading } from './components.js';
 import { openSheet, PHONE } from './sheet.js';
-import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
+import { showOverlay, removeOverlay, placeOverlay, holdScroll } from './overlay.js';
 import { faviconHref } from './favicon.js';
 import { normalizeBoards, normalizeIcon, letterOf, colorOf } from './boards-data.js';
 import { t } from './i18n.js';
@@ -110,6 +110,8 @@ export function boardSwitcher(anchor, opts) {
   /** @type {Promise<void> | null} */ let loading_ = null;
   /** @type {HTMLElement | null} */ let el = null;
   /** @type {Sheet | null} */ let sheet = null;
+  /** The popover takes input: the page behind it does not scroll while it is open (0.44, js/overlay.js holdScroll). The sheet locks by itself. */
+  /** @type {(() => void) | null} */ let unlock = null;
   /** @type {HTMLElement | null} */ let body = null;
   let width0 = 0;
   anchor.setAttribute('aria-haspopup', 'dialog');
@@ -169,6 +171,7 @@ export function boardSwitcher(anchor, opts) {
     } else {
       el = h('div', { class: 'tn-boards', role: 'dialog', 'aria-label': t('boards.title') }, body);
       showOverlay(el, undefined, anchor);
+      unlock = holdScroll();
       place();
       width0 = document.documentElement.clientWidth;
       document.addEventListener('pointerdown', outside, true);
@@ -183,6 +186,7 @@ export function boardSwitcher(anchor, opts) {
     if (sheet) { const s = sheet; sheet = null; s.close('api'); anchor.setAttribute('aria-expanded', 'false'); if (refocus) setTimeout(() => anchor.focus({ preventScroll: true }), tokenMs('--tn-t-close') + 60); return; }
     if (!el) return;
     removeOverlay(el); el = null; anchor.setAttribute('aria-expanded', 'false');
+    unlock?.(); unlock = null;
     document.removeEventListener('pointerdown', outside, true);
     document.removeEventListener('keydown', esc, true);
     window.removeEventListener('resize', resized);

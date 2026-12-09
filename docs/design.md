@@ -133,6 +133,11 @@ applies without exceptions.
   closes it, and if the element has an action the second tap triggers it. The **hint** (`tooltip()`, automatic for `.tn-ellipsis`) is smaller and delayed
   (mouse 350 ms, focus 150 ms, touch long press 500 ms, then it stays 1.5 s): only for icon-only buttons (`iconButton`, and a `button` without text brings it
   along) and for truncated text. Fully visible text gets no hint. Sparkline and donut have no hover.
+- **The page behind an input overlay does not scroll** (0.44): while a sheet, a dialog, the menu dropdown, a filter popover, the combobox list, the board
+  switcher or the info explanation is open, `holdScroll()` (`js/overlay.js`) holds the page – `html.tn-locked`, counted, so a menu inside a sheet releases
+  only its own hold – and a one-finger move is cancelled unless it scrolls a box that can still scroll that way. Scrolling *inside* the overlay continues
+  (a long menu, the sheet's content). Tooltips, data cards and toasts take no input and lock nothing: they vanish on the next move, the page under them stays
+  usable. `scrollbar-gutter: stable` keeps the layout still when the scrollbar goes.
 - **No native `title` attributes** in the kit; the name of a control goes through `aria-label`.
 
 ## Motion

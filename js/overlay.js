@@ -8,8 +8,60 @@
 // top layer themselves via the Popover API (popover="manual"). That puts them above the sheet, not inert, and
 // relative to the viewport. Without the Popover API it stays with position: fixed on the host.
 import { scopeDensity } from './density.js';
+import { edgeBlocked } from './swipe-data.js';
 
 const POPOVER = typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype;
+
+/* ---- Scroll lock (0.44) ---- */
+/* While an overlay that takes input is open (menu, filter popover, combobox list, board switcher, info popover, sheet) the page behind it does
+   not scroll. The sheet kept this alone up to 0.43 (js/sheet.js); it lives here because it belongs to the overlay layer and the core may not
+   import the shell. Counted: several can hold the page at once (a menu inside a sheet), it is released with the last one. */
+let holds = 0;
+const HOLD_OPTS = /** @type {AddEventListenerOptions} */ ({ capture: true, passive: false });
+/**
+ * Hold the page while an overlay that takes input is open: `html.tn-locked` (css/base.css) takes the root's scroll away – `scrollbar-gutter:
+ * stable` keeps the layout still – and a one-finger move is cancelled unless it scrolls a box that can still scroll that way (the sheet's
+ * content, a long list in a popover). Counted; the returned release is safe to call more than once.
+ * @returns {() => void}
+ */
+export function holdScroll() {
+  holds++;
+  document.documentElement.classList.add('tn-locked');
+  if (holds === 1) {
+    document.addEventListener('touchstart', touchFrom, { capture: true, passive: true });
+    document.addEventListener('touchmove', holdPage, HOLD_OPTS);
+  }
+  let done = false;
+  return () => {
+    if (done) return;
+    done = true;
+    holds = Math.max(0, holds - 1);
+    if (holds > 0) return;
+    document.documentElement.classList.remove('tn-locked');
+    document.removeEventListener('touchstart', touchFrom, true);
+    document.removeEventListener('touchmove', holdPage, HOLD_OPTS);
+  };
+}
+let tx = 0, ty = 0;
+/** @param {TouchEvent} e */
+function touchFrom(e) { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }
+/** @param {TouchEvent} e */
+function holdPage(e) {
+  if (!e.cancelable || e.touches.length !== 1) return;   // two fingers: zoom stays the browser's
+  const x = e.touches[0].clientX, y = e.touches[0].clientY;
+  const dx = x - tx, dy = y - ty;
+  tx = x; ty = y;
+  if (!dx && !dy) return;
+  const sideways = Math.abs(dx) > Math.abs(dy);
+  for (let el = /** @type {Element | null} */ (e.target instanceof Element ? e.target : null); el && el !== document.documentElement && el !== document.body; el = el.parentElement) {
+    const st = getComputedStyle(el);
+    const ov = sideways ? st.overflowX : st.overflowY;
+    if (ov !== 'auto' && ov !== 'scroll') continue;
+    const blocked = sideways ? edgeBlocked(el.scrollLeft, el.scrollWidth, el.clientWidth, dx) : edgeBlocked(el.scrollTop, el.scrollHeight, el.clientHeight, dy);
+    if (!blocked) return;   // this box scrolls itself; its overscroll-behavior keeps the rest
+  }
+  e.preventDefault();
+}
 
 /**
  * Topmost open modal dialog, otherwise document.body.

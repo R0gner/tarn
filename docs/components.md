@@ -298,10 +298,12 @@ closes), a panel from the right from 700 px (swipe right, scrim, Esc and Back cl
 `'x' | 'esc' | 'scrim' | 'swipe' | 'api'`. `update({ title, sub, body, footer, keepScroll })` changes only the keys present. `kind` goes to `data-kind`
 (a styling hook). The shell uses the same sheet for details below 1000 px.
 
-**The page behind stays put** while a sheet, dialog, image viewer or the drawer is open: the page is locked (`html.tn-locked`), the dialog is modal (a tap on
-the backdrop closes the sheet and reaches nothing behind it), and since 0.20 a one-finger move is cancelled unless it scrolls a box that can still scroll
-that way (the sheet's content, a list in a popover). That holds on iOS, which ignores `overflow: hidden` on the page, and inside an iframe, where a blocked
-scroll would otherwise move the parent page. Swiping a bottom sheet down still closes it. Pure part: `edgeBlocked` in `js/swipe-data.js`.
+**The page behind stays put** while a sheet, dialog, image viewer or the drawer is open, and since 0.44 while any overlay that takes input is open (the
+menu dropdown, a filter popover, the combobox list, the board switcher, the info explanation): the page is locked (`holdScroll()` in `js/overlay.js`, counted;
+`lockScroll()` in `js/sheet.js` uses it), the dialog is modal (a tap on the backdrop closes the sheet and reaches nothing behind it), and since 0.20 a
+one-finger move is cancelled unless it scrolls a box that can still scroll that way (the sheet's content, a long list in a popover). That holds on iOS,
+which ignores `overflow: hidden` on the page, and inside an iframe, where a blocked scroll would otherwise move the parent page. Swiping a bottom sheet down
+still closes it. Pure part: `edgeBlocked` in `js/swipe-data.js`.
 
 ### Images
 

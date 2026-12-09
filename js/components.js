@@ -6,7 +6,7 @@ import { h, cls, nextId, widthRuler } from './dom.js';
 import { icon } from './icons.js';
 import { statusDot, button, goMark, goOf, breakable } from './primitives.js';
 import { t } from './i18n.js';
-import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
+import { showOverlay, removeOverlay, placeOverlay, holdScroll } from './overlay.js';
 import { hideTooltip } from './controls.js';
 import { fitTiles, keyFigureItems } from './tiles-data.js';
 
@@ -46,11 +46,15 @@ export function infoButton(text) {
   /** @type {any} */ (btn).tnInfo = text;   // read by verify (rule info-length) without opening it
   /** @type {HTMLElement | null} */
   let el = null;
+  /** The explanation takes input (focus, Esc, a tap on it): the page behind it does not scroll while it is open (0.44, js/overlay.js holdScroll). */
+  /** @type {(() => void) | null} */
+  let unlock = null;
   let width0 = 0;
   /** @param {boolean} [refocus] */
   const close = (refocus) => {
     if (!el) return;
     removeOverlay(el); el = null; btn.setAttribute('aria-expanded', 'false');
+    unlock?.(); unlock = null;
     document.removeEventListener('pointerdown', outside, true);
     document.removeEventListener('keydown', key, true);
     window.removeEventListener('resize', onResize);
@@ -69,6 +73,7 @@ export function infoButton(text) {
     el = h('div', { class: 'tn-info', role: 'dialog', id: pid, 'aria-label': t('common.info'), tabindex: '-1' },
       typeof text === 'string' ? h('p', { class: 'tn-info-text' }, text) : text);
     showOverlay(el, undefined, btn);
+    unlock = holdScroll();
     placeOverlay(el, btn.getBoundingClientRect());
     btn.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;

@@ -15,7 +15,7 @@
 import { h, cls, nextId } from './dom.js';
 import { icon } from './icons.js';
 import { t, getTimeZone } from './i18n.js';
-import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
+import { showOverlay, removeOverlay, placeOverlay, holdScroll } from './overlay.js';
 import { hideTooltip } from './controls.js';
 import { fmtNum } from './format.js';
 import { parseNumber, roundTo, validateValue, validationText, filterOptions, rangeFromPreset, presetOf, imeComposing, sliderStops, stopIndex, rangeOfStops, grabThumb, ratingScale, ratingValue, ratingAt, ratingStep, ratingIcons, toggleKept } from './inputs-data.js';
@@ -508,6 +508,8 @@ export function combobox({ options = [], value, multiple, placeholder, searchPla
   /** @type {HTMLInputElement | null} */ let input = null;
   /** @type {Option[]} */ let shown = [];
   let active = -1, width0 = 0, q = '';
+  /** The list takes input (a search field, the choices): the page behind it does not scroll while it is open (0.44, js/overlay.js holdScroll). */
+  /** @type {(() => void) | null} */ let unlock = null;
   const withSearch = search ?? options.length > 6;
   function renderList() {
     if (!list) return;
@@ -550,6 +552,7 @@ export function combobox({ options = [], value, multiple, placeholder, searchPla
   function close(refocus) {
     if (!pop) return;
     removeOverlay(pop); pop = null; list = null; input = null; q = '';
+    unlock?.(); unlock = null;
     btn.setAttribute('aria-expanded', 'false');
     document.removeEventListener('pointerdown', outside, true);
     document.removeEventListener('keydown', esc, true);
@@ -581,6 +584,7 @@ export function combobox({ options = [], value, multiple, placeholder, searchPla
         h('button', { class: 'tn-btn tn-btn-ghost tn-btn-sm', type: 'button', onclick: () => { sel.clear(); paint(); renderList(); changed(); } }, t('common.reset')),
         h('button', { class: 'tn-btn tn-btn-default tn-btn-sm', type: 'button', onclick: () => close(true) }, t('common.done'))));
     showOverlay(pop, undefined, btn);
+    unlock = holdScroll();
     renderList();
     const r = btn.getBoundingClientRect();
     pop.style.setProperty('min-width', `${Math.round(r.width)}px`);

@@ -4,7 +4,7 @@ import './locales/shell.js';   // shell texts
 import { h, cls, nextId, tokenMs } from './dom.js';
 import { icon } from './icons.js';
 import { fmtBytes, fmtPct, fmtTime, fmtWhen } from './format.js';
-import { overlayHost, showOverlay, removeOverlay, placeOverlay } from './overlay.js';
+import { overlayHost, showOverlay, removeOverlay, placeOverlay, holdScroll } from './overlay.js';
 import { openSheet, PHONE } from './sheet.js';
 import { menuTitle } from './actions-data.js';
 import { dataCard } from './datacard.js';
@@ -138,6 +138,9 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
   let el = null;
   /** @type {import('./sheet.js').Sheet | null} */
   let sheet = null;
+  /** The dropdown holds the page while it is open (0.44): the page behind a menu that takes input does not scroll. The menu sheet locks by itself. */
+  /** @type {(() => void) | null} */
+  let unlock = null;
   let width0 = 0;
 
   const list = () => (typeof items === 'function' ? items() : items);
@@ -201,6 +204,7 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
   function closeDropdown(refocus) {
     if (!el) return;
     removeOverlay(el); el = null; anchor.setAttribute('aria-expanded', 'false');
+    unlock?.(); unlock = null;
     document.removeEventListener('pointerdown', outside, true);
     document.removeEventListener('keydown', esc, true);
     window.removeEventListener('resize', onResize);
@@ -222,6 +226,7 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
   function openDropdown() {
     const { root, rows } = build('dropdown');
     el = root;
+    unlock = holdScroll();
     showOverlay(el, undefined, anchor);
     /* place first: the measurement wants a laid-out box (0.44: scrollWidth read before placeOverlay gave stale values, the hint stayed beside a
        cut label) */
