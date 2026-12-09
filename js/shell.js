@@ -569,7 +569,7 @@ export function createApp(cfg0) {
   /** @param {KeyboardEvent} e */
   const popEsc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePop(true); } };
   let popW = 0;
-  /** The source list takes input (Reload, Esc, a tap on it): the page behind it does not scroll while it is open (0.47, js/overlay.js holdScroll). */
+  /** The source list takes input (Reload, Esc, a tap on it): the page behind it does not scroll while it is open (0.48, js/overlay.js holdScroll). */
   /** @type {(() => void) | null} */
   let popUnlock = null;
   const popResize = () => { if (Math.abs(document.documentElement.clientWidth - popW) >= 1) closePop(false); };

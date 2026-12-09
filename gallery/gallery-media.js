@@ -41,7 +41,7 @@ const shelfOf = (ctx) => {
 const saved = new Set(['book-2', 'book-5']);
 const DEVICES = ['Garage camera', 'Hall thermostat', 'Kitchen speaker', 'Storeroom NAS', 'Garden light', 'Office printer']
   .map((name, i) => ({ id: `dev-${i + 1}`, name, room: ['Garage', 'Hall', 'Kitchen', 'Storeroom', 'Garden', 'Office'][i], photo: `./img/photo-${i + 1}.svg`, off: i === 4 }));
-/** Twelve photos for the horizontal image strip: more than fit a wide screen, so its arrows page (0.47). */
+/** Twelve photos for the horizontal image strip: more than fit a wide screen, so its arrows page (0.48). */
 const STRIP_PHOTOS = Array.from({ length: 12 }, (_, i) => ({ src: DEVICES[i % DEVICES.length].photo, alt: DEVICES[i % DEVICES.length].name }));
 export const AUTHORS = ['Ada Brook', 'Ben Okafor', 'Clara Lind', 'Dev Malhotra', 'Eva Novak', 'Finn Moreau', 'Grace Ito', 'Hugo Sander']
   .map((name, i) => ({ id: `a-${i + 1}`, name, books: 3 + ((i * 5) % 11), photo: i === 6 ? null : `./img/photo-${(i % 6) + 1}.svg` }));

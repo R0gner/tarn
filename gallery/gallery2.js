@@ -121,7 +121,7 @@ export function viewFeedback() {
     '-',
     { label: 'Remove from the schedule', icon: 'x', danger: true, hint: 'The backups stay on the disk', onClick: () => toast('Removed', { tone: 'warn' }) },
   ], { align: 'start' });
-  /* 0.47: a menu on a button at the left edge of the content stays in the main column – it begins at the button's left edge and never runs over
+  /* 0.48: a menu on a button at the left edge of the content stays in the main column – it begins at the button's left edge and never runs over
      the sidebar, although it is wider than the button (the fault: right-aligned at the button it reached into the sidebar). */
   const menuLeft = menu(button('Manage release'), [
     { label: 'Replace release', hint: 'Search another release and replace the file', onClick: () => toast('Release replaced') },

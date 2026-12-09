@@ -600,7 +600,7 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-mrail-nav, .tn-imgstrip-nav { display: flex; gap: var(--tn-s1); }
 .tn-mrail-nav[hidden], .tn-imgstrip-nav[hidden] { display: none; }
 /* 700 px is the shell's phone boundary: below it a row keeps its arrows only while a fine pointer is there (any-pointer: fine); a touch laptop
-   or a touch monitor at tablet/desktop width gets them like a mouse does (0.47) */
+   or a touch monitor at tablet/desktop width gets them like a mouse does (0.48) */
 @media (max-width: 699.98px) and (not (any-pointer: fine)) { .tn-mrail-nav, .tn-imgstrip-nav { display: none; } }
 @media (pointer: coarse) { .tn-mrail-track { scroll-snap-type: none; } }
 .tn-mrail-more { position: relative; display: inline-flex; align-items: center; gap: var(--tn-s1); min-width: 0; max-width: 100%; min-height: var(--tn-target-min); padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
@@ -1056,7 +1056,7 @@ dialog.tn-confirm::backdrop { background: var(--tn-scrim); }
 /* ============ Images (images.js): strip of thumbnails and the viewer ============
    Strip: thumbnails of the same size (4:3, cropped), sideways scrolling with scroll snap; the padding keeps the focus ring inside the scroller.
    A horizontal strip stands in a wrapper with two arrow buttons above it (right-aligned, the same icons as mediaRail's; hidden on a phone
-   without a fine pointer, gone when everything fits) – the strip's own box stays the scroller, so no arrow lies over a picture (0.47).
+   without a fine pointer, gone when everything fits) – the strip's own box stays the scroller, so no arrow lies over a picture (0.48).
    Viewer: a modal dialog over the whole screen, always dark (color-scheme: dark turns every token inside into its dark value); a carousel of slides
    with zoom (transform only, durations from the tokens, so reduced motion makes every settle instant). */
 .tn-imgstrip-wrap { display: flex; flex-direction: column; gap: var(--tn-s1); min-width: 0; max-width: 100%; }

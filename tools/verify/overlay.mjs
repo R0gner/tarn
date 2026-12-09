@@ -10,13 +10,13 @@
 //                    release and closes by tapping elsewhere; data card appears (mouse/touch); hint only
 //                    on truncated text
 //   overlay-anchor   an anchored dropdown (menu, info, filter popover, combobox, board switcher, source pop-up, global search) lies in the
-//                    layout area of its trigger and hangs on it (0.47): at the trigger's left edge when that side has room, else at its right edge,
+//                    layout area of its trigger and hangs on it (0.48): at the trigger's left edge when that side has room, else at its right edge,
 //                    else pushed into the area; never over the sidebar. Wider than its area, it stays in the viewport
 //   overlay-shift    a scenario marked `steady` (its control does not change what the view contains: a menu, a range choice) moved or
 //                    resized a block of the view: the boxes of the view's blocks are recorded every frame and on every DOM change from
 //                    before the first click until the assert is done
 //   overlay-scroll   a scenario marked `locks` (its overlay takes input: menu, filter popover, combobox list, board switcher, info popover,
-//                    the toolbar's source list and the global search pop-up, 0.47)
+//                    the toolbar's source list and the global search pop-up, 0.48)
 //                    scrolled the page behind it (0.46): a wheel outside on a desktop size, a swipe outside on a phone where the overlay is a
 //                    bottom sheet (a dropdown or popover closes on the first touch outside), and the overlay left its anchor
 import fs from 'node:fs';
@@ -64,7 +64,7 @@ export const SCENARIOS = [
   { id: 'menu', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true, locks: true, locksTouch: true, anchored: true,
     open: (io) => io.press('button[aria-label="Actions"]') },
   { id: 'menu-left', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true, anchored: true,
-    // 0.47: a menu on a text button at the left edge of the content – wider than the button, it begins at the button's left edge and stays in the
+    // 0.48: a menu on a text button at the left edge of the content – wider than the button, it begins at the button's left edge and stays in the
     // main column instead of running over the sidebar (found by: board)
     open: (io) => io.press('.g-menu-left') },
   { id: 'toast', page: 'gallery', hash: 'feedback', overlay: '.tn-toast:last-child',
@@ -1361,7 +1361,7 @@ export const SCENARIOS = [
       return Math.abs(x1 - x0) > 2 ? [`taken out and put back, the row stands at ${Math.round(x1)} px (it was at ${Math.round(x0)} px)`] : [];
     } },
   { id: 'media-rail', page: 'gallery', hash: 'media', overlay: '.g-rail-dev', focus: false,
-    // mediaRail() (0.30, arrows 0.47): from 700 px the arrows page through the row and land on a card's start, disabled at the ends, gone when
+    // mediaRail() (0.30, arrows 0.48): from 700 px the arrows page through the row and land on a card's start, disabled at the ends, gone when
     // everything fits – on a touch screen at tablet/desktop width too; only a narrow touch screen without a fine pointer (a phone) has none.
     // There a sideways swipe scrolls the row and a vertical one the page (never the row). The pictures of a row load only near its visible part.
     open: async (io) => {
@@ -1443,7 +1443,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'rail-arrows-touch', page: 'gallery', hash: 'media', overlay: '.g-rail-dev', focus: false, when: (sz) => sz.name === 'desktop',
-    // 0.47: a touch screen at a desktop width (a laptop, a monitor with touch) keeps the arrows of mediaRail() and of imageStrip(); a phone
+    // 0.48: a touch screen at a desktop width (a laptop, a monitor with touch) keeps the arrows of mediaRail() and of imageStrip(); a phone
     // without a fine pointer has none. At the start the back arrow is disabled; a click pages about a visible width forward and back to 0.
     // The scenario emulates the sizes itself: 1440×900 with touch, then 390×844 with touch.
     open: async (io) => {
@@ -3107,7 +3107,7 @@ const holdFindings = async (io, sc, touch) => {
   return left;
 };
 
-/* ---- Anchored dropdowns (0.47) ---- */
+/* ---- Anchored dropdowns (0.48) ---- */
 /* A dropdown hangs on its trigger and stays in the layout area that trigger stands in: the main column (with its toolbar), the sidebar, the
    inspector or an open sheet. The area is computed here on its own (the kit's overlayBounds() makes the same definition), 1 px tolerance. Below
    700 px the menu and the board switcher are bottom sheets, not dropdowns: nothing to anchor. */

@@ -110,7 +110,7 @@ export function globalSearch(cfg, { storeKey }) {
   /* ---- the list (pop-up or full screen) ---- */
   const list = h('div', { class: 'tn-gs-list', id: pid, role: 'listbox' });
   /** @type {HTMLElement | null} */ let pop = null;
-  /** The pop-up takes input (its hits, Retry): the page behind it does not scroll while it is shown (0.47, js/overlay.js holdScroll). */
+  /** The pop-up takes input (its hits, Retry): the page behind it does not scroll while it is shown (0.48, js/overlay.js holdScroll). */
   /** @type {(() => void) | null} */ let popUnlock = null;
   const dropPop = () => { if (pop) { removeOverlay(pop); pop = null; } popUnlock?.(); popUnlock = null; };
   /** @type {{ dialog: HTMLDialogElement, input: HTMLInputElement, clear: HTMLElement, release: () => void } | null} */ let full = null;

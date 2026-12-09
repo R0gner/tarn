@@ -108,19 +108,19 @@ export const MUTANTS = [
     patch: [{ file: 'js/widgets.js', from: '    unlock = holdScroll();', to: '' }],
   },
   {
-    // 0.47: the toolbar's source list (the pop-up at the freshness text) did not hold the page up to 0.46 – a wheel outside it scrolled the page behind
+    // 0.48: the toolbar's source list (the pop-up at the freshness text) did not hold the page up to 0.47 – a wheel outside it scrolled the page behind
     id: 'sources-scroll-page',
     check: 'overlay', scenarios: ['fresh-sources'], sizes: ['desktop'], expect: ['overlay-scroll'],
     patch: [{ file: 'js/shell.js', from: '    popUnlock = holdScroll();', to: '' }],
   },
   {
-    // 0.47: the pop-up of the global search did not hold the page up to 0.46
+    // 0.48: the pop-up of the global search did not hold the page up to 0.47
     id: 'search-scrolls-page',
     check: 'overlay', scenarios: ['global-search'], sizes: ['desktop'], expect: ['overlay-scroll'],
     patch: [{ file: 'js/search.js', from: '      popUnlock = holdScroll();', to: '' }],
   },
   {
-    // 0.47: the dropdown of a menu on a button at the left edge of the content is right-aligned at the button and ignores the area of its
+    // 0.48: the dropdown of a menu on a button at the left edge of the content is right-aligned at the button and ignores the area of its
     // trigger again – it runs over the sidebar; the new default (start, inside the area) is lost
     id: 'menu-crosses-sidebar',
     check: 'overlay', scenarios: ['menu-left'], sizes: ['desktop'], expect: ['overlay-anchor'],
@@ -846,7 +846,7 @@ export const MUTANTS = [
     css: '.tn-mrail-track { scroll-snap-type: x mandatory !important; }',
   },
   {
-    // 0.47: a touch screen at a desktop width (a touch laptop, a touch monitor) is not a phone – the old coarse rule hid the arrows of a row and of
+    // 0.48: a touch screen at a desktop width (a touch laptop, a touch monitor) is not a phone – the old coarse rule hid the arrows of a row and of
     // an image strip there; the scenario emulates touch at 1440 px and 390 px
     id: 'rail-arrows-hidden-on-touch',
     check: 'overlay', scenarios: ['rail-arrows-touch'], sizes: ['desktop'], expect: ['overlay-behaviour'],

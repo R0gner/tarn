@@ -3,6 +3,48 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.48.0
+
+Anchored menus and popovers stay in the area of their trigger and begin at its left edge, every input pop-up holds the page, and sideways rows show their arrows on a touch screen at tablet and desktop width.
+
+### Changed
+- **An anchored popover stays in the layout area of its trigger.** `placeOverlay()` takes `within` (the trigger) and keeps the overlay in the area the
+  trigger stands in – the main column with its toolbar, the sidebar, the inspector or an open sheet – cut with the viewport. `align` is the preferred
+  edge: `'start'` (the trigger's left edge) begins there while that side has room, otherwise the overlay closes with the trigger's right edge, otherwise
+  it is pushed into the area with a 4 px margin. Only an overlay wider than its area goes to the viewport, 4 px inside (as before). `menu()` now
+  defaults to `align: 'start'`; the info explanation, filter popover, combobox list, board switcher, source pop-up and the global search pass their
+  trigger as `within`.
+- **`mediaRail()` shows its arrow buttons from 700 px, on a touch screen too.** The rule that hid them on `pointer: coarse` is gone: a touch laptop or
+  a monitor with touch at tablet/desktop width pages with the arrows like a mouse does. Only a narrow touch screen without a fine pointer
+  (`max-width: 699.98px and (not (any-pointer: fine))`) keeps the finger alone; the flick coasts on as before (no scroll snap on touch). The fit and
+  end states stay: hidden when everything fits, disabled at an end.
+### Added
+- Gallery: Feedback › “menu() at the left edge of the content” – a text button at the left edge whose menu is wider than the button and stays in the
+  main column.
+- verify rule **`overlay-anchor`**: an anchored dropdown lies in the area of its trigger and hangs on it (left edge, else right edge, else pushed in;
+  wider than its area: the viewport); checked with the menu scenarios (`menu`, `menu-left`, `range-menu`, `sheet-menu`), `info`, `combobox`, `thead-wide`,
+  `fresh-sources`, `global-search` and `board-switcher` from 700 px (below, the menu is a bottom sheet), also in the generic `menu` scenario of a board
+  run. Mutant `menu-crosses-sidebar`.
+- **A horizontal `imageStrip()` pages with two arrow buttons** above the thumbnails (right-aligned, chevron left/right, labels `media.prev` and
+  `media.next`): one click moves about a visible width, disabled at the ends, gone when everything fits, the same visibility rule as `mediaRail()`.
+  The strip stands in a wrapper `div.tn-imgstrip-wrap` (the `ul` keeps `opts.className`); `column: true` has no arrows and no wrapper. The
+  `railTarget()`/`railEnds()` logic of js/media-data.js is reused. Gallery “Cards with pictures”: a long strip demo.
+- verify scenario `rail-arrows-touch` (emulates 1440×900 with touch and 390×844 with touch: arrows and paging on the row and the strip, none on the
+  phone) and mutant `rail-arrows-hidden-on-touch`. Scenario `media-rail` now expects arrows at tablet-s (700, touch) and pages there too.
+### Fixed
+- **The dropdown of `menu()` ran over the sidebar**: a menu on a text button at the left edge of the content was right-aligned at the button (the old
+  `align: 'end'` default) and reached into the sidebar, although there was room on its right. It now begins at the button's left edge and stays in the
+  main column.
+  found by: board
+- **The toolbar's source list and the global search pop-up hold the page too.** Up to 0.47 a wheel or swipe outside the pop-up at the
+  freshness text (sources, Reload) or the search hits scrolled the page behind it; both now take `holdScroll()` while they are shown, like every
+  other overlay that takes input. verify `overlay-scroll` covers `fresh-sources` and `global-search` (board run: `search-field`), mutants
+  `sources-scroll-page` and `search-scrolls-page`. A `steady` scenario ignores the check's own scaffolding (`data-verify-ignore`) when the view redraws.
+  found by: board
+- **A touch laptop or a desktop monitor with touch had no arrows on a sideways row** (mediaRail, and imageStrip had none at all): the coarse-pointer
+  rule hid them although the window was wide. The arrows now follow the width and `any-pointer: fine`.
+  found by: board
+
 ## 0.47.2
 
 verify accepts the swipe pane of a bleed hero as well: its geometry check, a new overlay scenario and two mutants cover it.
@@ -11,6 +53,7 @@ verify accepts the swipe pane of a bleed hero as well: its geometry check, a new
 - **verify, the swipe pane of a bleed hero** (0.47.2): the geometry check now treats a swipe pane that holds `.tn-hero-bleed` as bleed, like the
   pane of a bleed card; the new overlay scenario `segpane-hero-bleed` checks that the picture reaches both screen edges, is not cut off and the
   pane stays on the screen; the mutants `segpane-clips-hero-bleed` and `segpane-hero-bleed-too-far` prove both cases.
+
 
 ## 0.47.1
 

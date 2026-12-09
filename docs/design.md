@@ -118,7 +118,7 @@ from the tokens; the geometry check reports measured contrast below 4.5 as a war
 | `--tn-text-2`, `--tn-text-3`, `--tn-border`, `--tn-sep`, `--tn-focus`, `--tn-primary`, `--tn-*-text` | see the file | stronger: secondary text, lines and focus; primary button and status texts ≥ 4.5:1 |
 
 “Touch” means `pointer: coarse`. A row that scrolls sideways (`mediaRail()`, a horizontal `imageStrip()`) is the exception in the other direction: its
-arrow buttons follow the width and `any-pointer: fine`, not the primary pointer – from 700 px they show on a touch screen too (0.47, a touch laptop or
+arrow buttons follow the width and `any-pointer: fine`, not the primary pointer – from 700 px they show on a touch screen too (0.48, a touch laptop or
 monitor); only a narrow touch screen without a fine pointer hides them. verify checks the core views of the gallery and the starter page in both densities; in comfortable the rule `touch48`
 applies without exceptions.
 
@@ -139,7 +139,7 @@ applies without exceptions.
   (mouse 350 ms, focus 150 ms, touch long press 500 ms, then it stays 1.5 s): only for icon-only buttons (`iconButton`, and a `button` without text brings it
   along) and for truncated text. Fully visible text gets no hint. Sparkline and donut have no hover.
 - **The page behind an input overlay does not scroll** (0.46): while a sheet, a dialog, the menu dropdown, a filter popover, the combobox list, the board
-  switcher, the info explanation, the toolbar's source list or the global search pop-up (0.47) is open, `holdScroll()` (`js/overlay.js`) holds the page – `html.tn-locked`, counted, so a menu inside a sheet releases
+  switcher, the info explanation, the toolbar's source list or the global search pop-up (0.48) is open, `holdScroll()` (`js/overlay.js`) holds the page – `html.tn-locked`, counted, so a menu inside a sheet releases
   only its own hold – and a one-finger move is cancelled unless it scrolls a box that can still scroll that way. Scrolling *inside* the overlay continues
   (a long menu, the sheet's content). Tooltips, data cards and toasts take no input and lock nothing: they vanish on the next move, the page under them stays
   usable. `scrollbar-gutter: stable` keeps the layout still when the scrollbar goes.
