@@ -1,7 +1,8 @@
 // @ts-check
 // tarn · media: things with a picture (a book, a film, a device, a person). mediaCard() is one thing upright – the picture in a fixed aspect
 // ratio, the title and a few lines below it; mediaGrid() lays cards out as a grid that grows while the reader scrolls (growList's engine);
-// mediaRail() is a titled row of cards that scrolls sideways (snap and arrow buttons with a mouse; on touch no snap, a flick coasts on). The bookkeeping lives in media-data.js.
+// mediaRail() is a titled row of cards that scrolls sideways (snap and arrow buttons with a mouse; on touch no snap, a flick coasts on); hero() is
+// the head of a thing's page (its wide picture with the title on it, 0.42). The bookkeeping lives in media-data.js.
 import './locales/shell.js';   // shell texts
 import { h, cls, tokenMs } from './dom.js';
 import { t } from './i18n.js';
@@ -79,6 +80,48 @@ export function mediaCard({ image, ratio, round, title, lines = [], badge, corne
   onClick && go === 'view' ? goMark('view') : null);
   return h('div', { class: cls('tn-mcard', round && r === '1:1' && 'tn-mcard-round', className), 'data-ratio': r },
     body, action ? h('span', { class: 'tn-mcard-action' }, action) : null);
+}
+
+/**
+ * @typedef {{ image?: string | { src?: string | null, alt?: string | null } | null, title: Child, kicker?: Child, sub?: Child,
+ *   onImage?: (e: MouseEvent) => void, imageLabel?: string, bleed?: boolean, className?: string }} HeroOptions
+ * image: the thing's wide picture (a backdrop, a photo of a place) as a URL or { src, alt }; none or a broken one leaves the calm surface.
+ * title: the thing's name (the page's heading, h2), kicker: one short line above it (the parent thing: a series above its season), sub: one
+ * line below it (an original title, a place). onImage: a tap on the picture – and only on the picture, never on its text – opens it (the board's
+ * image viewer); imageLabel names that button (required with onImage, e.g. “Show images”). bleed: at page level on a phone the picture reaches
+ * the screen edges (as card({ bleed })).
+ */
+
+/**
+ * The head of a thing's page (0.41): its picture across the full width without a card frame, the title on the picture's lower edge (on the
+ * media veil, always light text), the rest – chips, a reason, the page's actions – below the picture on a phone and on the picture's veil
+ * where the hero is at least 600 px wide. A tap on the picture alone opens it (onImage); title, text, chips and buttons keep their own
+ * meaning. hero({ image, title, sub, onImage, imageLabel, bleed: true }, tags(…), toolbarRow(…))
+ * @param {HeroOptions} o
+ * @param {...Child} kids what follows the title: chips (tags()), one line of text, the actions (toolbarRow())
+ * @returns {HTMLElement}
+ */
+export function hero({ image, title, kicker, sub, onImage, imageLabel, bleed, className }, ...kids) {
+  const pic = mediaImage(image);
+  const media = h(onImage ? 'button' : 'div', {
+    class: cls('tn-hero-media', onImage && 'tn-hero-btn'), type: onImage ? 'button' : null, onclick: onImage || null,
+    'aria-label': onImage ? (imageLabel || plain(title) || null) : null, 'aria-hidden': onImage ? null : 'true',
+  });
+  if (pic) {
+    const img = h('img', { class: 'tn-hero-img', src: pic.src, alt: onImage ? '' : pic.alt, decoding: 'async', draggable: 'false' });
+    img.addEventListener('error', () => { img.hidden = true; }, { once: true });
+    media.append(img);
+  }
+  const body = kids.flat(Infinity).filter((k) => k != null && k !== false && k !== '');
+  return h('section', { class: cls('tn-hero', bleed && 'tn-hero-bleed', className) },
+    h('div', { class: 'tn-hero-in' },
+      media,
+      h('div', { class: 'tn-hero-text' },
+        h('div', { class: 'tn-hero-head' },
+          kicker != null && kicker !== '' ? h('span', { class: 'tn-hero-kicker' }, kicker) : null,
+          h('h2', { class: 'tn-hero-title' }, title),
+          sub != null && sub !== '' ? h('span', { class: 'tn-hero-sub' }, sub) : null),
+        body.length ? h('div', { class: 'tn-hero-body' }, body) : null)));
 }
 
 /** How far ahead of the visible part of a rail its pictures load: half its width on each side (IntersectionObserver rootMargin). */

@@ -10,7 +10,7 @@ export { parseHash, buildHash } from './router.js';
 export * from './components.js';
 export { table } from './table.js';
 export { growList } from './growlist.js';
-export { mediaCard, mediaGrid, mediaRail, MEDIA_RATIOS } from './media.js';
+export { mediaCard, mediaGrid, mediaRail, hero, MEDIA_RATIOS } from './media.js';
 export { createChat } from './chat.js';
 export { filterBar, matchFilters } from './filterbar.js';
 export { tableHead } from './tablehead.js';

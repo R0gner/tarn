@@ -501,6 +501,59 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-mcard-body.is-selected .tn-mcard-media { outline: var(--tn-ring) solid var(--tn-accent); outline-offset: calc(-1 * var(--tn-ring)); }
 .tn-mcard-btn:focus-visible .tn-mcard-media { outline: var(--tn-ring) solid var(--tn-focus); outline-offset: calc(-1 * var(--tn-ring)); }
 
+/* hero() (0.41): the head of a thing's page – its picture across the full width, no card frame (no border, the page's radius; on a phone with
+   bleed: true edge to edge). Narrow (the hero below 600 px): the picture 16:9 with the title on its lower edge, the rest (chips, a reason, the
+   actions) below it on the page. Wide: one area at least 3:1 – the picture fills it, title and the rest lie on its lower part on the media veil
+   (color-scheme dark: tones and chips stay readable, text light). Only the picture is the button: the text layer lets taps through where it
+   has no content, its content takes them (a tap on the title or a chip never opens the picture). */
+.tn-hero { container-type: inline-size; min-width: 0; }
+.tn-hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'media' 'body'; }
+.tn-hero-media {
+  grid-area: media; position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; padding: 0;
+  border-radius: var(--tn-r-lg); background: var(--tn-card-2); color: inherit;
+}
+.tn-hero-media::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.tn-hero-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.tn-hero-btn { cursor: zoom-in; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tn-hero-btn:focus-visible { outline: none; }
+.tn-hero-btn:focus-visible::after { box-shadow: inset 0 0 0 var(--tn-ring) var(--tn-focus); }
+.tn-hero-btn.is-hover::after { background: var(--tn-hover); }
+@media (hover: hover) { .tn-hero-btn:hover::after { background: var(--tn-hover); } }
+.tn-hero-btn.is-down::after, .tn-hero-btn.is-pressed::after { background: var(--tn-press); }
+.tn-hero-text { display: contents; }
+.tn-hero-head {
+  grid-area: media; position: relative; display: grid; align-content: end; justify-items: start; gap: var(--tn-sp-2); min-width: 0;
+  padding: var(--tn-s3) var(--tn-s4); border-radius: var(--tn-r-lg);   /* as high as the picture (one top edge), the text at its foot */
+  background: linear-gradient(to top, var(--tn-media-veil-hover), var(--tn-media-veil) 30%, transparent 62%);
+  color-scheme: dark; color: var(--tn-text-on-media); pointer-events: none;
+}
+.tn-hero-head > * { pointer-events: auto; max-width: 100%; }
+.tn-hero-kicker, .tn-hero-sub { font-size: var(--tn-fs-label); font-weight: var(--tn-fw-label); color: color-mix(in oklch, var(--tn-text-on-media), transparent 20%); overflow-wrap: anywhere; }
+.tn-hero-title { margin: 0; font-size: var(--tn-fs-hero); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
+.tn-hero-body { grid-area: body; display: grid; justify-items: start; gap: var(--tn-s2); min-width: 0; padding-top: var(--tn-s3); }
+.tn-hero-body > * { max-width: 100%; }
+.tn-hero-body > p { margin: 0; }
+@container (min-width: 600px) {
+  .tn-hero-in { grid-template-areas: 'media'; aspect-ratio: 3 / 1; }   /* at least 3:1; more text makes it taller, the picture follows */
+  .tn-hero-media { aspect-ratio: auto; height: 100%; }
+  .tn-hero-text {
+    grid-area: media; position: relative; display: grid; align-content: end; gap: var(--tn-s2); min-width: 0;
+    padding: var(--tn-s5) var(--tn-s6); border-radius: var(--tn-r-lg);
+    background: linear-gradient(to top, var(--tn-media-veil-hover), var(--tn-media-veil) 40%, transparent 75%);
+    color-scheme: dark; color: var(--tn-text-on-media); pointer-events: none;
+  }
+  .tn-hero-head, .tn-hero-body { grid-area: auto; }
+  .tn-hero-head { padding: 0; background: none; border-radius: 0; }
+  .tn-hero-body { padding-top: 0; color: color-mix(in oklch, var(--tn-text-on-media), transparent 12%); }
+  .tn-hero-body > * { pointer-events: auto; }
+}
+@media (max-width: 599px) {
+  .tn-hero-bleed { margin-inline: calc(-1 * var(--tn-page-x)); }
+  .tn-hero-bleed .tn-hero-media, .tn-hero-bleed .tn-hero-head, .tn-hero-bleed .tn-hero-text { border-radius: 0; }
+  .tn-hero-bleed .tn-hero-head { padding-inline: max(var(--tn-page-x), env(safe-area-inset-left)) max(var(--tn-page-x), env(safe-area-inset-right)); }
+  .tn-hero-bleed .tn-hero-body { padding-inline: var(--tn-page-x); }
+}
+
 /* mediaGrid(): columns of at least --tn-mgrid-min (the option min) share the width; inside a flush card the grid keeps the card's padding */
 .tn-mgrid {
   --tn-mgrid-def: var(--tn-media-w);

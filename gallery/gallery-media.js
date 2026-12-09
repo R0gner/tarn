@@ -2,7 +2,7 @@
 // Example data are books, devices and people: no board's own terms. ?cards=1000 fills the grid with a thousand books (tempo case media-filter-1000).
 import {
   h, card, section, badge, iconButton, tags, tag, categoryColor, facts, kv, keyFigures, table, tableHead, matchFilters, matchQuery, sortRows, fmtNum,
-  mediaCard, mediaGrid, mediaRail, MEDIA_RATIOS,
+  mediaCard, mediaGrid, mediaRail, hero, MEDIA_RATIOS, toolbarRow, button, toast, openImageViewer,
 } from '../js/tarn.js';
 
 const code = (txt) => h('pre', { class: 'g-code' }, txt.trim());
@@ -163,5 +163,21 @@ card({ flush: true, bleed: true }, head, mediaGrid(rows, (b) => mediaCard({ … 
         { title: 'Authors', count: AUTHORS.length, label: 'Authors', width: 120 }),
       mediaRail(SHELF.slice(0, 3), (b) => bookCard(ctx, b, { action: false }), { title: 'Fits without scrolling' }),
       mediaRail([], noop, { title: 'Empty row', empty: 'Nothing here yet' })),
+    demo('hero()', `hero({ image: photo, kicker: 'Basement', title: 'Storeroom NAS', sub: 'Four bays, 16 TB', bleed: true,
+  onImage: () => openImageViewer(photos, { label: 'Storeroom NAS' }), imageLabel: 'Show photos' },
+  tags(tag('Storage', { key: 'storage' }), badge('Online', { tone: 'ok' })),     // chips under the title
+  h('p', null, 'Backed up 2 hours ago'),                                          // one line of text
+  toolbarRow(button('Back up now', { variant: 'primary' }), button('Web interface', { icon: 'external' })))
+// the head of a thing's page: its picture across the full width (no card frame; bleed: true edge to edge on a phone), the title on the picture;
+// below 600 px the rest goes under the picture, wider it lies on the picture's veil. Only a tap on the picture calls onImage.`,
+      hero({ image: DEVICES[3].photo, kicker: 'Basement', title: DEVICES[3].name, sub: 'Four bays, 16 TB', imageLabel: 'Show photos',
+        onImage: () => openImageViewer(DEVICES.map((d) => ({ src: d.photo, alt: d.name })), { index: 3, label: DEVICES[3].name }) },
+      tags(tag('Storage', { key: 'storage' }), tag('Rack 2', { key: 'rack' }), badge('Online', { tone: 'ok' })),
+      h('p', null, 'Backed up 2 hours ago'),
+      toolbarRow(button('Back up now', { variant: 'primary', onClick: () => toast('Backup started') }), button('Web interface', { icon: 'external', onClick: noop }))),
+      h('div', { class: 'g-grid2' },
+        state('title only, no picture', hero({ title: 'Hall thermostat' })),
+        state('long title, broken picture', hero({ image: './manifest.webmanifest', kicker: 'Garden', title: 'The outdoor lighting controller beside the north gate of the garden', onImage: noop, imageLabel: 'Show photos' },
+          tags(badge('Offline', { tone: 'bad' })))))),
   ];
 }

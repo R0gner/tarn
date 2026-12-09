@@ -122,6 +122,7 @@
   --tn-fs-body: 13px;    /* running text, rows (400), titles (600) */
   --tn-fs-lg: 15px;      /* page title, sheet title */
   --tn-fs-stat: 20px;    /* key figure in tiles */
+  --tn-fs-hero: 26px;    /* the title of a hero() (0.41) */
   --tn-lh: 1.4;
   --tn-fw-label: 500;
   --tn-fw-strong: 600;
@@ -300,6 +301,7 @@
   --tn-fs-body: 17px;
   --tn-fs-lg: 20px;
   --tn-fs-stat: 28px;
+  --tn-fs-hero: 34px;
   --tn-fs-input: 18px;
   --tn-lh: 1.45;
   --tn-fw-label: 600;
