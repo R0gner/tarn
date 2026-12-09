@@ -11,14 +11,14 @@ import { icon } from './icons.js';
 import { statusDot, button, iconButton, GO_ICONS, goOf } from './primitives.js';
 import { empty } from './components.js';
 import { menu } from './widgets.js';
-import { listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, metricLayout, metricTemplate, metricNeed, isBlankValue, keepOrder, sortedShown } from './table-data.js';
+import { listPlaces, wideColumns, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, metricLayout, metricTemplate, metricNeed, isBlankValue, keepOrder, sortedShown } from './table-data.js';
 import { sortRows } from './format.js';
 import { t } from './i18n.js';
 
 /** @typedef {import('./dom.js').Child} Child */
 /** @typedef {import('./primitives.js').Status} Status */
 /** @typedef {{ key: string, dir: 'asc' | 'desc' }} SortState */
-/** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide', short?: string, listLabel?: boolean, optional?: boolean, firstDir?: 'asc' | 'desc', hidden?: boolean, sortList?: boolean, whenSorted?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `metric` = a labelled measurement in the row's measurement grid (fixed order), `tags` = a chip (`tag()`, `badge()`) in the row's chip line: every tags column with a value, side by side and wrapping, no separator (0.21), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`; `''` = a measurement without a label, its value says what it is); `listLabel` = show the label in list mode (default: only for metric); `optional` = a metric only some rows have (progress while loading): an empty value leaves its place in the grid empty, without label and “–”; `firstDir` = the direction a first tap sorts in (default: right-aligned descending, otherwise ascending); `hidden` = only a sort key (offered by a tableHead's sort sheet), no header, no cell; `sortList: false` = not offered in the phone's sort sheet / sort bar (a wide table's header still sorts by it; for what the phone filters rather than sorts); `whenSorted` (0.22) = a column the list row does not show (`mobile: 'hide'` or `hidden` with a `render`) appears labelled in the row while the list is sorted by it – at the end of the chips line (right-aligned; a list without chips: first in the sub line). Who sorts by size sees the size, the row keeps its fixed measurements otherwise. */
+/** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'suffix' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide', short?: string, listLabel?: boolean, optional?: boolean, firstDir?: 'asc' | 'desc', hidden?: boolean, sortList?: boolean, whenSorted?: boolean, wide?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `suffix` (0.43) = a short quiet fact right after the title on its line (a year, a version; its own column in a wide table), `metric` = a labelled measurement in the row's measurement grid (fixed order), `tags` = a chip (`tag()`, `badge()`) in the row's chip line: every tags column with a value, side by side and wrapping, no separator (0.21), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`; `''` = a measurement without a label, its value says what it is); `listLabel` = show the label in list mode (default: only for metric); `optional` = a metric only some rows have (progress while loading): an empty value leaves its place in the grid empty, without label and “–”; `firstDir` = the direction a first tap sorts in (default: right-aligned descending, otherwise ascending); `hidden` = only a sort key (offered by a tableHead's sort sheet), no header, no cell; `sortList: false` = not offered in the phone's sort sheet / sort bar (a wide table's header still sorts by it; for what the phone filters rather than sorts); `wide: false` (0.43) = the opposite of `mobile: 'hide'`: a chip, measurement or sub-line value only the list row shows, no column in the wide table; `whenSorted` (0.22) = a column the list row does not show (`mobile: 'hide'` or `hidden` with a `render`) appears labelled in the row while the list is sorted by it – at the end of the chips line (right-aligned; a list without chips: first in the sub line). Who sorts by size sees the size, the row keeps its fixed measurements otherwise. */
 /** @typedef {{ columns: TableColumn[], rows?: any[], rowKey?: (row: any) => string | number | null | undefined, onRow?: (row: any) => void, go?: import('./primitives.js').Go, onSort?: (sort: SortState) => void, status?: (row: any) => Status | RowStatus | undefined, sort?: SortState | null, selected?: string | number | null, empty?: string, caption?: string, pageSize?: number, sortBar?: boolean, order?: 'sort' | 'keep', statusWide?: boolean }} TableOptions statusWide: false = the status dot stands only in list mode (a wide table has a state column of its own, the dot column would cost 28 px and say the same twice; 0.21). sortBar: false = no sort bar above the list (a tableHead() carries the sort). order: 'keep' = a live update keeps the rows where they are (no jumping while values overtake each other); a sort change, update({ resort: true }) and new rows still follow the sort. */
 /** @typedef {{ tone: Status, label?: string }} RowStatus a row's state with the board's own name (0.37): the dot's name for screen readers and the snapshot, e.g. { tone: 'ok', label: 'Seeding' } instead of the kit's “OK” */
 /** @typedef {{ key: string, label: Child, short?: string, align?: 'right', firstDir?: 'asc' | 'desc', hidden?: boolean }} SortColumn */
@@ -32,7 +32,7 @@ export const MORE_AHEAD = 600;
 /**
  * table({
  *   columns: [{ key, label, get?(row), render?(row), align?: 'right', width?, mono?, wrap?, sortable?: true,
- *               mobile?: 'title' | 'value' | 'sub' | 'metric' | 'action' | 'hide', short?, listLabel? }],
+ *               mobile?: 'title' | 'suffix' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide', short?, listLabel? }],
  *   rows, rowKey?(row), onRow?(row), go?: 'detail' | 'view' (where onRow leads: chevron or link symbol), status?(row) → Status | { tone, label } (label: the board's name of the state, 0.37), sort?: { key, dir }, selected?: key,
  *   empty?: 'text', caption?, pageSize?: 50 (rows drawn at first and per step; the next ones load while scrolling, “Show more” stays as the fallback; 0 = all)
  * }) → element with .update({ rows, selected })
@@ -48,6 +48,9 @@ export function table(opts) {
   const cols = all.filter((c) => !c.hidden);
   const metrics = cols.filter((c) => c.mobile === 'metric');
   const tagCols = cols.filter((c) => c.mobile === 'tags');
+  const suffixCols = cols.filter((c) => c.mobile === 'suffix');
+  /* wide: false (0.43): a chip or measurement only the list row shows – the wide table has no column for it */
+  const wideCols = wideColumns(cols);
   const hasAction = cols.some((c) => c.mobile === 'action');
   /** @param {TableColumn} c */
   const listName = (c) => c.short ?? c.label;
@@ -199,6 +202,13 @@ export function table(opts) {
     if (c.optional && (x == null || x === '')) return h('span', { class: 'tn-lv tn-lv-empty' }, h('span', { class: 'tn-lv-k' }), h('span', { class: 'tn-lv-v' }));
     return labelled(c, r, x);
   }
+  /** A suffix column's value inside the title cell, shown in list mode only (0.43): the year after a film's name, on the title's line and in its
+   * two-line clamp; in a wide table the column keeps its own cell. Nothing when the row has no value.
+   * @param {TableColumn} c @param {any} r */
+  function suffixOf(c, r) {
+    const x = cell(c, r);
+    return x == null || x === '' ? null : h('span', { class: 'tn-td-suffix tn-list-only' }, x);
+  }
   /** @param {any} r */
   function bodyRow(r) {
     const k = key(r);
@@ -222,8 +232,8 @@ export function table(opts) {
       onkeydown: onRow ? (/** @type {KeyboardEvent} */ e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRow(cur(e.currentTarget)); } } : null,
     },
     opts.status && h('td', { class: 'tn-td-status', 'data-m': 'status' }, statusDot(st || 'unknown', stName ? { title: stName } : undefined)),
-    cols.map((c) => {
-      const content = cell(c, r);
+    wideCols.map((c) => {
+      const content = c.mobile === 'title' && suffixCols.length ? [cell(c, r), ...suffixCols.map((x) => suffixOf(x, r))] : cell(c, r);
       return h('td', {
         class: cls(c.align === 'right' && 'tn-right', c.mono && 'tn-mono', c.wrap && 'tn-wrap', c.mobile === 'title' && 'tn-td-title'), 'data-m': c.mobile,
       }, c.mobile === 'value' && listLabelled(c, 'value') ? [h('span', { class: 'tn-lv-k tn-list-only' }, listName(c), ' '), content] : content);
@@ -295,7 +305,7 @@ export function table(opts) {
       button(t('table.more'), { variant: 'ghost', small: true, onClick: () => drawMore() }));
     wrap.replaceChildren(ruler, ...[sortBar()].filter((x) => x != null), h('table', { class: 'tn-table' },
       opts.caption && h('caption', { class: 'tn-sr' }, opts.caption),
-      h('thead', null, h('tr', null, opts.status && h('th', { class: 'tn-td-status', 'aria-label': 'Status' }), cols.map(headCell), metrics.length ? h('th', { class: 'tn-td-metrics' }) : null, tagCols.length ? h('th', { class: 'tn-td-tags' }) : null, h('th', { class: 'tn-td-m' }), opts.onRow && h('th', { class: 'tn-td-go' }))),
+      h('thead', null, h('tr', null, opts.status && h('th', { class: 'tn-td-status', 'aria-label': 'Status' }), wideCols.map(headCell), metrics.length ? h('th', { class: 'tn-td-metrics' }) : null, tagCols.length ? h('th', { class: 'tn-td-tags' }) : null, h('th', { class: 'tn-td-m' }), opts.onRow && h('th', { class: 'tn-td-go' }))),
       tbody), more);
     drawMore();
     watchMore();

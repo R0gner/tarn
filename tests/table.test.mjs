@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { metricLayout, metricTemplate, metricNeed, isBlankValue, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, keepOrder, firstDir, sortedShown, headNeed } from '../js/table-data.js';
+import { wideColumns, metricLayout, metricTemplate, metricNeed, isBlankValue, listPlaces, listLabelled, sortChoices, nextSort, pickSort, flipSort, opensRow, keepOrder, firstDir, sortedShown, headNeed } from '../js/table-data.js';
 
 test('list places: defaults of 0.10 stay (title, last right-aligned value, rest sub)', () => {
   assert.deepEqual(listPlaces([{}, {}, { align: 'right' }, { align: 'right' }]), ['title', 'sub', 'sub', 'value']);
@@ -109,6 +109,9 @@ test('keepOrder: shown rows keep their place while values overtake each other; g
 });
 test('tags role: a tags column is a place of its own; sortList: false keeps a column out of the phone sort list, a wide header still sorts', () => {
   assert.deepEqual(listPlaces([{ mobile: 'title' }, { mobile: 'tags' }, { mobile: 'tags' }, { align: 'right', mobile: 'metric' }]), ['title', 'tags', 'tags', 'metric']);
+  // 0.43: a suffix stays a suffix (the year after the title); the first column is still the title, a right-aligned suffix is never the value
+  assert.deepEqual(listPlaces([{}, { align: 'right', mobile: 'suffix' }, { align: 'right', mobile: 'value' }, { align: 'right', mobile: 'metric' }]), ['title', 'suffix', 'value', 'metric']);
+  assert.deepEqual(listPlaces([{}, { align: 'right', mobile: 'suffix' }]), ['title', 'suffix']);
   assert.deepEqual(listPlaces([{}, { mobile: 'tags' }, { align: 'right' }]), ['title', 'tags', 'value']);   // tags does not take the value place
   const cols = [{ key: 'name', label: 'Name' }, { key: 'src', label: 'Source', sortList: false }, { key: 'rate', label: 'Rate', align: 'right' }, { key: 'hid', label: 'Added', hidden: true }];
   assert.deepEqual(sortChoices(cols, null).map((c) => c.key), ['name', 'rate', 'hid']);
@@ -130,4 +133,11 @@ test('headNeed: the wide head needs its parts, the gaps between them and its pad
   assert.equal(headNeed([180, 0, 120], 8, 0), 308);   // a hidden part takes no room and no gap
   assert.equal(headNeed([100.2, 50.3], 0, 0), 151);   // rounded up: a fraction too little would cut the last part
   assert.equal(headNeed([], 8, 24), 24);
+});
+
+test('wideColumns: wide: false leaves out a chip, measurement or sub-line column of the wide table, never one drawn in its own cell (0.43)', () => {
+  const cols = [{ key: 'a', mobile: 'title', wide: false }, { key: 'b', mobile: 'tags', wide: false }, { key: 'c', mobile: 'metric', wide: false },
+    { key: 'd', mobile: 'sub', wide: false }, { key: 'e', mobile: 'value', wide: false }, { key: 'f', mobile: 'action', wide: false },
+    { key: 'g', mobile: 'suffix', wide: false }, { key: 'h', mobile: 'tags' }, { key: 'i', mobile: 'hide', wide: false }];
+  assert.deepEqual(wideColumns(cols).map((c) => c.key), ['a', 'e', 'f', 'g', 'h', 'i']);
 });

@@ -116,7 +116,7 @@ mediaRail(rows.slice(0, 20), card, { title: t('books.new'), count: rows.length, 
 ```js
 table({
   columns: [{ key, label, get?, render?, align?: 'right', width?, mono?, wrap?, sortable?: true,
-             mobile?: 'title' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide', short?, listLabel?, optional?, firstDir?, hidden?, sortList? }],
+             mobile?: 'title' | 'suffix' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide', short?, listLabel?, optional?, firstDir?, hidden?, sortList?, wide? }],
   rows, rowKey?, onRow?, status?: (row) => Status, sort?: { key, dir }, onSort?, selected?: key,
   empty?: 'text', caption?, pageSize?: 50, sortBar?: true, order?: 'sort' | 'keep',
 })  // → element with .update({ rows, selected, resort? }), .getSort(), .setSort(s), .sortColumns(), .isList()
@@ -128,6 +128,12 @@ table({
 - It becomes a list (`.is-list`) when the container is narrower than 600 px or the columns no longer fit. `mobile` assigns a column its place
   there; without it the first column is the title, the last right-aligned one the value (unless a column is a `metric`), the rest the sub line (joined with “·”).
   The title takes up to two lines before it ends in “…”.
+- **A suffix** (`mobile: 'suffix'`, 0.43): a short, quiet fact right after the title on its line – the year after a film's or book's name, a version
+  after a package. In list mode it stands inside the title cell (in its two-line clamp, never alone on a line of its own), in a wide table it is a
+  normal column. Not for anything long or that must be read in full: that is the sub line or a chip.
+- **The value in a row with measurements** (0.43): a column `mobile: 'value'` stands on the title's first line, right of it (left of a toggle and
+  the chevron) – a rating beside a book's name. Before 0.43 it had no place in that row and fell into a line of its own below the chips. verify
+  rule `first-line`.
 - **A thing with measurements** (services, containers, processes, devices: a name, a state, two to four numbers, maybe a toggle) – the one recommended row:
   `status` for the dot (its name is the state, so no “running” text beside it); the measurements `mobile: 'metric'` – in list mode they stand under
   the title over the full width as label + value pairs in a fixed column order (CPU at the same place in every row; `short` is the label there, e.g.
@@ -176,6 +182,9 @@ table({
 - `whenSorted: true` (0.22): a column the list row does not show (`mobile: 'hide'`, or `hidden` with a `render`) appears labelled in the row while the list
   is sorted by it – at the end of the chips line, right-aligned (a list without chips: first in the sub line). Who sorts the torrent list by size sees
   “Size 61.9 GB” in every row; otherwise the row keeps its three measurements. Not for the default sort (every row would carry it all the time).
+- `wide: false` (0.43): the opposite of `mobile: 'hide'` – a chip, measurement or sub-line value only the list row shows; the wide table has no column
+  for it. For what a phone row needs and a wide table has no room for (the sources of a thing as chips beside many other columns). Title, suffix,
+  value and toggle are drawn in their own cell and keep it. Pure part: `wideColumns` in `js/table-data.js`.
 - `sortList: false` (0.21): the column is not offered in the phone's sort list (a `tableHead`'s sort sheet and the table's own sort bar) – for what a phone
   filters rather than sorts (a state, an area, a source); a wide table's header still sorts by it. Together with `hidden: true` the sheet can offer exactly
   the keys that make sense (name, rates, ratio, size, “Seeders”, “Leechers”, added).

@@ -1,7 +1,7 @@
 // @ts-check
 // tarn · table: pure parts of the list mode (places of the columns, labels, sort choices). No DOM; unit tests tests/table.test.mjs.
 
-/** @typedef {'title' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide'} ListPlace */
+/** @typedef {'title' | 'suffix' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide'} ListPlace */
 
 /**
  * Place of every column in list mode. Explicit `mobile` wins. Without it: the first column is the title; if no column is a `metric`,
@@ -18,6 +18,17 @@ export function listPlaces(cols) {
     for (let i = p.length - 1; i >= 0; i--) if (cols[i].align === 'right' && !p[i]) { p[i] = 'value'; break; }
   }
   return p.map((x) => x ?? 'sub');
+}
+
+/**
+ * The columns a wide table draws (0.43): every column except one with `wide: false` whose list place is drawn apart from its own cell (a chip,
+ * a measurement, a sub-line value) – that one only the list row shows. Title, suffix, value and action are drawn in their own cell, so they stay.
+ * @template {{ mobile?: ListPlace, wide?: boolean }} C
+ * @param {C[]} cols columns with their list place already set
+ * @returns {C[]}
+ */
+export function wideColumns(cols) {
+  return cols.filter((c) => c.wide !== false || !(c.mobile === 'tags' || c.mobile === 'metric' || c.mobile === 'sub'));
 }
 
 /**

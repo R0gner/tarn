@@ -656,6 +656,8 @@ th.is-sorted { color: var(--tn-text); }
    pushed the title under the value on a narrow phone) */
 .tn-table-wrap.is-list .tn-table td[data-m="title"] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; grid-area: title; overflow: hidden; white-space: normal; overflow-wrap: break-word; min-width: 0; }
 .tn-table-wrap.is-list .tn-table td[data-m="value"] { display: block; grid-area: value; text-align: right; white-space: nowrap; }
+/* a suffix (0.43): a short quiet fact right after the title, inside its cell and its two-line clamp (the year after a film's name) */
+.tn-td-suffix { margin-inline-start: var(--tn-s2); color: var(--tn-text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tn-table-wrap.is-list .tn-table td.tn-td-m { display: block; grid-area: sub; font-size: var(--tn-fs-label); color: var(--tn-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tn-table-wrap.is-list .tn-table td.tn-td-m:empty { display: none; }
 /* chips of the tags columns (0.21): side by side, wrapping, no separator between them; the line only exists when a row has a chip */
@@ -681,24 +683,30 @@ th.is-sorted { color: var(--tn-text); }
    in a fixed order (CPU at the same place in every row), a toggle on the right; the dot stands at the title's first line; a row that opens a detail
    keeps its chevron at the far right, the toggle left of it (0.25: without it a phone row did not say that a tap opens anything) */
 .tn-table-wrap.is-list.has-metrics .tn-table tbody tr {
-  grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "st title act" ". met met" ". sub sub";
+  grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "st title value act" ". met met met" ". sub sub sub";
   row-gap: var(--tn-sp-2); align-items: center; padding-block: var(--tn-s2);
 }
 /* a control in a row is drawn small (it must not make the title line taller); on touch its target stays 44 px (core.css .tn-iconbtn::before) */
 .tn-table td[data-m="action"] .tn-iconbtn { width: max(var(--tn-sz-28), var(--tn-target-min)); height: max(var(--tn-sz-28), var(--tn-target-min)); }
 /* a row that opens something keeps its symbol on the phone too: the chevron (detail, 0.25) or the link symbol (another view) right of the toggle */
-.tn-table-wrap.is-list.has-metrics.tn-table-click .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "st title act go" ". met met met" ". sub sub sub"; }
+.tn-table-wrap.is-list.has-metrics.tn-table-click .tn-table tbody tr { grid-template-columns: auto minmax(0, 1fr) auto auto auto; grid-template-areas: "st title value act go" ". met met met met" ". sub sub sub sub"; }
 /* a row with measurements: its first line is as tall as the toggle (it has the room: the measurements follow below); the title's first line, the dot
    and the chevron are centred on the toggle (0.37) – a second title line goes below, the toggle stays at the first */
-.tn-table-wrap.is-list.has-metrics .tn-table :is(td[data-m="title"], td[data-m="status"], td.tn-td-go) { align-self: start; }
+/* a value (mobile: 'value') stands on that line too, right of the title (0.43; before it had no place in this grid and fell into a line of its own
+   below the measurements) */
+.tn-table-wrap.is-list.has-metrics .tn-table :is(td[data-m="title"], td[data-m="value"], td[data-m="status"], td.tn-td-go) { align-self: start; }
 .tn-table-wrap.is-list.has-metrics .tn-table :is(td[data-m="status"], td.tn-td-go) { height: var(--tn-sz-1lh); }
-.tn-table-wrap.is-list.has-metrics.has-action .tn-table :is(td[data-m="title"], td[data-m="status"], td.tn-td-go) { margin-top: calc((max(var(--tn-sz-28), var(--tn-target-min)) - var(--tn-sz-1lh)) / 2); }
-.tn-table-wrap.is-list.has-metrics .tn-table td[data-m="action"] { align-self: start; }
+/* the value is one line high too, its content centred on it: a mark beside a number (inline-flex on the text baseline) made the line 3 px taller */
+.tn-table-wrap.is-list.has-metrics .tn-table td[data-m="value"] { display: flex; align-items: center; justify-content: flex-end; height: var(--tn-sz-1lh); }
+.tn-table-wrap.is-list.has-metrics.has-action .tn-table :is(td[data-m="title"], td[data-m="value"], td[data-m="status"], td.tn-td-go) { margin-top: calc((max(var(--tn-sz-28), var(--tn-target-min)) - var(--tn-sz-1lh)) / 2); }
+/* the cell is as tall as a toggle there, so a smaller mark (a check) is centred on the same line as a toggle would be (0.43: a mark sat at the top
+   of the line, 6 px above the title's first line) */
+.tn-table-wrap.is-list.has-metrics .tn-table td[data-m="action"] { align-self: start; min-height: max(var(--tn-sz-28), var(--tn-target-min)); }
 /* chevron beside a toggle on touch: the toggle's 44 px target reaches 8 px past its edge, so the chevron moves 8 px further right; the strip right of
    the target (gap + chevron + row padding) stays ≥ 40 px for a tap on the row (360 px phone: 32 px with the normal gap) */
 @media (pointer: coarse) { .tn-table-wrap.is-list.has-action.tn-table-click .tn-table td.tn-td-go { margin-left: var(--tn-s5); } }
-.tn-table-wrap.is-list.has-metrics.has-tags .tn-table tbody tr { grid-template-areas: "st title act" ". met met" ". tags tags" ". sub sub"; }
-.tn-table-wrap.is-list.has-metrics.has-tags.tn-table-click .tn-table tbody tr { grid-template-areas: "st title act go" ". met met met" ". tags tags tags" ". sub sub sub"; }
+.tn-table-wrap.is-list.has-metrics.has-tags .tn-table tbody tr { grid-template-areas: "st title value act" ". met met met" ". tags tags tags" ". sub sub sub"; }
+.tn-table-wrap.is-list.has-metrics.has-tags.tn-table-click .tn-table tbody tr { grid-template-areas: "st title value act go" ". met met met met" ". tags tags tags tags" ". sub sub sub sub"; }
 /* one template for the whole list (table.js sets --tn-met-tracks from the widest label + value of every measurement): the same measurement at the
    same x in every row; more measurements than fit wrap to a second line of the same grid; a value longer than its cell moves below its label (never cut) */
 .tn-table-wrap.is-list .tn-table td.tn-td-metrics { display: grid; grid-area: met; grid-template-columns: var(--tn-met-tracks, repeat(3, minmax(0, 1fr))); gap: var(--tn-sp-2) var(--tn-s3); align-items: first baseline; }

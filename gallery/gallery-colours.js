@@ -14,6 +14,15 @@ const noop = () => {};
 // invented categories: the sources of a file list, the board fixes their order; one more source appears later and takes its hash
 const SOURCES = ['alpha.example', 'beta.example', 'gamma.example', 'delta.example'];
 const colorOf = categoryPalette({ order: SOURCES, fixed: { 'archive.example': 'brown' } });
+// a shelf of books for the dense row: the year after the title, the rating on its line, two measurements, chips in their colours, a check
+const FORMATS = { Hardcover: 'teal', Paperback: 'cyan', Audio: 'magenta' };
+const BOOKS = [
+  { id: 'b-1', title: 'The Quiet Harbour', year: 1987, rating: 4.5, pages: 412, size: '2.1 MB', shelf: 'alpha.example', format: 'Hardcover', loan: false, read: true },
+  { id: 'b-2', title: 'Northern Letters from a Lighthouse Keeper, Collected and Annotated', year: 2003, rating: null, pages: 968, size: '6.4 MB', shelf: 'beta.example', format: 'Paperback', loan: true, read: false },
+  { id: 'b-3', title: 'Salt Atlas', year: 1962, rating: 3, pages: 188, size: '640 KB', shelf: 'gamma.example', format: 'Audio', loan: false, read: true },
+  { id: 'b-4', title: 'Copper Season', year: 2019, rating: 5, pages: 301, size: '1.4 MB', shelf: 'archive.example', format: 'Hardcover', loan: false, read: false },
+];
+const ratingCell = (b) => (b.rating == null ? null : tags(mark('star-filled', { tone: 'rating', label: `Rating ${b.rating}` }), h('span', { class: 'tn-num', 'aria-hidden': 'true' }, String(b.rating))));
 const ROWS = [
   { id: 'r-1', name: 'survey-2026-north.tar', source: 'beta.example', kind: 'Archive', size: '61.9 GB', done: true },
   { id: 'r-2', name: 'site-photos-october', source: 'alpha.example', kind: 'Images', size: '14.2 GB', done: false },
@@ -95,6 +104,29 @@ iconButton('check', { label: t('…'), pressed, tone: 'ok', onToggle })   // a r
   { key: 'done', label: 'Done', mobile: 'action', render: (r) => r.done ? mark('check', { tone: 'ok', label: t('…') }) : null },
   { key: 'source', label: 'Source', mobile: 'tags', render: (r) => tag(r.source, { color: colorOf(r.source) }) },
   { key: 'kind', label: 'Kind', mobile: 'tags', render: (r) => tag(r.kind, { key: r.kind }) },
+], rows })`),
+    section('A dense row: a suffix, a value, measurements, chips', {}, card({ flush: true }, table({
+      columns: [
+        { key: 'title', label: 'Title', mobile: 'title' },
+        { key: 'year', label: 'Year', align: 'right', mobile: 'suffix' },
+        { key: 'rating', label: 'Rating', align: 'right', mobile: 'value', render: ratingCell },
+        { key: 'pages', label: 'Pages', align: 'right', mobile: 'metric' },
+        { key: 'size', label: 'Size', align: 'right', mobile: 'metric', get: (b) => b.size },
+        { key: 'shelf', label: 'Source', mobile: 'tags', wide: false, render: (b) => tag(b.shelf, { color: colorOf(b.shelf) }) },
+        { key: 'format', label: 'Format', mobile: 'tags', render: (b) => tag(b.format, { color: FORMATS[b.format] }) },
+        { key: 'loan', label: 'Loan', mobile: 'tags', sortable: false, render: (b) => (b.loan ? badge('On loan', { tone: 'warn' }) : null) },
+        { key: 'read', label: 'Read', sortable: false, mobile: 'action', render: (b) => (b.read ? mark('check', { tone: 'ok', label: 'Read' }) : null) },
+      ],
+      rows: BOOKS, rowKey: (b) => b.id, caption: 'Books', onRow: (b) => toast(b.title),
+    }))),
+    code(`table({ columns: [
+  { key: 'title', label: 'Title', mobile: 'title' },
+  { key: 'year', label: 'Year', mobile: 'suffix' },        // phone: quiet, right after the title on its line; a wide table: its own column
+  { key: 'rating', label: 'Rating', mobile: 'value', render: (b) => tags(mark('star-filled', { tone: 'rating', label }), b.rating) },   // on the title's line
+  { key: 'pages', label: 'Pages', mobile: 'metric' },      // the measurement line
+  { key: 'format', label: 'Format', mobile: 'tags', render: (b) => tag(b.format, { color: colorOf(b.format) }) },   // the chips line
+  { key: 'source', label: 'Source', mobile: 'tags', wide: false, render: … },   // a chip only the phone row shows: no column in a wide table
+  { key: 'read', label: 'Read', mobile: 'action', render: (b) => b.read ? mark('check', { tone: 'ok', label: t('…') }) : null },
 ], rows })`),
   ];
 }

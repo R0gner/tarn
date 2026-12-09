@@ -59,6 +59,13 @@ export const MUTANTS = [
     css: '.tn-table-wrap.is-list.has-metrics .tn-table tbody tr > td[data-m="action"] { align-self: center !important; grid-row: 1 / -1 !important; }',
   },
   {
+    // 0.43: a row's value in a list row with measurements has no place in the grid again (before 0.43: an area the template does not name) – it
+    // falls into a line of its own below the measurements and chips, the row grows by a line
+    id: 'value-own-line',
+    page: 'gallery', views: ['colours'], sizes: ['phone'], expect: ['first-line'],
+    css: '.tn-table-wrap.is-list.has-metrics .tn-table tbody tr > td[data-m="value"] { grid-area: gone !important; }',
+  },
+  {
     // 0.37 (FUN-239): the row's own state name is dropped – the dot says the kit's “OK” where the board says “Seeding”
     id: 'table-status-name-lost',
     check: 'overlay', scenarios: ['table-status-name'], sizes: ['phone'], expect: ['overlay-behaviour'],

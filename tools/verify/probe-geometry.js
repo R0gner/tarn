@@ -10,7 +10,7 @@
 //   tiles-ragged  a row of tiles() does not end at the grid's right edge (empty cell, narrow last tile)
 //   wrap-sub   a row sub line with wrapSub is cut off or ends in an ellipsis
 //   icon       a symbol drawn with a name the kit does not have (icon() marks it data-icon-missing; it would be an empty box)
-//   first-line a toggle in a list row with measurements (table column mobile: 'action') is not centred on the title's first line (0.37)
+//   first-line a toggle (table column mobile: 'action') or a value (mobile: 'value', 0.43) in a list row with measurements is not centred on the title's first line (0.37)
 //   row-middle a toggle in a plain list row (no measurements) is not in the middle of the row (0.39: a season's check sat at its first line)
 //   metric-cut a measurement (label or value, .tn-lv-k / .tn-lv-v) is cut: its content is wider than its box
 //   toolbar-title  phone 360–599 px: the toolbar's view title is cut off (the toolbar is crowded)
@@ -132,6 +132,22 @@
     const lineMid = line.top + line.height / 2, c = ctl.getBoundingClientRect(), mid = (c.top + c.bottom) / 2;
     const d = mid - lineMid;
     if (Math.abs(d) > Math.max(2, lh * 0.15)) push(findings, { rule: 'first-line', sel: `${desc(td.parentElement)} > ${desc(td)}`, where: where(td), px: Math.round(Math.abs(d) * 10) / 10, text: `the row's toggle is ${Math.round(Math.abs(d))} px ${d > 0 ? 'below' : 'above'} the title's first line (“${first.nodeValue.trim().slice(0, 24)}”)`, rect: R(c), el: ctl });
+  }
+
+  /* ---- first-line (0.43): a row's value (mobile: 'value') in a list row with measurements stands on the title's first line too, right of it –
+     before 0.43 it had no place in that grid and fell into a line of its own below the measurements and chips (a book list's rating sat under its chips) ---- */
+  for (const td of document.querySelectorAll('.tn-table-wrap.is-list.has-metrics .tn-table tbody tr > td[data-m="value"]')) {
+    const title = td.parentElement.querySelector(':scope > td[data-m="title"]');
+    if (!title || ignored(td) || !visible(td) || !visible(title) || !td.textContent.trim()) continue;
+    const tw = document.createTreeWalker(title, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+    const first = tw.nextNode();
+    if (!first) continue;
+    const rg = document.createRange(); rg.selectNodeContents(first);
+    const line = [...rg.getClientRects()].filter((r) => r.width > 0.5 && r.height > 0.5)[0];
+    if (!line) continue;
+    const lh = parseFloat(getComputedStyle(title).lineHeight) || line.height;
+    const c = td.getBoundingClientRect(), d = (c.top + c.bottom) / 2 - (line.top + line.height / 2);
+    if (Math.abs(d) > Math.max(2, lh * 0.15)) push(findings, { rule: 'first-line', sel: `${desc(td.parentElement)} > ${desc(td)}`, where: where(td), px: Math.round(Math.abs(d) * 10) / 10, text: `the row's value is ${Math.round(Math.abs(d))} px ${d > 0 ? 'below' : 'above'} the title's first line (“${first.nodeValue.trim().slice(0, 24)}”)`, rect: R(c), el: td });
   }
 
   /* ---- row-middle: in a plain list row (no measurements) the toggle stands in the middle of the row, like the chevron – a check is the row's state
