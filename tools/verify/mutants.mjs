@@ -263,6 +263,18 @@ export const MUTANTS = [
     css: '.tn-segpane-swipe:has(.tn-card-bleed) { margin-inline: calc(-2 * var(--tn-page-x)) !important; }',
   },
   {
+    // 0.47.2 (hero): a bleed hero in a swipe pane cut off by the pane's sideways clip (the fault of 0.47.0–0.47.1)
+    id: 'segpane-clips-hero-bleed',
+    check: 'overlay', scenarios: ['segpane-hero-bleed'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-segpane-swipe:has(.tn-hero-bleed) { margin-inline: 0 !important; padding-inline: 0 !important; }',
+  },
+  {
+    // 0.47.2 (hero): the swipe pane that holds a bleed hero reaches beyond the screen
+    id: 'segpane-hero-bleed-too-far',
+    check: 'overlay', scenarios: ['segpane-hero-bleed'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-segpane-swipe:has(.tn-hero-bleed) { margin-inline: calc(-2 * var(--tn-page-x)) !important; }',
+  },
+  {
     // TN-26 follow-up 2: the measurement value cut with “…” again (round 9 F1: “Prozesse 1…” for 1,287, “Running since 1 min …”)
     id: 'metric-value-ellipsis',
     page: 'gallery', views: ['table'], sizes: ['phone', 'phone-s'], expect: ['metric-cut'],

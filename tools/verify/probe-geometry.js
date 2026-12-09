@@ -239,9 +239,10 @@
     const right = r.right - pr.right, left = pr.left - r.left, bottom = r.bottom - pr.bottom;
     /* card({ bleed }) (0.19) reaches the screen edge on a phone on purpose: it may stick out sideways by the page edge (--tn-page-x) and no
        further, only below 600 px viewport width and never beyond the viewport (mutants bleed-too-far, bleed-desktop, segpane-bleed-too-far) */
-    /* the same for a swipe pane that holds a bleed card (0.23): it reaches the screen edges so that its clip does not cut the card off */
+    /* the same for a swipe pane that holds a bleed card (0.23) or a bleed hero (0.47.2, hero): it reaches the screen edges so that its clip does
+       not cut the card or the picture off (mutants segpane-clips-bleed, segpane-clips-hero-bleed) */
     /* and for the track of mediaRail({ bleed }) (0.30): the row of cards reaches the screen edges the same way (mutants rail-bleed-too-far, rail-bleed-desktop) */
-    const bleeds = el.classList.contains('tn-card-bleed') || (el.classList.contains('tn-segpane-swipe') && !!el.querySelector('.tn-card-bleed'))
+    const bleeds = el.classList.contains('tn-card-bleed') || (el.classList.contains('tn-segpane-swipe') && !!el.querySelector('.tn-card-bleed, .tn-hero-bleed'))
       || (el.classList.contains('tn-mrail-track') && !!el.closest('.tn-mrail-bleed'))
       || el.classList.contains('tn-hero-bleed');   /* and hero({ bleed }) (0.42): the picture reaches the screen edges (mutants hero-bleed-too-far, hero-bleed-desktop) */
     const edge = bleeds && innerWidth < 600 ? (parseFloat(s.getPropertyValue('--tn-page-x')) || 0) : 0;

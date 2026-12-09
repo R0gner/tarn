@@ -3,6 +3,15 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.47.2
+
+verify accepts the swipe pane of a bleed hero as well: its geometry check, a new overlay scenario and two mutants cover it.
+
+### Fixed
+- **verify, the swipe pane of a bleed hero** (0.47.2): the geometry check now treats a swipe pane that holds `.tn-hero-bleed` as bleed, like the
+  pane of a bleed card; the new overlay scenario `segpane-hero-bleed` checks that the picture reaches both screen edges, is not cut off and the
+  pane stays on the screen; the mutants `segpane-clips-hero-bleed` and `segpane-hero-bleed-too-far` prove both cases.
+
 ## 0.47.1
 
 A bleed hero in a swipe pane reaches the screen edges.

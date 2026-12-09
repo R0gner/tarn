@@ -392,6 +392,31 @@ export const SCENARIOS = [
       if (s.sw > s.w) left.push(`the page scrolls sideways (${s.sw} > ${s.w})`);
       return left;
     } },
+  { id: 'segpane-hero-bleed', page: 'gallery', hash: 'controls', overlay: '.g-hero-bleed-probe', focus: false, when: (sz) => sz.w < 600,   // bleed is phone only
+    // 0.47.2 (hero): the same for a bleed hero – a page-level swipe pane (segmented({ pane, swipe })) with hero({ bleed: true }) inside.
+    // The pane clips sideways for its neighbour; the picture must still reach both screen edges, and the pane itself no further than the screen.
+    // The demo is moved to the top of the view (siblings hidden), a bleed hero built from the kit's classes goes into its pane, its picture 120 px high.
+    open: (io) => io.eval(`(() => {
+      const set = document.querySelector('.g-swipe'); const content = document.querySelector('.tn-content');
+      for (const c of [...content.children]) c.style.display = 'none';
+      content.prepend(set);
+      const hero = document.createElement('section'); hero.className = 'tn-hero tn-hero-bleed g-hero-bleed-probe';
+      const inner = document.createElement('div'); inner.className = 'tn-hero-in';
+      const media = document.createElement('div'); media.className = 'tn-hero-media'; media.style.height = '120px';
+      inner.append(media); hero.append(inner); set.querySelector('.tn-segpane-body').prepend(hero); scrollTo(0, 0); return null; })()`),
+    assert: async (io) => {
+      const left = [];
+      const s = await io.eval(`(() => { const c = document.querySelector('.g-hero-bleed-probe').getBoundingClientRect();
+        const p = document.querySelector('.g-swipe .tn-segpane').getBoundingClientRect(); const y = c.top + c.height / 2;
+        const hit = (x) => !!document.elementFromPoint(x, y)?.closest('.g-hero-bleed-probe');
+        return { cl: Math.round(c.left), cr: Math.round(c.right), w: innerWidth, pl: Math.round(p.left), pr: Math.round(p.right),
+          atLeft: hit(2), atRight: hit(innerWidth - 3), sw: document.scrollingElement.scrollWidth }; })()`);
+      if (s.cl > 0 || s.cr < s.w) left.push(`the bleed hero in the swipe pane does not reach the screen edges (${s.cl}…${s.cr} of 0…${s.w})`);
+      if (!s.atLeft || !s.atRight) left.push(`the bleed hero is cut off by the swipe pane (visible at the left edge: ${s.atLeft}, at the right edge: ${s.atRight})`);
+      if (s.pl < 0 || s.pr > s.w) left.push(`the swipe pane reaches beyond the screen (${s.pl}…${s.pr} of 0…${s.w})`);
+      if (s.sw > s.w) left.push(`the page scrolls sideways (${s.sw} > ${s.w})`);
+      return left;
+    } },
   // ---- Back by levels (createApp back: 'levels', js/levels.js): the real browser history, driven with taps and history.back() ----
   { id: 'back-views', page: 'board', hash: 'overview', overlay: '.tn-nav-item.is-active', focus: false, when: (sz) => sz.w >= 1000,
     // three view changes, then one Back: the default view; the history grew by one entry at most
