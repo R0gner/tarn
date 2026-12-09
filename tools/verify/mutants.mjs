@@ -764,6 +764,12 @@ export const MUTANTS = [
     patch: [{ file: 'js/media.js', from: '  lazyAlong(track);\n', to: '' }],
   },
   {
+    // 0.41 mediaRail(): mandatory snapping on touch ends a flick's coast at the next card (about half as far) – the row feels as if it stopped
+    id: 'media-rail-snaps-touch',
+    check: 'overlay', scenarios: ['media-rail'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-mrail-track { scroll-snap-type: x mandatory !important; }',
+  },
+  {
     // 0.30 mediaRail(): overflow-x auto alone makes overflow-y auto; a card a few px taller than the row's box (here a negative margin) then lets a
     // vertical swipe on the row move the row instead of the page
     id: 'media-rail-scrolls-vertically',

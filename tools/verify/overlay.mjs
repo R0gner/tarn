@@ -1211,6 +1211,17 @@ export const SCENARIOS = [
     // a row's state with the board's own name (0.37, FUN-239: the Heimkino torrent list said “OK” on the phone where its column says “Seeding”):
     // table({ status: (r) => ({ tone, label }) }) – the list row's dot is named by the label, a plain tone keeps the kit's name
     open: (io) => io.until(`(document.querySelector('.g-bleed .tn-table-wrap tbody')?.rows.length || 0) >= 3`, 3000),
+        // a flick coasts on after the finger lifts, like the page vertically (0.41): no snapping on touch – mandatory snapping ended the coast at
+        // the next snap point, about half as far (120 px in 60 ms: 405 px with it, 756 px without), and a slow swipe jumped a whole card
+        const rail = `document.querySelector('.g-rail-new .tn-mrail-track')`;
+        await io.eval(`(() => { const t = ${rail}; t.scrollLeft = 0; t.scrollIntoView({ block: 'center', behavior: 'instant' }); return null; })()`);
+        await io.settle();
+        const f = await io.eval(`(() => { const t = ${rail}, b = t.getBoundingClientRect(); return { x: Math.round(b.left + b.width * 0.8), y: Math.round(b.top + b.height * 0.4), snap: getComputedStyle(t).scrollSnapType, max: t.scrollWidth - t.clientWidth }; })()`);
+        await io.flick(f.x, f.y, -120, 60);
+        await io.until(`(() => { const t = ${rail}; const x = t.scrollLeft; return new Promise((r) => setTimeout(() => r(x > 0 && t.scrollLeft === x), 150)); })()`, 3000);
+        const coast = Math.round(await io.eval(`${rail}.scrollLeft`)) - 120;
+        if (f.snap !== 'none') left.push(`on touch the row snaps (scroll-snap-type ${f.snap}): a flick stops at the next card instead of coasting on`);
+        if (f.max > 1000 && coast < 600) left.push(`a flick of 120 px coasts on only ${coast} px after the finger lifts (600 px expected, like the page vertically)`);
     assert: async (io) => {
       const r = await io.eval(`(() => { const w = document.querySelector('.g-bleed .tn-table-wrap');
         const named = [...w.querySelectorAll('tbody tr')].map((tr) => [tr.querySelector('.tn-td-status .tn-dot')?.getAttribute('aria-label') || '', tr.querySelector('.tn-td-status .tn-dot')?.className || '']);
@@ -2695,6 +2706,13 @@ const STATE_JS = (sel, focus) => `(() => {
   const modal = [...document.querySelectorAll('dialog:modal')].pop();   // the topmost one is the one opened last
   const d = (e) => e ? e.tagName.toLowerCase() + (e.classList.length ? '.' + [...e.classList].slice(0, 2).join('.') : '') : 'nothing';
   el.setAttribute('data-verify-hit', 'overlay');
+    async flick(x, y, dx, ms) { // a short fast sideways flick: dx px in ms, with event times (the browser's fling speed comes from them, not from the wall clock)
+      const t0 = Date.now() / 1000, n = 6;
+      const ev = (type, i) => page.send('Input.dispatchTouchEvent', { type, timestamp: t0 + (ms * i) / n / 1000, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x + (dx * i) / n), y, id: 0 }] });
+      await ev('touchStart', 0);
+      for (let i = 1; i <= n; i++) { await sleep(ms / n); await ev('touchMove', i); }
+      await ev('touchEnd', n);
+    },
   return {
     top: !!hit && (hit === el || el.contains(hit)), hit: d(hit),
     inert: !!el.closest('[inert]') || (!!modal && !modal.contains(el)), modal: modal ? d(modal) : null,

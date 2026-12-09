@@ -757,7 +757,7 @@ function viewStates() {
     demo('imageStrip() and openImageViewer()', `imageStrip(item.images.map((p) => ({ src: '/api/img/' + p, alt })))   // [] or null draws nothing (returns null)
 openImageViewer(images, { index: 2, onClose: (reason, index) => … })   // carousel swipe, arrow keys; pinch, double tap 1×/2×/3.5×; x, Esc, tap beside, swipe down, Back close`,
       h('div', { class: 'g-stage-col' },
-        state('several images: scrolls sideways, tap opens the viewer', imageStrip(PHOTOS)),
+        state('several images: scrolls sideways (a flick coasts on), tap opens the viewer', imageStrip(PHOTOS)),
         state('one image', imageStrip(PHOTOS.slice(0, 1))),
         state('a thumbnail that does not load', imageStrip([PHOTOS[1], 'data:image/png;base64,AA=='])),
         state(`empty list: nothing (${normalizeImages([]).length} images)`, imageStrip([])),

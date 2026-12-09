@@ -1,5 +1,5 @@
 // @ts-check
-// tarn · images: imageStrip() – a row of thumbnails of the same height that scrolls sideways (scroll snap); a tap opens openImageViewer() – the
+// tarn · images: imageStrip() – a row of thumbnails of the same height that scrolls sideways (scroll snap with a mouse); a tap opens openImageViewer() – the
 // images large above everything (a modal dialog in the top layer, like sheets). The viewer is a carousel: every image is a slide on one track that
 // follows the finger, so the neighbour slides in while you drag and the track settles on release. The neighbours are loaded and decoded ahead.
 // Zoom: pinch about the fingers' centre, double tap (double click) steps 1× → 2× → 3.5× → 1× at the tapped spot, the wheel zooms at the pointer;

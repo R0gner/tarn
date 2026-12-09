@@ -154,7 +154,8 @@ card({ flush: true, bleed: true }, head, mediaGrid(rows, (b) => mediaCard({ … 
         { id: 'g-mgrid-load', key: (b) => b.id, label: 'Loaded books', more: true, load: (offset) => Promise.resolve({ items: SHELF.slice(offset, offset + 4), more: offset + 4 < 12 }) }))),
       section('Empty', {}, card({ flush: true }, mediaGrid([], noop, { empty: 'No books on this shelf' }))))),
     demo('mediaRail()', `mediaRail(items, (x) => mediaCard({ … }), { title: 'Devices', count: items.length, onTitle: () => app.go('devices'), go: 'view' })
-// one line that scrolls sideways and snaps to a card; with a mouse the arrows beside the title page through it (gone when everything fits)
+// one line that scrolls sideways; with a mouse it snaps to a card and the arrows beside the title page through it (gone when everything fits),
+// on touch a flick coasts on like the page does vertically (no snapping)
 // bleed: true at page level reaches the phone's screen edges; width: 180 sets the card width (default 150, 16:9: 260; a phone 64 %)`,
       mediaRail(DEVICES, (d) => mediaCard({ ratio: '16:9', image: d.photo, title: d.name, lines: [d.room], key: d.id, onClick: noop }),
         { title: 'Devices', count: DEVICES.length, onTitle: noop, className: 'g-rail-dev' }),

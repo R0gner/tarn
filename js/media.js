@@ -1,7 +1,7 @@
 // @ts-check
 // tarn · media: things with a picture (a book, a film, a device, a person). mediaCard() is one thing upright – the picture in a fixed aspect
 // ratio, the title and a few lines below it; mediaGrid() lays cards out as a grid that grows while the reader scrolls (growList's engine);
-// mediaRail() is a titled row of cards that scrolls sideways (snap, arrow buttons with a mouse). The bookkeeping lives in media-data.js.
+// mediaRail() is a titled row of cards that scrolls sideways (snap and arrow buttons with a mouse; on touch no snap, a flick coasts on). The bookkeeping lives in media-data.js.
 import './locales/shell.js';   // shell texts
 import { h, cls, tokenMs } from './dom.js';
 import { t } from './i18n.js';
@@ -152,7 +152,7 @@ export function mediaGrid(items, card, o = {}) {
 }
 
 /**
- * A titled row of cards that scrolls sideways: it snaps to a card, with a mouse two arrow buttons beside the title page through it (hidden
+ * A titled row of cards that scrolls sideways: with a mouse it snaps to a card (on touch a flick coasts on), two arrow buttons beside the title page through it (hidden
  * when everything fits, disabled at an end), Left/Right/Home/End move the focus. It never scrolls vertically, and a vertical swipe on it scrolls
  * the page. The pictures load when they come near the visible area. All its cards are drawn (a row is a short list).
  * mediaRail(items, (x) => mediaCard({ … }), { title: 'New', count: items.length, onTitle: () => app.go('catalog'), go: 'view' })
