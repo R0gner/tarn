@@ -187,8 +187,8 @@ card({ flush: true, bleed: true }, head, mediaGrid(rows, (b) => mediaCard({ … 
         { id: 'g-mgrid-load', key: (b) => b.id, label: 'Loaded books', more: true, load: (offset) => Promise.resolve({ items: SHELF.slice(offset, offset + 4), more: offset + 4 < 12 }) }))),
       section('Empty', {}, card({ flush: true }, mediaGrid([], noop, { empty: 'No books on this shelf' }))))),
     demo('mediaRail()', `mediaRail(items, (x) => mediaCard({ … }), { title: 'Devices', count: items.length, onTitle: () => app.go('devices'), go: 'view' })
-// one line that scrolls sideways; with a mouse it snaps to a card and the arrows beside the title page through it (gone when everything fits),
-// on touch a flick coasts on like the page does vertically (no snapping)
+// one line that scrolls sideways; with a mouse it snaps to a card and two round arrows over its edges page through it (with a mouse they fade in
+// while the row is hovered, on a touch screen they stay; gone when everything fits), on touch a flick coasts on like the page does vertically
 // bleed: true at page level reaches the phone's screen edges; width: 180 sets the card width (default 150, 16:9: 260; a phone 64 %)`,
       mediaRail(DEVICES, (d) => mediaCard({ ratio: '16:9', image: d.photo, title: d.name, lines: [d.room], key: d.id, onClick: noop }),
         { title: 'Devices', count: DEVICES.length, onTitle: noop, className: 'g-rail-dev' }),
@@ -196,7 +196,7 @@ card({ flush: true, bleed: true }, head, mediaGrid(rows, (b) => mediaCard({ … 
         { title: 'Authors', count: AUTHORS.length, label: 'Authors', width: 120 }),
       mediaRail(SHELF.slice(0, 3), (b) => bookCard(ctx, b, { action: false }), { title: 'Fits without scrolling' }),
       mediaRail([], noop, { title: 'Empty row', empty: 'Nothing here yet' })),
-    demo('imageStrip()', `imageStrip(images, { label: 'Devices' })   // a row of thumbnails; at tablet/desktop width two arrow buttons above it page through the row
+    demo('imageStrip()', `imageStrip(images, { label: 'Devices' })   // a row of thumbnails with the same two round arrows over its left and right edge
 // a tap opens the viewer; on a phone without a fine pointer the finger scrolls the row (a flick coasts on) and the arrows are gone
 imageStrip(images, { column: true })   // the image page: no arrows, the images large one under the other`,
       state('twelve photos: the arrows page through the row, a tap opens the viewer',

@@ -1,5 +1,5 @@
 # gallery #/media · phone 390×844 · dunkel
-div.tn-app @0,0 392x10360
+div.tn-app @0,0 392x10376
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 392x10360
         svg.tn-icon @-268,1096 16x16
         span.tn-ellipsis "Buy a switch" @-244,1092 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x10360
+  div.tn-main @0,0 392x10376
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
@@ -96,194 +96,194 @@ div.tn-app @0,0 392x10360
       div.tn-gs @344,4 40x40
         button.tn-iconbtn.tn-gs-btn "Search the shelf" @344,4 40x40
           svg.tn-icon @356,16 16x16
-    main.tn-content @0,48 392x10312
+    main.tn-content @0,48 392x10328
       section.tn-section.tn-mrail.tn-mrail-bleed @12,60 368x240
         header.tn-section-head @12,60 368x24
-          h2.tn-section-title @16,64 356x16
+          h2.tn-section-title @16,64 364x16
             button.tn-mrail-more @16,64 112x16
               span.tn-ellipsis "New on the shelf" @16,64 92x16
               span.tn-go @112,64 16x16
                 svg.tn-icon @112,64 16x16
             span.tn-section-count "16" @136,64 16x16
-          div.tn-section-actions @376,72 0x0
-        div.tn-mrail-track [list] "New on the shelf" @0,92 392x208
-          div.tn-mcard [listitem] @12,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @12,92 96x208
-              span.tn-mcard-media @12,92 96x144
-                img.tn-mcard-img @12,92 96x144
-              span.tn-mcard-cap @12,244 92x56
-                span.tn-mcard-title.tn-clamp "The Quiet Harbour" @12,244 92x36
-                span.tn-mcard-line.tn-ellipsis "1951" @12,284 92x16
-            span.tn-mcard-action @76,96 28x28
-              button.tn-iconbtn "Bookmark The Quiet Harbour" @76,96 28x28
-                svg.tn-icon @84,104 16x16
-          div.tn-mcard [listitem] @116,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @116,92 96x208
-              span.tn-mcard-media @116,92 96x144
-                img.tn-mcard-img @116,92 96x144
-                span.tn-mcard-corner "3.5 / 5" @120,212 48x20
-              span.tn-mcard-cap @116,244 92x56
-                span.tn-mcard-title.tn-clamp "The Northern Machine" @116,244 92x36
-                span.tn-mcard-line.tn-ellipsis "1988" @116,284 92x16
-            span.tn-mcard-action @180,96 28x28
-              button.tn-iconbtn "Bookmark The Northern Machine" @180,96 28x28
-                svg.tn-icon @188,104 16x16
-          div.tn-mcard [listitem] @220,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @220,92 96x208
-              span.tn-mcard-media @220,92 96x144
-                img.tn-mcard-img @220,92 96x144
-                span.tn-mcard-corner "5 / 5" @224,212 36x20
-              span.tn-mcard-cap @220,244 92x56
-                span.tn-mcard-title.tn-clamp "The Paper Atlas" @220,244 92x36
-                span.tn-mcard-line.tn-ellipsis "2025" @220,284 92x16
-            span.tn-mcard-action @284,96 28x28
-              button.tn-iconbtn "Bookmark The Paper Atlas" @284,96 28x28
-                svg.tn-icon @292,104 16x16
-          div.tn-mcard [listitem] @324,92 96x188
-            button.tn-mcard-body.tn-mcard-btn @324,92 96x188
-              span.tn-mcard-media @324,92 96x144
-                img.tn-mcard-img @324,92 96x144
-                span.tn-mcard-badge @328,96 52x20
-                  span.tn-badge.tn-badge-warn "On loan" @328,96 52x20
-                span.tn-mcard-corner "3 / 5" @328,212 36x20
-              span.tn-mcard-cap @324,244 92x36
-                span.tn-mcard-title.tn-clamp "The Salt Road" @324,244 92x20
-                span.tn-mcard-line.tn-ellipsis "1987" @324,264 92x16
-            span.tn-mcard-action @388,96 28x28
-              button.tn-iconbtn "Bookmark The Salt Road" @388,96 28x28
-                svg.tn-icon @396,104 16x16
-          div.tn-mcard [listitem] @428,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @428,92 96x208
-              span.tn-mcard-media @428,92 96x144
-                img.tn-mcard-img @428,92 96x144
-                span.tn-mcard-corner "4.5 / 5" @432,212 48x20
-              span.tn-mcard-cap @428,244 92x56
-                span.tn-mcard-title.tn-clamp "The Glass Letters" @428,244 92x36
-                span.tn-mcard-line.tn-ellipsis "2024" @428,284 92x16
-            span.tn-mcard-action @492,96 28x28
-              button.tn-iconbtn "Bookmark The Glass Letters" @492,96 28x28
-                svg.tn-icon @500,104 16x16
-          div.tn-mcard [listitem] @532,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @532,92 96x208
-              span.tn-mcard-media @532,92 96x144
-                img.tn-mcard-img @532,92 96x144
-                span.tn-mcard-corner "2.5 / 5" @536,212 48x20
-              span.tn-mcard-cap @532,244 92x56
-                span.tn-mcard-title.tn-clamp "The Hidden Archive" @532,244 92x36
-                span.tn-mcard-line.tn-ellipsis "1986" @532,284 92x16
-            span.tn-mcard-action @596,96 28x28
-              button.tn-iconbtn "Bookmark The Hidden Archive" @596,96 28x28
-                svg.tn-icon @604,104 16x16
-          div.tn-mcard [listitem] @636,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @636,92 96x208
-              span.tn-mcard-media @636,92 96x144
-                img.tn-mcard-img @636,92 96x144
-                span.tn-mcard-corner "4 / 5" @640,212 36x20
-              span.tn-mcard-cap @636,244 92x56
-                span.tn-mcard-title.tn-clamp "The Last House" @636,244 92x36
-                span.tn-mcard-line.tn-ellipsis "2023" @636,284 92x16
-            span.tn-mcard-action @700,96 28x28
-              button.tn-iconbtn "Bookmark The Last House" @700,96 28x28
-                svg.tn-icon @708,104 16x16
-          div.tn-mcard [listitem] @740,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @740,92 96x208
-              span.tn-mcard-media @740,92 96x144
-                img.tn-mcard-img @740,92 96x144
-              span.tn-mcard-cap @740,244 92x56
-                span.tn-mcard-title.tn-clamp "The Winter Garden" @740,244 92x36
-                span.tn-mcard-line.tn-ellipsis "1985" @740,284 92x16
-            span.tn-mcard-action @804,96 28x28
-              button.tn-iconbtn "Bookmark The Winter Garden" @804,96 28x28
-                svg.tn-icon @812,104 16x16
-          div.tn-mcard [listitem] @844,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @844,92 96x208
-              span.tn-mcard-media @844,92 96x144
-                img.tn-mcard-img @844,92 96x144
-                span.tn-mcard-corner "3.5 / 5" @848,212 48x20
-              span.tn-mcard-cap @844,244 92x56
-                span.tn-mcard-title.tn-clamp "The Copper Season" @844,244 92x36
-                span.tn-mcard-line.tn-ellipsis "2022" @844,284 92x16
-            span.tn-mcard-action @908,96 28x28
-              button.tn-iconbtn "Bookmark The Copper Season" @908,96 28x28
-                svg.tn-icon @916,104 16x16
-          div.tn-mcard [listitem] @948,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @948,92 96x208
-              span.tn-mcard-media @948,92 96x144
-                img.tn-mcard-img @948,92 96x144
-                span.tn-mcard-corner "5 / 5" @952,212 36x20
-              span.tn-mcard-cap @948,244 92x56
-                span.tn-mcard-title.tn-clamp "The Open Lights" @948,244 92x36
-                span.tn-mcard-line.tn-ellipsis "1984" @948,284 92x16
-            span.tn-mcard-action @1012,96 28x28
-              button.tn-iconbtn "Bookmark The Open Lights" @1012,96 28x28
-                svg.tn-icon @1020,104 16x16
-          div.tn-mcard [listitem] @1052,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @1052,92 96x208
-              span.tn-mcard-media @1052,92 96x144
-                img.tn-mcard-img @1052,92 96x144
-                span.tn-mcard-badge @1056,96 52x20
-                  span.tn-badge.tn-badge-warn "On loan" @1056,96 52x20
-                span.tn-mcard-corner "3 / 5" @1056,212 36x20
-              span.tn-mcard-cap @1052,244 92x56
-                span.tn-mcard-title.tn-clamp "The Silent Island" @1052,244 92x36
-                span.tn-mcard-line.tn-ellipsis "2021" @1052,284 92x16
-            span.tn-mcard-action @1116,96 28x28
-              button.tn-iconbtn "Bookmark The Silent Island" @1116,96 28x28
-                svg.tn-icon @1124,104 16x16
-          div.tn-mcard [listitem] @1156,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @1156,92 96x208
-              span.tn-mcard-media @1156,92 96x144
-                img.tn-mcard-img @1156,92 96x144
-                span.tn-mcard-corner "4.5 / 5" @1160,212 48x20
-              span.tn-mcard-cap @1156,244 92x56
-                span.tn-mcard-title.tn-clamp "The Long River" @1156,244 92x36
-                span.tn-mcard-line.tn-ellipsis "1983" @1156,284 92x16
-            span.tn-mcard-action @1220,96 28x28
-              button.tn-iconbtn "Bookmark The Long River" @1220,96 28x28
-                svg.tn-icon @1228,104 16x16
-          div.tn-mcard [listitem] @1260,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @1260,92 96x208
-              span.tn-mcard-media @1260,92 96x144
-                img.tn-mcard-img @1260,92 96x144
-                span.tn-mcard-corner "2.5 / 5" @1264,212 48x20
-              span.tn-mcard-cap @1260,244 92x56
-                span.tn-mcard-title.tn-clamp "The Quiet Garden" @1260,244 92x36
-                span.tn-mcard-line.tn-ellipsis "2020" @1260,284 92x16
-            span.tn-mcard-action @1324,96 28x28
-              button.tn-iconbtn "Bookmark The Quiet Garden" @1324,96 28x28
-                svg.tn-icon @1332,104 16x16
-          div.tn-mcard [listitem] @1364,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @1364,92 96x208
-              span.tn-mcard-media @1364,92 96x144
-                img.tn-mcard-img @1364,92 96x144
-                span.tn-mcard-corner "4 / 5" @1368,212 36x20
-              span.tn-mcard-cap @1364,244 92x56
-                span.tn-mcard-title.tn-clamp "The Northern Season" @1364,244 92x36
-                span.tn-mcard-line.tn-ellipsis "1982" @1364,284 92x16
-            span.tn-mcard-action @1428,96 28x28
-              button.tn-iconbtn "Bookmark The Northern Season" @1428,96 28x28
-                svg.tn-icon @1436,104 16x16
-          div.tn-mcard [listitem] @1468,92 96x208
-            button.tn-mcard-body.tn-mcard-btn @1468,92 96x208
-              span.tn-mcard-media @1468,92 96x144
-                img.tn-mcard-img @1468,92 96x144
-              span.tn-mcard-cap @1468,244 92x56
-                span.tn-mcard-title.tn-clamp "The Paper Lights" @1468,244 92x36
-                span.tn-mcard-line.tn-ellipsis "2019" @1468,284 92x16
-            span.tn-mcard-action @1532,96 28x28
-              button.tn-iconbtn "Bookmark The Paper Lights" @1532,96 28x28
-                svg.tn-icon @1540,104 16x16
-          div.tn-mcard [listitem] @1572,92 96x188
-            button.tn-mcard-body.tn-mcard-btn @1572,92 96x188
-              span.tn-mcard-media @1572,92 96x144
-                img.tn-mcard-img @1572,92 96x144
-                span.tn-mcard-corner "3.5 / 5" @1576,212 48x20
-              span.tn-mcard-cap @1572,244 92x36
-                span.tn-mcard-title.tn-clamp "The Salt Island" @1572,244 92x20
-                span.tn-mcard-line.tn-ellipsis "1981" @1572,264 92x16
-            span.tn-mcard-action @1636,96 28x28
-              button.tn-iconbtn "Bookmark The Salt Island" @1636,96 28x28
-                svg.tn-icon @1644,104 16x16
+        div.tn-mrail-body @12,92 368x208
+          div.tn-mrail-track [list] "New on the shelf" @0,92 392x208
+            div.tn-mcard [listitem] @12,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @12,92 96x208
+                span.tn-mcard-media @12,92 96x144
+                  img.tn-mcard-img @12,92 96x144
+                span.tn-mcard-cap @12,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Quiet Harbour" @12,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "1951" @12,284 92x16
+              span.tn-mcard-action @76,96 28x28
+                button.tn-iconbtn "Bookmark The Quiet Harbour" @76,96 28x28
+                  svg.tn-icon @84,104 16x16
+            div.tn-mcard [listitem] @116,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @116,92 96x208
+                span.tn-mcard-media @116,92 96x144
+                  img.tn-mcard-img @116,92 96x144
+                  span.tn-mcard-corner "3.5 / 5" @120,212 48x20
+                span.tn-mcard-cap @116,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Northern Machine" @116,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "1988" @116,284 92x16
+              span.tn-mcard-action @180,96 28x28
+                button.tn-iconbtn "Bookmark The Northern Machine" @180,96 28x28
+                  svg.tn-icon @188,104 16x16
+            div.tn-mcard [listitem] @220,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @220,92 96x208
+                span.tn-mcard-media @220,92 96x144
+                  img.tn-mcard-img @220,92 96x144
+                  span.tn-mcard-corner "5 / 5" @224,212 36x20
+                span.tn-mcard-cap @220,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Paper Atlas" @220,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "2025" @220,284 92x16
+              span.tn-mcard-action @284,96 28x28
+                button.tn-iconbtn "Bookmark The Paper Atlas" @284,96 28x28
+                  svg.tn-icon @292,104 16x16
+            div.tn-mcard [listitem] @324,92 96x188
+              button.tn-mcard-body.tn-mcard-btn @324,92 96x188
+                span.tn-mcard-media @324,92 96x144
+                  img.tn-mcard-img @324,92 96x144
+                  span.tn-mcard-badge @328,96 52x20
+                    span.tn-badge.tn-badge-warn "On loan" @328,96 52x20
+                  span.tn-mcard-corner "3 / 5" @328,212 36x20
+                span.tn-mcard-cap @324,244 92x36
+                  span.tn-mcard-title.tn-clamp "The Salt Road" @324,244 92x20
+                  span.tn-mcard-line.tn-ellipsis "1987" @324,264 92x16
+              span.tn-mcard-action @388,96 28x28
+                button.tn-iconbtn "Bookmark The Salt Road" @388,96 28x28
+                  svg.tn-icon @396,104 16x16
+            div.tn-mcard [listitem] @428,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @428,92 96x208
+                span.tn-mcard-media @428,92 96x144
+                  img.tn-mcard-img @428,92 96x144
+                  span.tn-mcard-corner "4.5 / 5" @432,212 48x20
+                span.tn-mcard-cap @428,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Glass Letters" @428,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "2024" @428,284 92x16
+              span.tn-mcard-action @492,96 28x28
+                button.tn-iconbtn "Bookmark The Glass Letters" @492,96 28x28
+                  svg.tn-icon @500,104 16x16
+            div.tn-mcard [listitem] @532,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @532,92 96x208
+                span.tn-mcard-media @532,92 96x144
+                  img.tn-mcard-img @532,92 96x144
+                  span.tn-mcard-corner "2.5 / 5" @536,212 48x20
+                span.tn-mcard-cap @532,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Hidden Archive" @532,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "1986" @532,284 92x16
+              span.tn-mcard-action @596,96 28x28
+                button.tn-iconbtn "Bookmark The Hidden Archive" @596,96 28x28
+                  svg.tn-icon @604,104 16x16
+            div.tn-mcard [listitem] @636,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @636,92 96x208
+                span.tn-mcard-media @636,92 96x144
+                  img.tn-mcard-img @636,92 96x144
+                  span.tn-mcard-corner "4 / 5" @640,212 36x20
+                span.tn-mcard-cap @636,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Last House" @636,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "2023" @636,284 92x16
+              span.tn-mcard-action @700,96 28x28
+                button.tn-iconbtn "Bookmark The Last House" @700,96 28x28
+                  svg.tn-icon @708,104 16x16
+            div.tn-mcard [listitem] @740,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @740,92 96x208
+                span.tn-mcard-media @740,92 96x144
+                  img.tn-mcard-img @740,92 96x144
+                span.tn-mcard-cap @740,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Winter Garden" @740,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "1985" @740,284 92x16
+              span.tn-mcard-action @804,96 28x28
+                button.tn-iconbtn "Bookmark The Winter Garden" @804,96 28x28
+                  svg.tn-icon @812,104 16x16
+            div.tn-mcard [listitem] @844,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @844,92 96x208
+                span.tn-mcard-media @844,92 96x144
+                  img.tn-mcard-img @844,92 96x144
+                  span.tn-mcard-corner "3.5 / 5" @848,212 48x20
+                span.tn-mcard-cap @844,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Copper Season" @844,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "2022" @844,284 92x16
+              span.tn-mcard-action @908,96 28x28
+                button.tn-iconbtn "Bookmark The Copper Season" @908,96 28x28
+                  svg.tn-icon @916,104 16x16
+            div.tn-mcard [listitem] @948,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @948,92 96x208
+                span.tn-mcard-media @948,92 96x144
+                  img.tn-mcard-img @948,92 96x144
+                  span.tn-mcard-corner "5 / 5" @952,212 36x20
+                span.tn-mcard-cap @948,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Open Lights" @948,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "1984" @948,284 92x16
+              span.tn-mcard-action @1012,96 28x28
+                button.tn-iconbtn "Bookmark The Open Lights" @1012,96 28x28
+                  svg.tn-icon @1020,104 16x16
+            div.tn-mcard [listitem] @1052,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @1052,92 96x208
+                span.tn-mcard-media @1052,92 96x144
+                  img.tn-mcard-img @1052,92 96x144
+                  span.tn-mcard-badge @1056,96 52x20
+                    span.tn-badge.tn-badge-warn "On loan" @1056,96 52x20
+                  span.tn-mcard-corner "3 / 5" @1056,212 36x20
+                span.tn-mcard-cap @1052,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Silent Island" @1052,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "2021" @1052,284 92x16
+              span.tn-mcard-action @1116,96 28x28
+                button.tn-iconbtn "Bookmark The Silent Island" @1116,96 28x28
+                  svg.tn-icon @1124,104 16x16
+            div.tn-mcard [listitem] @1156,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @1156,92 96x208
+                span.tn-mcard-media @1156,92 96x144
+                  img.tn-mcard-img @1156,92 96x144
+                  span.tn-mcard-corner "4.5 / 5" @1160,212 48x20
+                span.tn-mcard-cap @1156,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Long River" @1156,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "1983" @1156,284 92x16
+              span.tn-mcard-action @1220,96 28x28
+                button.tn-iconbtn "Bookmark The Long River" @1220,96 28x28
+                  svg.tn-icon @1228,104 16x16
+            div.tn-mcard [listitem] @1260,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @1260,92 96x208
+                span.tn-mcard-media @1260,92 96x144
+                  img.tn-mcard-img @1260,92 96x144
+                  span.tn-mcard-corner "2.5 / 5" @1264,212 48x20
+                span.tn-mcard-cap @1260,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Quiet Garden" @1260,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "2020" @1260,284 92x16
+              span.tn-mcard-action @1324,96 28x28
+                button.tn-iconbtn "Bookmark The Quiet Garden" @1324,96 28x28
+                  svg.tn-icon @1332,104 16x16
+            div.tn-mcard [listitem] @1364,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @1364,92 96x208
+                span.tn-mcard-media @1364,92 96x144
+                  img.tn-mcard-img @1364,92 96x144
+                  span.tn-mcard-corner "4 / 5" @1368,212 36x20
+                span.tn-mcard-cap @1364,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Northern Season" @1364,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "1982" @1364,284 92x16
+              span.tn-mcard-action @1428,96 28x28
+                button.tn-iconbtn "Bookmark The Northern Season" @1428,96 28x28
+                  svg.tn-icon @1436,104 16x16
+            div.tn-mcard [listitem] @1468,92 96x208
+              button.tn-mcard-body.tn-mcard-btn @1468,92 96x208
+                span.tn-mcard-media @1468,92 96x144
+                  img.tn-mcard-img @1468,92 96x144
+                span.tn-mcard-cap @1468,244 92x56
+                  span.tn-mcard-title.tn-clamp "The Paper Lights" @1468,244 92x36
+                  span.tn-mcard-line.tn-ellipsis "2019" @1468,284 92x16
+              span.tn-mcard-action @1532,96 28x28
+                button.tn-iconbtn "Bookmark The Paper Lights" @1532,96 28x28
+                  svg.tn-icon @1540,104 16x16
+            div.tn-mcard [listitem] @1572,92 96x188
+              button.tn-mcard-body.tn-mcard-btn @1572,92 96x188
+                span.tn-mcard-media @1572,92 96x144
+                  img.tn-mcard-img @1572,92 96x144
+                  span.tn-mcard-corner "3.5 / 5" @1576,212 48x20
+                span.tn-mcard-cap @1572,244 92x36
+                  span.tn-mcard-title.tn-clamp "The Salt Island" @1572,244 92x20
+                  span.tn-mcard-line.tn-ellipsis "1981" @1572,264 92x16
+              span.tn-mcard-action @1636,96 28x28
+                button.tn-iconbtn "Bookmark The Salt Island" @1636,96 28x28
+                  svg.tn-icon @1644,104 16x16
       section.tn-card @12,316 368x1364
         header.tn-card-head @12,316 364x40
           div.tn-card-heading @24,328 340x20
@@ -819,221 +819,221 @@ div.tn-app @0,0 392x10360
               div.tn-card-body @28,7000 340x60
                 div.tn-empty.tn-empty-compact @28,7000 340x60
                   div.tn-empty-title "No books on this shelf" @124,7020 140x20
-      section.tn-card @12,7088 368x984
+      section.tn-card @12,7088 368x1000
         header.tn-card-head @12,7092 364x40
           div.tn-card-heading @24,7100 340x20
             h3.tn-card-title "mediaRail()" @24,7100 340x20
-        div.tn-card-body @12,7132 364x940
+        div.tn-card-body @12,7132 364x960
           section.tn-section.tn-mrail @24,7144 340x172
             header.tn-section-head @24,7144 340x24
-              h2.tn-section-title @28,7148 328x16
+              h2.tn-section-title @28,7148 336x16
                 button.tn-mrail-more @28,7148 64x16
                   span.tn-ellipsis "Devices" @28,7148 44x16
                   span.tn-go @76,7148 16x16
                     svg.tn-icon @76,7148 16x16
                 span.tn-section-count "6" @100,7148 8x16
-              div.tn-section-actions @364,7156 0x0
-            div.tn-mrail-track [list] "Devices" @24,7176 340x140
-              div.tn-mcard [listitem] @24,7176 168x140
-                button.tn-mcard-body.tn-mcard-btn @24,7176 168x140
-                  span.tn-mcard-media @24,7176 168x92
-                    img.tn-mcard-img @28,7176 164x92
-                  span.tn-mcard-cap @24,7276 164x36
-                    span.tn-mcard-title.tn-clamp "Garage camera" @24,7276 164x20
-                    span.tn-mcard-line.tn-ellipsis "Garage" @24,7296 164x16
-              div.tn-mcard [listitem] @200,7176 168x140
-                button.tn-mcard-body.tn-mcard-btn @200,7176 168x140
-                  span.tn-mcard-media @200,7176 168x92
-                    img.tn-mcard-img @200,7176 164x92
-                  span.tn-mcard-cap @200,7276 164x36
-                    span.tn-mcard-title.tn-clamp "Hall thermostat" @200,7276 164x20
-                    span.tn-mcard-line.tn-ellipsis "Hall" @200,7296 164x16
-              div.tn-mcard [listitem] @372,7176 168x140
-                button.tn-mcard-body.tn-mcard-btn @372,7176 168x140
-                  span.tn-mcard-media @372,7176 168x92
-                    img.tn-mcard-img @376,7176 164x92
-                  span.tn-mcard-cap @372,7276 164x36
-                    span.tn-mcard-title.tn-clamp "Kitchen speaker" @372,7276 164x20
-                    span.tn-mcard-line.tn-ellipsis "Kitchen" @372,7296 164x16
-              div.tn-mcard [listitem] @548,7176 168x140
-                button.tn-mcard-body.tn-mcard-btn @548,7176 168x140
-                  span.tn-mcard-media @548,7176 168x92
-                    img.tn-mcard-img @548,7176 164x92
-                  span.tn-mcard-cap @548,7276 164x36
-                    span.tn-mcard-title.tn-clamp "Storeroom NAS" @548,7276 164x20
-                    span.tn-mcard-line.tn-ellipsis "Storeroom" @548,7296 164x16
-              div.tn-mcard [listitem] @724,7176 168x140
-                button.tn-mcard-body.tn-mcard-btn @724,7176 168x140
-                  span.tn-mcard-media @724,7176 168x92
-                    img.tn-mcard-img @724,7176 164x92
-                  span.tn-mcard-cap @724,7276 164x36
-                    span.tn-mcard-title.tn-clamp "Garden light" @724,7276 164x20
-                    span.tn-mcard-line.tn-ellipsis "Garden" @724,7296 164x16
-              div.tn-mcard [listitem] @896,7176 168x140
-                button.tn-mcard-body.tn-mcard-btn @896,7176 168x140
-                  span.tn-mcard-media @896,7176 168x92
-                    img.tn-mcard-img @896,7176 164x92
-                  span.tn-mcard-cap @896,7276 164x36
-                    span.tn-mcard-title.tn-clamp "Office printer" @896,7276 164x20
-                    span.tn-mcard-line.tn-ellipsis "Office" @896,7296 164x16
+            div.tn-mrail-body @24,7176 340x140
+              div.tn-mrail-track [list] "Devices" @24,7176 340x140
+                div.tn-mcard [listitem] @24,7176 168x140
+                  button.tn-mcard-body.tn-mcard-btn @24,7176 168x140
+                    span.tn-mcard-media @24,7176 168x92
+                      img.tn-mcard-img @28,7176 164x92
+                    span.tn-mcard-cap @24,7276 164x36
+                      span.tn-mcard-title.tn-clamp "Garage camera" @24,7276 164x20
+                      span.tn-mcard-line.tn-ellipsis "Garage" @24,7296 164x16
+                div.tn-mcard [listitem] @200,7176 168x140
+                  button.tn-mcard-body.tn-mcard-btn @200,7176 168x140
+                    span.tn-mcard-media @200,7176 168x92
+                      img.tn-mcard-img @200,7176 164x92
+                    span.tn-mcard-cap @200,7276 164x36
+                      span.tn-mcard-title.tn-clamp "Hall thermostat" @200,7276 164x20
+                      span.tn-mcard-line.tn-ellipsis "Hall" @200,7296 164x16
+                div.tn-mcard [listitem] @372,7176 168x140
+                  button.tn-mcard-body.tn-mcard-btn @372,7176 168x140
+                    span.tn-mcard-media @372,7176 168x92
+                      img.tn-mcard-img @376,7176 164x92
+                    span.tn-mcard-cap @372,7276 164x36
+                      span.tn-mcard-title.tn-clamp "Kitchen speaker" @372,7276 164x20
+                      span.tn-mcard-line.tn-ellipsis "Kitchen" @372,7296 164x16
+                div.tn-mcard [listitem] @548,7176 168x140
+                  button.tn-mcard-body.tn-mcard-btn @548,7176 168x140
+                    span.tn-mcard-media @548,7176 168x92
+                      img.tn-mcard-img @548,7176 164x92
+                    span.tn-mcard-cap @548,7276 164x36
+                      span.tn-mcard-title.tn-clamp "Storeroom NAS" @548,7276 164x20
+                      span.tn-mcard-line.tn-ellipsis "Storeroom" @548,7296 164x16
+                div.tn-mcard [listitem] @724,7176 168x140
+                  button.tn-mcard-body.tn-mcard-btn @724,7176 168x140
+                    span.tn-mcard-media @724,7176 168x92
+                      img.tn-mcard-img @724,7176 164x92
+                    span.tn-mcard-cap @724,7276 164x36
+                      span.tn-mcard-title.tn-clamp "Garden light" @724,7276 164x20
+                      span.tn-mcard-line.tn-ellipsis "Garden" @724,7296 164x16
+                div.tn-mcard [listitem] @896,7176 168x140
+                  button.tn-mcard-body.tn-mcard-btn @896,7176 168x140
+                    span.tn-mcard-media @896,7176 168x92
+                      img.tn-mcard-img @896,7176 164x92
+                    span.tn-mcard-cap @896,7276 164x36
+                      span.tn-mcard-title.tn-clamp "Office printer" @896,7276 164x20
+                      span.tn-mcard-line.tn-ellipsis "Office" @896,7296 164x16
           section.tn-section.tn-mrail @24,7324 340x152
             header.tn-section-head @24,7324 340x24
-              h2.tn-section-title "Authors" @28,7328 328x16
+              h2.tn-section-title "Authors" @28,7328 336x16
                 span.tn-section-count "8" @80,7328 8x16
-              div.tn-section-actions @364,7336 0x0
-            div.tn-mrail-track [list] "Authors" @24,7356 340x120
-              div.tn-mcard.tn-mcard-round [listitem] @24,7356 76x120
-                button.tn-mcard-body.tn-mcard-btn @24,7356 76x120
-                  span.tn-mcard-media @24,7356 76x76
-                    img.tn-mcard-img @28,7356 76x76
-                  span.tn-mcard-cap @24,7440 72x36
-                    span.tn-mcard-title.tn-ellipsis "Ada Brook" @24,7440 72x20
-                    span.tn-mcard-line.tn-ellipsis "3 books" @24,7460 72x16
-              div.tn-mcard.tn-mcard-round [listitem] @108,7356 76x120
-                button.tn-mcard-body.tn-mcard-btn @108,7356 76x120
-                  span.tn-mcard-media @108,7356 76x76
-                    img.tn-mcard-img @112,7356 76x76
-                  span.tn-mcard-cap @108,7440 72x36
-                    span.tn-mcard-title.tn-ellipsis "Ben Okafor" @108,7440 72x20
-                    span.tn-mcard-line.tn-ellipsis "8 books" @108,7460 72x16
-              div.tn-mcard.tn-mcard-round [listitem] @196,7356 76x120
-                button.tn-mcard-body.tn-mcard-btn @196,7356 76x120
-                  span.tn-mcard-media @196,7356 76x76
-                    img.tn-mcard-img @196,7356 76x76
-                  span.tn-mcard-cap @196,7440 72x36
-                    span.tn-mcard-title.tn-ellipsis "Clara Lind" @196,7440 72x20
-                    span.tn-mcard-line.tn-ellipsis "13 books" @196,7460 72x16
-              div.tn-mcard.tn-mcard-round [listitem] @280,7356 76x120
-                button.tn-mcard-body.tn-mcard-btn @280,7356 76x120
-                  span.tn-mcard-media @280,7356 76x76
-                    img.tn-mcard-img @280,7356 76x76
-                  span.tn-mcard-cap @280,7440 72x36
-                    span.tn-mcard-title.tn-ellipsis "Dev Malhotra" @280,7440 72x20
-                    span.tn-mcard-line.tn-ellipsis "7 books" @280,7460 72x16
-              div.tn-mcard.tn-mcard-round [listitem] @364,7356 76x120
-                button.tn-mcard-body.tn-mcard-btn @364,7356 76x120
-                  span.tn-mcard-media @364,7356 76x76
-                    img.tn-mcard-img @364,7356 76x76
-                  span.tn-mcard-cap @364,7440 72x36
-                    span.tn-mcard-title.tn-ellipsis "Eva Novak" @364,7440 72x20
-                    span.tn-mcard-line.tn-ellipsis "12 books" @364,7460 72x16
-              div.tn-mcard.tn-mcard-round [listitem] @448,7356 76x120
-                button.tn-mcard-body.tn-mcard-btn @448,7356 76x120
-                  span.tn-mcard-media @448,7356 76x76
-                    img.tn-mcard-img @448,7356 76x76
-                  span.tn-mcard-cap @448,7440 72x36
-                    span.tn-mcard-title.tn-ellipsis "Finn Moreau" @448,7440 72x20
-                    span.tn-mcard-line.tn-ellipsis "6 books" @448,7460 72x16
-              div.tn-mcard.tn-mcard-round [listitem] @532,7356 76x120
-                button.tn-mcard-body.tn-mcard-btn @532,7356 76x120
-                  span.tn-mcard-media.is-empty @532,7356 76x76
-                    span.tn-mcard-ph.tn-clamp.tn-clamp-4 "Grace Ito" @548,7388 52x16
-                  span.tn-mcard-cap @532,7440 72x36
-                    span.tn-mcard-title.tn-ellipsis "Grace Ito" @532,7440 72x20
-                    span.tn-mcard-line.tn-ellipsis "11 books" @532,7460 72x16
-              div.tn-mcard.tn-mcard-round [listitem] @620,7356 76x120
-                button.tn-mcard-body.tn-mcard-btn @620,7356 76x120
-                  span.tn-mcard-media @620,7356 76x76
-                    img.tn-mcard-img @620,7356 76x76
-                  span.tn-mcard-cap @620,7440 72x36
-                    span.tn-mcard-title.tn-ellipsis "Hugo Sander" @620,7440 72x20
-                    span.tn-mcard-line.tn-ellipsis "5 books" @620,7460 72x16
+            div.tn-mrail-body @24,7356 340x120
+              div.tn-mrail-track [list] "Authors" @24,7356 340x120
+                div.tn-mcard.tn-mcard-round [listitem] @24,7356 76x120
+                  button.tn-mcard-body.tn-mcard-btn @24,7356 76x120
+                    span.tn-mcard-media @24,7356 76x76
+                      img.tn-mcard-img @28,7356 76x76
+                    span.tn-mcard-cap @24,7440 72x36
+                      span.tn-mcard-title.tn-ellipsis "Ada Brook" @24,7440 72x20
+                      span.tn-mcard-line.tn-ellipsis "3 books" @24,7460 72x16
+                div.tn-mcard.tn-mcard-round [listitem] @108,7356 76x120
+                  button.tn-mcard-body.tn-mcard-btn @108,7356 76x120
+                    span.tn-mcard-media @108,7356 76x76
+                      img.tn-mcard-img @112,7356 76x76
+                    span.tn-mcard-cap @108,7440 72x36
+                      span.tn-mcard-title.tn-ellipsis "Ben Okafor" @108,7440 72x20
+                      span.tn-mcard-line.tn-ellipsis "8 books" @108,7460 72x16
+                div.tn-mcard.tn-mcard-round [listitem] @196,7356 76x120
+                  button.tn-mcard-body.tn-mcard-btn @196,7356 76x120
+                    span.tn-mcard-media @196,7356 76x76
+                      img.tn-mcard-img @196,7356 76x76
+                    span.tn-mcard-cap @196,7440 72x36
+                      span.tn-mcard-title.tn-ellipsis "Clara Lind" @196,7440 72x20
+                      span.tn-mcard-line.tn-ellipsis "13 books" @196,7460 72x16
+                div.tn-mcard.tn-mcard-round [listitem] @280,7356 76x120
+                  button.tn-mcard-body.tn-mcard-btn @280,7356 76x120
+                    span.tn-mcard-media @280,7356 76x76
+                      img.tn-mcard-img @280,7356 76x76
+                    span.tn-mcard-cap @280,7440 72x36
+                      span.tn-mcard-title.tn-ellipsis "Dev Malhotra" @280,7440 72x20
+                      span.tn-mcard-line.tn-ellipsis "7 books" @280,7460 72x16
+                div.tn-mcard.tn-mcard-round [listitem] @364,7356 76x120
+                  button.tn-mcard-body.tn-mcard-btn @364,7356 76x120
+                    span.tn-mcard-media @364,7356 76x76
+                      img.tn-mcard-img @364,7356 76x76
+                    span.tn-mcard-cap @364,7440 72x36
+                      span.tn-mcard-title.tn-ellipsis "Eva Novak" @364,7440 72x20
+                      span.tn-mcard-line.tn-ellipsis "12 books" @364,7460 72x16
+                div.tn-mcard.tn-mcard-round [listitem] @448,7356 76x120
+                  button.tn-mcard-body.tn-mcard-btn @448,7356 76x120
+                    span.tn-mcard-media @448,7356 76x76
+                      img.tn-mcard-img @448,7356 76x76
+                    span.tn-mcard-cap @448,7440 72x36
+                      span.tn-mcard-title.tn-ellipsis "Finn Moreau" @448,7440 72x20
+                      span.tn-mcard-line.tn-ellipsis "6 books" @448,7460 72x16
+                div.tn-mcard.tn-mcard-round [listitem] @532,7356 76x120
+                  button.tn-mcard-body.tn-mcard-btn @532,7356 76x120
+                    span.tn-mcard-media.is-empty @532,7356 76x76
+                      span.tn-mcard-ph.tn-clamp.tn-clamp-4 "Grace Ito" @548,7388 52x16
+                    span.tn-mcard-cap @532,7440 72x36
+                      span.tn-mcard-title.tn-ellipsis "Grace Ito" @532,7440 72x20
+                      span.tn-mcard-line.tn-ellipsis "11 books" @532,7460 72x16
+                div.tn-mcard.tn-mcard-round [listitem] @620,7356 76x120
+                  button.tn-mcard-body.tn-mcard-btn @620,7356 76x120
+                    span.tn-mcard-media @620,7356 76x76
+                      img.tn-mcard-img @620,7356 76x76
+                    span.tn-mcard-cap @620,7440 72x36
+                      span.tn-mcard-title.tn-ellipsis "Hugo Sander" @620,7440 72x20
+                      span.tn-mcard-line.tn-ellipsis "5 books" @620,7460 72x16
           section.tn-section.tn-mrail @24,7492 340x240
             header.tn-section-head @24,7492 340x24
-              h2.tn-section-title "Fits without scrolling" @28,7496 328x16
-              div.tn-section-actions @364,7504 0x0
-            div.tn-mrail-track [list] "Fits without scrolling" @24,7524 340x208
-              div.tn-mcard [listitem] @24,7524 96x208
-                button.tn-mcard-body.tn-mcard-btn @24,7524 96x208
-                  span.tn-mcard-media @24,7524 96x144
-                    img.tn-mcard-img @28,7524 96x144
-                  span.tn-mcard-cap @24,7676 92x56
-                    span.tn-mcard-title.tn-clamp "The Quiet Harbour" @24,7676 92x36
-                    span.tn-mcard-line.tn-ellipsis "1951" @24,7712 92x16
-              div.tn-mcard [listitem] @128,7524 96x208
-                button.tn-mcard-body.tn-mcard-btn @128,7524 96x208
-                  span.tn-mcard-media @128,7524 96x144
-                    img.tn-mcard-img @132,7524 96x144
-                    span.tn-mcard-corner "3.5 / 5" @136,7644 48x20
-                  span.tn-mcard-cap @128,7676 92x56
-                    span.tn-mcard-title.tn-clamp "The Northern Machine" @128,7676 92x36
-                    span.tn-mcard-line.tn-ellipsis "1988" @128,7712 92x16
-              div.tn-mcard [listitem] @232,7524 96x208
-                button.tn-mcard-body.tn-mcard-btn @232,7524 96x208
-                  span.tn-mcard-media @232,7524 96x144
-                    img.tn-mcard-img @236,7524 96x144
-                    span.tn-mcard-corner "5 / 5" @240,7644 36x20
-                  span.tn-mcard-cap @232,7676 92x56
-                    span.tn-mcard-title.tn-clamp "The Paper Atlas" @232,7676 92x36
-                    span.tn-mcard-line.tn-ellipsis "2025" @232,7712 92x16
+              h2.tn-section-title "Fits without scrolling" @28,7496 336x16
+            div.tn-mrail-body @24,7524 340x208
+              div.tn-mrail-track [list] "Fits without scrolling" @24,7524 340x208
+                div.tn-mcard [listitem] @24,7524 96x208
+                  button.tn-mcard-body.tn-mcard-btn @24,7524 96x208
+                    span.tn-mcard-media @24,7524 96x144
+                      img.tn-mcard-img @28,7524 96x144
+                    span.tn-mcard-cap @24,7676 92x56
+                      span.tn-mcard-title.tn-clamp "The Quiet Harbour" @24,7676 92x36
+                      span.tn-mcard-line.tn-ellipsis "1951" @24,7712 92x16
+                div.tn-mcard [listitem] @128,7524 96x208
+                  button.tn-mcard-body.tn-mcard-btn @128,7524 96x208
+                    span.tn-mcard-media @128,7524 96x144
+                      img.tn-mcard-img @132,7524 96x144
+                      span.tn-mcard-corner "3.5 / 5" @136,7644 48x20
+                    span.tn-mcard-cap @128,7676 92x56
+                      span.tn-mcard-title.tn-clamp "The Northern Machine" @128,7676 92x36
+                      span.tn-mcard-line.tn-ellipsis "1988" @128,7712 92x16
+                div.tn-mcard [listitem] @232,7524 96x208
+                  button.tn-mcard-body.tn-mcard-btn @232,7524 96x208
+                    span.tn-mcard-media @232,7524 96x144
+                      img.tn-mcard-img @236,7524 96x144
+                      span.tn-mcard-corner "5 / 5" @240,7644 36x20
+                    span.tn-mcard-cap @232,7676 92x56
+                      span.tn-mcard-title.tn-clamp "The Paper Atlas" @232,7676 92x36
+                      span.tn-mcard-line.tn-ellipsis "2025" @232,7712 92x16
           section.tn-section.tn-mrail @24,7740 340x92
             header.tn-section-head @24,7740 340x24
               h2.tn-section-title "Empty row" @28,7744 336x16
             div.tn-empty.tn-empty-compact @24,7772 340x60
               div.tn-empty-title "Nothing here yet" @144,7792 104x20
-      section.tn-card @12,8088 368x384
-        header.tn-card-head @12,8092 364x40
-          div.tn-card-heading @24,8100 340x20
-            h3.tn-card-title "imageStrip()" @24,8100 340x20
-        div.tn-card-body @12,8132 364x340
-          div.tn-imgstrip-wrap @24,8144 340x104
-            ul.tn-imgstrip [list] "Devices" @24,8144 340x104
-              li.tn-imgstrip-item @28,8144 128x96
-                button.tn-imgstrip-btn "Garage camera, image 1 of 12" @28,8144 128x96
-                  img.tn-imgstrip-img @28,8148 128x96
-              li.tn-imgstrip-item @164,8144 128x96
-                button.tn-imgstrip-btn "Hall thermostat, image 2 of 12" @164,8144 128x96
-                  img.tn-imgstrip-img @164,8148 128x96
-              li.tn-imgstrip-item @300,8144 128x96
-                button.tn-imgstrip-btn "Kitchen speaker, image 3 of 12" @300,8144 128x96
-                  img.tn-imgstrip-img @300,8148 128x96
-              li.tn-imgstrip-item @436,8144 128x96
-                button.tn-imgstrip-btn "Storeroom NAS, image 4 of 12" @436,8144 128x96
-                  img.tn-imgstrip-img @436,8148 128x96
-              li.tn-imgstrip-item @572,8144 128x96
-                button.tn-imgstrip-btn "Garden light, image 5 of 12" @572,8144 128x96
-                  img.tn-imgstrip-img @572,8148 128x96
-              li.tn-imgstrip-item @708,8144 128x96
-                button.tn-imgstrip-btn "Office printer, image 6 of 12" @708,8144 128x96
-                  img.tn-imgstrip-img @708,8148 128x96
-              li.tn-imgstrip-item @844,8144 128x96
-                button.tn-imgstrip-btn "Garage camera, image 7 of 12" @844,8144 128x96
-                  img.tn-imgstrip-img @844,8148 128x96
-              li.tn-imgstrip-item @980,8144 128x96
-                button.tn-imgstrip-btn "Hall thermostat, image 8 of 12" @980,8144 128x96
-                  img.tn-imgstrip-img @980,8148 128x96
-              li.tn-imgstrip-item @1116,8144 128x96
-                button.tn-imgstrip-btn "Kitchen speaker, image 9 of 12" @1116,8144 128x96
-                  img.tn-imgstrip-img @1116,8148 128x96
-              li.tn-imgstrip-item @1252,8144 128x96
-                button.tn-imgstrip-btn "Storeroom NAS, image 10 of 12" @1252,8144 128x96
-                  img.tn-imgstrip-img @1252,8148 128x96
-              li.tn-imgstrip-item @1388,8144 128x96
-                button.tn-imgstrip-btn "Garden light, image 11 of 12" @1388,8144 128x96
-                  img.tn-imgstrip-img @1388,8148 128x96
-              li.tn-imgstrip-item @1524,8144 128x96
-                button.tn-imgstrip-btn "Office printer, image 12 of 12" @1524,8144 128x96
-                  img.tn-imgstrip-img @1524,8148 128x96
-      div.tn-stack @12,8488 368x324
-        section.tn-hero.tn-hero-bleed @0,8488 392x324
-          div.tn-hero-in @0,8488 392x324
-            button.tn-hero-media.tn-hero-btn "Show photos" @0,8488 392x220
-              img.tn-hero-img @0,8488 392x220
-      section.tn-card @12,8828 368x1520
-        header.tn-card-head @12,8828 364x40
-          div.tn-card-heading @24,8840 340x20
-            h3.tn-card-title "hero()" @24,8840 340x20
-        div.tn-card-body @12,8868 364x1476
-          section.tn-hero.is-empty @24,8880 340x192
-            div.tn-hero-in @24,8880 340x192
-              div.tn-hero-media @24,8880 340x192
-          section.tn-hero.is-empty @24,9108 340x220
-            div.tn-hero-in @24,9108 340x220
-              button.tn-hero-media.tn-hero-btn.is-empty "Show photos" @24,9108 340x192
-          section.tn-hero @24,9368 340x268
-            div.tn-hero-in @24,9368 340x268
-              button.tn-hero-media.tn-hero-btn "Open device page" @24,9368 340x192
-                img.tn-hero-img @24,9368 340x192
-          div.tn-toolrow @24,9672 340x88
-            button.tn-btn.tn-btn-default @24,9672 180x40
-            button.tn-btn.tn-btn-default @24,9720 196x40
+      section.tn-card @12,8104 368x384
+        header.tn-card-head @12,8108 364x40
+          div.tn-card-heading @24,8116 340x20
+            h3.tn-card-title "imageStrip()" @24,8116 340x20
+        div.tn-card-body @12,8148 364x340
+          div.tn-imgstrip-wrap @24,8160 340x104
+            ul.tn-imgstrip [list] "Devices" @24,8160 340x104
+              li.tn-imgstrip-item @28,8160 128x96
+                button.tn-imgstrip-btn "Garage camera, image 1 of 12" @28,8160 128x96
+                  img.tn-imgstrip-img @28,8164 128x96
+              li.tn-imgstrip-item @164,8160 128x96
+                button.tn-imgstrip-btn "Hall thermostat, image 2 of 12" @164,8160 128x96
+                  img.tn-imgstrip-img @164,8164 128x96
+              li.tn-imgstrip-item @300,8160 128x96
+                button.tn-imgstrip-btn "Kitchen speaker, image 3 of 12" @300,8160 128x96
+                  img.tn-imgstrip-img @300,8164 128x96
+              li.tn-imgstrip-item @436,8160 128x96
+                button.tn-imgstrip-btn "Storeroom NAS, image 4 of 12" @436,8160 128x96
+                  img.tn-imgstrip-img @436,8164 128x96
+              li.tn-imgstrip-item @572,8160 128x96
+                button.tn-imgstrip-btn "Garden light, image 5 of 12" @572,8160 128x96
+                  img.tn-imgstrip-img @572,8164 128x96
+              li.tn-imgstrip-item @708,8160 128x96
+                button.tn-imgstrip-btn "Office printer, image 6 of 12" @708,8160 128x96
+                  img.tn-imgstrip-img @708,8164 128x96
+              li.tn-imgstrip-item @844,8160 128x96
+                button.tn-imgstrip-btn "Garage camera, image 7 of 12" @844,8160 128x96
+                  img.tn-imgstrip-img @844,8164 128x96
+              li.tn-imgstrip-item @980,8160 128x96
+                button.tn-imgstrip-btn "Hall thermostat, image 8 of 12" @980,8160 128x96
+                  img.tn-imgstrip-img @980,8164 128x96
+              li.tn-imgstrip-item @1116,8160 128x96
+                button.tn-imgstrip-btn "Kitchen speaker, image 9 of 12" @1116,8160 128x96
+                  img.tn-imgstrip-img @1116,8164 128x96
+              li.tn-imgstrip-item @1252,8160 128x96
+                button.tn-imgstrip-btn "Storeroom NAS, image 10 of 12" @1252,8160 128x96
+                  img.tn-imgstrip-img @1252,8164 128x96
+              li.tn-imgstrip-item @1388,8160 128x96
+                button.tn-imgstrip-btn "Garden light, image 11 of 12" @1388,8160 128x96
+                  img.tn-imgstrip-img @1388,8164 128x96
+              li.tn-imgstrip-item @1524,8160 128x96
+                button.tn-imgstrip-btn "Office printer, image 12 of 12" @1524,8160 128x96
+                  img.tn-imgstrip-img @1524,8164 128x96
+      div.tn-stack @12,8504 368x324
+        section.tn-hero.tn-hero-bleed @0,8504 392x324
+          div.tn-hero-in @0,8504 392x324
+            button.tn-hero-media.tn-hero-btn "Show photos" @0,8504 392x220
+              img.tn-hero-img @0,8504 392x220
+      section.tn-card @12,8844 368x1520
+        header.tn-card-head @12,8844 364x40
+          div.tn-card-heading @24,8856 340x20
+            h3.tn-card-title "hero()" @24,8856 340x20
+        div.tn-card-body @12,8884 364x1476
+          section.tn-hero.is-empty @24,8896 340x192
+            div.tn-hero-in @24,8896 340x192
+              div.tn-hero-media @24,8896 340x192
+          section.tn-hero.is-empty @24,9128 340x220
+            div.tn-hero-in @24,9128 340x220
+              button.tn-hero-media.tn-hero-btn.is-empty "Show photos" @24,9128 340x192
+          section.tn-hero @24,9384 340x268
+            div.tn-hero-in @24,9384 340x268
+              button.tn-hero-media.tn-hero-btn "Open device page" @24,9384 340x192
+                img.tn-hero-img @24,9384 340x192
+          div.tn-toolrow @24,9688 340x88
+            button.tn-btn.tn-btn-default @24,9688 180x40
+            button.tn-btn.tn-btn-default @24,9736 196x40

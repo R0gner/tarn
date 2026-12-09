@@ -584,10 +584,9 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-card-flush .tn-mgrid { padding: var(--tn-s3); }
 
 /* mediaRail(): one line that scrolls sideways and snaps to a card; never vertically (verify rule scroll-y): overflow-y hidden, so a few px a
-   card might stick out never make the row scroll under a vertical swipe. The arrows show on every row at tablet/desktop width – also on a touch
-   screen (a touch laptop, a monitor with touch) – and on a narrow screen with a fine pointer (a mouse or trackpad still there); only a phone
-   without one keeps the finger alone. On touch the row does not snap: a flick coasts on like the page does vertically (with mandatory snapping
-   the coast ended at the next snap point, about half as far, and a slow swipe jumped a whole card; verify scenario media-rail measures it). */
+   card might stick out never make the row scroll under a vertical swipe. On touch the row does not snap: a flick coasts on like the page does
+   vertically (with mandatory snapping the coast ended at the next snap point, about half as far, and a slow swipe jumped a whole card; verify
+   scenario media-rail measures it). */
 .tn-mrail-track {
   --tn-mrail-def: var(--tn-media-w);
   position: relative; display: flex; align-items: start; gap: var(--tn-s3); min-width: 0;
@@ -597,11 +596,31 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-mrail-track[data-ratio="16:9"] { --tn-mrail-def: var(--tn-media-w-wide); }
 .tn-mrail-track > .tn-mcard { flex: none; width: var(--tn-mrail-w, var(--tn-mrail-def)); scroll-snap-align: start; }
 .tn-card-flush .tn-mrail-track { padding-inline: var(--tn-s3); scroll-padding-inline: var(--tn-s3); }
-.tn-mrail-nav, .tn-imgstrip-nav { display: flex; gap: var(--tn-s1); }
-.tn-mrail-nav[hidden], .tn-imgstrip-nav[hidden] { display: none; }
-/* 700 px is the shell's phone boundary: below it a row keeps its arrows only while a fine pointer is there (any-pointer: fine); a touch laptop
-   or a touch monitor at tablet/desktop width gets them like a mouse does (0.48) */
-@media (max-width: 699.98px) and (not (any-pointer: fine)) { .tn-mrail-nav, .tn-imgstrip-nav { display: none; } }
+.tn-mrail-body { position: relative; min-width: 0; }
+/* The arrows of a sideways row (mediaRail, a horizontal imageStrip): two round buttons on the media veil, one over the left edge of the row and one
+   over its right edge, vertically centred on the first card's picture (--tn-rail-arrow-y, measured by media.js; 50 % for a strip). They stand in the
+   row's own flow after it in the source (before the scroller, tab order first), absolutely placed so the row keeps its height. From 700 px they show
+   – also on a touch screen (a touch laptop, a monitor with touch) – and on a narrow screen while a fine pointer is there (a mouse or trackpad); only a
+   phone without one keeps the finger alone. With a mouse they fade in while the row is hovered or holds a keyboard focus (js/media.js and js/images.js
+   mark the hovered row with .is-hover, so a tap on touch never lights it), a touch screen always shows them; at an end the arrow there is disabled and
+   invisible (0.49: before, small in the heading or in a line above the strip). */
+.tn-rail-arrow {
+  position: absolute; z-index: 1; top: var(--tn-rail-arrow-y, 50%); transform: translateY(-50%);
+  width: var(--tn-rail-arrow); height: var(--tn-rail-arrow); border-radius: 50%;
+  background: var(--tn-media-veil); color: var(--tn-text-on-media);
+  opacity: 0; transition: opacity var(--tn-t-open) var(--tn-ease);
+}
+.tn-rail-arrow .tn-icon { width: var(--tn-sz-20); height: var(--tn-sz-20); }
+.tn-rail-arrow.is-hover, .tn-rail-arrow.is-down, .tn-rail-arrow.is-pressed { background: var(--tn-media-veil-hover); color: var(--tn-text-on-media); }
+@media (hover: hover) { .tn-rail-arrow:hover { background: var(--tn-media-veil-hover); color: var(--tn-text-on-media); } }
+.tn-rail-arrow[disabled] { visibility: hidden; }
+.tn-rail-prev { inset-inline-start: var(--tn-s2); }
+.tn-rail-next { inset-inline-end: var(--tn-s2); }
+.tn-mrail-body.is-hover .tn-rail-arrow, .tn-imgstrip-wrap.is-hover .tn-rail-arrow,
+.tn-mrail-body:has(:focus-visible) .tn-rail-arrow, .tn-imgstrip-wrap:has(:focus-visible) .tn-rail-arrow { opacity: 1; }
+@media (any-pointer: coarse) { .tn-rail-arrow { opacity: 1; } }
+/* 700 px is the shell's phone boundary: below it a row keeps its arrows only while a fine pointer is there (any-pointer: fine) */
+@media (max-width: 699.98px) and (not (any-pointer: fine)) { .tn-rail-arrow { display: none; } }
 @media (pointer: coarse) { .tn-mrail-track { scroll-snap-type: none; } }
 .tn-mrail-more { position: relative; display: inline-flex; align-items: center; gap: var(--tn-s1); min-width: 0; max-width: 100%; min-height: var(--tn-target-min); padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .tn-mrail-more .tn-go .tn-icon { width: var(--tn-sz-16); height: var(--tn-sz-16); }
@@ -1055,14 +1074,13 @@ dialog.tn-confirm::backdrop { background: var(--tn-scrim); }
 
 /* ============ Images (images.js): strip of thumbnails and the viewer ============
    Strip: thumbnails of the same size (4:3, cropped), sideways scrolling with scroll snap; the padding keeps the focus ring inside the scroller.
-   A horizontal strip stands in a wrapper with two arrow buttons above it (right-aligned, the same icons as mediaRail's; hidden on a phone
-   without a fine pointer, gone when everything fits) – the strip's own box stays the scroller, so no arrow lies over a picture (0.48).
+   A horizontal strip stands in a wrapper with the two round arrow buttons of mediaRail() over its left and right edge, vertically centred on the
+   thumbnails (0.49: before, a line above the strip). The wrapper is the box the arrows hang on; the strip's own box stays the scroller.
    Viewer: a modal dialog over the whole screen, always dark (color-scheme: dark turns every token inside into its dark value); a carousel of slides
    with zoom (transform only, durations from the tokens, so reduced motion makes every settle instant). */
-.tn-imgstrip-wrap { display: flex; flex-direction: column; gap: var(--tn-s1); min-width: 0; max-width: 100%; }
-.tn-imgstrip-nav { align-self: flex-end; }
+.tn-imgstrip-wrap { position: relative; min-width: 0; max-width: 100%; }
 .tn-imgstrip {
-  position: relative; display: flex; gap: var(--tn-s2); margin: 0; padding: var(--tn-sp-3); list-style: none; min-width: 0; max-width: 100%;
+  display: flex; gap: var(--tn-s2); margin: 0; padding: var(--tn-sp-3); list-style: none; min-width: 0; max-width: 100%;
   overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--tn-sp-3); scrollbar-width: thin;
 }
 .tn-imgstrip-item { flex: none; scroll-snap-align: start; }

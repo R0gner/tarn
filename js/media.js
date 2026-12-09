@@ -1,7 +1,7 @@
 // @ts-check
 // tarn · media: things with a picture (a book, a film, a device, a person). mediaCard() is one thing upright – the picture in a fixed aspect
 // ratio, the title and a few lines below it; mediaGrid() lays cards out as a grid that grows while the reader scrolls (growList's engine);
-// mediaRail() is a titled row of cards that scrolls sideways (snap and arrow buttons with a mouse; on touch no snap, a flick coasts on); hero() is
+// mediaRail() is a titled row of cards that scrolls sideways (snap and two round arrow buttons over its edges with a mouse; on touch no snap, a flick coasts on); hero() is
 // the head of a thing's page (its wide picture with the title on it, 0.42). The bookkeeping lives in media-data.js.
 import './locales/shell.js';   // shell texts
 import { h, cls, tokenMs } from './dom.js';
@@ -209,9 +209,10 @@ export function mediaGrid(items, card, o = {}) {
 }
 
 /**
- * A titled row of cards that scrolls sideways: with a mouse it snaps to a card (on touch a flick coasts on), two arrow buttons beside the title page through it (hidden
- * when everything fits, disabled at an end), Left/Right/Home/End move the focus. It never scrolls vertically, and a vertical swipe on it scrolls
- * the page. The pictures load when they come near the visible area. All its cards are drawn (a row is a short list).
+ * A titled row of cards that scrolls sideways: with a mouse it snaps to a card (on touch a flick coasts on), two round arrow buttons over its left
+ * and right edge page through it (vertically on the first card's picture; faded in while the row is hovered or focused, always on a touch screen,
+ * hidden when everything fits, disabled and invisible at an end), Left/Right/Home/End move the focus. It never scrolls vertically, and a vertical
+ * swipe on it scrolls the page. The pictures load when they come near the visible area. All its cards are drawn (a row is a short list).
  * mediaRail(items, (x) => mediaCard({ … }), { title: 'New', count: items.length, onTitle: () => app.go('catalog'), go: 'view' })
  * @template T
  * @param {T[]} items
@@ -237,14 +238,27 @@ export function mediaRail(items, card, o = {}) {
     const left = railTarget({ left: track.scrollLeft, width: track.clientWidth, max: track.scrollWidth - track.clientWidth, pad, starts }, dir);
     track.scrollTo({ left, behavior: tokenMs('--tn-t-open') > 0 ? 'smooth' : 'instant' });
   };
-  const prev = iconButton('chevron-left', { label: t('media.prev', { name }), onClick: () => page(-1) });
-  const next = iconButton('chevron-right', { label: t('media.next', { name }), onClick: () => page(1) });
-  const nav = h('span', { class: 'tn-mrail-nav' }, prev, next);
+  const prev = iconButton('chevron-left', { label: t('media.prev', { name }), onClick: () => page(-1), className: 'tn-rail-arrow tn-rail-prev' });
+  const next = iconButton('chevron-right', { label: t('media.next', { name }), onClick: () => page(1), className: 'tn-rail-arrow tn-rail-next' });
+  const body = h('div', { class: 'tn-mrail-body' }, prev, next, track);
+  /* the arrows fade in while a mouse or pen is over the row (a touch screen always shows them); a class of our own instead of :hover, so a tap on
+     touch never lights the row and a browser that reports no hover capability still reveals them on a pointer */
+  body.addEventListener('pointerenter', (e) => { if (/** @type {PointerEvent} */ (e).pointerType !== 'touch') body.classList.add('is-hover'); });
+  body.addEventListener('pointerleave', () => body.classList.remove('is-hover'));
+  /* the arrows stand on the middle of the first card's picture: measured against the row's box, as a px variable it may not know (50 % fallback) */
+  const place = () => {
+    const pic = track.querySelector('.tn-mcard-media');
+    const m = pic && pic.getBoundingClientRect(), b = body.getBoundingClientRect();
+    if (!m || m.height < 2 || b.height < 2) return;
+    const y = `${Math.round((m.top + m.height / 2 - b.top) * 10) / 10}px`;
+    if (body.style.getPropertyValue('--tn-rail-arrow-y') !== y) body.style.setProperty('--tn-rail-arrow-y', y);
+  };
   const sync = () => {
     const e = railEnds(track.scrollLeft, track.clientWidth, track.scrollWidth);
     const lost = (e.start && document.activeElement === prev) || (e.end && document.activeElement === next);
-    prev.disabled = e.start; next.disabled = e.end; nav.hidden = e.start && e.end;
-    if (lost && !nav.hidden) (e.start ? next : prev).focus({ preventScroll: true });   // the focus stays on the arrow that still works
+    prev.disabled = e.start; next.disabled = e.end;   // disabled and invisible (css/components.css) at an end
+    if (lost && !(e.start && e.end)) (e.start ? next : prev).focus({ preventScroll: true });   // the focus stays on the arrow that still works
+    place();
   };
   lazyAlong(track);
   /* the row keeps its place when the page it stands on is taken out and put back (0.37, FUN-239): a subpage replaces the view's node, Back shows the
@@ -262,5 +276,5 @@ export function mediaRail(items, card, o = {}) {
     e.preventDefault();
     focusCard(cards[to]);
   });
-  return section(title, { count, info, onTitle, go, actions: nav, className: cls('tn-mrail', bleed && 'tn-mrail-bleed', className) }, track);
+  return section(title, { count, info, onTitle, go, className: cls('tn-mrail', bleed && 'tn-mrail-bleed', className) }, body);
 }

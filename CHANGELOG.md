@@ -3,6 +3,34 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.49.0
+
+The two arrow buttons of a sideways row and of an image strip stand over the row's edges again: round, 44 px (48 comfortable), vertically on the first picture, faded in while a mouse hovers the row and always there on touch.
+
+### Changed
+- **`mediaRail()` and a horizontal `imageStrip()` put their arrows over the row again.** Two round buttons (`tn-rail-arrow`, 44 px compact and
+  48 px comfortable, on the media veil) sit `position: absolute` in a wrapper around the scroller – `.tn-mrail-body` in `mediaRail()`, the existing
+  `div.tn-imgstrip-wrap` for the strip – over the row's left and right edge (`--tn-s2` inset), vertically on the middle of the first card's picture
+  (`--tn-rail-arrow-y`, measured by `js/media.js`; the strip uses 50 %). The heading of a row no longer carries them (`section()` gets no `actions`)
+  and the strip no longer has a line above it. With a mouse the arrows rest at opacity 0 and fade in while the row is hovered or holds a keyboard
+  focus; a touch screen (`any-pointer: coarse`) always shows them. The width rule stays: from 700 px, and below while a fine pointer is there; a
+  narrow touch screen without one has none. At an end the arrow there is `disabled` and `visibility: hidden`, so a row whose cards all fit shows
+  neither; `railTarget()`/`railEnds()` and the focus hand-over are unchanged.
+- **Removed classes:** `.tn-mrail-nav` and `.tn-imgstrip-nav` (and their `[hidden]` and display rules) are gone; `.tn-imgstrip-wrap` is no longer a
+  flex column with a line above the strip. A board that styles or targets those classes must switch to `.tn-rail-arrow` / `.tn-rail-prev` /
+  `.tn-rail-next` (and `.tn-mrail-body` for the row).
+- The arrows take their size from the new token `--tn-rail-arrow` (`var(--tn-sz-44)`, comfortable `var(--tn-sz-48)`); the symbols are 20 px, the
+  opacity transition runs on `--tn-t-open` (0 ms under reduced motion).
+### Added
+- verify scenario `media-rail` reads the new buttons (`.tn-rail-next` / `.tn-rail-prev`): the start arrow is disabled and invisible, the visible
+  arrow pages to a card's start, a row that fits shows none – and with a mouse the forward arrow has opacity 0 before the row is hovered and 1 after.
+- Scenario `rail-arrows-touch` (touch at 1440×900 and 390×844) now checks where the arrows sit: the forward arrow lies inside the track's box, over
+  its right half, vertically on the first picture, not in the row's heading, and a hit in its middle reaches it; after one step the back arrow
+  mirrors it on the left. On touch the forward arrow is fully visible without a hover.
+- Mutants `rail-arrows-in-head` (the arrows fall out of the row into the flow above it), `rail-arrows-always-on-mouse` (the arrows never rest
+  invisible) and `rail-arrows-hover-only-on-touch` (a touch screen would have to hover to see them); `rail-arrows-hidden-on-touch` targets `.tn-rail-arrow`.
+- Gallery “Cards with pictures”: the demo texts describe the new place and visibility of the arrows.
+
 ## 0.48.0
 
 Anchored menus and popovers stay in the area of their trigger and begin at its left edge, every input pop-up holds the page, and sideways rows show their arrows on a touch screen at tablet and desktop width.

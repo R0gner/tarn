@@ -35,8 +35,9 @@ const WHEEL_ZOOM = 0.002;
 
 /**
  * A row of thumbnails that scrolls sideways. Every thumbnail is a button "Image n of m" that opens the viewer at that image; arrow keys move the
- * focus along the row. A horizontal row stands in a wrapper with two arrow buttons above it, right-aligned: they page about one visible width
- * (disabled at the ends, gone when everything fits, only a phone without a fine pointer shows none). An empty list draws nothing (returns null).
+ * focus along the row. A horizontal row stands in a wrapper with the two round arrow buttons of mediaRail() over its left and right edge (vertically
+ * centred on the thumbnails): they page about one visible width (disabled and invisible at the ends, always shown on a touch screen, faded in with a
+ * mouse, none on a phone without a fine pointer). An empty list draws nothing (returns null).
  * With `column: true` the images lie large one under the other at the full content width, each in its own aspect ratio and never cropped (an image
  * page): a known `width`/`height` reserves its space before it loads, otherwise a calm 16:9 surface does until the image is there; from the third
  * image on they load lazily. Up/Down move the focus, a tap opens the viewer at that image. On a wide screen the column stops at the width at which
@@ -100,19 +101,22 @@ export function imageStrip(images, opts = {}) {
     const left = railTarget({ left: ul.scrollLeft, width: ul.clientWidth, max: ul.scrollWidth - ul.clientWidth, pad, starts }, dir);
     ul.scrollTo({ left, behavior: tokenMs('--tn-t-open') > 0 ? 'smooth' : 'instant' });
   };
-  const prev = iconButton('chevron-left', { label: t('media.prev', { name }), onClick: () => page(-1) });
-  const next = iconButton('chevron-right', { label: t('media.next', { name }), onClick: () => page(1) });
-  const nav = h('span', { class: 'tn-imgstrip-nav' }, prev, next);
+  const prev = iconButton('chevron-left', { label: t('media.prev', { name }), onClick: () => page(-1), className: 'tn-rail-arrow tn-rail-prev' });
+  const next = iconButton('chevron-right', { label: t('media.next', { name }), onClick: () => page(1), className: 'tn-rail-arrow tn-rail-next' });
   const sync = () => {
     const e = railEnds(ul.scrollLeft, ul.clientWidth, ul.scrollWidth);
     const lost = (e.start && document.activeElement === prev) || (e.end && document.activeElement === next);
-    prev.disabled = e.start; next.disabled = e.end; nav.hidden = e.start && e.end;
-    if (lost && !nav.hidden) (e.start ? next : prev).focus({ preventScroll: true });   // the focus stays on the arrow that still works
+    prev.disabled = e.start; next.disabled = e.end;   // disabled and invisible (css/components.css) at an end
+    if (lost && !(e.start && e.end)) (e.start ? next : prev).focus({ preventScroll: true });   // the focus stays on the arrow that still works
   };
   ul.addEventListener('scroll', sync, { passive: true });
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sync).observe(ul);
   sync();
-  return h('div', { class: 'tn-imgstrip-wrap' }, nav, ul);
+  const wrap = h('div', { class: 'tn-imgstrip-wrap' }, prev, next, ul);
+  /* as in mediaRail(): the arrows fade in while a mouse or pen is over the strip, a touch screen always shows them */
+  wrap.addEventListener('pointerenter', (e) => { if (/** @type {PointerEvent} */ (e).pointerType !== 'touch') wrap.classList.add('is-hover'); });
+  wrap.addEventListener('pointerleave', () => wrap.classList.remove('is-hover'));
+  return wrap;
 }
 
 /**

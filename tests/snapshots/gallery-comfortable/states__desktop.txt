@@ -173,6 +173,10 @@ div.tn-app @0,0 1424x6620
             h3.tn-card-title "imageStrip() and openImageViewer()" @316,1156 1072x24
         div.tn-card-body @300,1196 1104x4416
           div.tn-imgstrip-wrap @316,1212 836x104
+            button.tn-iconbtn.tn-rail-arrow.tn-rail-prev "Previous in Images" @328,1240 48x48
+              svg.tn-icon @344,1252 20x20
+            button.tn-iconbtn.tn-rail-arrow.tn-rail-next "Next in Images" @1092,1240 48x48
+              svg.tn-icon @1108,1252 20x20
             ul.tn-imgstrip [list] "Images" @316,1212 836x104
               li.tn-imgstrip-item @320,1216 128x96
                 button.tn-imgstrip-btn "Front view, image 1 of 6" @320,1216 128x96
@@ -206,11 +210,19 @@ div.tn-app @0,0 1424x6620
               button.tn-imgstrip-btn "Living room, image 4 of 4" @316,4216 1072x804
                 img.tn-imgstrip-img @320,4216 1068x800
           div.tn-imgstrip-wrap @316,5060 136x104
+            button.tn-iconbtn.tn-rail-arrow.tn-rail-prev "Previous in Images" @328,5088 48x48
+              svg.tn-icon @344,5100 20x20
+            button.tn-iconbtn.tn-rail-arrow.tn-rail-next "Next in Images" @392,5088 48x48
+              svg.tn-icon @408,5100 20x20
             ul.tn-imgstrip [list] "Images" @316,5060 136x104
               li.tn-imgstrip-item @320,5064 128x96
                 button.tn-imgstrip-btn "Front view, image 1 of 1" @320,5064 128x96
                   img.tn-imgstrip-img @324,5064 128x96
           div.tn-imgstrip-wrap @316,5204 276x104
+            button.tn-iconbtn.tn-rail-arrow.tn-rail-prev "Previous in Images" @328,5232 48x48
+              svg.tn-icon @344,5244 20x20
+            button.tn-iconbtn.tn-rail-arrow.tn-rail-next "Next in Images" @532,5232 48x48
+              svg.tn-icon @548,5244 20x20
             ul.tn-imgstrip [list] "Images" @316,5204 276x104
               li.tn-imgstrip-item @320,5208 128x96
                 button.tn-imgstrip-btn "Side view, image 1 of 2" @320,5208 128x96

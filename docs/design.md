@@ -118,8 +118,10 @@ from the tokens; the geometry check reports measured contrast below 4.5 as a war
 | `--tn-text-2`, `--tn-text-3`, `--tn-border`, `--tn-sep`, `--tn-focus`, `--tn-primary`, `--tn-*-text` | see the file | stronger: secondary text, lines and focus; primary button and status texts ≥ 4.5:1 |
 
 “Touch” means `pointer: coarse`. A row that scrolls sideways (`mediaRail()`, a horizontal `imageStrip()`) is the exception in the other direction: its
-arrow buttons follow the width and `any-pointer: fine`, not the primary pointer – from 700 px they show on a touch screen too (0.48, a touch laptop or
-monitor); only a narrow touch screen without a fine pointer hides them. verify checks the core views of the gallery and the starter page in both densities; in comfortable the rule `touch48`
+two round arrow buttons stand over the row's left and right edge and follow the width and `any-pointer: fine`, not the primary pointer – from 700 px
+they show on a touch screen too (0.47, a touch laptop or monitor); only a narrow touch screen without a fine pointer hides them. With a mouse they
+rest invisible and fade in while the row is hovered or holds a keyboard focus (0.49); on touch they always show, and at an end the arrow there is
+disabled and invisible. verify checks the core views of the gallery and the starter page in both densities; in comfortable the rule `touch48`
 applies without exceptions.
 
 ## Hover, hints and overlays

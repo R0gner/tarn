@@ -1361,9 +1361,10 @@ export const SCENARIOS = [
       return Math.abs(x1 - x0) > 2 ? [`taken out and put back, the row stands at ${Math.round(x1)} px (it was at ${Math.round(x0)} px)`] : [];
     } },
   { id: 'media-rail', page: 'gallery', hash: 'media', overlay: '.g-rail-dev', focus: false,
-    // mediaRail() (0.30, arrows 0.48): from 700 px the arrows page through the row and land on a card's start, disabled at the ends, gone when
-    // everything fits – on a touch screen at tablet/desktop width too; only a narrow touch screen without a fine pointer (a phone) has none.
-    // There a sideways swipe scrolls the row and a vertical one the page (never the row). The pictures of a row load only near its visible part.
+    // mediaRail() (0.30, arrows 0.49): from 700 px the two round arrows over the row's edges page through it and land on a card's start, disabled
+    // and invisible at the ends, gone when everything fits – on a touch screen at tablet/desktop width too; only a narrow touch screen without a
+    // fine pointer (a phone) has none. With a mouse they stay invisible until the row is hovered or holds a keyboard focus. There a sideways swipe
+    // scrolls the row and a vertical one the page (never the row). The pictures of a row load only near its visible part.
     open: async (io) => {
       // the grids above grow when their end comes near (draw, load): scroll to the row until it stays where it is
       const show = `(() => { document.querySelector('.g-rail-dev').scrollIntoView({ block: 'center', behavior: 'instant' }); return true; })()`;
@@ -1373,9 +1374,11 @@ export const SCENARIOS = [
     },
     assert: async (io) => {
       const left = [];
-      const st = (sel) => io.eval(`(() => { const r = document.querySelector(${JSON.stringify(sel)}), t = r.querySelector('.tn-mrail-track'), nav = r.querySelector('.tn-mrail-nav');
+      const st = (sel) => io.eval(`(() => { const r = document.querySelector(${JSON.stringify(sel)}), t = r.querySelector('.tn-mrail-track');
+        const prev = r.querySelector('.tn-rail-prev'), next = r.querySelector('.tn-rail-next');
         const pad = parseFloat(getComputedStyle(t).scrollPaddingLeft) || 0;
-        return { x: Math.round(t.scrollLeft), top: t.scrollTop, max: t.scrollWidth - t.clientWidth, nav: !!nav && nav.checkVisibility(), prev: !!nav && nav.children[0].disabled, next: !!nav && nav.children[1].disabled,
+        return { x: Math.round(t.scrollLeft), top: t.scrollTop, max: t.scrollWidth - t.clientWidth, nav: !!next && next.checkVisibility(),
+          prev: !!prev && prev.disabled, next: !!next && next.disabled, prevShown: !!prev && prev.checkVisibility({ visibilityProperty: true }),
           onStart: [...t.children].some((c) => Math.abs(c.offsetLeft - pad - t.scrollLeft) <= 1) }; })()`);
       // the pictures of a long row load near its visible part only, the rest when it scrolls there
       const pics = () => io.eval(`(() => { const i = [...document.querySelectorAll('.g-rail-new .tn-mcard-img')]; return { n: i.length, loaded: i.filter((x) => x.complete && x.naturalWidth > 0).length }; })()`);
@@ -1393,25 +1396,36 @@ export const SCENARIOS = [
       if (s.max <= 0) return [...left, 'the devices row fits without scrolling (it should be wider than its box)'];
       // The rule of the kit (css/components.css): arrows at every width from 700 px up – a touch laptop or monitor included – and on a narrow
       // screen while a fine pointer is there; only a narrow, touch-only screen (a phone) has none.
-      const mq = await io.eval(`({ w: innerWidth, fine: matchMedia('(any-pointer: fine)').matches })`);
+      const mq = await io.eval(`({ w: innerWidth, fine: matchMedia('(any-pointer: fine)').matches, coarse: matchMedia('(any-pointer: coarse)').matches })`);
       if (!(mq.w >= 700 || mq.fine)) {
         if (s.nav) left.push('the arrows of a row show on a narrow touch screen without a fine pointer');
       } else if (!s.nav) left.push(`the row shows no arrows at ${mq.w} px`);
       else {
         if (!s.prev || s.next) left.push(`at the start the back arrow is ${s.prev ? 'disabled' : 'enabled'} and the forward arrow ${s.next ? 'disabled' : 'enabled'}`);
+        if (s.prevShown) left.push('at the start the back arrow is visible (it should be hidden at the end of the row)');
+        // with a mouse the arrows rest invisible and fade in while the row is hovered; a touch screen always shows them
+        if (!mq.coarse) {
+          const opacity = () => io.eval(`parseFloat(getComputedStyle(document.querySelector('.g-rail-dev .tn-rail-next')).opacity)`);
+          await io.hover('.g-rail-dev .tn-mrail-track', { away: true });
+          if (!(await io.until(`parseFloat(getComputedStyle(document.querySelector('.g-rail-dev .tn-rail-next')).opacity) === 0`, 1500)))
+            left.push(`the forward arrow shows without hovering the row (opacity ${await opacity()})`);
+          await io.hover('.g-rail-dev .tn-mrail-track');
+          if (!(await io.until(`parseFloat(getComputedStyle(document.querySelector('.g-rail-dev .tn-rail-next')).opacity) === 1`, 1500)))
+            left.push(`hovering the row leaves the forward arrow at opacity ${await opacity()}`);
+        }
         const rest = (js) => io.until(`(() => { const t = document.querySelector('.g-rail-dev .tn-mrail-track'); const x = t.scrollLeft; return new Promise((r) => setTimeout(() => r(t.scrollLeft === x && (${js})), 120)); })()`, 2000);
-        await io.press('.g-rail-dev .tn-mrail-nav .tn-iconbtn:last-child');
+        await io.press('.g-rail-dev .tn-rail-next');
         await rest('x > 0');
         s = await st('.g-rail-dev');
         if (!(s.x > 0)) left.push('the forward arrow does not scroll the row');
         else if (!s.onStart && s.x < s.max - 1) left.push(`after the forward arrow the row stops at ${s.x} px, not at the start of a card (nor at its end)`);
         if (s.prev) left.push('after scrolling forward the back arrow stays disabled');
-        await io.press('.g-rail-dev .tn-mrail-nav .tn-iconbtn:first-child');
+        await io.press('.g-rail-dev .tn-rail-prev');
         await rest('x < 2');
         s = await st('.g-rail-dev');
         if (s.x > 1) left.push(`the back arrow leaves the row at ${s.x} px (0 expected)`);
-        // a row whose cards all fit has no arrows
-        const fit = await io.eval(`(() => { const r = [...document.querySelectorAll('.tn-mrail')].find((x) => x.textContent.includes('Fits without scrolling')); const nav = r?.querySelector('.tn-mrail-nav'); return !r ? 'missing' : !!nav && nav.checkVisibility(); })()`);
+        // a row whose cards all fit has no arrows (both are disabled, and the disabled arrow is invisible)
+        const fit = await io.eval(`(() => { const r = [...document.querySelectorAll('.tn-mrail')].find((x) => x.textContent.includes('Fits without scrolling')); const n = r?.querySelector('.tn-rail-next'); return !r ? 'missing' : !!n && n.checkVisibility({ visibilityProperty: true }); })()`);
         if (fit === 'missing') left.push('the row that fits is missing');
         else if (fit) left.push('a row whose cards all fit shows arrows');
       }
@@ -1443,9 +1457,11 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'rail-arrows-touch', page: 'gallery', hash: 'media', overlay: '.g-rail-dev', focus: false, when: (sz) => sz.name === 'desktop',
-    // 0.48: a touch screen at a desktop width (a laptop, a monitor with touch) keeps the arrows of mediaRail() and of imageStrip(); a phone
-    // without a fine pointer has none. At the start the back arrow is disabled; a click pages about a visible width forward and back to 0.
-    // The scenario emulates the sizes itself: 1440×900 with touch, then 390×844 with touch.
+    // 0.48/0.49: a touch screen at a desktop width (a laptop, a monitor with touch) keeps the arrows of mediaRail() and of imageStrip(); a phone
+    // without a fine pointer has none. At the start the back arrow is disabled and invisible; a click pages about a visible width forward and back
+    // to 0. Each forward arrow stands over the right edge of its row, vertically on the first picture and not in the row's heading; a hit in its
+    // centre reaches it. After one step the back arrow mirrors it on the left edge. The scenario emulates the sizes itself: 1440×900 with touch,
+    // then 390×844 with touch.
     open: async (io) => {
       await emulate(io.page, parseSize('1440x900t'), 'dark');
       await io.settle();
@@ -1457,40 +1473,77 @@ export const SCENARIOS = [
     assert: async (io) => {
       const left = [];
       // one row: its wrapper, the two arrow buttons and the scroller inside it
-      const state = (wrapJs, nav, track) => io.eval(`(() => { const w = ${wrapJs}; if (!w) return null;
-        const n = w.querySelector(${JSON.stringify(nav)}), t = w.querySelector(${JSON.stringify(track)}); if (!n || !t) return null;
-        return { nav: n.checkVisibility(), prev: n.children[0].disabled, next: n.children[1].disabled, x: Math.round(t.scrollLeft), w: t.clientWidth, max: t.scrollWidth - t.clientWidth }; })()`);
-      const pager = async (label, wrapJs, nav, track) => {
-        const s0 = await state(wrapJs, nav, track);
+      const state = (wrapJs, track) => io.eval(`(() => { const w = ${wrapJs}; if (!w) return null;
+        const p = w.querySelector('.tn-rail-prev'), n = w.querySelector('.tn-rail-next'), t = w.querySelector(${JSON.stringify(track)}); if (!p || !n || !t) return null;
+        return { nav: n.checkVisibility(), prev: p.disabled, next: n.disabled, prevShown: p.checkVisibility({ visibilityProperty: true }),
+          x: Math.round(t.scrollLeft), w: t.clientWidth, max: t.scrollWidth - t.clientWidth }; })()`);
+      // where a round arrow sits: inside the row's box, over its right (or left) edge, vertically on the first picture, not in the heading, on top
+      const layout = (wrapJs, track, media) => io.eval(`(() => { const w = ${wrapJs}; if (!w) return null;
+        const t = w.querySelector(${JSON.stringify(track)}), n = w.querySelector('.tn-rail-next'), p = w.querySelector('.tn-rail-prev');
+        const m = w.querySelector(${JSON.stringify(media)}), head = w.querySelector('.tn-section-head');
+        if (!t || !n || !p) return null;
+        const tr = t.getBoundingClientRect(), nr = n.getBoundingClientRect(), pr = p.getBoundingClientRect(), mr = m && m.getBoundingClientRect();
+        const hit = document.elementFromPoint(nr.left + nr.width / 2, nr.top + nr.height / 2);
+        const prevHit = document.elementFromPoint(pr.left + pr.width / 2, pr.top + pr.height / 2);
+        return {
+          inside: nr.left >= tr.left - 0.5 && nr.right <= tr.right + 0.5 && nr.top >= tr.top - 0.5 && nr.bottom <= tr.bottom + 0.5,
+          prevInside: pr.left >= tr.left - 0.5 && pr.right <= tr.right + 0.5 && pr.top >= tr.top - 0.5 && pr.bottom <= tr.bottom + 0.5,
+          onMedia: !!mr && nr.top + nr.height / 2 > mr.top && nr.top + nr.height / 2 < mr.bottom,
+          right: nr.left > tr.left + tr.width / 2, leftMirror: pr.right < tr.left + tr.width / 2,
+          head: !!head && head.contains(n), hit: !!hit && (hit === n || n.contains(hit)),
+          prevHit: !!prevHit && (prevHit === p || p.contains(prevHit)), prevShown: p.checkVisibility({ visibilityProperty: true }),
+        }; })()`);
+      const pager = async (label, wrapJs, track, media) => {
+        const s0 = await state(wrapJs, track);
         if (!s0) { left.push(`${label} is missing`); return; }
         if (!s0.nav) { left.push(`${label}: a touch screen at a desktop width shows no arrows`); return; }
         if (s0.max <= 0) { left.push(`${label} fits (it should be wider than its box)`); return; }
+        // 0.49: a touch screen shows the arrows without a hover (with a mouse they rest at opacity 0 until the row is hovered)
+        const shownJs = `(() => { const w = ${wrapJs}; const n = w && w.querySelector('.tn-rail-next'); return !!n && !w.classList.contains('is-hover') && parseFloat(getComputedStyle(n).opacity) === 1; })()`;
+        if (!(await io.until(shownJs, 1500))) left.push(`${label}: on a touch screen the forward arrow is not fully visible without a hover`);
         if (!s0.prev || s0.next) left.push(`${label}: at the start the back arrow is ${s0.prev ? 'disabled' : 'enabled'} and the forward arrow ${s0.next ? 'disabled' : 'enabled'}`);
+        if (s0.prevShown) left.push(`${label}: at the start the back arrow is visible`);
+        const g0 = await layout(wrapJs, track, media);
+        if (!g0) left.push(`${label}: the arrows or the row are missing`);
+        else {
+          if (!g0.inside) left.push(`${label}: the forward arrow lies outside the row's box`);
+          if (!g0.onMedia) left.push(`${label}: the forward arrow is not centred on the first picture`);
+          if (!g0.right) left.push(`${label}: the forward arrow is not over the right edge of the row`);
+          if (g0.head) left.push(`${label}: the forward arrow sits in the row's heading`);
+          if (!g0.hit) left.push(`${label}: a hit in the middle of the forward arrow does not reach it`);
+        }
         const rest = (js) => io.until(`(() => { const w = ${wrapJs}; const t = w && w.querySelector(${JSON.stringify(track)}); if (!t) return true; const x = t.scrollLeft; return new Promise((r) => setTimeout(() => r(t.scrollLeft === x && (${js})), 120)); })()`, 2500);
-        await io.eval(`(() => { const w = ${wrapJs}; const n = w && w.querySelector(${JSON.stringify(nav)}); if (n) n.children[1].click(); return true; })()`);
+        await io.eval(`(() => { const w = ${wrapJs}; const n = w && w.querySelector('.tn-rail-next'); if (n) n.click(); return true; })()`);
         await rest('x > 1');
-        const s1 = await state(wrapJs, nav, track);
+        const s1 = await state(wrapJs, track);
         if (!(s1.x > 0)) left.push(`${label}: the forward arrow does not page it`);
         else if (s1.x < Math.min(s1.max, s0.w / 2)) left.push(`${label}: the forward arrow pages only ${s1.x} px (about a width, ${s0.w} px, expected)`);
         if (s1.prev) left.push(`${label}: after paging forward the back arrow stays disabled`);
-        await io.eval(`(() => { const w = ${wrapJs}; const n = w && w.querySelector(${JSON.stringify(nav)}); if (n) n.children[0].click(); return true; })()`);
+        const g1 = await layout(wrapJs, track, media);
+        if (g1) {
+          if (!g1.leftMirror) left.push(`${label}: after paging forward the back arrow is not over the left edge of the row`);
+          if (!g1.prevInside) left.push(`${label}: after paging forward the back arrow lies outside the row's box`);
+          if (!g1.prevShown) left.push(`${label}: after paging forward the back arrow stays invisible`);
+          if (!g1.prevHit) left.push(`${label}: a hit in the middle of the back arrow does not reach it after paging`);
+        }
+        await io.eval(`(() => { const w = ${wrapJs}; const p = w && w.querySelector('.tn-rail-prev'); if (p) p.click(); return true; })()`);
         await rest('x < 2');
-        const s2 = await state(wrapJs, nav, track);
+        const s2 = await state(wrapJs, track);
         if (s2.x > 1) left.push(`${label}: the back arrow leaves it at ${s2.x} px (0 expected)`);
       };
       const RAIL = `document.querySelector('.g-rail-dev')`;
       const STRIP = `document.querySelector('.tn-imgstrip-wrap')`;
-      await pager('the devices row (mediaRail)', RAIL, '.tn-mrail-nav', '.tn-mrail-track');
+      await pager('the devices row (mediaRail)', RAIL, '.tn-mrail-track', '.tn-mcard-media');
       // the image strip below the row: scroll it into view (the gallery above grows while scrolling) and page it with its own arrows
       await io.eval(`(() => { document.querySelector('.g-strip-long').scrollIntoView({ block: 'center', behavior: 'instant' }); return true; })()`);
       await io.settle();
-      await pager('the image strip', STRIP, '.tn-imgstrip-nav', '.g-strip-long');
+      await pager('the image strip', STRIP, '.g-strip-long', '.tn-imgstrip-btn');
       // a phone without a fine pointer keeps the finger alone: no arrows on either row
       await emulate(io.page, parseSize('390x844t'), 'dark');
       await io.settle();
       if (!(await io.eval(`matchMedia('(any-pointer: fine)').matches`))) {
-        if ((await state(RAIL, '.tn-mrail-nav', '.tn-mrail-track'))?.nav) left.push('the row shows arrows on a phone without a fine pointer');
-        if ((await state(STRIP, '.tn-imgstrip-nav', '.g-strip-long'))?.nav) left.push('the image strip shows arrows on a phone without a fine pointer');
+        if ((await state(RAIL, '.tn-mrail-track'))?.nav) left.push('the row shows arrows on a phone without a fine pointer');
+        if ((await state(STRIP, '.g-strip-long'))?.nav) left.push('the image strip shows arrows on a phone without a fine pointer');
       }
       return left;
     } },

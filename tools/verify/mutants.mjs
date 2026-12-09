@@ -850,7 +850,27 @@ export const MUTANTS = [
     // an image strip there; the scenario emulates touch at 1440 px and 390 px
     id: 'rail-arrows-hidden-on-touch',
     check: 'overlay', scenarios: ['rail-arrows-touch'], sizes: ['desktop'], expect: ['overlay-behaviour'],
-    css: '@media (pointer: coarse) { .tn-mrail-nav, .tn-imgstrip-nav { display: none !important; } }',
+    css: '@media (pointer: coarse) { .tn-rail-arrow { display: none !important; } }',
+  },
+  {
+    // 0.49: the arrows of a sideways row lie over the row's edges (absolute); in the flow they stand above it, out of the track's box and in the
+    // space of the row's heading – the scenario measures the forward arrow inside the track
+    id: 'rail-arrows-in-head',
+    check: 'overlay', scenarios: ['rail-arrows-touch'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-rail-arrow { position: static !important; }',
+  },
+  {
+    // 0.49: with a mouse the arrows of a sideways row rest invisible and fade in while the row is hovered; always visible they cover the pictures
+    // at every glance – the scenario reads the computed opacity before hovering
+    id: 'rail-arrows-always-on-mouse',
+    check: 'overlay', scenarios: ['media-rail'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-rail-arrow { opacity: 1 !important; }',
+  },
+  {
+    // 0.49: a touch screen has no hover – arrows that only fade in on hover would never show there (the old board's touch laptop case)
+    id: 'rail-arrows-hover-only-on-touch',
+    check: 'overlay', scenarios: ['rail-arrows-touch'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '@media (any-pointer: coarse) { .tn-rail-arrow { opacity: 0 !important; } }',
   },
   {
     // 0.30 mediaRail(): overflow-x auto alone makes overflow-y auto; a card a few px taller than the row's box (here a negative margin) then lets a
