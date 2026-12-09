@@ -16,7 +16,7 @@ export { CATEGORY_COLORS, categoryColor, categoryColorFor, categoryPalette } fro
 /** @typedef {Status | 'neutral' | 'accent'} Tone Colour meaning of a badge. */
 /** @typedef {{ label?: string, title?: string }} StatusDotOptions */
 /** @typedef {{ tone?: ActionTone, label?: string }} MarkOptions */
-/** @typedef {{ tone?: Tone, count?: boolean, color?: CategoryColor | string }} BadgeOptions color (0.39): a category colour instead of a tone – the badge of a category (a counter per tracker); a status keeps tone. */
+/** @typedef {{ tone?: Tone, count?: boolean, color?: CategoryColor | string }} BadgeOptions color (0.39): a category colour instead of a tone – the badge of a category (a counter per source); a status keeps tone. */
 /** @typedef {import('./category-data.js').CategoryColor} CategoryColor */
 /** @typedef {'accent' | 'ok' | 'warn' | 'bad' | 'info' | 'pending' | 'rating' | 'love' | CategoryColor} ActionTone The colour a toggle wears while on (0.39): the accent (default), a status, rating (yellow stars), love (pink heart) or a category colour. */
 /** @typedef {{ color?: CategoryColor | string, key?: string | number, label?: string, progress?: number | null }} TagOptions key (0.39): without color the chip takes the key's stable colour (categoryColorFor(key)); color: a category colour name (unknown names fall back to the neutral tag); label: the full name for assistive technology when the text is an abbreviation ('CZ' for 'CZTeam'); progress: 0..1 fills the chip from the left in a stronger tint (a download's “51 %” is its own bar). */
@@ -180,7 +180,7 @@ export function iconButton(name, { label, hint, onClick, disabled, pressed, clas
  * Toggle with its name below the symbol (0.33): the switches of a thing's page – Watchlist, Seen, Favourite. A click flips `aria-pressed` and the
  * symbol at once (iconPressed while on, e.g. 'heart' → 'heart-filled'); saving works as in iconButton({ onToggle }): onToggle returns false or a promise
  * that rejects (or resolves to false) → back to the old state; while the promise runs the button is `aria-busy` and ignores further clicks.
- * pressed: 'mixed' is “partly” (a season half seen): the symbol iconMixed in its tone; a click turns it on. “On” is the accent (the kit's one colour
+ * pressed: 'mixed' is “partly” (a group half done): the symbol iconMixed in its tone; a click turns it on. “On” is the accent (the kit's one colour
  * for a chosen state) or its own `tone` (0.39: 'love' for a heart, 'ok' for seen, 'rating' for a star); the name stays the same in both states, it says what the switch is, not what it does. Inside a table({ onRow }) row it does not
  * open the row. Without onToggle it only shows a state (`pressed`) and does nothing on a click.
  * @param {ToggleButtonOptions} o

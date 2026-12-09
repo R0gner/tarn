@@ -22,7 +22,7 @@ export function categoryColor(i) {
 
 /**
  * The category colour of a key (0.39): a stable hash (FNV-1a) of the key's text, the same colour for the same key on every view, in every session and
- * on every board. For a category the board has not listed (a new tracker, a host that appeared); a board that knows its categories fixes them with
+ * on every board. For a category the board has not listed (a new source, a host that appeared); a board that knows its categories fixes them with
  * categoryPalette({ fixed, order }) – a hash can give two keys the same colour.
  * @param {string | number | null | undefined} key
  * @returns {CategoryColor}
@@ -39,7 +39,7 @@ export function categoryColorFor(key) {
 /** @typedef {(key: string | number | null | undefined) => CategoryColor} CategoryPalette */
 
 /**
- * A board's colour per key (0.39), one source for every view: `const colorOf = categoryPalette({ fixed: { archive: 'brown' }, order: trackerIds })`, then
+ * A board's colour per key (0.39), one source for every view: `const colorOf = categoryPalette({ fixed: { archive: 'brown' }, order: sourceIds })`, then
  * `tag(name, { color: colorOf(id) })` in rows, chips and table cells and `color: colorOf(id)` on the chart series of the same category. Order of the
  * rules: `fixed` (a colour name, or a position into CATEGORY_COLORS; an unknown name is ignored) → position in `order` → the key's hash
  * (categoryColorFor). Keys are compared as text.
