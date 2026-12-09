@@ -395,8 +395,14 @@
         const l = lines[li], byH = new Map();
         for (const x of l) { const k = Math.round(x.r.height); const key = [...byH.keys()].find((q) => Math.abs(q - k) <= 1) ?? k; (byH.get(key) || byH.set(key, []).get(key)).push(x); }
         // two boxes of equal height that do not overlap stand in different rows: a box spanning both rows (a list row's toggle in the middle, 0.39)
-        // joined them into one line – title and sub line were compared as if side by side
-        const groups = [...byH.values()].flatMap((g) => {
+        // joined them into one line – title and sub line were compared as if side by side. Likewise a box whose named area spans more rows than
+        // another's is not in the same row (the toggle over title and sub line beside a two-line title of the same height)
+        const rowsOf = (x) => {
+          const name = String(x.s.gridRowStart || '');
+          if (!name || name === 'auto' || /^-?\d|span/.test(name)) return 1;
+          return (s.gridTemplateAreas.match(/"[^"]*"/g) || []).filter((q) => q.slice(1, -1).trim().split(/\s+/).includes(name)).length || 1;
+        };
+        const groups = [...byH.values()].flatMap((g) => [...Map.groupBy(g, rowsOf).values()]).flatMap((g) => {
           const out = [];
           for (const x of g) {
             const o2 = out.find((q) => q.some((y) => Math.min(y.r.bottom, x.r.bottom) - Math.max(y.r.top, x.r.top) > Math.min(y.r.height, x.r.height) * 0.5));
