@@ -1754,7 +1754,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'menu-sheet', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true,
-    // 0.42: below 700 px a menu is a bottom sheet, above a dropdown. A disabled entry's reason is a line of its own under the label and wraps
+    // 0.44: below 700 px a menu is a bottom sheet, above a dropdown. A disabled entry's reason is a line of its own under the label and wraps
     // instead of being cut; Back closes the menu sheet only, the detail under it stays
     open: (io) => io.press('dialog.tn-sheet[open] [aria-label="More actions"], .tn-inspector [aria-label="More actions"]'),
     assert: async (io) => {
@@ -1788,7 +1788,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'menu-sheet-toast', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true, when: (sz) => sz.w < 700,
-    // 0.42: an item that shows a toast while its menu sheet closes: the toast must not land in the closing dialog (it would go with it)
+    // 0.44: an item that shows a toast while its menu sheet closes: the toast must not land in the closing dialog (it would go with it)
     open: (io) => io.press('dialog.tn-sheet[open] [aria-label="More actions"]'),
     assert: async (io) => {
       const left = [];
@@ -2269,7 +2269,7 @@ export const SCENARIOS = [
         if (x.cut) left.push(`label “${x.label}” is cut beside its hint`);
         if (x.out) left.push(`hint of “${x.label}” sticks out of its item or the menu`);
         // below 700 px the menu is a sheet and every hint stands on its own line under the label; a short key hint stays at the right only in
-        // the dropdown (0.42)
+        // the dropdown (0.44)
         if (io.size.w >= 700 && x.short && !x.beside) left.push(`short hint of “${x.label}” left its line (expected at the right end of the label's line)`);
         if (!x.short && x.below === false && !x.beside) left.push(`hint of “${x.label}” is neither beside nor below its label`);
       }

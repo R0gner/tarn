@@ -85,7 +85,7 @@
 .tn-menu-item.is-stacked .tn-menu-label { max-width: 100%; }
 .tn-menu-item.is-stacked .tn-menu-hint { margin-left: 0; padding-left: 0; white-space: normal; }
 .tn-menu-sep { height: var(--tn-sz-1); margin: var(--tn-s1); background: var(--tn-sep); }
-/* 0.42: menu() below 700 px – the same items as a list in a bottom sheet. Entries take the full width and the height of a row in the sheet;
+/* 0.44: menu() below 700 px – the same items as a list in a bottom sheet. Entries take the full width and the height of a row in the sheet;
    the label wraps (nothing is cut); the hint is a line of its own under the label, in the label's size and the quiet text colour, and wraps.
    Only tokens: no own colours, sizes or radii. */
 .tn-menu-sheet {
