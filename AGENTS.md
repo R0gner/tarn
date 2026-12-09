@@ -22,6 +22,8 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
    **A tap that leads into another view shows the link symbol**: `go: 'view'` on the tile, row, table or button (never the chevron; verify `go-symbol`, docs/components.md “Where a tap leads”).
    **A thing too big for a detail gets a subpage** (`ViewDef.sub`, docs/shell.md “Subpages”): it lies on top of the page it was opened from, which stays marked;
    Back returns there. The way onto it shows the arrow (`go: 'sub'`). Addresses with paths (`#/hosts/nas-b`) come from `createApp({ paths })`, old ones from `redirect`.
+   **Back goes the way the user came** (0.39, docs/shell.md “Back”): a detail opened from inside a detail stacks on it, a jump into another view is one
+   entry more, the navigation and a view's tabs replace. Never push history entries yourself; a layer of your own takes `backLayer()`.
 3. **Detail layout:** `banner()` for error/notice on top → what matters now: `keyFigures()` (with its chart) → `facts('Status', kv(…))` → history (`heatRow`, chart) →
    `facts('Events', log(…))` → `facts('Technical', kv(…, { mono: true }))` → actions (`toolbarRow`, `menu`).
 4. **Status only through status tokens** (`ok warn bad unknown pending info off`): `statusDot`, `badge({ tone })`,

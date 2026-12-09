@@ -105,9 +105,9 @@ source.start();
 
 | Call | Does |
 |---|---|
-| `app.go(view, { open?, params?, replace? })` | navigates (`#/view?open=id`); same view with other `params` replaces the entry; `replace: true` (0.38.1) lets a [subpage](#subpages) take the place of the subpage on top instead of stacking on it (another season of the same series): Back skips the one it replaced |
+| `app.go(view, { open?, params?, replace? })` | navigates (`#/view?open=id`); another view is one entry more, Back returns (0.39); same view with other `params` replaces the entry; `replace: true` lets the new page take the place of the top one instead of stacking on it (0.38.1 for a [subpage](#subpages): another season of the same series; 0.39 for any view): Back skips the one it replaced |
 | `app.back()` | (0.38.1) what the toolbar's Back does: on a subpage the page below as it was left, elsewhere one step back – a form page after Save or Delete |
-| `app.open(id)` | opens the detail of `id` in the current view |
+| `app.open(id, { stack? })` | opens the detail of `id` in the current view; from inside the open detail it stacks on it (0.39, see [Back](#back)) |
 | `app.closeDetail()` | closes the detail |
 | `app.refresh()` | redraws the current view and detail |
 | `app.setCount(view, n, tone?)` | sets a sidebar counter |
@@ -167,8 +167,8 @@ range's data stays, marked `refreshing` (the charts are dimmed), until the new r
 
 ### Back
 
-With `back: 'levels'` (the default) the browser's Back, and in an installed app the Android back button, goes by levels, not through everything
-the user visited:
+With `back: 'levels'` (the default) the browser's Back, and in an installed app the Android back button, goes back the way the user came, as in a
+native app – one level per step, never through every tab and filter touched:
 
 | Level | What |
 |---|---|
@@ -176,12 +176,31 @@ the user visited:
 | 1 | any other view |
 | 2 | an open layer: a detail (`?open=`), a sheet or panel (`openSheet`), a `confirm()` dialog, the image viewer (`openImageViewer`), the phone/tablet drawer |
 | +1 | a [subpage](#subpages) (0.32): one level above the page it was opened from, with its own detail and layers on top |
+| +1 | (0.39) a detail opened from inside the open detail (a job named in a report), a view a link or button in the content opened (“Open in …”) |
 
-- Back with an open layer closes the topmost layer only and changes nothing else (a `confirm()` answers `false`). Back on another view goes to
-  the default view. Back on the default view leaves the page.
-- The history never grows with use: default → A adds one entry, A → B replaces it, A → default returns to the base entry; filter, sort and tab
-  parameters of the same view replace. A detail opened in A sits on top of A; "Open in …" from a detail replaces. The base entry keeps the
-  default view's own parameters.
+The rules (0.39; `navStack` in `js/levels.js`):
+
+| You do | History | Back |
+|---|---|---|
+| tap an entry of the navigation (sidebar, phone drawer) | starts over at the top level: base entry (default view) and that view | the default view, then leaves |
+| tap a row: its detail opens (inspector, panel or bottom sheet) | one entry on the view | closes the detail |
+| tap something inside the open detail that opens another detail (`app.open()`, a link `#/view?open=…` to the same view) | one entry on the detail; its head shows a Back arrow | the first detail again, where it was scrolled to |
+| tap another row in the list while details are open (the inspector beside it) | the new detail takes the place of the open ones | closes it |
+| a link or button in the content into another view (“Open in Jobs”, a tile, `app.go()`), also with its detail | one entry on top | the view and detail it came from, where the page and the detail were scrolled to |
+| a tab, filter, sort or range of the same view (`app.go(sameView, { params })`) | replaces the view's entries (its open details stay when the call keeps `open`) | leaves the view |
+| ✕, Esc, a swipe on the detail | closes all details of the page down to it | – |
+| `app.go(view, { replace: true })` | the new page takes the place of the top page and its details (a subpage: of the top subpage, 0.38.1) | what was below the replaced page |
+
+- **Why a tab replaces:** a tab or switch inside a view is a way of looking at the same thing, not a place the user went to. Walking back through
+  every tab touched would cost one Back per tap before the user leaves the view, and the tab is still in the address (a reload, a shared link keep
+  it). Native tab bars do the same: the system Back leaves the screen, not the tab.
+- **Depth:** the history holds at most `MAX_LEVELS` (8) entries below its layers. A longer way drops the oldest entries above the base entry: the
+  start (the default view) and the last seven steps stay, so Back never needs more than eight presses to leave the board.
+- Back with an open layer closes the topmost layer only and changes nothing else (a `confirm()` answers `false`). Back on the default view leaves
+  the page. A view chosen in the navigation goes back to the default view; the base entry keeps the default view's own parameters and where it
+  was scrolled to.
+- `app.open(id, { stack })` decides itself where the last tap or key went: inside the open detail it stacks, elsewhere it replaces; `stack: true` or
+  `false` overrides that (a board that opens a detail later, after a request). The kit's own link interception does the same for `<a href="#/…">`.
 - Installed app (display-mode `standalone`, `minimal-ui` or `fullscreen`): Back on the default view first shows the toast "Press back again to
   close"; a second Back within 2.5 s leaves. A page cannot close an installed app reliably, so there is no dialog. `exitHint: false` turns it off.
 - Deep links (`#/jobs`, `#/jobs?open=id`, also from a notification) get the missing lower entries, so Back walks down the levels. Chrome's
@@ -228,7 +247,8 @@ the user visited:
 
 The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.test.mjs`); verify drives the real history in its overlay scenarios
 `back-views`, `back-detail`, `back-deeplink`, `back-sheet`, `back-confirm`, `back-viewer` (image viewer over a detail), `back-drawer` and `exit-hint`, for subpages and
-paths `back-sub`, `sub-back-button`, `sub-deeplink`, `path-deeplink` and `back-unstamped` (see [checks](checks.md)).
+paths `back-sub`, `sub-back-button`, `sub-back-scroll`, `sub-deeplink`, `path-deeplink` and `back-unstamped`, for the way back (0.39) `back-stack`,
+`detail-back-button`, `back-link`, `back-tab` and `back-depth` (see [checks](checks.md)).
 
 ## Layout behaviour
 
@@ -386,7 +406,7 @@ Use it on the device where a page scrolls although its content fits: `dvh` large
 
 A row that stands for a thing **another view owns** (an overview's problem list, failed runs, a timeline in the history) opens that thing's detail in
 the view the user is in. The overview stays where it is; Back and Esc close the detail and return to it. Moving to the owning view is an explicit step: a
-link inside the detail. Rows of the owning view (the jobs table) open the same detail as before.
+link inside the detail; Back from there returns to the overview with the detail open (0.39). Rows of the owning view (the jobs table) open the same detail as before.
 
 ```js
 views: [
