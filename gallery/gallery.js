@@ -242,10 +242,10 @@ function viewRows(ctx) {
       card({ flush: true }, h('div', { class: 'tn-list' },
         metricRow({ title: 'Offsite archive sync of the photo library to the second NAS in the garage, weekly full run', sub: 'nas-b · weekly', value: '3 h', status: 'ok', onClick: noop, wrapTitle: true }),
         metricRow({ title: 'Short title', sub: 'one line stays one line', value: '12', status: 'ok', onClick: noop, wrapTitle: true }),
-        metricRow({ title: 'archive.2024-06-01.weekly.full.volume-07.encrypted.verified.tar.zst', sub: 'a name without spaces breaks after its dots', value: '58.4 GB', status: 'ok', onClick: noop, wrapTitle: true })))),
+        metricRow({ title: 'Backup.Archive.2024.06.01.Weekly.Full.Volume07.Encrypted.Verified.Compressed.Server01.tar.zst', sub: 'a name without spaces breaks after its dots', value: '58.4 GB', status: 'ok', onClick: noop, wrapTitle: true })))),
     demo('breakable()', `facts(fileName, kv(…))   // facts, metricRow({ wrapTitle }) and mediaRow titles break long names themselves
 kv([['Folder', breakable(path)]])   // a name anywhere else that wraps: break opportunities after . _ / (copy and hint unchanged)`,
-      card({}, facts('archive.2024-06-01.weekly.full.volume-07.encrypted.verified.tar.zst',
+      card({}, facts('Backup.Archive.2024.06.01.Weekly.Full.Volume07.Encrypted.Verified.Compressed.Server01.tar.zst',
         kv([['Folder', breakable('/srv/data/projects/2024/materials_and_exports/behind_the_scenes')], ['Size', '58.4 GB']])))),
     demo('mediaRow()', `mediaRow({ media: img, title, lines: [valueLine, [badge(…), text]], onClick, key })   // picture left, the title over the full width
 // (up to 3 lines, titleLines), the board's lines below; the whole row is the button – no chevron, no status dot (say the state with a badge)`,

@@ -283,7 +283,7 @@ div.tn-app @0,0 1424x7904
                   span.tn-row-status @336,1352 12x12
                     span.tn-dot.tn-s-ok [img] "OK" @336,1352 12x12
                   span.tn-row-main @364,1332 892x48
-                    span.tn-row-title.tn-clamp "archive. 2024-06-01. weekly. full. volume-07. encrypted. ver" @364,1332 892x24
+                    span.tn-row-title.tn-clamp "Backup. Archive. 2024. 06. 01. Weekly. Full. Volume07. Encry" @364,1332 892x24
                     span.tn-row-sub.tn-ellipsis "a name without spaces breaks after its dots" @364,1360 892x20
                   span.tn-row-value @1268,1344 68x24
                     span.tn-num "58.4 GB" @1268,1344 68x24
@@ -297,7 +297,7 @@ div.tn-app @0,0 1424x7904
           section.tn-card @316,1576 1072x120
             div.tn-card-body @320,1576 1068x120
               section.tn-facts @336,1592 1036x88
-                h3.tn-facts-title "archive. 2024-06-01. weekly. full. volume-07. encrypted. ver" @336,1592 1036x20
+                h3.tn-facts-title "Backup. Archive. 2024. 06. 01. Weekly. Full. Volume07. Encry" @336,1592 1036x20
                 dl.tn-kv @336,1624 1036x56
                   dt "Folder" @336,1624 96x24
                   dd "/ srv/ data/ projects/ 2024/ materials_ and_ exports/ behind" @452,1624 920x24
