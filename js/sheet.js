@@ -34,7 +34,7 @@ export function setBackHook(fn) { backHook = fn; }
  */
 export function backLayer(close) { return backHook ? backHook(close) : () => {}; }
 /**
- * Lock background scrolling (counted: sheet and sidebar overlay can overlap). The counted lock itself lives in js/overlay.js (0.44): it also
+ * Lock background scrolling (counted: sheet and sidebar overlay can overlap). The counted lock itself lives in js/overlay.js (0.46): it also
  * serves the popovers that take input (menu, filter popover, combobox list, board switcher, info popover).
  * @param {boolean} on
  */

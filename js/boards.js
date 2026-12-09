@@ -110,7 +110,7 @@ export function boardSwitcher(anchor, opts) {
   /** @type {Promise<void> | null} */ let loading_ = null;
   /** @type {HTMLElement | null} */ let el = null;
   /** @type {Sheet | null} */ let sheet = null;
-  /** The popover takes input: the page behind it does not scroll while it is open (0.44, js/overlay.js holdScroll). The sheet locks by itself. */
+  /** The popover takes input: the page behind it does not scroll while it is open (0.46, js/overlay.js holdScroll). The sheet locks by itself. */
   /** @type {(() => void) | null} */ let unlock = null;
   /** @type {HTMLElement | null} */ let body = null;
   let width0 = 0;

@@ -126,7 +126,7 @@ export function swallowClick() {
 export function menu(anchor, items, { align = 'end', label } = {}) {
   const mid = nextId('menu');
   /* a trigger with text reads as a selector: it gets the chevron unless it brings one (icon-only triggers like “more” stay as they are). One
-     symbol only: an icon the button brought already (e.g. settings) would compete with the chevron's meaning (0.44) */
+     symbol only: an icon the button brought already (e.g. settings) would compete with the chevron's meaning (0.46) */
   if (anchor.classList.contains('tn-btn') && !anchor.classList.contains('tn-btn-icononly') && !anchor.querySelector(CHEVRON)) {
     for (const svg of [...anchor.querySelectorAll('svg')]) svg.remove();
     anchor.append(icon('chevron-down'));
@@ -138,7 +138,7 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
   let el = null;
   /** @type {import('./sheet.js').Sheet | null} */
   let sheet = null;
-  /** The dropdown holds the page while it is open (0.44): the page behind a menu that takes input does not scroll. The menu sheet locks by itself. */
+  /** The dropdown holds the page while it is open (0.46): the page behind a menu that takes input does not scroll. The menu sheet locks by itself. */
   /** @type {(() => void) | null} */
   let unlock = null;
   let width0 = 0;
@@ -228,7 +228,7 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
     el = root;
     unlock = holdScroll();
     showOverlay(el, undefined, anchor);
-    /* place first: the measurement wants a laid-out box (0.44: scrollWidth read before placeOverlay gave stale values, the hint stayed beside a
+    /* place first: the measurement wants a laid-out box (0.46: scrollWidth read before placeOverlay gave stale values, the hint stayed beside a
        cut label) */
     placeOverlay(el, anchor.getBoundingClientRect(), { align });
     void el.offsetWidth;

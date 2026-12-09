@@ -12,7 +12,7 @@ import { edgeBlocked } from './swipe-data.js';
 
 const POPOVER = typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype;
 
-/* ---- Scroll lock (0.44) ---- */
+/* ---- Scroll lock (0.46) ---- */
 /* While an overlay that takes input is open (menu, filter popover, combobox list, board switcher, info popover, sheet) the page behind it does
    not scroll. The sheet kept this alone up to 0.43 (js/sheet.js); it lives here because it belongs to the overlay layer and the core may not
    import the shell. Counted: several can hold the page at once (a menu inside a sheet), it is released with the last one. */

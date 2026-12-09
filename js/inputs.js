@@ -508,7 +508,7 @@ export function combobox({ options = [], value, multiple, placeholder, searchPla
   /** @type {HTMLInputElement | null} */ let input = null;
   /** @type {Option[]} */ let shown = [];
   let active = -1, width0 = 0, q = '';
-  /** The list takes input (a search field, the choices): the page behind it does not scroll while it is open (0.44, js/overlay.js holdScroll). */
+  /** The list takes input (a search field, the choices): the page behind it does not scroll while it is open (0.46, js/overlay.js holdScroll). */
   /** @type {(() => void) | null} */ let unlock = null;
   const withSearch = search ?? options.length > 6;
   function renderList() {

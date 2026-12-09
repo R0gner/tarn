@@ -22,7 +22,7 @@ const closeDialogs = `(async () => { for (const b of document.querySelectorAll('
 
 export const CASES = [
   {
-    // menu(): a dropdown on a wide screen (menu budget) or, below 700 px, a bottom sheet with the sheet's animation (panel budget, 0.44)
+    // menu(): a dropdown on a wide screen (menu budget) or, below 700 px, a bottom sheet with the sheet's animation (panel budget, 0.46)
     id: 'menu-open', budgetClass: { phone: 'panel', desktop: 'overlay' }, page: 'gallery', hash: 'feedback', sizes: ['phone', 'desktop'], dir: 'open', input: 'tap',
     target: `document.querySelector('button[aria-label="Actions"]')`,
     prog: `(() => { const el = document.querySelector('.tn-menu'); return el && el.checkVisibility() ? +getComputedStyle(el).opacity : 0; })`,

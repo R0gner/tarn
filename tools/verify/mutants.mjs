@@ -102,7 +102,7 @@ export const MUTANTS = [
     patch: [{ file: 'js/widgets.js', from: "b.classList.add('is-stacked');", to: 'void 0;' }],
   },
   {
-    // 0.44: the dropdown of menu() no longer holds the page – a wheel outside it scrolls the page behind, the menu then hangs over foreign content
+    // 0.46: the dropdown of menu() no longer holds the page – a wheel outside it scrolls the page behind, the menu then hangs over foreign content
     id: 'menu-scrolls-page',
     check: 'overlay', scenarios: ['menu'], sizes: ['desktop'], expect: ['overlay-scroll'],
     patch: [{ file: 'js/widgets.js', from: '    unlock = holdScroll();', to: '' }],

@@ -286,7 +286,7 @@ export function filterButtons(defs, state, emit) {
   /** @type {HTMLElement | null} */ let pop = null;
   /** @type {HTMLButtonElement | null} */ let popFor = null;
   /** @type {(() => void) | null} */ let popRun = null;
-  /** The filter popover takes input: the page behind it does not scroll while it is open (0.44, js/overlay.js holdScroll). */
+  /** The filter popover takes input: the page behind it does not scroll while it is open (0.46, js/overlay.js holdScroll). */
   /** @type {(() => void) | null} */ let popUnlock = null;
   let width0 = 0;
   /** @param {boolean} refocus */

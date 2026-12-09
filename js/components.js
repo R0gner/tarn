@@ -46,7 +46,7 @@ export function infoButton(text) {
   /** @type {any} */ (btn).tnInfo = text;   // read by verify (rule info-length) without opening it
   /** @type {HTMLElement | null} */
   let el = null;
-  /** The explanation takes input (focus, Esc, a tap on it): the page behind it does not scroll while it is open (0.44, js/overlay.js holdScroll). */
+  /** The explanation takes input (focus, Esc, a tap on it): the page behind it does not scroll while it is open (0.46, js/overlay.js holdScroll). */
   /** @type {(() => void) | null} */
   let unlock = null;
   let width0 = 0;

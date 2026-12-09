@@ -13,7 +13,7 @@
 //                    resized a block of the view: the boxes of the view's blocks are recorded every frame and on every DOM change from
 //                    before the first click until the assert is done
 //   overlay-scroll   a scenario marked `locks` (its overlay takes input: menu, filter popover, combobox list, board switcher, info popover)
-//                    scrolled the page behind it (0.44): a wheel outside on a desktop size, a swipe outside on a phone where the overlay is a
+//                    scrolled the page behind it (0.46): a wheel outside on a desktop size, a swipe outside on a phone where the overlay is a
 //                    bottom sheet (a dropdown or popover closes on the first touch outside), and the overlay left its anchor
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1757,7 +1757,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'menu-sheet', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true,
-    // 0.44: below 700 px a menu is a bottom sheet, above a dropdown. A disabled entry's reason is a line of its own under the label and wraps
+    // 0.46: below 700 px a menu is a bottom sheet, above a dropdown. A disabled entry's reason is a line of its own under the label and wraps
     // instead of being cut; Back closes the menu sheet only, the detail under it stays
     open: (io) => io.press('dialog.tn-sheet[open] [aria-label="More actions"], .tn-inspector [aria-label="More actions"]'),
     assert: async (io) => {
@@ -1791,7 +1791,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'menu-sheet-toast', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true, when: (sz) => sz.w < 700,
-    // 0.44: an item that shows a toast while its menu sheet closes: the toast must not land in the closing dialog (it would go with it)
+    // 0.46: an item that shows a toast while its menu sheet closes: the toast must not land in the closing dialog (it would go with it)
     open: (io) => io.press('dialog.tn-sheet[open] [aria-label="More actions"]'),
     assert: async (io) => {
       const left = [];
@@ -2272,7 +2272,7 @@ export const SCENARIOS = [
         if (x.cut) left.push(`label “${x.label}” is cut beside its hint`);
         if (x.out) left.push(`hint of “${x.label}” sticks out of its item or the menu`);
         // below 700 px the menu is a sheet and every hint stands on its own line under the label; a short key hint stays at the right only in
-        // the dropdown (0.44)
+        // the dropdown (0.46)
         if (io.size.w >= 700 && x.short && !x.beside) left.push(`short hint of “${x.label}” left its line (expected at the right end of the label's line)`);
         if (!x.short && x.below === false && !x.beside) left.push(`hint of “${x.label}” is neither beside nor below its label`);
       }
@@ -2961,7 +2961,7 @@ export function makeIO(page, size) {
   return IO;
 }
 
-/* ---- Scroll lock (0.44) ---- */
+/* ---- Scroll lock (0.46) ---- */
 /* An overlay that takes input holds the page behind it (js/overlay.js holdScroll). The attempt below must be able to fail: the page is made
    scrollable first (a tall spacer at the end of the view – gallery and sample board can end right after the trigger), added before the overlay
    opens so that a `steady` scenario records it in its baseline.
