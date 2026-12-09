@@ -801,6 +801,18 @@ export const MUTANTS = [
     css: '.tn-mrail-bleed .tn-mrail-track { margin-inline: calc(-1 * var(--tn-page-x)); }',
   },
   {
+    // 0.41 hero({ bleed }): the picture reaches the phone's screen edge by the page edge, not further
+    id: 'hero-bleed-too-far',
+    page: 'gallery', views: ['media'], sizes: ['phone'], expect: ['overflow'],
+    css: '.tn-hero-bleed { margin-inline: calc(-2 * var(--tn-page-x)) !important; }',
+  },
+  {
+    // 0.41 hero({ bleed }): only on a phone – on a desktop a bleeding hero sticks out of the content
+    id: 'hero-bleed-desktop',
+    page: 'gallery', views: ['media'], sizes: ['desktop'], expect: ['overflow'],
+    css: '.tn-hero-bleed { margin-inline: calc(-1 * var(--tn-page-x)); }',
+  },
+  {
     // earlier timeline fault: overflow-x auto alone makes overflow-y auto; the bars' hit area sticks out a few px below the grid, so a vertical
     // swipe on the timeline scrolled the timeline by about a millimetre and the page did not move
     id: 'timeline-scrolls-vertically',
