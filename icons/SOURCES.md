@@ -18,6 +18,7 @@ the files. A symbol of several rows is drawn from those files in order; *(filled
 | `arrow-up-right` | `arrow-up-right.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/arrow-up-right.svg | `50b2503b9d11881142255466b7e3461d022b919735841c321d72003ac9959fe1` |
 | `bell` | `bell.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/bell.svg | `394889e9631fe3a9a63be9a479a95b451b708e432d895978d21d9130b5ee5dbe` |
 | `bell-off` | `bell-off.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/bell-off.svg | `14ad2775c3a594f09a79c195531778ae51302f847a9c558f720340d1e450bd6a` |
+| `book-plus` | `book-plus.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/book-plus.svg | `8d801c4303d5952508f32fc2260bc5f30273bceb84fbbb2f658d81d0fa221616` |
 | `bookmark` | `bookmark.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/bookmark.svg | `1d5023760db81f21c3b5a63f012ef540acc01932731c733e4645012a876d39f4` |
 | `bot` | `bot.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/bot.svg | `e46fe72fc5b33d7a17b0112df85da9ded851860312e8353f4fe23d87a4ce77f5` |
 | `box` | `box.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/box.svg | `511862693d914d2bf1947c9ccc513595f2a256541f5dd4f6f9ac8383cd41ac4f` |
