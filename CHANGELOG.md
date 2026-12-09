@@ -6,7 +6,7 @@ While the major version is 0, minor versions may change the API; every change is
 ## 0.38.1
 
 From a board's clean-up after its move onto the kit: the board dropped its own router and lets the shell own the URL; three things it
-needed for that were missing.
+needed for that were missing, and Back from a subpage lost the scroll position of the page below.
 
 ### Added
 - **`backLayer(close)` is exported**: a layer the board draws itself (e.g. a map's three-step sheet) takes one Back level like a sheet, Back
@@ -19,6 +19,10 @@ needed for that were missing.
   closes itself after Save or Delete. found by: board
 
 ### Fixed
+- **The toolbar's Back on a subpage returns to the page below where it was left**: the shell scrolled it there, then the browser's history step
+  put back the scroll position it had saved for that entry – the top, when the entry was pushed after the subpage had scrolled up (a deep link
+  whose first touch opens a subpage). In levels mode the shell now sets `history.scrollRestoration = 'manual'`: it keeps the position of each
+  page itself. The sample board does not show it (its pages render at once); the board's own browser test does. found by: board
 - **Lint `i18n` no longer reads code between two string literals as text**: the rule matched quotes pairwise across the code, so the closing quote
   of an empty string and the opening quote of the next literal enclosed what stood between them; with a regular expression there
   (`.replace(/x/g, '').replace(/ß/g, 'ss')`) it reported „).replace(/ß/g, “ as visible text, and the board had to rewrite correct code to get past

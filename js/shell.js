@@ -999,6 +999,10 @@ export function createApp(cfg0) {
   }
   if (levels) {
     setBackHook(addLayer);
+    /* the shell keeps the scroll position of each page itself (y on its entries, a new page at its top); the browser's own restoration would put
+       a page back where it stood when its entry was last left – for the page below a subpage that is the top (the subpage scrolled up before the
+       entry was pushed), so the toolbar's Back landed there after the history step (0.38.1, found by: board) */
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.addEventListener('popstate', onPop);
     /* the first touch or key adds the entries a deep link (or the installed app's guard) is missing; navigator.userActivation where it exists */
     const act = (/** @type {Event} */ e) => { if (e.isTrusted) touched = true; };
