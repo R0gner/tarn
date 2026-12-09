@@ -1,5 +1,5 @@
 # gallery-comfortable #/states · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x2404
+div.tn-app @0,0 1424x2640
   aside.tn-sidebar @0,0 280x900
     div.tn-sidebar-head @12,0 240x56
       div.tn-brand @24,16 136x24
@@ -83,7 +83,7 @@ div.tn-app @0,0 1424x2404
         svg.tn-icon @24,1268 20x20
         span.tn-ellipsis "Buy a switch" @56,1264 104x24
   div.tn-scrim @0,0 1424x900
-  div.tn-main @280,0 1144x2404
+  div.tn-main @280,0 1144x2640
     header.tn-toolbar @280,0 1144x56
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @292,4 48x48
         svg.tn-icon @308,16 20x20
@@ -96,7 +96,7 @@ div.tn-app @0,0 1424x2404
         label.tn-search.tn-gs-field @1148,4 260x48
           svg.tn-icon @1160,16 20x20
           input.tn-input [combobox] {expanded=false} "Search views, books and authors" @1148,4 260x48
-    main.tn-content @280,56 1144x2348
+    main.tn-content @280,56 1144x2584
       section.tn-card @300,76 356x404
         header.tn-card-head @300,76 352x48
           div.tn-card-heading @316,88 320x24
@@ -213,3 +213,11 @@ div.tn-app @0,0 1424x2404
         div.tn-card-body @300,2220 1104x140
           button.tn-btn.tn-btn-default @316,2236 116x48
           button.tn-btn.tn-btn-default @452,2236 248x48
+      section.tn-card @300,2388 1104x212
+        header.tn-card-head @300,2388 1104x48
+          div.tn-card-heading @316,2400 1072x24
+            h3.tn-card-title "A board's own layer: backLayer(close)" @316,2400 1072x24
+        div.tn-card-body @300,2436 1104x160
+          div.tn-toolrow @316,2452 248x48
+            button.tn-btn.tn-btn-default @316,2452 148x48
+            button.tn-btn.tn-btn-default @476,2452 88x48
