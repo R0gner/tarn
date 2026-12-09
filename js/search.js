@@ -10,7 +10,7 @@ import { h, cls } from './dom.js';
 import { icon } from './icons.js';
 import { iconButton, goMark, button } from './primitives.js';
 import { t } from './i18n.js';
-import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
+import { showOverlay, removeOverlay, placeOverlay, holdScroll } from './overlay.js';
 import { lockScroll, backLayer } from './sheet.js';
 import { scopeDensity } from './density.js';
 import { imeComposing } from './inputs-data.js';
@@ -110,6 +110,9 @@ export function globalSearch(cfg, { storeKey }) {
   /* ---- the list (pop-up or full screen) ---- */
   const list = h('div', { class: 'tn-gs-list', id: pid, role: 'listbox' });
   /** @type {HTMLElement | null} */ let pop = null;
+  /** The pop-up takes input (its hits, Retry): the page behind it does not scroll while it is shown (0.47, js/overlay.js holdScroll). */
+  /** @type {(() => void) | null} */ let popUnlock = null;
+  const dropPop = () => { if (pop) { removeOverlay(pop); pop = null; } popUnlock?.(); popUnlock = null; };
   /** @type {{ dialog: HTMLDialogElement, input: HTMLInputElement, clear: HTMLElement, release: () => void } | null} */ let full = null;
   const cur = () => (full ? full.input : input);
 
@@ -167,10 +170,11 @@ export function globalSearch(cfg, { storeKey }) {
     mark(act, true);
     if (full) { full.clear.hidden = !full.input.value; return; }
     const any = !quiet && (shown.groups.length > 0 || !!st);
-    if (!any) { if (pop) { removeOverlay(pop); pop = null; } input.setAttribute('aria-expanded', 'false'); return; }
+    if (!any) { dropPop(); input.setAttribute('aria-expanded', 'false'); return; }
     if (!pop) {
       /* a press inside keeps the focus in the field (a row is no button), so the field does not close the list before the click */
       pop = h('div', { class: 'tn-gs-pop', onmousedown: (/** @type {MouseEvent} */ e) => { if (!(e.target instanceof Element && e.target.closest('button'))) e.preventDefault(); } }, list);
+      popUnlock = holdScroll();
       showOverlay(pop, undefined, input);
     }
     input.setAttribute('aria-expanded', 'true');
@@ -300,7 +304,7 @@ export function globalSearch(cfg, { storeKey }) {
     sug.clear(); cache.clear();
     document.removeEventListener('pointerdown', outside, true);
     window.removeEventListener('resize', place);
-    if (pop) { removeOverlay(pop); pop = null; }
+    dropPop();
     list.replaceChildren();
     shown = { groups: [], rows: [] }; shownQ = null; act = -1; pending = false; failed = false;
     input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');

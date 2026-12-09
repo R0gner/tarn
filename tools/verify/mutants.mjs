@@ -108,6 +108,18 @@ export const MUTANTS = [
     patch: [{ file: 'js/widgets.js', from: '    unlock = holdScroll();', to: '' }],
   },
   {
+    // 0.47: the toolbar's source list (the pop-up at the freshness text) did not hold the page up to 0.46 – a wheel outside it scrolled the page behind
+    id: 'sources-scroll-page',
+    check: 'overlay', scenarios: ['fresh-sources'], sizes: ['desktop'], expect: ['overlay-scroll'],
+    patch: [{ file: 'js/shell.js', from: '    popUnlock = holdScroll();', to: '' }],
+  },
+  {
+    // 0.47: the pop-up of the global search did not hold the page up to 0.46
+    id: 'search-scrolls-page',
+    check: 'overlay', scenarios: ['global-search'], sizes: ['desktop'], expect: ['overlay-scroll'],
+    patch: [{ file: 'js/search.js', from: '      popUnlock = holdScroll();', to: '' }],
+  },
+  {
     // 0.37 (FUN-239): a row forgets its place when its page is taken out and put back (Back from a subpage onto a kept view)
     id: 'media-rail-back-lost',
     check: 'overlay', scenarios: ['media-rail-back'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],

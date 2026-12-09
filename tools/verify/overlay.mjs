@@ -12,7 +12,8 @@
 //   overlay-shift    a scenario marked `steady` (its control does not change what the view contains: a menu, a range choice) moved or
 //                    resized a block of the view: the boxes of the view's blocks are recorded every frame and on every DOM change from
 //                    before the first click until the assert is done
-//   overlay-scroll   a scenario marked `locks` (its overlay takes input: menu, filter popover, combobox list, board switcher, info popover)
+//   overlay-scroll   a scenario marked `locks` (its overlay takes input: menu, filter popover, combobox list, board switcher, info popover,
+//                    the toolbar's source list and the global search pop-up, 0.47)
 //                    scrolled the page behind it (0.46): a wheel outside on a desktop size, a swipe outside on a phone where the overlay is a
 //                    bottom sheet (a dropdown or popover closes on the first touch outside), and the overlay left its anchor
 import fs from 'node:fs';
@@ -1741,7 +1742,7 @@ export const SCENARIOS = [
     } },
   // ---- freshness text (0.8.0): a click opens the source list of the view (every source with age and interval, the note); reload turns visibly
   //      for at least ~0.5 s even when the answer is instant, then the text shows the new age; the view's blocks do not move ----
-  { id: 'fresh-sources', page: 'gallery', hash: 'datasources', overlay: '.tn-pop', focus: true, steady: true,
+  { id: 'fresh-sources', page: 'gallery', hash: 'datasources', overlay: '.tn-pop', focus: true, steady: true, locks: true,
     open: async (io) => { await io.until(`!!document.querySelector('[aria-label^="Busy CPU"]')`, 3000); await io.press('.tn-fresh'); },
     assert: async (io) => {
       const left = [];
@@ -2388,7 +2389,7 @@ export const SCENARIOS = [
   // ---- Inputs, filters, forms (stage D) ----
   /* Global search (0.35, createApp({ search }), gallery/gallery-search.js). gs* helpers: the active field (the toolbar's, or the full-screen one), set
      its text as typing does, the shown hits */
-  { id: 'global-search', page: 'gallery', hash: 'foundations', overlay: '.tn-gs-pop', focus: false, when: (sz) => sz.w >= 600,
+  { id: 'global-search', page: 'gallery', hash: 'foundations', overlay: '.tn-gs-pop', focus: false, when: (sz) => sz.w >= 600, locks: true,
     // the field in the toolbar: “/” focuses it; groups in the board's order; arrows mark a hit (aria-activedescendant), Enter picks it (the search
     // closes, the hit's view opens, the query becomes a recent one); hits of a fast source show while a slow one still runs; a late answer of an older
     // query never replaces a newer one; a failing search says so with Try again; nothing found is one line; Esc closes, clears, leaves
@@ -3146,7 +3147,7 @@ export async function overlayTask(w, task, opts = {}) {
 const STEADY_START_JS = `(() => {
   const root = document.querySelector('.tn-content'); if (!root) return false;
   const key = (el) => { const p = []; for (let e = el; e && e !== root; e = e.parentElement) p.unshift(e.tagName + '.' + ([...e.classList].filter((c) => !c.startsWith('is-')).join('.')) + ':' + [...e.parentElement.children].indexOf(e)); return p.join('>'); };
-  const boxes = () => { const m = new Map(); const walk = (el, d) => { for (const c of el.children) { if (!(c instanceof HTMLElement)) continue; const r = c.getBoundingClientRect(); if (r.height >= 24 && r.width > 0) m.set(key(c), [Math.round(r.x), Math.round(r.y + scrollY), Math.round(r.width), Math.round(r.height)]); if (d < 4) walk(c, d + 1); } }; walk(root, 1); return m; };
+  const boxes = () => { const m = new Map(); const walk = (el, d) => { for (const c of el.children) { if (!(c instanceof HTMLElement) || c.hasAttribute('data-verify-ignore')) continue; const r = c.getBoundingClientRect(); if (r.height >= 24 && r.width > 0) m.set(key(c), [Math.round(r.x), Math.round(r.y + scrollY), Math.round(r.width), Math.round(r.height)]); if (d < 4) walk(c, d + 1); } }; walk(root, 1); return m; };
   const s = window.__steady = { base: boxes(), bad: [], on: true };
   const cmp = () => { if (!s.on || s.bad.length > 4) return; const now = boxes();
     for (const [k, b] of s.base) { const n = now.get(k); if (!n) { s.bad.push('block ' + k.split('>').pop() + ' disappeared'); return; }

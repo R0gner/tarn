@@ -46,7 +46,7 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
 10. **Hover, hints, overlays only through the kit:** content you only see by pointing (heat map, timeline bars, chart points) is a
     data card (`dataCard()`); text and icon buttons get the small hint (`iconButton`, `tooltip()`; truncated text automatically). No
     `title` attributes, no own popups: menus, toasts and tooltips automatically sit above open sheets (overlay layer, see docs/design.md). While an
-    overlay that takes input is open (menu, filter popover, combobox list, board switcher, info, sheet) the page behind it does not scroll.
+    overlay that takes input is open (menu, filter popover, combobox list, board switcher, info, source list, search pop-up, sheet) the page behind it does not scroll.
 11. **Every board has its own favicon (SVG) and a descriptive title.** Title `View · Board` (the shell sets it:
     `createApp({ title: 'My board' })`; a static `<title>` in the HTML is also “Name · Context”). Favicon: your own file via
     `<link rel="icon" type="image/svg+xml" href="icon.svg">` (template `example/favicon.svg`) or without a graphic file

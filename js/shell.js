@@ -20,7 +20,7 @@ import { fmtAgo, fmtFull, fmtDuration, setByteUnits } from './format.js';
 import { favicon } from './favicon.js';
 import { getDensity, setDensity, setViewDensity, scopeDensity } from './density.js';
 import { menu, toast } from './widgets.js';
-import { showOverlay, removeOverlay, placeOverlay } from './overlay.js';
+import { showOverlay, removeOverlay, placeOverlay, holdScroll } from './overlay.js';
 import { t, setLocale, setTimeZone, addMessages, resolveLocale, KIT_LOCALES, LOCALE_NAMES } from './i18n.js';
 import { boardSwitcher, boardIcon } from './boards.js';
 import { normalizeBoards } from './boards-data.js';
@@ -569,11 +569,15 @@ export function createApp(cfg0) {
   /** @param {KeyboardEvent} e */
   const popEsc = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePop(true); } };
   let popW = 0;
+  /** The source list takes input (Reload, Esc, a tap on it): the page behind it does not scroll while it is open (0.47, js/overlay.js holdScroll). */
+  /** @type {(() => void) | null} */
+  let popUnlock = null;
   const popResize = () => { if (Math.abs(document.documentElement.clientWidth - popW) >= 1) closePop(false); };
   function openPop() {
     if (pop || !activeSrc) return;
     pop = h('div', { class: 'tn-pop', role: 'dialog', 'aria-label': t('shell.sources') }, h('div', { class: 'tn-pop-title' }, t('shell.sources')), popRows, popReload);
     renderPop();
+    popUnlock = holdScroll();
     showOverlay(pop, undefined, fresh);
     placeOverlay(pop, fresh.getBoundingClientRect(), { align: 'end' });
     fresh.setAttribute('aria-expanded', 'true');
@@ -587,6 +591,7 @@ export function createApp(cfg0) {
   function closePop(refocus) {
     if (!pop) return;
     removeOverlay(pop); pop = null; fresh.setAttribute('aria-expanded', 'false');
+    popUnlock?.(); popUnlock = null;
     document.removeEventListener('pointerdown', popOutside, true);
     document.removeEventListener('keydown', popEsc, true);
     window.removeEventListener('resize', popResize);

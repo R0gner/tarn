@@ -110,7 +110,7 @@ export function boardScenarios(board, pages = board.pages, { shellPage = null } 
       if (st.err) left.push(`the search for “${q}” failed`);
       if (!st.groups) left.push(`the hits for “${q}” stand in no group`);
     };
-    scenarios.push({ id: 'search-field', page: shell.id, pg, hash: start, overlay: '.tn-gs-pop', focus: false, budget: 'overlay', when: (sz) => sz.w >= 600,
+    scenarios.push({ id: 'search-field', page: shell.id, pg, hash: start, overlay: '.tn-gs-pop', focus: false, budget: 'overlay', when: (sz) => sz.w >= 600, locks: true,
       open: async (io) => {
         await io.eval(`(() => { document.activeElement?.blur?.(); const i = document.querySelector('.tn-gs-field input'); if (!i) return false; i.focus(); return true; })()`);
         await io.typeText(q);
