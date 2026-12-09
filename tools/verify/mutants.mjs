@@ -846,6 +846,13 @@ export const MUTANTS = [
     css: '.tn-mrail-track { scroll-snap-type: x mandatory !important; }',
   },
   {
+    // 0.47: a touch screen at a desktop width (a touch laptop, a touch monitor) is not a phone – the old coarse rule hid the arrows of a row and of
+    // an image strip there; the scenario emulates touch at 1440 px and 390 px
+    id: 'rail-arrows-hidden-on-touch',
+    check: 'overlay', scenarios: ['rail-arrows-touch'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    css: '@media (pointer: coarse) { .tn-mrail-nav, .tn-imgstrip-nav { display: none !important; } }',
+  },
+  {
     // 0.30 mediaRail(): overflow-x auto alone makes overflow-y auto; a card a few px taller than the row's box (here a negative margin) then lets a
     // vertical swipe on the row move the row instead of the page
     id: 'media-rail-scrolls-vertically',

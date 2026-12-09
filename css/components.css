@@ -584,9 +584,10 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-card-flush .tn-mgrid { padding: var(--tn-s3); }
 
 /* mediaRail(): one line that scrolls sideways and snaps to a card; never vertically (verify rule scroll-y): overflow-y hidden, so a few px a
-   card might stick out never make the row scroll under a vertical swipe. The arrows only with a mouse. On touch the row does not snap: a flick
-   coasts on like the page does vertically (with mandatory snapping the coast ended at the next snap point, about half as far, and a slow swipe
-   jumped a whole card; verify scenario media-rail measures it). */
+   card might stick out never make the row scroll under a vertical swipe. The arrows show on every row at tablet/desktop width – also on a touch
+   screen (a touch laptop, a monitor with touch) – and on a narrow screen with a fine pointer (a mouse or trackpad still there); only a phone
+   without one keeps the finger alone. On touch the row does not snap: a flick coasts on like the page does vertically (with mandatory snapping
+   the coast ended at the next snap point, about half as far, and a slow swipe jumped a whole card; verify scenario media-rail measures it). */
 .tn-mrail-track {
   --tn-mrail-def: var(--tn-media-w);
   position: relative; display: flex; align-items: start; gap: var(--tn-s3); min-width: 0;
@@ -596,9 +597,12 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-mrail-track[data-ratio="16:9"] { --tn-mrail-def: var(--tn-media-w-wide); }
 .tn-mrail-track > .tn-mcard { flex: none; width: var(--tn-mrail-w, var(--tn-mrail-def)); scroll-snap-align: start; }
 .tn-card-flush .tn-mrail-track { padding-inline: var(--tn-s3); scroll-padding-inline: var(--tn-s3); }
-.tn-mrail-nav { display: flex; gap: var(--tn-s1); }
-.tn-mrail-nav[hidden] { display: none; }
-@media (pointer: coarse) { .tn-mrail-nav { display: none; } .tn-mrail-track { scroll-snap-type: none; } }
+.tn-mrail-nav, .tn-imgstrip-nav { display: flex; gap: var(--tn-s1); }
+.tn-mrail-nav[hidden], .tn-imgstrip-nav[hidden] { display: none; }
+/* 700 px is the shell's phone boundary: below it a row keeps its arrows only while a fine pointer is there (any-pointer: fine); a touch laptop
+   or a touch monitor at tablet/desktop width gets them like a mouse does (0.47) */
+@media (max-width: 699.98px) and (not (any-pointer: fine)) { .tn-mrail-nav, .tn-imgstrip-nav { display: none; } }
+@media (pointer: coarse) { .tn-mrail-track { scroll-snap-type: none; } }
 .tn-mrail-more { position: relative; display: inline-flex; align-items: center; gap: var(--tn-s1); min-width: 0; max-width: 100%; min-height: var(--tn-target-min); padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
 .tn-mrail-more .tn-go .tn-icon { width: var(--tn-sz-16); height: var(--tn-sz-16); }
 @media (hover: hover) { .tn-mrail-more:hover { color: var(--tn-text); } .tn-mrail-more:hover .tn-go { color: var(--tn-text-2); } }
@@ -1051,10 +1055,14 @@ dialog.tn-confirm::backdrop { background: var(--tn-scrim); }
 
 /* ============ Images (images.js): strip of thumbnails and the viewer ============
    Strip: thumbnails of the same size (4:3, cropped), sideways scrolling with scroll snap; the padding keeps the focus ring inside the scroller.
+   A horizontal strip stands in a wrapper with two arrow buttons above it (right-aligned, the same icons as mediaRail's; hidden on a phone
+   without a fine pointer, gone when everything fits) – the strip's own box stays the scroller, so no arrow lies over a picture (0.47).
    Viewer: a modal dialog over the whole screen, always dark (color-scheme: dark turns every token inside into its dark value); a carousel of slides
    with zoom (transform only, durations from the tokens, so reduced motion makes every settle instant). */
+.tn-imgstrip-wrap { display: flex; flex-direction: column; gap: var(--tn-s1); min-width: 0; max-width: 100%; }
+.tn-imgstrip-nav { align-self: flex-end; }
 .tn-imgstrip {
-  display: flex; gap: var(--tn-s2); margin: 0; padding: var(--tn-sp-3); list-style: none; min-width: 0; max-width: 100%;
+  position: relative; display: flex; gap: var(--tn-s2); margin: 0; padding: var(--tn-sp-3); list-style: none; min-width: 0; max-width: 100%;
   overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: var(--tn-sp-3); scrollbar-width: thin;
 }
 .tn-imgstrip-item { flex: none; scroll-snap-align: start; }

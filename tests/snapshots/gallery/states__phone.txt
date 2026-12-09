@@ -169,25 +169,26 @@ div.tn-app @0,0 392x4432
           div.tn-card-heading @24,1444 340x20
             h3.tn-card-title "imageStrip() and openImageViewer()" @24,1444 340x20
         div.tn-card-body @12,1472 364x1980
-          ul.tn-imgstrip [list] "Images" @24,1484 340x104
-            li.tn-imgstrip-item @28,1488 128x96
-              button.tn-imgstrip-btn "Front view, image 1 of 6" @28,1488 128x96
-                img.tn-imgstrip-img @28,1488 128x96
-            li.tn-imgstrip-item @164,1488 128x96
-              button.tn-imgstrip-btn "Side view, image 2 of 6" @164,1488 128x96
-                img.tn-imgstrip-img @164,1488 128x96
-            li.tn-imgstrip-item @300,1488 128x96
-              button.tn-imgstrip-btn "Panorama, image 3 of 6" @300,1488 128x96
-                img.tn-imgstrip-img @300,1488 128x96
-            li.tn-imgstrip-item @436,1488 128x96
-              button.tn-imgstrip-btn "Image 4 of 6" @436,1488 128x96
-                img.tn-imgstrip-img @436,1488 128x96
-            li.tn-imgstrip-item @572,1488 128x96
-              button.tn-imgstrip-btn "Image 5 of 6" @572,1488 128x96
-                img.tn-imgstrip-img @572,1488 128x96
-            li.tn-imgstrip-item @708,1488 128x96
-              button.tn-imgstrip-btn "Label with a long description that a screen reader reads in " @708,1488 128x96
-                img.tn-imgstrip-img @708,1488 128x96
+          div.tn-imgstrip-wrap @24,1484 340x104
+            ul.tn-imgstrip [list] "Images" @24,1484 340x104
+              li.tn-imgstrip-item @28,1488 128x96
+                button.tn-imgstrip-btn "Front view, image 1 of 6" @28,1488 128x96
+                  img.tn-imgstrip-img @28,1488 128x96
+              li.tn-imgstrip-item @164,1488 128x96
+                button.tn-imgstrip-btn "Side view, image 2 of 6" @164,1488 128x96
+                  img.tn-imgstrip-img @164,1488 128x96
+              li.tn-imgstrip-item @300,1488 128x96
+                button.tn-imgstrip-btn "Panorama, image 3 of 6" @300,1488 128x96
+                  img.tn-imgstrip-img @300,1488 128x96
+              li.tn-imgstrip-item @436,1488 128x96
+                button.tn-imgstrip-btn "Image 4 of 6" @436,1488 128x96
+                  img.tn-imgstrip-img @436,1488 128x96
+              li.tn-imgstrip-item @572,1488 128x96
+                button.tn-imgstrip-btn "Image 5 of 6" @572,1488 128x96
+                  img.tn-imgstrip-img @572,1488 128x96
+              li.tn-imgstrip-item @708,1488 128x96
+                button.tn-imgstrip-btn "Label with a long description that a screen reader reads in " @708,1488 128x96
+                  img.tn-imgstrip-img @708,1488 128x96
           ul.tn-imgstrip.tn-imgstrip-col [list] "Images" @24,1636 340x1184
             li.tn-imgstrip-item @24,1636 340x512
               button.tn-imgstrip-btn "Poster, image 1 of 4" @24,1636 340x512
@@ -201,17 +202,19 @@ div.tn-app @0,0 392x4432
             li.tn-imgstrip-item @24,2564 340x256
               button.tn-imgstrip-btn "Living room, image 4 of 4" @24,2564 340x256
                 img.tn-imgstrip-img @28,2568 340x252
-          ul.tn-imgstrip [list] "Images" @24,2868 136x104
-            li.tn-imgstrip-item @28,2872 128x96
-              button.tn-imgstrip-btn "Front view, image 1 of 1" @28,2872 128x96
-                img.tn-imgstrip-img @28,2872 128x96
-          ul.tn-imgstrip [list] "Images" @24,3004 272x104
-            li.tn-imgstrip-item @28,3008 128x96
-              button.tn-imgstrip-btn "Side view, image 1 of 2" @28,3008 128x96
-                img.tn-imgstrip-img @28,3008 128x96
-            li.tn-imgstrip-item @164,3008 128x96
-              button.tn-imgstrip-btn "Image 2 of 2" @164,3008 128x96
-                img.tn-imgstrip-img.is-broken @164,3008 128x96
+          div.tn-imgstrip-wrap @24,2868 136x104
+            ul.tn-imgstrip [list] "Images" @24,2868 136x104
+              li.tn-imgstrip-item @28,2872 128x96
+                button.tn-imgstrip-btn "Front view, image 1 of 1" @28,2872 128x96
+                  img.tn-imgstrip-img @28,2872 128x96
+          div.tn-imgstrip-wrap @24,3004 272x104
+            ul.tn-imgstrip [list] "Images" @24,3004 272x104
+              li.tn-imgstrip-item @28,3008 128x96
+                button.tn-imgstrip-btn "Side view, image 1 of 2" @28,3008 128x96
+                  img.tn-imgstrip-img @28,3008 128x96
+              li.tn-imgstrip-item @164,3008 128x96
+                button.tn-imgstrip-btn "Image 2 of 2" @164,3008 128x96
+                  img.tn-imgstrip-img.is-broken @164,3008 128x96
           button.tn-btn.tn-btn-default @24,3168 132x40
       section.tn-card @12,3468 368x280
         header.tn-card-head @12,3472 364x52

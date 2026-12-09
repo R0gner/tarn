@@ -2,7 +2,7 @@
 // Example data are books, devices and people: no board's own terms. ?cards=1000 fills the grid with a thousand books (tempo case media-filter-1000).
 import {
   h, card, section, badge, iconButton, tags, tag, categoryColor, facts, kv, keyFigures, table, tableHead, matchFilters, matchQuery, sortRows, fmtNum,
-  mediaCard, mediaGrid, mediaRail, hero, MEDIA_RATIOS, toolbarRow, button, toast, openImageViewer, stack, list, metricRow,
+  mediaCard, mediaGrid, mediaRail, hero, imageStrip, MEDIA_RATIOS, toolbarRow, button, toast, openImageViewer, stack, list, metricRow,
 } from '../js/tarn.js';
 
 const code = (txt) => h('pre', { class: 'g-code' }, txt.trim());
@@ -41,6 +41,8 @@ const shelfOf = (ctx) => {
 const saved = new Set(['book-2', 'book-5']);
 const DEVICES = ['Garage camera', 'Hall thermostat', 'Kitchen speaker', 'Storeroom NAS', 'Garden light', 'Office printer']
   .map((name, i) => ({ id: `dev-${i + 1}`, name, room: ['Garage', 'Hall', 'Kitchen', 'Storeroom', 'Garden', 'Office'][i], photo: `./img/photo-${i + 1}.svg`, off: i === 4 }));
+/** Twelve photos for the horizontal image strip: more than fit a wide screen, so its arrows page (0.47). */
+const STRIP_PHOTOS = Array.from({ length: 12 }, (_, i) => ({ src: DEVICES[i % DEVICES.length].photo, alt: DEVICES[i % DEVICES.length].name }));
 export const AUTHORS = ['Ada Brook', 'Ben Okafor', 'Clara Lind', 'Dev Malhotra', 'Eva Novak', 'Finn Moreau', 'Grace Ito', 'Hugo Sander']
   .map((name, i) => ({ id: `a-${i + 1}`, name, books: 3 + ((i * 5) % 11), photo: i === 6 ? null : `./img/photo-${(i % 6) + 1}.svg` }));
 
@@ -194,6 +196,11 @@ card({ flush: true, bleed: true }, head, mediaGrid(rows, (b) => mediaCard({ … 
         { title: 'Authors', count: AUTHORS.length, label: 'Authors', width: 120 }),
       mediaRail(SHELF.slice(0, 3), (b) => bookCard(ctx, b, { action: false }), { title: 'Fits without scrolling' }),
       mediaRail([], noop, { title: 'Empty row', empty: 'Nothing here yet' })),
+    demo('imageStrip()', `imageStrip(images, { label: 'Devices' })   // a row of thumbnails; at tablet/desktop width two arrow buttons above it page through the row
+// a tap opens the viewer; on a phone without a fine pointer the finger scrolls the row (a flick coasts on) and the arrows are gone
+imageStrip(images, { column: true })   // the image page: no arrows, the images large one under the other`,
+      state('twelve photos: the arrows page through the row, a tap opens the viewer',
+        imageStrip(STRIP_PHOTOS, { className: 'g-strip-long', label: 'Devices' }))),
     // the head of a thing's page at page level (in the page's stack, as a board puts it): on a phone the picture reaches the screen edges (bleed)
     stack(hero({ image: DEVICES[3].photo, kicker: 'Basement', title: DEVICES[3].name, sub: 'Four bays, 16 TB', imageLabel: 'Show photos', bleed: true,
       onImage: () => openImageViewer(DEVICES.map((d) => ({ src: d.photo, alt: d.name })), { index: 3, label: DEVICES[3].name }) },
