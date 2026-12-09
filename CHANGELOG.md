@@ -27,6 +27,8 @@ accent (docs/design.md “Colours”, gallery page *Colours*).
   title's first line, where a check looked lifted above the row's middle. Rows with measurements keep it at the title's first line. verify rule
   `row-middle` (mutant `action-first-line`); `first-line` now checks rows with measurements only (mutant `action-metrics-centred` replaces
   `action-row-centred`). found by: board
+- **A list row's action column is as wide as a toggle in every row**: a row without its mark (a check only on done rows) or with a smaller `mark()`
+  keeps the column, the values of every row end at the same x.
 
 ## 0.38.1
 

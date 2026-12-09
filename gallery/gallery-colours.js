@@ -84,7 +84,7 @@ iconButton('check', { label: t('…'), pressed, tone: 'ok', onToggle })   // a r
     section('A list with coloured chips and a check', {}, card({ flush: true }, table({
       columns: [
         { key: 'done', label: 'Done', sortable: false, mobile: 'action', render: (r) => (r.done ? mark('check', { tone: 'ok', label: 'Done' }) : null) },
-        { key: 'name', label: 'Name', mono: true },
+        { key: 'name', label: 'Name', mobile: 'title' },
         { key: 'source', label: 'Source', mobile: 'tags', render: (r) => tag(r.source, { color: colorOf(r.source) }) },
         { key: 'kind', label: 'Kind', mobile: 'tags', render: (r) => tag(r.kind, { key: r.kind }) },
         { key: 'size', label: 'Size', align: 'right', mobile: 'value' },

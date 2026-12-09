@@ -611,6 +611,9 @@ th.is-sorted { color: var(--tn-text); }
 /* a toggle stands in the middle of the row (0.39), over title, chips and sub line like the chevron beside it – a check reads as the row's state, not
    as a mark of its first line (0.37 put it at the title's first line; in a two-line row it looked lifted). Rows with measurements keep it at the title. */
 .tn-table-wrap.is-list .tn-table td[data-m="action"] { align-self: center; }
+/* the column is as wide as a row's toggle in every row – a row without its mark or toggle (a check only on done rows) or with a smaller mark keeps
+   it: the values of every row end at the same x (0.39) */
+.tn-table-wrap.is-list .tn-table td[data-m="action"] { min-width: max(var(--tn-sz-28), var(--tn-target-min)); }
 
 /* a thing with measurements (columns with mobile: 'metric'): title over the full width, below it the measurements as a grid of label + value
    in a fixed order (CPU at the same place in every row), a toggle on the right; the dot stands at the title's first line; a row that opens a detail

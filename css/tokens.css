@@ -78,8 +78,8 @@
   /* Ratings (0.39): two hues a board uses for a rating and a like, the same on every board – stars yellow, the heart pink. No status, no category:
      ratingField's stars, toggleButton({ tone: 'rating' | 'love' }), mark('star-filled', { tone: 'rating' }). Fill ≥ 3:1 against the card and on its
      own 15 % surface, text ≥ 4.5:1 on that surface, light and dark (tests/palette.test.mjs). */
-  --tn-rating:        light-dark(oklch(0.64 0.16 70),  oklch(0.84 0.17 88));
-  --tn-rating-text:   light-dark(oklch(0.49 0.13 70),  oklch(0.86 0.15 88));
+  --tn-rating:        light-dark(oklch(0.64 0.16 82),  oklch(0.84 0.17 88));
+  --tn-rating-text:   light-dark(oklch(0.49 0.12 80),  oklch(0.86 0.15 88));
   --tn-rating-bg:     color-mix(in oklch, var(--tn-rating) 15%, transparent);
   --tn-love:          light-dark(oklch(0.60 0.22 0),   oklch(0.70 0.21 0));
   --tn-love-text:     light-dark(oklch(0.50 0.18 0),   oklch(0.79 0.14 0));
