@@ -92,6 +92,7 @@
   position: static; inset: auto; width: auto; min-width: 0; max-width: none; overflow: visible; padding: 0; border: 0; border-radius: 0;
   background: none; box-shadow: none; display: grid;
 }
+.tn-menu-sheet:focus { outline: none; }   /* opened by a tap the list itself holds the focus: no ring around the whole list */
 .tn-menu-sheet .tn-menu-item { align-items: flex-start; min-height: var(--tn-hit); padding-block: var(--tn-s1); border-radius: var(--tn-r-sm); }
 .tn-menu-sheet .tn-menu-text { flex-direction: column; align-items: flex-start; }
 .tn-menu-sheet .tn-menu-label { max-width: 100%; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }

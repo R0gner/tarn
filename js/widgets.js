@@ -180,7 +180,7 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
   function build(scope) {
     /** @type {MenuRow[]} */
     const rows = [];
-    const root = h('div', { class: cls('tn-menu', scope === 'sheet' && 'tn-menu-sheet'), role: 'menu', id: mid, 'aria-label': label || null });
+    const root = h('div', { class: cls('tn-menu', scope === 'sheet' && 'tn-menu-sheet'), role: 'menu', id: mid, 'aria-label': label || null, tabindex: scope === 'sheet' ? '-1' : null });
     for (const it of list()) {
       if (it === '-') { root.append(h('div', { class: 'tn-menu-sep', role: 'separator' })); continue; }
       const stacked = scope === 'sheet' || (!!it.disabled && !!it.hint);
@@ -244,7 +244,8 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
     focusIn(rows);
   }
 
-  function openSheetMenu() {
+  /** @param {boolean} byKey opened by a key: the focus goes onto the first (or the checked) entry; by a tap it stays on the sheet, no ring */
+  function openSheetMenu(byKey) {
     const { root, rows } = build('sheet');
     sheet = openSheet({
       title: menuTitle(label, anchor.getAttribute('aria-label'), anchor.textContent),
@@ -262,18 +263,19 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
     anchor.setAttribute('aria-expanded', 'true');
     width0 = document.documentElement.clientWidth;
     window.addEventListener('resize', onResizeSheet);
-    focusIn(rows);
+    if (byKey) focusIn(rows); else root.focus({ preventScroll: true });   // by a tap: the focus in the menu, on no entry (no ring)
   }
 
-  function open() {
+  /** @param {boolean} byKey */
+  function open(byKey) {
     hideTooltip();
-    if (PHONE.matches) openSheetMenu(); else openDropdown();
+    if (PHONE.matches) openSheetMenu(byKey); else openDropdown();
   }
 
-  anchor.addEventListener('click', () => {
+  anchor.addEventListener('click', (e) => {
     if (sheet) { sheet.close('api'); return; }
-    if (el) closeDropdown(false); else open();
+    if (el) closeDropdown(false); else open(e.detail === 0);   // detail 0: Enter or Space
   });
-  anchor.addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown') && !el && !sheet) { e.preventDefault(); open(); } });
+  anchor.addEventListener('keydown', (e) => { if ((e.key === 'ArrowDown') && !el && !sheet) { e.preventDefault(); open(true); } });
   return anchor;
 }
