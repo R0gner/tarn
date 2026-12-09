@@ -1,0 +1,292 @@
+# gallery #/media/device/dev-4 · desktop 1440×900 · dunkel
+div.tn-app @0,0 1424x1984
+  aside.tn-sidebar @0,0 208x900
+    div.tn-sidebar-head @8,0 176x44
+      div.tn-brand @16,12 108x24
+        span.tn-bicon @16,12 24x24
+          img.tn-bicon-img @16,12 24x24
+        span.tn-ellipsis "Tarn Gallery" @48,12 76x20
+    nav.tn-nav "Views" @8,44 176x792
+      div.tn-nav-group [presentation] "Core · Tokens" @8,44 176x24
+      a.tn-nav-item @8,68 176x28
+        svg.tn-icon @16,76 16x16
+        span.tn-ellipsis "Foundations" @40,76 76x20
+      a.tn-nav-item @8,100 176x28
+        svg.tn-icon @16,104 16x16
+        span.tn-ellipsis "Light and dark" @40,104 88x20
+      a.tn-nav-item @8,128 176x28
+        svg.tn-icon @16,132 16x16
+        span.tn-ellipsis "Colours" @40,132 48x20
+      div.tn-nav-group [presentation] "Core · Primitives" @8,156 176x32
+      a.tn-nav-item @8,188 176x28
+        svg.tn-icon @16,196 16x16
+        span.tn-ellipsis "Buttons and status" @40,196 116x20
+      a.tn-nav-item @8,220 176x28
+        svg.tn-icon @16,224 16x16
+        span.tn-ellipsis "Controls" @40,224 52x20
+      a.tn-nav-item @8,248 176x28
+        svg.tn-icon @16,252 16x16
+        span.tn-ellipsis "Inputs" @40,252 40x20
+      a.tn-nav-item @8,276 176x28
+        svg.tn-icon @16,284 16x16
+        span.tn-ellipsis "Forms" @40,280 40x20
+      div.tn-nav-group [presentation] "Shell · Components" @8,304 176x32
+      a.tn-nav-item @8,340 176x28
+        svg.tn-icon @16,344 16x16
+        span.tn-ellipsis "Cards and tiles" @40,344 92x20
+      a.tn-nav-item @8,368 176x28
+        svg.tn-icon @16,372 16x16
+        span.tn-ellipsis "Rows and facts" @40,372 96x20
+      a.tn-nav-item @8,396 176x28
+        svg.tn-icon @16,404 16x16
+        span.tn-ellipsis "Cards with pictures" @40,400 120x20
+      a.tn-nav-item.is-active {current=page} @8,424 176x28
+        svg.tn-icon @16,432 16x16
+        span.tn-ellipsis "Table and filter" @40,432 92x20
+        span.tn-badge.tn-badge-bad.tn-badge-count "1" @156,432 24x20
+      a.tn-nav-item @8,456 176x28
+        svg.tn-icon @16,460 16x16
+        span.tn-ellipsis "Confirm and actions" @40,460 124x20
+      a.tn-nav-item @8,484 176x28
+        svg.tn-icon @16,488 16x16
+        span.tn-ellipsis "Menus and feedback" @40,488 132x20
+      a.tn-nav-item @8,512 176x28
+        svg.tn-icon @16,520 16x16
+        span.tn-ellipsis "Charts" @40,516 40x20
+      a.tn-nav-item @8,540 176x28
+        svg.tn-icon @16,548 16x16
+        span.tn-ellipsis "Markdown" @40,548 64x20
+      a.tn-nav-item @8,572 176x28
+        svg.tn-icon @16,576 16x16
+        span.tn-ellipsis "Chat" @40,576 28x20
+      a.tn-nav-item @8,600 176x28
+        svg.tn-icon @16,604 16x16
+        span.tn-ellipsis "States and sheets" @40,604 112x20
+      a.tn-nav-item @8,628 176x28
+        svg.tn-icon @16,636 16x16
+        span.tn-ellipsis "Data sources" @40,632 80x20
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @156,632 24x20
+      button.tn-nav-group.tn-nav-group-btn {expanded=true} @8,656 176x32
+        span.tn-ellipsis "Shell · App frame" @16,668 96x16
+        svg.tn-icon @164,672 16x16
+      a.tn-nav-item @8,692 176x28
+        svg.tn-icon @16,696 16x16
+        span.tn-ellipsis "Shell and boards" @40,696 104x20
+      a.tn-nav-item @8,720 176x28
+        svg.tn-icon @16,724 16x16
+        span.tn-ellipsis "Tabs in a view" @40,724 88x20
+      a.tn-nav-item @8,748 176x28
+        svg.tn-icon @16,756 16x16
+        span.tn-ellipsis "Density per view" @40,752 104x20
+      a.tn-nav-item @8,776 176x28
+        svg.tn-icon @16,784 16x16
+        span.tn-ellipsis "NAS for the storeroom" @40,784 108x20
+        span.tn-badge.tn-badge-neutral.tn-badge-count "3" @156,784 24x20
+      a.tn-nav-item @8,808 176x28
+        svg.tn-icon @16,812 16x16
+        span.tn-ellipsis "Buy a switch" @40,812 80x20
+  div.tn-scrim @0,0 1424x900
+  div.tn-main @208,0 1216x1984
+    header.tn-toolbar @208,0 1216x44
+      button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
+        svg.tn-icon @224,12 16x16
+      button.tn-iconbtn.tn-toolbar-back "Back" @248,8 28x28
+        svg.tn-icon @256,12 16x16
+      h1.tn-toolbar-title.tn-ellipsis "Storeroom NAS" @284,12 96x20
+      div.tn-toolbar-spacer @384,20 636x0
+      button.tn-fresh {expanded=false} "Updated now" @1024,8 92x28
+      button.tn-iconbtn.tn-hide-phone "Reload" @1120,8 28x28
+        svg.tn-icon @1128,12 16x16
+      div.tn-gs @1152,8 260x28
+        label.tn-search.tn-gs-field @1152,8 260x28
+          svg.tn-icon @1160,12 16x16
+          input.tn-input [combobox] {expanded=false} "Search views, books and authors" @1152,8 260x28
+    main.tn-content @208,44 1216x1940
+      section.tn-hero.tn-hero-bleed.tn-hero-page @224,60 1184x396
+        div.tn-hero-in @224,60 1184x396
+          button.tn-hero-media.tn-hero-btn "Show photos" @224,60 1184x396
+            img.tn-hero-img @224,60 1184x396
+          div.tn-hero-text @224,60 1184x396
+            div.tn-hero-head @248,316 1136x68
+              span.tn-hero-kicker "Storeroom" @248,316 60x16
+              h2.tn-hero-title "Storeroom NAS" @248,336 192x28
+              span.tn-hero-sub "Firmware 4.2" @248,368 76x16
+            div.tn-hero-body @248,392 1136x44
+              span.tn-tags @248,392 116x20
+                span.tn-tag.tn-tag-teal "Storeroom" @248,392 68x20
+                span.tn-badge.tn-badge-ok "Online" @320,392 44x20
+      div.tn-figs [group] "Storage" @224,476 1184x96
+        dl.tn-figs-lead @224,476 1184x44
+          dt.tn-figs-k.tn-sr "Storage" @224,476 0x0
+          dd.tn-figs-lead-v.tn-num "9.8 TB used" @224,476 1184x24
+          dd.tn-figs-sub "of 16 TB in four bays" @224,504 1184x16
+        dl.tn-figs-row @224,532 1184x40
+          div.tn-fig @224,532 584x40
+            dt.tn-figs-k "Free" @224,532 584x16
+            dd.tn-figs-v.tn-num "6.2 TB" @224,548 584x20
+          div.tn-fig @824,532 584x40
+            dt.tn-figs-k "Uptime" @824,532 584x16
+            dd.tn-figs-v.tn-num "42 days" @824,548 584x20
+      section.tn-facts @224,588 1184x160
+        h3.tn-facts-title "Device" @224,588 1184x16
+        dl.tn-kv @224,612 1184x136
+          dt "Room" @224,612 96x20
+          dd "Storeroom" @336,612 1072x20
+          dt "Model" @224,636 96x20
+          dd "RS-4" @336,636 1072x20
+          dt "Firmware" @224,660 96x20
+          dd "4.2" @336,660 1072x20
+          dt "Serial" @224,684 96x20
+          dd "RS4-23-0148" @336,684 1072x20
+          dt "Address" @224,704 96x20
+          dd "10.0.4.18" @336,704 1072x20
+          dt "Since" @224,728 96x20
+          dd "28.10.2026" @336,728 1072x20
+      section.tn-section @224,768 1184x676
+        header.tn-section-head @224,768 1184x24
+          h2.tn-section-title "Recent events" @228,772 1180x16
+            span.tn-section-count "14" @312,772 16x16
+        section.tn-card.tn-card-flush @224,800 1184x644
+          div.tn-card-body @224,800 1184x644
+            div.tn-list [list] @224,800 1184x644
+              div.tn-row [listitem] @224,800 1184x44
+                span.tn-row-main @236,804 1104x36
+                  span.tn-row-title.tn-ellipsis "Backup finished" @236,804 1104x20
+                  span.tn-row-sub.tn-ellipsis "1 h ago" @236,824 1104x16
+                span.tn-row-value @1352,812 44x20
+                  span.tn-num "system" @1352,812 44x20
+              div.tn-row [listitem] @224,844 1184x44
+                span.tn-row-main @236,852 1108x36
+                  span.tn-row-title.tn-ellipsis "Disk check passed" @236,852 1108x20
+                  span.tn-row-sub.tn-ellipsis "2 h ago" @236,868 1108x16
+                span.tn-row-value @1360,860 36x20
+                  span.tn-num "admin" @1360,860 36x20
+              div.tn-row [listitem] @224,892 1184x44
+                span.tn-row-main @236,896 1088x36
+                  span.tn-row-title.tn-ellipsis "Firmware updated" @236,896 1088x20
+                  span.tn-row-sub.tn-ellipsis "3 h ago" @236,916 1088x16
+                span.tn-row-value @1336,904 60x20
+                  span.tn-num "scheduler" @1336,904 60x20
+              div.tn-row [listitem] @224,936 1184x44
+                span.tn-row-main @236,944 1104x36
+                  span.tn-row-title.tn-ellipsis "Login from the LAN" @236,944 1104x20
+                  span.tn-row-sub.tn-ellipsis "4 h ago" @236,960 1104x16
+                span.tn-row-value @1352,952 44x20
+                  span.tn-num "system" @1352,952 44x20
+              div.tn-row [listitem] @224,984 1184x44
+                span.tn-row-main @236,988 1108x36
+                  span.tn-row-title.tn-ellipsis "Backup finished" @236,988 1108x20
+                  span.tn-row-sub.tn-ellipsis "5 h ago" @236,1008 1108x16
+                span.tn-row-value @1360,996 36x20
+                  span.tn-num "admin" @1360,996 36x20
+              div.tn-row [listitem] @224,1028 1184x44
+                span.tn-row-main @236,1036 1088x36
+                  span.tn-row-title.tn-ellipsis "Disk check passed" @236,1036 1088x20
+                  span.tn-row-sub.tn-ellipsis "6 h ago" @236,1052 1088x16
+                span.tn-row-value @1336,1044 60x20
+                  span.tn-num "scheduler" @1336,1044 60x20
+              div.tn-row [listitem] @224,1076 1184x44
+                span.tn-row-main @236,1080 1104x36
+                  span.tn-row-title.tn-ellipsis "Firmware updated" @236,1080 1104x20
+                  span.tn-row-sub.tn-ellipsis "7 h ago" @236,1100 1104x16
+                span.tn-row-value @1352,1088 44x20
+                  span.tn-num "system" @1352,1088 44x20
+              div.tn-row [listitem] @224,1120 1184x44
+                span.tn-row-main @236,1128 1108x36
+                  span.tn-row-title.tn-ellipsis "Login from the LAN" @236,1128 1108x20
+                  span.tn-row-sub.tn-ellipsis "8 h ago" @236,1144 1108x16
+                span.tn-row-value @1360,1136 36x20
+                  span.tn-num "admin" @1360,1136 36x20
+              div.tn-row [listitem] @224,1168 1184x44
+                span.tn-row-main @236,1172 1088x36
+                  span.tn-row-title.tn-ellipsis "Backup finished" @236,1172 1088x20
+                  span.tn-row-sub.tn-ellipsis "9 h ago" @236,1192 1088x16
+                span.tn-row-value @1336,1180 60x20
+                  span.tn-num "scheduler" @1336,1180 60x20
+              div.tn-row [listitem] @224,1212 1184x44
+                span.tn-row-main @236,1220 1104x36
+                  span.tn-row-title.tn-ellipsis "Disk check passed" @236,1220 1104x20
+                  span.tn-row-sub.tn-ellipsis "10 h ago" @236,1236 1104x16
+                span.tn-row-value @1352,1228 44x20
+                  span.tn-num "system" @1352,1228 44x20
+              div.tn-row [listitem] @224,1260 1184x44
+                span.tn-row-main @236,1264 1108x36
+                  span.tn-row-title.tn-ellipsis "Firmware updated" @236,1264 1108x20
+                  span.tn-row-sub.tn-ellipsis "11 h ago" @236,1284 1108x16
+                span.tn-row-value @1360,1272 36x20
+                  span.tn-num "admin" @1360,1272 36x20
+              div.tn-row [listitem] @224,1304 1184x44
+                span.tn-row-main @236,1312 1088x36
+                  span.tn-row-title.tn-ellipsis "Login from the LAN" @236,1312 1088x20
+                  span.tn-row-sub.tn-ellipsis "12 h ago" @236,1328 1088x16
+                span.tn-row-value @1336,1320 60x20
+                  span.tn-num "scheduler" @1336,1320 60x20
+              div.tn-row [listitem] @224,1352 1184x44
+                span.tn-row-main @236,1356 1104x36
+                  span.tn-row-title.tn-ellipsis "Backup finished" @236,1356 1104x20
+                  span.tn-row-sub.tn-ellipsis "13 h ago" @236,1376 1104x16
+                span.tn-row-value @1352,1364 44x20
+                  span.tn-num "system" @1352,1364 44x20
+              div.tn-row [listitem] @224,1396 1184x44
+                span.tn-row-main @236,1404 1108x36
+                  span.tn-row-title.tn-ellipsis "Disk check passed" @236,1404 1108x20
+                  span.tn-row-sub.tn-ellipsis "14 h ago" @236,1420 1108x16
+                span.tn-row-value @1360,1412 36x20
+                  span.tn-num "admin" @1360,1412 36x20
+      section.tn-facts @224,1464 1184x160
+        h3.tn-facts-title "Technical" @224,1464 1184x16
+        dl.tn-kv.tn-kv-mono @224,1488 1184x136
+          dt "Bays" @224,1488 96x20
+          dd "4 of 4" @336,1488 1072x20
+          dt "Disks" @224,1512 96x20
+          dd "4 × 4 TB" @336,1512 1072x20
+          dt "File system" @224,1536 96x20
+          dd "btrfs" @336,1536 1072x20
+          dt "Link" @224,1556 96x20
+          dd "1 Gbit/s" @336,1556 1072x20
+          dt "Wake-on-LAN" @224,1580 96x20
+          dd "on" @336,1580 1072x20
+          dt "Time zone" @224,1604 96x20
+          dd "Europe/Berlin" @336,1604 1072x20
+      section.tn-section @224,1644 1184x308
+        header.tn-section-head @224,1644 1184x24
+          h2.tn-section-title "Log" @228,1648 1180x16
+        section.tn-card.tn-card-flush @224,1676 1184x276
+          div.tn-card-body @224,1676 1184x276
+            div.tn-list [list] @224,1676 1184x276
+              div.tn-row [listitem] @224,1676 1184x44
+                span.tn-row-main @236,1680 1104x36
+                  span.tn-row-title.tn-ellipsis "Backup finished" @236,1680 1104x20
+                  span.tn-row-sub.tn-ellipsis "1 h ago" @236,1700 1104x16
+                span.tn-row-value @1352,1688 44x20
+                  span.tn-num "system" @1352,1688 44x20
+              div.tn-row [listitem] @224,1720 1184x44
+                span.tn-row-main @236,1728 1108x36
+                  span.tn-row-title.tn-ellipsis "Disk check passed" @236,1728 1108x20
+                  span.tn-row-sub.tn-ellipsis "2 h ago" @236,1744 1108x16
+                span.tn-row-value @1360,1736 36x20
+                  span.tn-num "admin" @1360,1736 36x20
+              div.tn-row [listitem] @224,1768 1184x44
+                span.tn-row-main @236,1772 1088x36
+                  span.tn-row-title.tn-ellipsis "Firmware updated" @236,1772 1088x20
+                  span.tn-row-sub.tn-ellipsis "3 h ago" @236,1792 1088x16
+                span.tn-row-value @1336,1780 60x20
+                  span.tn-num "scheduler" @1336,1780 60x20
+              div.tn-row [listitem] @224,1812 1184x44
+                span.tn-row-main @236,1820 1104x36
+                  span.tn-row-title.tn-ellipsis "Login from the LAN" @236,1820 1104x20
+                  span.tn-row-sub.tn-ellipsis "4 h ago" @236,1836 1104x16
+                span.tn-row-value @1352,1828 44x20
+                  span.tn-num "system" @1352,1828 44x20
+              div.tn-row [listitem] @224,1860 1184x44
+                span.tn-row-main @236,1864 1108x36
+                  span.tn-row-title.tn-ellipsis "Backup finished" @236,1864 1108x20
+                  span.tn-row-sub.tn-ellipsis "5 h ago" @236,1884 1108x16
+                span.tn-row-value @1360,1872 36x20
+                  span.tn-num "admin" @1360,1872 36x20
+              div.tn-row [listitem] @224,1904 1184x44
+                span.tn-row-main @236,1912 1088x36
+                  span.tn-row-title.tn-ellipsis "Disk check passed" @236,1912 1088x20
+                  span.tn-row-sub.tn-ellipsis "6 h ago" @236,1928 1088x16
+                span.tn-row-value @1336,1920 60x20
+                  span.tn-num "scheduler" @1336,1920 60x20

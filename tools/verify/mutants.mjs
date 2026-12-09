@@ -831,6 +831,24 @@ export const MUTANTS = [
     css: '.tn-hero-bleed { margin-inline: calc(-1 * var(--tn-page-x)); }',
   },
   {
+    // 0.45 hero({ head: true }): the toolbar keeps its title over the hero picture – a second title on the page, hidden while the hero title is in view
+    id: 'hero-head-title-visible',
+    check: 'overlay', scenarios: ['hero-head'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    css: '.tn-app[data-hero-head] .tn-toolbar-title { opacity: 1 !important; visibility: visible !important; }',
+  },
+  {
+    // 0.45 hero({ head: true }): the picture does not start at the screen's top edge – the toolbar height and the content's room stay above it
+    id: 'hero-head-gap',
+    check: 'overlay', scenarios: ['hero-head'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '@media (max-width: 599px) { .tn-app[data-hero-head] .tn-content { margin-top: 0 !important; } }',
+  },
+  {
+    // 0.45 hero({ head: true }): the Back button over the picture has no veil – the white symbol can vanish on a light picture
+    id: 'hero-head-back-no-veil',
+    check: 'overlay', scenarios: ['hero-head'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-app[data-hero-head]:not([data-hero-scrolled]) .tn-toolbar .tn-iconbtn { background-color: transparent !important; }',
+  },
+  {
     // earlier timeline fault: overflow-x auto alone makes overflow-y auto; the bars' hit area sticks out a few px below the grid, so a vertical
     // swipe on the timeline scrolled the timeline by about a millimetre and the page did not move
     id: 'timeline-scrolls-vertically',

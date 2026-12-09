@@ -1,5 +1,5 @@
 # gallery #/media · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x6932
+div.tn-app @0,0 1424x6988
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 176x44
       div.tn-brand @16,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 1424x6932
         svg.tn-icon @16,812 16x16
         span.tn-ellipsis "Buy a switch" @40,812 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x6932
+  div.tn-main @208,0 1216x6988
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -99,7 +99,7 @@ div.tn-app @0,0 1424x6932
         label.tn-search.tn-gs-field @1152,8 260x28
           svg.tn-icon @1160,12 16x16
           input.tn-input [combobox] {expanded=false} "Search the shelf" @1152,8 260x28
-    main.tn-content @208,44 1216x6888
+    main.tn-content @208,44 1216x6944
       section.tn-section.tn-mrail.tn-mrail-bleed @224,60 1184x304
         header.tn-section-head @224,60 1184x28
           h2.tn-section-title @228,64 1112x16
@@ -1009,14 +1009,19 @@ div.tn-app @0,0 1424x6932
                   button.tn-btn.tn-btn-primary @248,6248 96x28
                   button.tn-btn.tn-btn-default @352,6248 128x28
                     svg.tn-icon @368,6256 16x16
-      section.tn-card @224,6316 1184x584
+      section.tn-card @224,6316 1184x640
         header.tn-card-head @224,6316 1184x40
           div.tn-card-heading @236,6328 1160x20
             h3.tn-card-title "hero()" @236,6328 1160x20
-        div.tn-card-body @224,6356 1184x544
-          section.tn-hero @236,6368 572x320
+        div.tn-card-body @224,6356 1184x600
+          section.tn-hero.is-empty @236,6368 572x320
             div.tn-hero-in @236,6368 572x320
               div.tn-hero-media @236,6368 572x320
-          section.tn-hero @824,6368 572x352
+          section.tn-hero.is-empty @824,6368 572x352
             div.tn-hero-in @824,6368 572x352
-              button.tn-hero-media.tn-hero-btn "Show photos" @824,6368 572x320
+              button.tn-hero-media.tn-hero-btn.is-empty "Show photos" @824,6368 572x320
+          div.tn-toolrow @236,6756 1160x28
+            button.tn-btn.tn-btn-default @236,6756 200x28
+              svg.tn-icon @408,6760 16x16
+            button.tn-btn.tn-btn-default @444,6756 220x28
+              svg.tn-icon @636,6760 16x16

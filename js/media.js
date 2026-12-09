@@ -84,12 +84,14 @@ export function mediaCard({ image, ratio, round, title, lines = [], badge, corne
 
 /**
  * @typedef {{ image?: string | { src?: string | null, alt?: string | null } | null, title: Child, kicker?: Child, sub?: Child,
- *   onImage?: (e: MouseEvent) => void, imageLabel?: string, bleed?: boolean, className?: string }} HeroOptions
+ *   onImage?: (e: MouseEvent) => void, imageLabel?: string, bleed?: boolean, head?: boolean, className?: string }} HeroOptions
  * image: the thing's wide picture (a backdrop, a photo of a place) as a URL or { src, alt }; none or a broken one leaves the calm surface.
  * title: the thing's name (the page's heading, h2), kicker: one short line above it (the parent thing: a series above its season), sub: one
  * line below it (an original title, a place). onImage: a tap on the picture – and only on the picture, never on its text – opens it (the board's
  * image viewer); imageLabel names that button (required with onImage, e.g. “Show images”). bleed: at page level on a phone the picture reaches
- * the screen edges (as card({ bleed })).
+ * the screen edges (as card({ bleed })). head: the hero is the head of its page (the first block of the view's content): on a phone the picture
+ * starts at the screen's top edge under the transparent toolbar, wider the toolbar hides its title while the picture is in view; without a picture
+ * (or a broken one) nothing changes and the toolbar keeps its title (docs/shell.md “A hero as the page head”).
  */
 
 /**
@@ -97,23 +99,30 @@ export function mediaCard({ image, ratio, round, title, lines = [], badge, corne
  * media veil, always light text), the rest – chips, a reason, the page's actions – below the picture on a phone and on the picture's veil
  * where the hero is at least 600 px wide. A tap on the picture alone opens it (onImage); title, text, chips and buttons keep their own
  * meaning. hero({ image, title, sub, onImage, imageLabel, bleed: true }, tags(…), toolbarRow(…))
+ * head: true makes the hero the head of its page (the shell marks the app while it starts the content with a visible picture).
  * @param {HeroOptions} o
  * @param {...Child} kids what follows the title: chips (tags()), one line of text, the actions (toolbarRow())
  * @returns {HTMLElement}
  */
-export function hero({ image, title, kicker, sub, onImage, imageLabel, bleed, className }, ...kids) {
+export function hero({ image, title, kicker, sub, onImage, imageLabel, bleed, head, className }, ...kids) {
   const pic = mediaImage(image);
   const media = h(onImage ? 'button' : 'div', {
     class: cls('tn-hero-media', onImage && 'tn-hero-btn'), type: onImage ? 'button' : null, onclick: onImage || null,
     'aria-label': onImage ? (imageLabel || plain(title) || null) : null, 'aria-hidden': onImage ? null : 'true',
   });
+  /** @type {HTMLElement | null} */
+  let root = null;
   if (pic) {
     const img = h('img', { class: 'tn-hero-img', src: pic.src, alt: onImage ? '' : pic.alt, decoding: 'async', draggable: 'false' });
-    img.addEventListener('error', () => { img.hidden = true; }, { once: true });
+    /* a broken picture leaves the calm surface (as the card does) and tells the shell: a hero as the page head falls back to the normal toolbar */
+    img.addEventListener('error', () => {
+      img.hidden = true; media.classList.add('is-empty'); root?.classList.add('is-empty');
+      root?.dispatchEvent(new CustomEvent('tn-hero', { bubbles: true }));
+    }, { once: true });
     media.append(img);
   }
   const body = kids.flat(Infinity).filter((k) => k != null && k !== false && k !== '');
-  return h('section', { class: cls('tn-hero', bleed && 'tn-hero-bleed', className) },
+  root = h('section', { class: cls('tn-hero', bleed && 'tn-hero-bleed', head && 'tn-hero-page', !pic && 'is-empty', className) },
     h('div', { class: 'tn-hero-in' },
       media,
       h('div', { class: 'tn-hero-text' },
@@ -122,6 +131,7 @@ export function hero({ image, title, kicker, sub, onImage, imageLabel, bleed, cl
           h('h2', { class: 'tn-hero-title' }, title),
           sub != null && sub !== '' ? h('span', { class: 'tn-hero-sub' }, sub) : null),
         body.length ? h('div', { class: 'tn-hero-body' }, body) : null)));
+  return root;
 }
 
 /** How far ahead of the visible part of a rail its pictures load: half its width on each side (IntersectionObserver rootMargin). */

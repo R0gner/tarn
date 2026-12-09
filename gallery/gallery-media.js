@@ -2,7 +2,7 @@
 // Example data are books, devices and people: no board's own terms. ?cards=1000 fills the grid with a thousand books (tempo case media-filter-1000).
 import {
   h, card, section, badge, iconButton, tags, tag, categoryColor, facts, kv, keyFigures, table, tableHead, matchFilters, matchQuery, sortRows, fmtNum,
-  mediaCard, mediaGrid, mediaRail, hero, MEDIA_RATIOS, toolbarRow, button, toast, openImageViewer, stack,
+  mediaCard, mediaGrid, mediaRail, hero, MEDIA_RATIOS, toolbarRow, button, toast, openImageViewer, stack, list, metricRow,
 } from '../js/tarn.js';
 
 const code = (txt) => h('pre', { class: 'g-code' }, txt.trim());
@@ -43,6 +43,37 @@ const DEVICES = ['Garage camera', 'Hall thermostat', 'Kitchen speaker', 'Storero
   .map((name, i) => ({ id: `dev-${i + 1}`, name, room: ['Garage', 'Hall', 'Kitchen', 'Storeroom', 'Garden', 'Office'][i], photo: `./img/photo-${i + 1}.svg`, off: i === 4 }));
 export const AUTHORS = ['Ada Brook', 'Ben Okafor', 'Clara Lind', 'Dev Malhotra', 'Eva Novak', 'Finn Moreau', 'Grace Ito', 'Hugo Sander']
   .map((name, i) => ({ id: `a-${i + 1}`, name, books: 3 + ((i * 5) % 11), photo: i === 6 ? null : `./img/photo-${(i % 6) + 1}.svg` }));
+
+/* The thing's own page (a subpage, 0.32) with hero({ head: true }): the picture starts the content, the toolbar's title waits until it is scrolled
+   away. The second thing has no picture: the toolbar keeps its title (the fallback). */
+const DEVICE_PAGE = new Map([
+  ...DEVICES,
+  { id: 'no-picture', name: 'Hall thermostat', room: 'Hall', photo: null },
+].map((d) => [d.id, d]));
+export const deviceOf = (ctx) => DEVICE_PAGE.get(ctx.params?.id) || DEVICES[3];
+export function viewDevice(ctx) {
+  const d = deviceOf(ctx);
+  const photos = DEVICES.filter((x) => x.photo).map((x) => ({ src: x.photo, alt: x.name }));
+  const index = Math.max(0, DEVICES.findIndex((x) => x.id === d.id));
+  const events = Array.from({ length: 14 }, (_, i) => ({
+    id: `${d.id}-${i}`,
+    what: ['Backup finished', 'Disk check passed', 'Firmware updated', 'Login from the LAN'][i % 4],
+    when: `${i + 1} h ago`,
+    by: ['system', 'admin', 'scheduler'][i % 3],
+  }));
+  return [
+    hero({ head: true, bleed: true, image: d.photo, kicker: d.room, title: d.name, sub: 'Firmware 4.2',
+      imageLabel: d.photo ? 'Show photos' : null, onImage: d.photo ? () => openImageViewer(photos, { index, label: d.name }) : undefined },
+    tags(tag(d.room, { key: d.room }), d.photo ? badge('Online', { tone: 'ok' }) : badge('No picture', { tone: 'unknown' })),
+    h('p', null, d.photo ? 'Backed up 2 hours ago' : 'Without a picture the toolbar keeps its title')),
+    keyFigures({ label: 'Storage', lead: { value: '9.8 TB used', sub: 'of 16 TB in four bays' },
+      items: [{ label: 'Free', value: '6.2 TB' }, { label: 'Uptime', value: '42 days' }] }),
+    facts('Device', kv([['Room', d.room], ['Model', 'RS-4'], ['Firmware', '4.2'], ['Serial', 'RS4-23-0148'], ['Address', '10.0.4.18'], ['Since', '28.10.2026']])),
+    section('Recent events', { count: events.length }, card({ flush: true }, list(events, (e) => metricRow({ title: e.what, sub: e.when, value: e.by, key: e.id })))),
+    facts('Technical', kv([['Bays', '4 of 4'], ['Disks', '4 × 4 TB'], ['File system', 'btrfs'], ['Link', '1 Gbit/s'], ['Wake-on-LAN', 'on'], ['Time zone', 'Europe/Berlin']], { mono: true })),
+    section('Log', {}, card({ flush: true }, list(events.slice(0, 6), (e) => metricRow({ title: e.what, sub: e.when, value: e.by, key: `log-${e.id}` })))),
+  ];
+}
 
 const rating = (b) => (b.rating == null ? null : `${fmtNum(b.rating, 1)} / 5`);
 /** the card of a book: badge = state on the picture, corner = rating, action = bookmark toggle */
@@ -175,10 +206,14 @@ card({ flush: true, bleed: true }, head, mediaGrid(rows, (b) => mediaCard({ … 
   h('p', null, 'Backed up 2 hours ago'),                                          // one line of text
   toolbarRow(button('Back up now', { variant: 'primary' }), button('Web interface', { icon: 'external' })))
 // the head of a thing's page: its picture across the full width (no card frame; bleed: true edge to edge on a phone), the title on the picture;
-// below 600 px the rest goes under the picture, wider it lies on the picture's veil. Only a tap on the picture calls onImage.`,
+// below 600 px the rest goes under the picture, wider it lies on the picture's veil. Only a tap on the picture calls onImage.
+hero({ head: true, bleed: true, image: photo, title: 'Storeroom NAS', … }, tags(…))   // the page's head: the picture starts under the toolbar`,
       h('div', { class: 'g-grid2' },
         state('title only, no picture', hero({ title: 'Hall thermostat' })),
         state('long title, broken picture', hero({ image: './manifest.webmanifest', kicker: 'Garden', title: 'The outdoor lighting controller beside the north gate of the garden', onImage: noop, imageLabel: 'Show photos' },
-          tags(badge('Offline', { tone: 'bad' })))))),
+          tags(badge('Offline', { tone: 'bad' }))))),
+      toolbarRow(
+        button('Device page with a picture', { go: 'sub', className: 'g-hero-page-link', onClick: () => ctx.app.go('device', { params: { id: DEVICES[3].id } }) }),
+        button('Device page without a picture', { go: 'sub', className: 'g-hero-page-link-empty', onClick: () => ctx.app.go('device', { params: { id: 'no-picture' } }) }))),
   ];
 }

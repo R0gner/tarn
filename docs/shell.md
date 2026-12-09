@@ -455,6 +455,27 @@ createApp({
 - **Where a tap leads:** a row, tile or button that opens a subpage says so with the arrow (`go: 'sub'`, see [components](components.md#where-a-tap-leads-go)).
 - `back: 'history'` and `router: 'board'` show subpages as well; there the navigation marks `parent` (or the `origin` of `app.show()`) and the
   toolbar's Back goes to that view. The level logic is `subStackFor`, `originOf` and `pageBack` in `js/levels.js` (tests in `tests/levels.test.mjs`).
+- A thing's page may start with `hero({ head: true })` – the picture itself is the page's head, see [A hero as the page head](#a-hero-as-the-page-head).
+
+## A hero as the page head
+
+A subpage of one thing (a film, a device, a place) can start with `hero({ head: true, bleed: true, … })` instead of a title above a picture
+(0.45; `hero()` in [components](components.md#cards-with-pictures)). The hero must be the **first block of the view's content** – a wrapper is
+fine as long as it adds no room of its own (`div > stack > hero`). The shell checks this after every drawing and every change of the content and
+marks the app (`data-hero-head`); it also observes the picture (`data-hero-scrolled`).
+
+- **Phone (< 600 px):** the picture starts at the screen's top edge; the content is pulled up by the toolbar height and its own top room. The
+  toolbar lies over the picture, transparent and without its separator line; its title and freshness text are hidden (the title stands large in
+  the picture) and its buttons – Back on a subpage, otherwise the burger, also a search button – are round with the media veil (`--tn-media-veil`,
+  `--tn-text-on-media`). As soon as the picture is under the toolbar the toolbar takes its normal surface and separator, shows title and freshness
+  text again and drops the veil; scrolling back makes it transparent again (short transition, none with reduced motion).
+- **Wider (≥ 600 px):** the toolbar and the hero keep their normal layout (spacing, rounded corners); only the toolbar's title is hidden while
+  the picture is in view and returns when it is scrolled away.
+- **No picture, a broken one or a notice above the content:** no head mode, the normal toolbar with title and Back stays (the fallback). The
+  toolbar's `h1` stays in the document and is only hidden (`opacity`/`visibility`) while the hero's `h2` is in view.
+- Back is unchanged: no extra history entries and no Back of its own in the hero; the toolbar's Back is the shell's usual one.
+  verify scenario `hero-head` (phone and desktop, with the fallback page); mutants `hero-head-title-visible`, `hero-head-gap`,
+  `hero-head-back-no-veil`.
 
 ## Languages and time zones
 

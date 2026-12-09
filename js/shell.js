@@ -770,6 +770,45 @@ export function createApp(cfg0) {
     card.classList.add('is-pulled');
     pulled = card;   // measured again on every change of the content, the width and the density (not observed: a table inside switches its own layout by its width)
   }
+  /* ---- A hero as the page head (0.45): hero({ head: true }) starts the content with a picture ---- */
+  /** @type {IntersectionObserver | null} */
+  let heroObs = null;
+  /** @type {HTMLElement | null} */ let heroBox = null;
+  let heroTop = -1;
+  /** @param {Element} el the .tn-hero-page */
+  function heroPicture(el) {
+    if (el.classList.contains('is-empty')) return null;
+    const img = el.querySelector('.tn-hero-img');
+    if (!(img instanceof HTMLImageElement) || img.hidden) return null;
+    if (img.complete && img.naturalWidth === 0) return null;   // a broken picture announces itself; this is the check before the event arrives
+    const box = el.querySelector('.tn-hero-media');
+    return box instanceof HTMLElement ? box : null;
+  }
+  /** @param {boolean} on */
+  const setHeroScrolled = (on) => appEl.toggleAttribute('data-hero-scrolled', on);
+  /** Marks the app while a hero with a visible picture starts the content; the toolbar's title and (on the phone) its surface follow the picture. */
+  function syncHeroHead() {
+    const el = [...content.querySelectorAll('.tn-hero-page')].find((e) => atTop(e)) || null;
+    const box = el ? heroPicture(el) : null;
+    /* no picture, a broken one, a notice above the content or no observer: the normal toolbar with title and Back (the fallback) */
+    const on = !!box && banners.offsetHeight === 0 && typeof IntersectionObserver === 'function';
+    appEl.toggleAttribute('data-hero-head', on);
+    if (!on) {
+      setHeroScrolled(false);
+      heroObs?.disconnect(); heroObs = null; heroBox = null; heroTop = -1;
+      return;
+    }
+    const top = Math.round(toolbar.getBoundingClientRect().height);
+    if (box === heroBox && top === heroTop) return;
+    heroObs?.disconnect();
+    heroBox = box; heroTop = top;
+    setHeroScrolled(false);
+    heroObs = new IntersectionObserver((entries) => {
+      const e = entries[entries.length - 1];
+      if (e) setHeroScrolled(!e.isIntersecting);
+    }, { rootMargin: `-${top}px 0px 0px 0px`, threshold: 0 });
+    heroObs.observe(/** @type {HTMLElement} */ (box));
+  }
   function syncControls() {
     const fb = /** @type {HTMLElement | undefined} */ ([...content.querySelectorAll('.tn-filterbar:not([data-inline])')].find((el) => !el.closest('.tn-card'))) || null;
     if (fb !== mainFb) { mainFb?.classList.remove('is-main'); mainFb = fb; fb?.classList.add('is-main'); }
@@ -790,10 +829,12 @@ export function createApp(cfg0) {
     filterTb.classList.toggle('is-active', n > 0);
     relabel(filterTb, n ? t('filter.titleN', { count: n }) : t('filter.title'));
     stack();
+    syncHeroHead();
   }
   function scheduleControls() { if (!controlsFrame) controlsFrame = requestAnimationFrame(() => { controlsFrame = 0; syncControls(); }); }
   new MutationObserver(scheduleControls).observe(content, { childList: true, subtree: true });
   content.addEventListener('tn-filterbar', scheduleControls);
+  content.addEventListener('tn-hero', scheduleControls);   // a hero's picture failed: the page head falls back to the normal toolbar
   window.addEventListener('resize', scheduleControls);
   PHONE.addEventListener('change', () => renderFresh());
 

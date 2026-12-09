@@ -462,6 +462,108 @@ export const SCENARIOS = [
       if (b.nav !== '#/overview') left.push(`back on the overview the navigation marks ${b.nav}`);
       return left;
     } },
+  { id: 'hero-head', page: 'gallery', hash: 'media', overlay: '.tn-toolbar-back', focus: false,
+    // hero({ head: true }) as the page head (0.45): the device page opened from the hero demo on “Cards with pictures”. On the phone the picture
+    // starts at the screen's top edge under a transparent toolbar without its title and freshness text, Back a round button on the media veil inside
+    // the picture; once the picture is under the toolbar the toolbar is opaque with its title (the same as the hero's), back at the top transparent
+    // again. Wider the layout stays, only the toolbar's title waits while the picture is in view. A page whose hero has no picture keeps the
+    // normal toolbar (fallback). Back returns to the page it was opened from.
+    open: async (io) => {
+      await io.press('.g-hero-page-link');
+      await io.until(`location.hash.startsWith('#/media/device/')`, 1000); await io.settle();
+    },
+    assert: async (io) => {
+      const left = [];
+      /* alpha of a computed colour: 0 for transparent, the alpha otherwise (an opaque colour has none) */
+      const alpha = (c) => {
+        const m = /rgba?\(([^)]+)\)/.exec(c);
+        if (!m) return /^transparent$/.test(c) ? 0 : 1;
+        const p = m[1].split(/[\s,/]+/).filter(Boolean);
+        return p.length > 3 ? Number(p[3]) : 1;
+      };
+      const look = () => io.eval(`(() => {
+        const app = document.querySelector('.tn-app'), tb = document.querySelector('.tn-toolbar');
+        const media = document.querySelector('.tn-hero-page .tn-hero-media'), back = document.querySelector('.tn-toolbar-back');
+        const title = document.querySelector('.tn-toolbar-title'), heroTitle = document.querySelector('.tn-hero-title');
+        if (!app || !tb || !media || !title) return null;
+        const m = media.getBoundingClientRect(), t = tb.getBoundingClientRect(), b = back ? back.getBoundingClientRect() : null;
+        const ts = getComputedStyle(tb), ttl = getComputedStyle(title), bs = back ? getComputedStyle(back) : null;
+        return { head: app.hasAttribute('data-hero-head'), scrolled: app.hasAttribute('data-hero-scrolled'), w: innerWidth,
+          imgTop: Math.round(m.top), imgBottom: Math.round(m.bottom), tbBottom: Math.round(t.bottom),
+          tbBg: ts.backgroundColor, tbBorder: ts.borderBottomColor,
+          titleVis: ttl.visibility, titleOpacity: ttl.opacity, title: title.textContent, heroTitle: heroTitle ? heroTitle.textContent : null,
+          backVisible: !!back && back.checkVisibility(), backBg: bs ? bs.backgroundColor : null, backRadius: bs ? bs.borderRadius : null,
+          back: b ? [Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height)] : null,
+          box: [Math.round(m.left), Math.round(m.top), Math.round(m.width), Math.round(m.height)] };
+      })()`);
+      const s = await look();
+      if (!s) return ['the device page with the hero head did not open'];
+      const desk = s.w >= 600;
+      if (!s.head) left.push('the app does not carry data-hero-head on a page that starts with a hero and a picture');
+      if (s.title !== s.heroTitle) left.push(`the toolbar's title is “${s.title}” instead of the hero's “${s.heroTitle}”`);
+      if (desk) {
+        if (s.titleVis !== 'hidden' && Number(s.titleOpacity) !== 0) left.push('the toolbar title is visible while the hero picture is in view (wider layout)');
+        if (alpha(s.tbBg) === 0) left.push('the toolbar is transparent on the wider layout');
+        if (s.imgTop <= s.tbBottom) left.push(`the hero picture is pulled up on the wider layout (top ${s.imgTop}, toolbar bottom ${s.tbBottom})`);
+      } else {
+        if (Math.abs(s.imgTop) > 1) left.push(`the picture starts at ${s.imgTop} px instead of the screen's top edge (0)`);
+        if (alpha(s.tbBg) > 0) left.push('the toolbar has a background over the picture (it should be transparent)');
+        if (alpha(s.tbBorder) > 0) left.push('the toolbar shows its separator line over the picture');
+        if (s.titleVis !== 'hidden' && Number(s.titleOpacity) !== 0) left.push('the toolbar title is visible while the hero title stands on the picture');
+        if (!s.backVisible) left.push('the toolbar shows no Back on the subpage');
+        if (s.back && s.box && !(s.back[0] >= s.box[0] && s.back[1] >= s.box[1] && s.back[0] + s.back[2] <= s.box[0] + s.box[2] && s.back[1] + s.back[3] <= s.box[1] + s.box[3])) left.push('the Back button does not lie inside the hero picture');
+        if (s.back && Math.abs(s.back[2] - s.back[3]) > 1) left.push(`the Back button is not round (${s.back[2]} × ${s.back[3]} px)`);
+        if (s.back && s.backRadius && !/%/.test(s.backRadius) && parseFloat(s.backRadius) < s.back[2] / 2 - 1) left.push(`the Back button is not round (radius ${s.backRadius})`);
+        if (s.backBg == null || alpha(s.backBg) === 0) left.push('the Back button has no veil over the picture');
+      }
+      /* scroll until the picture has gone under the toolbar */
+      await io.eval(`(() => { const m = document.querySelector('.tn-hero-page .tn-hero-media').getBoundingClientRect();
+        scrollTo(0, Math.min(Math.round(m.bottom + scrollY + 20), document.scrollingElement.scrollHeight - innerHeight)); return true; })()`);
+      if (!(await io.until(`document.querySelector('.tn-app').hasAttribute('data-hero-scrolled')`, 1000))) left.push('the app never reports the picture under the toolbar (data-hero-scrolled)');
+      await io.settle();
+      const gone = await look();
+      if (gone) {
+        if (gone.titleVis === 'hidden' || Number(gone.titleOpacity) === 0) left.push('the toolbar title stays hidden after the picture is scrolled away');
+        if (gone.title !== gone.heroTitle) left.push(`after scrolling the toolbar's title is “${gone.title}” instead of “${gone.heroTitle}”`);
+        if (alpha(gone.tbBg) === 0) left.push('the toolbar stays transparent after the picture is scrolled away');
+        if (!desk && alpha(gone.tbBorder) === 0) left.push('the toolbar shows no separator line after the picture is scrolled away');
+        if (!desk && gone.backBg != null && alpha(gone.backBg) > 0) left.push('the Back button keeps its veil after the picture is scrolled away');
+      }
+      /* and back to the top: transparent again, the title hidden again */
+      await io.eval('scrollTo(0, 0)');
+      if (!(await io.until(`!document.querySelector('.tn-app').hasAttribute('data-hero-scrolled')`, 1000))) left.push('the app keeps the scrolled state after returning to the top');
+      await io.settle();
+      const back = await look();
+      if (back) {
+        if (desk) {
+          if (back.titleVis !== 'hidden' && Number(back.titleOpacity) !== 0) left.push('at the top the wider layout shows the toolbar title again although the picture is in view');
+        } else {
+          if (alpha(back.tbBg) > 0) left.push('at the top the toolbar is not transparent again');
+          if (back.titleVis !== 'hidden' && Number(back.titleOpacity) !== 0) left.push('at the top the toolbar title is visible again although the hero title stands on the picture');
+        }
+      }
+      /* Back in the toolbar returns to the page the device page was opened from */
+      await io.press('.tn-toolbar-back');
+      if (!(await io.until(`location.hash === '#/media'`, 1000))) left.push(`the toolbar's Back shows ${await io.eval('location.hash')} instead of #/media`);
+      /* the same page without a picture: the normal toolbar (fallback) */
+      await io.eval(`location.hash = '#/media/device/no-picture'`);
+      await io.until(`location.hash.includes('no-picture') && !!document.querySelector('.tn-hero-page')`, 1000); await io.settle();
+      const f = await io.eval(`(() => { const app = document.querySelector('.tn-app'), tb = document.querySelector('.tn-toolbar');
+        const title = document.querySelector('.tn-toolbar-title'), hero = document.querySelector('.tn-hero-page');
+        if (!app || !tb || !title || !hero) return null;
+        const ttl = getComputedStyle(title), ts = getComputedStyle(tb);
+        return { head: app.hasAttribute('data-hero-head'), img: !!hero.querySelector('.tn-hero-img'), empty: hero.classList.contains('is-empty'),
+          titleVis: ttl.visibility, titleOpacity: ttl.opacity, tbBg: ts.backgroundColor }; })()`);
+      if (!f) left.push('the device page without a picture did not open');
+      else {
+        if (f.head) left.push('a hero without a picture still turns on the page head');
+        if (f.img) left.push('the page without a picture draws an image');
+        if (!f.empty) left.push('the hero without a picture is not marked is-empty');
+        if (f.titleVis === 'hidden' || Number(f.titleOpacity) === 0) left.push('the toolbar title is hidden on the page whose hero has no picture');
+        if (alpha(f.tbBg) === 0) left.push('the toolbar is transparent on the page whose hero has no picture');
+      }
+      return left;
+    } },
   { id: 'sub-back-button', page: 'board', hash: 'hosts', overlay: '.tn-toolbar-back', focus: false,
     // the toolbar's Back on a subpage goes one page down (the page it was opened from), and adds nothing: the browser's Back then reaches the default view
     open: async (io) => { await io.press('.tn-content .tn-row-btn[data-go="sub"]'); await io.until(`location.hash.startsWith('#/hosts/')`, 1000); await io.settle(); },

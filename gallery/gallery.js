@@ -12,7 +12,7 @@ import { VERSION } from '../js/version.js';
 import { viewInputs } from './gallery-inputs.js';
 import { viewForms, viewActions } from './gallery-forms.js';
 import { viewChat } from './gallery-chat.js';
-import { viewMedia, mediaDetail, bookCard, SHELF } from './gallery-media.js';
+import { viewMedia, mediaDetail, bookCard, SHELF, viewDevice, deviceOf } from './gallery-media.js';
 import { REPORT, SECURITY_CASES } from './markdown-sample.js';
 import { mockPush } from './mock-push.js';
 import { viewDataSources, dataSourcesSource, dataSourcesReady } from './gallery-data.js';
@@ -826,6 +826,8 @@ const VIEWS = [
   { id: 'rows', label: 'Rows and facts', icon: 'list', render: viewRows, detail: jobDetail },
   // the toolbar's search searches the shelf here (a mode of the global search, 0.35)
   { id: 'media', label: 'Cards with pictures', icon: 'grid', render: viewMedia, detail: mediaDetail, search: 'shelf' },
+  // a thing's own page (a subpage) whose hero is the page head; the same page without a picture shows the toolbar's fallback
+  { id: 'device', sub: true, parent: 'media', label: 'Device page', icon: 'server', render: viewDevice, title: (ctx) => deviceOf(ctx).name },
   { id: 'table', label: 'Table and filter', icon: 'server', render: viewTable, detail: jobDetail, count: tableCount },
   { id: 'actions', label: 'Confirm and actions', icon: 'check', render: viewActions },
   { id: 'feedback', label: 'Menus and feedback', icon: 'info', render: viewFeedback },
@@ -855,6 +857,7 @@ const app = createApp({
   icon: './favicon.svg',
   locales: ['en', 'de'],
   source: src,
+  paths: [{ path: 'media/device/:id', view: 'device' }],
   views: VIEWS,
   search: gallerySearch(VIEWS, () => app),   // 0.35: the search over everything in the toolbar (gallery/gallery-search.js)
   navGroups: { 'Shell · App frame': { collapsible: true } },

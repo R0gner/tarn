@@ -3,6 +3,22 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.45.0
+
+The big picture of a page is the page's head: no title above it and no second title below it.
+
+### Added
+- **`hero({ head: true, … })`** (js/media.js, docs/shell.md “A hero as the page head”): the hero is the head of its page. It must start the
+  view's content (wrappers without own room are fine). On a phone the picture begins at the screen's top edge under the transparent toolbar; the
+  toolbar hides title and freshness text and draws its buttons round on the media veil (`--tn-media-veil`, `--tn-text-on-media`). Once the
+  picture has scrolled under the toolbar the toolbar returns with its surface, separator, title and freshness text; scrolling back makes it
+  transparent again (short transition, none with reduced motion). Wider the layout stays and only the toolbar's title waits while the picture is
+  in view. Without a picture or with a broken one the normal toolbar stays (fallback); the toolbar's `h1` stays in the document, hidden only
+  while the hero's `h2` is in view. No extra history entry, Back unchanged. Gallery: the device page under “Cards with pictures” (with and
+  without a picture).
+- verify: overlay scenario `hero-head` (phone and desktop, plus the fallback page); mutants `hero-head-title-visible`, `hero-head-gap`,
+  `hero-head-back-no-veil`.
+
 ## 0.43.0
 
 A dense list row for things with a name, a year and many chips: the year after the title, a value on the title's line.

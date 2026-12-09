@@ -93,6 +93,25 @@
 @media (hover: hover) { .tn-fresh:hover { background: var(--tn-hover); } }
 .tn-fresh.is-stale { color: var(--tn-bad-text); font-weight: var(--tn-fw-label); }
 .tn-fresh.is-loading { opacity: .6; }
+/* hero({ head: true }) as the page head (0.45): the shell sets data-hero-head while such a hero with a visible picture starts the content, and
+   data-hero-scrolled once the picture has gone under the toolbar. On the phone the picture starts at the screen's top edge under the transparent
+   toolbar, which hides its title and freshness text and gives its round buttons the media veil; wider the toolbar keeps its surface and hides only
+   its title. The title stays in the document (h1) – hidden, never removed. */
+.tn-toolbar { transition: background-color var(--tn-t-open) var(--tn-ease); }
+.tn-toolbar-title, .tn-fresh { transition: opacity var(--tn-t-open) var(--tn-ease); }
+@media (max-width: 599px) {
+  .tn-app[data-hero-head] .tn-content { margin-top: calc(-1 * (var(--tn-toolbar-h) + var(--tn-content-top))); }
+  .tn-app[data-hero-head] .tn-toolbar { background-color: transparent; border-bottom-color: transparent; }
+  .tn-app[data-hero-head][data-hero-scrolled] .tn-toolbar { background-color: var(--tn-bg); border-bottom-color: var(--tn-sep); }
+  .tn-app[data-hero-head]:not([data-hero-scrolled]) .tn-toolbar-title,
+  .tn-app[data-hero-head]:not([data-hero-scrolled]) .tn-fresh { opacity: 0; visibility: hidden; pointer-events: none; }
+  .tn-app[data-hero-head]:not([data-hero-scrolled]) .tn-toolbar .tn-iconbtn {
+    border-radius: 50%; background-color: var(--tn-media-veil); color: var(--tn-text-on-media);
+  }
+}
+@media (min-width: 600px) {
+  .tn-app[data-hero-head]:not([data-hero-scrolled]) .tn-toolbar-title { opacity: 0; visibility: hidden; }
+}
 /* time range control: a selector (clock, range, chevron), long form where there is room, short on the phone (media query below) */
 .tn-range-short { display: none; }
 /* source list of the freshness text: every source of the view with age, interval, note; reload at the bottom */
