@@ -223,19 +223,19 @@ div.tn-app @0,0 392x2944
           div.tn-card-heading @24,2408 340x20
             h3.tn-card-title "tag()" @24,2408 340x20
         div.tn-card-body @12,2436 364x496
-          span.tn-tag.tn-tag-blue "CZTeam" @24,2448 56x20
-          span.tn-tag.tn-tag-orange "SeedCore" @92,2448 64x20
-          span.tn-tag.tn-tag-purple "SpeedApp.io" @168,2448 80x20
-          span.tn-tag.tn-tag-green "nas-a" @260,2448 44x20
-          span.tn-tag.tn-tag-red "nas-b" @316,2448 44x20
-          span.tn-tag.tn-tag-teal "media-1" @24,2500 52x20
-          span.tn-tag.tn-tag-blue @92,2500 28x20
-            span.tn-sr "CZTeam" @96,2508 0x0
-          span.tn-tag "unknown" @168,2500 60x20
-          span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @276,2500 40x20
+          span.tn-tag.tn-tag-blue "nas-a" @24,2448 44x20
+          span.tn-tag.tn-tag-orange "nas-b" @80,2448 44x20
+          span.tn-tag.tn-tag-purple "media-1" @132,2448 52x20
+          span.tn-tag.tn-tag-green "app-1" @200,2448 40x20
+          span.tn-tag.tn-tag-red "app-2" @252,2448 44x20
+          span.tn-tag.tn-tag-teal "edge-1" @308,2448 48x20
+          span.tn-tag.tn-tag-blue @24,2500 28x20
+            span.tn-sr "nas-b" @32,2508 0x0
+          span.tn-tag "unknown" @100,2500 60x20
+          span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @208,2500 40x20
           span.tn-tag.tn-tag-green.tn-tag-progress "100 %" @24,2552 44x20
-          span.tn-tags @120,2552 196x20
+          span.tn-tags @120,2552 180x20
             span.tn-tag.tn-tag-teal "Library" @120,2552 48x20
-            span.tn-tag.tn-tag-magenta "Fund" @172,2552 40x20
-            span.tn-badge.tn-badge-warn "Hold until 28.11." @212,2552 100x20
-          span.tn-tag.tn-tag-teal "a-really-long-tracker-name-that-does-not-fit.example.org" @24,2604 300x20
+            span.tn-tag.tn-tag-magenta "Archive" @172,2552 52x20
+            span.tn-badge.tn-badge-warn "Due 28.11." @228,2552 72x20
+          span.tn-tag.tn-tag-teal "a-really-long-hostname-that-does-not-fit.example.org" @24,2604 300x20

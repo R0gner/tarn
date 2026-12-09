@@ -79,7 +79,7 @@ export const CASES = [
   {
     // 0.30: apply a filter to 1,000 media cards (media?cards=1000): filter the thousand (the order stays), then the grid draws its first step of
     // cards anew (each a picture box, title, year, mark and a toggle). Wide head (desktop): the yes/no filter is a toggle in the line; phone line:
-    // the filter sheet, the genre pill. Before/after of the grid's step (60 → 24 cards) in the FUN-224 hand-in.
+    // the filter sheet, the genre pill. Before/after of the grid's step (60 → 24 cards) in the hand-in.
     id: 'media-filter-1000', budgetClass: 'direct', page: 'gallery', hash: 'media?cards=1000', sizes: ['phone', 'desktop'], dir: 'open', input: 'tap',
     pre: `(async () => { if (!document.querySelector('.g-shelf .tn-thead.is-wide') && !document.querySelector('dialog.tn-sheet[open]')) { document.querySelector('.g-shelf .tn-thead-filterbtn').click(); await ${wait(450)}; } return true; })()`,
     target: `document.querySelector('.g-shelf .tn-thead.is-wide .tn-thead-fbtn[data-key="loan"]') || [...document.querySelectorAll('dialog.tn-sheet[open] .tn-pill')].find((b) => b.textContent.includes('Fiction'))`,

@@ -46,7 +46,7 @@ export function fmtPct(ratio, digits = 1) {
 }
 
 /**
- * A name without spaces (a release, a file, a path, a host) cut into parts after `.`, `_`, `/` and `\\` – where breakable() puts its break
+ * A name without spaces (an archive, a file, a path, a host) cut into parts after `.`, `_`, `/` and `\\` – where breakable() puts its break
  * opportunities. Only words of more than 20 characters are cut (a sentence keeps `3.5 GB` together); the parts joined are the text again.
  * @param {string} text
  * @returns {string[]}

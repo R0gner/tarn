@@ -20,7 +20,7 @@ import { t } from './i18n.js';
 /** @typedef {{ key: string, dir: 'asc' | 'desc' }} SortState */
 /** @typedef {{ key: string, label?: Child, get?: (row: any) => any, render?: (row: any) => Child, align?: 'right', width?: number | string, mono?: boolean, wrap?: boolean, sortable?: boolean, mobile?: 'title' | 'suffix' | 'value' | 'sub' | 'metric' | 'tags' | 'action' | 'hide', short?: string, listLabel?: boolean, optional?: boolean, firstDir?: 'asc' | 'desc', hidden?: boolean, sortList?: boolean, whenSorted?: boolean, wide?: boolean }} TableColumn get gives the value for sorting (and the default text); render the cell content. List mode: `suffix` (0.43) = a short quiet fact right after the title on its line (a year, a version; its own column in a wide table), `metric` = a labelled measurement in the row's measurement grid (fixed order), `tags` = a chip (`tag()`, `badge()`) in the row's chip line: every tags column with a value, side by side and wrapping, no separator (0.21), `action` = a control (e.g. a watch toggle) top right that does not open the row; `short` = the label there (default `label`; `''` = a measurement without a label, its value says what it is); `listLabel` = show the label in list mode (default: only for metric); `optional` = a metric only some rows have (progress while loading): an empty value leaves its place in the grid empty, without label and “–”; `firstDir` = the direction a first tap sorts in (default: right-aligned descending, otherwise ascending); `hidden` = only a sort key (offered by a tableHead's sort sheet), no header, no cell; `sortList: false` = not offered in the phone's sort sheet / sort bar (a wide table's header still sorts by it; for what the phone filters rather than sorts); `wide: false` (0.43) = the opposite of `mobile: 'hide'`: a chip, measurement or sub-line value only the list row shows, no column in the wide table; `whenSorted` (0.22) = a column the list row does not show (`mobile: 'hide'` or `hidden` with a `render`) appears labelled in the row while the list is sorted by it – at the end of the chips line (right-aligned; a list without chips: first in the sub line). Who sorts by size sees the size, the row keeps its fixed measurements otherwise. */
 /** @typedef {{ columns: TableColumn[], rows?: any[], rowKey?: (row: any) => string | number | null | undefined, onRow?: (row: any) => void, go?: import('./primitives.js').Go, onSort?: (sort: SortState) => void, status?: (row: any) => Status | RowStatus | undefined, sort?: SortState | null, selected?: string | number | null, empty?: string, caption?: string, pageSize?: number, sortBar?: boolean, order?: 'sort' | 'keep', statusWide?: boolean }} TableOptions statusWide: false = the status dot stands only in list mode (a wide table has a state column of its own, the dot column would cost 28 px and say the same twice; 0.21). sortBar: false = no sort bar above the list (a tableHead() carries the sort). order: 'keep' = a live update keeps the rows where they are (no jumping while values overtake each other); a sort change, update({ resort: true }) and new rows still follow the sort. */
-/** @typedef {{ tone: Status, label?: string }} RowStatus a row's state with the board's own name (0.37): the dot's name for screen readers and the snapshot, e.g. { tone: 'ok', label: 'Seeding' } instead of the kit's “OK” */
+/** @typedef {{ tone: Status, label?: string }} RowStatus a row's state with the board's own name (0.37): the dot's name for screen readers and the snapshot, e.g. { tone: 'ok', label: 'Running' } instead of the kit's “OK” */
 /** @typedef {{ key: string, label: Child, short?: string, align?: 'right', firstDir?: 'asc' | 'desc', hidden?: boolean }} SortColumn */
 /** @typedef {HTMLElement & { update: (o?: { rows?: any[], selected?: string | number | null, resort?: boolean }) => void, getSort: () => SortState | null, setSort: (s: SortState | null) => void, sortColumns: () => SortColumn[], isList: () => boolean }} TableElement The element fires `tn-table-sort` (detail: the sort) when the sort changes and `tn-table-mode` (detail: { list }) when it turns into a list or back. */
 
@@ -144,7 +144,7 @@ export function table(opts) {
   }
   /** A width change: measure every cell again (density, font or the room may have changed). */
   function refit() { metW = new WeakMap(); labelW = metrics.map(() => 0); inner = 0; fit(); }
-  /* the observer watches a ruler, not the wrap (FUN-239): turning into a list changes the wrap's height inside the callback – on a phone at the
+  /* the observer watches a ruler, not the wrap: turning into a list changes the wrap's height inside the callback – on a phone at the
      first draw of a table that already has rows – and that was a ResizeObserver loop (dom.js widthRuler) */
   const ruler = widthRuler();
   new ResizeObserver(refit).observe(ruler);
@@ -203,7 +203,7 @@ export function table(opts) {
     if (c.optional && (x == null || x === '')) return h('span', { class: 'tn-lv tn-lv-empty' }, h('span', { class: 'tn-lv-k' }), h('span', { class: 'tn-lv-v' }));
     return labelled(c, r, x);
   }
-  /** A suffix column's value inside the title cell, shown in list mode only (0.43): the year after a film's name, on the title's line and in its
+  /** A suffix column's value inside the title cell, shown in list mode only (0.43): the year after a book's name, on the title's line and in its
    * two-line clamp; in a wide table the column keeps its own cell. Nothing when the row has no value.
    * @param {TableColumn} c @param {any} r */
   function suffixOf(c, r) {
@@ -214,7 +214,7 @@ export function table(opts) {
   function bodyRow(r) {
     const k = key(r);
     const st0 = opts.status?.(r);
-    /* a state with the board's own name (0.37, FUN-239): the dot says “Seeding”, not the kit's general “OK” */
+    /* a state with the board's own name (0.37): the dot says “Running”, not the kit's general “OK” */
     const st = st0 && typeof st0 === 'object' ? st0.tone : st0, stName = st0 && typeof st0 === 'object' ? st0.label : undefined;
     const subs = cols.filter((c) => c.mobile === 'sub').map((c) => [c, cell(c, r)]).filter(([, x]) => x != null && x !== '')
       .map(([c, x]) => (listLabelled(c, 'sub') ? labelled(c, r, x) : x));
@@ -248,7 +248,7 @@ export function table(opts) {
   }
   /** Live update in place (0.35): the same rows in the same order (order 'keep', no new sort) – only the drawn rows whose content changed are
    * replaced; the rows drawn so far, the table/list mode and the scroll position stay. Rebuilding every row and measuring the mode again cost a
-   * 151-row torrent list 1.3 s per update on a phone (4× CPU), every 2.5 s (found by: board FUN-234). false = the rows changed, draw anew.
+   * 151-row live list 1.3 s per update on a phone (4× CPU), every 2.5 s (found by: board). false = the rows changed, draw anew.
    * @param {any[]} next */
   function patch(next) {
     if (!tbody || !wrap.contains(tbody)) return false;

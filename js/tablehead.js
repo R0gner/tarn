@@ -2,9 +2,9 @@
 // tarn · tableHead: the head of a table or list in one line – how many rows (and what they add up to), the sort, the search and the filter.
 // Built for the phone first: one line that stays on top while the list scrolls (sticky), so the search is always in reach.
 //
-//   [ 104 Torrents · 3.82 TB      ]  [Added ↓]  (search)  (filter·2)
+//   [ 104 items · 3.82 TB        ]  [Added ↓]  (search)  (filter·2)
 //   [ ↑ 4.7 MB/s · ↓ 8.6 MB/s     ]
-//   [ Tracker: CZTeam ×  Status: Seeding × ]          ← only while filters are on
+//   [ Source: nas-a ×  Status: Running × ]          ← only while filters are on
 //
 // Search: the icon turns the line into a field (focus at once, the keyboard opens); rows filter while typing; ✕ or Escape clears and closes it.
 // Sort: one button (column + arrow) opens a sheet with every sortable column; a tap sorts by that column (numbers descending first), a tap on the
@@ -16,7 +16,7 @@
 //
 // The wide head (0.28): `search: 'field'` and/or `filtersShown: 'auto'` – where the line has room (its measured width, not a breakpoint):
 //
-//   [ (search) Search films        ]  [Genre ▾] [Rating ▾] [✓ Favourite]        [Added ↓]  [▦|☰]   1,204 films
+//   [ (search) Search titles       ]  [Group ▾] [Rating ▾] [✓ Favourite]        [Added ↓]  [▦|☰]   1,204 items
 //
 // the search field on the left, the filters as buttons in the line (filterButtons() in js/filterbar.js), the sort, the layout switch and the count
 // on the right. Where it has no room the head is the phone line above (search icon, filter icon with the sheet). Whether it fits is measured
@@ -42,7 +42,7 @@ import { nextSort, headNeed } from './table-data.js';
 /** @typedef {{ options: SortOption[], value?: SortState | null, onChange?: (sort: SortState) => void }} ListSort sort of a list without a table (0.23) */
 /** @typedef {{ value: any, icon: string, label: string }} LayoutOption one layout of the rows: icon only in the switch, label = its name (aria-label and hint) */
 /** @typedef {{ value?: any, options: LayoutOption[], onChange?: (value: any) => void }} HeadLayout the layout switch (0.28): the board draws the rows in the chosen layout in onChange */
-/** @typedef {{ table?: TableElement, sort?: ListSort, filters?: FilterDef[], value?: Partial<FilterState>, onChange?: (state: FilterState) => void, count?: (state: FilterState) => Child, info?: (state: FilterState) => Child, placeholder?: string, search?: boolean | 'icon' | 'field', filtersShown?: 'sheet' | 'auto', layout?: HeadLayout, sticky?: boolean, label?: string }} TableHeadOptions sort: a list without a table – the same sort button and sheet; the board sorts its rows in sort.onChange (0.23). count: the first line (rows and what they add up to, e.g. “104 Torrents · 3.82 TB”, “12 of 104 · 410 GB” while filtered); info: an optional second, quieter line (totals); search: false = no search, 'field' (0.28) = a search field on the left where the line has room; filtersShown: 'auto' (0.28) = the filters as buttons in the line where it has room (default 'sheet': only the filter icon); layout (0.28): a switch between layouts of the rows; sticky: false = scrolls away with the page. */
+/** @typedef {{ table?: TableElement, sort?: ListSort, filters?: FilterDef[], value?: Partial<FilterState>, onChange?: (state: FilterState) => void, count?: (state: FilterState) => Child, info?: (state: FilterState) => Child, placeholder?: string, search?: boolean | 'icon' | 'field', filtersShown?: 'sheet' | 'auto', layout?: HeadLayout, sticky?: boolean, label?: string }} TableHeadOptions sort: a list without a table – the same sort button and sheet; the board sorts its rows in sort.onChange (0.23). count: the first line (rows and what they add up to, e.g. “104 items · 3.82 TB”, “12 of 104 · 410 GB” while filtered); info: an optional second, quieter line (totals); search: false = no search, 'field' (0.28) = a search field on the left where the line has room; filtersShown: 'auto' (0.28) = the filters as buttons in the line where it has room (default 'sheet': only the filter icon); layout (0.28): a switch between layouts of the rows; sticky: false = scrolls away with the page. */
 /** @typedef {HTMLElement & { state: FilterState, set: (s: Partial<FilterState>) => void, refresh: () => void, openSearch: () => void, closeSearch: () => void, getSort: () => SortState | null, getLayout: () => any, setLayout: (v: any) => void, isWide: () => boolean }} TableHeadElement */
 
 /**
@@ -103,8 +103,8 @@ export function tableHead(opts) {
   const field = searchField ? h('label', { class: 'tn-search tn-thead-field' }, icon('search')) : null;
   const tail = h('div', { class: 'tn-thead-tail' });
   const chips = h('div', { class: 'tn-chips tn-thead-chips', 'aria-label': t('filter.active'), hidden: true });
-  /* the observer follows a ruler, not the head: wide or narrow changes the head's height inside the callback (a ResizeObserver loop, FUN-239;
-     the Heimkino board had to keep a head of its own narrow for it, FUN-232) */
+  /* the observer follows a ruler, not the head: wide or narrow changes the head's height inside the callback (a ResizeObserver loop;
+     a board had to keep a head of its own narrow for it) */
   const ruler = widthRuler();
   const el = h('div', { class: cls('tn-thead', opts.sticky !== false && 'is-sticky'), role: 'group', 'aria-label': opts.label || t('thead.label') }, ruler, row, qrow, chips);
 
@@ -205,7 +205,7 @@ export function tableHead(opts) {
     sortBtn.hidden = !!tbl && shown && !tbl.isList() && !!c && !c.hidden;   // a table sorts by its column headers – unless the sort key has no column (hidden)
     fitSort();
   }
-  /** A crowded narrow line (0.37, FUN-239): the sort name gives way to the count; with no room left even for one letter and “…” the button shows
+  /** A crowded narrow line (0.37): the sort name gives way to the count; with no room left even for one letter and “…” the button shows
    * only its arrow (its name stays in aria-label) instead of a sliver of text. */
   function fitSort() {
     sortBtn.classList.remove('is-short');

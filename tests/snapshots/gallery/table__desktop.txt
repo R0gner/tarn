@@ -1242,11 +1242,11 @@ div.tn-app @0,0 1424x6592
                 th @252,5796 76x32
                   button.tn-th-btn @264,5796 44x32
                     span.tn-sort @300,5812 12x0
-                th @328,5796 232x32
+                th @328,5796 228x32
                   button.tn-th-btn @340,5796 48x32
                     span.tn-sort @380,5812 12x0
-                th @560,5796 72x32
-                  button.tn-th-btn @572,5796 44x32
+                th @556,5796 76x32
+                  button.tn-th-btn @568,5796 44x32
                     span.tn-sort @600,5812 12x0
                 th @632,5796 124x32
                   button.tn-th-btn @644,5796 56x32
@@ -1274,8 +1274,8 @@ div.tn-app @0,0 1424x6592
                 td.tn-td-status @224,5828 28x44
                   span.tn-dot.tn-s-ok [img] "OK" @236,5848 8x8
                 span.tn-t-ok "Sending" @264,5840 52x16
-                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @328,5828 232x44
-                span.tn-tag.tn-tag-teal "Library" @572,5840 48x20
+                td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @328,5828 228x44
+                span.tn-tag.tn-tag-teal "Library" @568,5840 48x20
                 span.tn-tag.tn-tag-orange "beta.example" @644,5840 84x20
                 span.tn-tag.tn-tag-cyan "Cross-seed" @888,5840 76x20
                 td.tn-right @1076,5828 88x44
@@ -1287,8 +1287,8 @@ div.tn-app @0,0 1424x6592
                 td.tn-td-status @224,5872 28x44
                   span.tn-dot.tn-s-ok [img] "OK" @236,5892 8x8
                 span.tn-t-ok "Sending" @264,5888 52x16
-                td.tn-td-title "Night.Train.2025.1080p.WEB-DL.x264.mkv" @328,5872 232x44
-                span.tn-tag.tn-tag-teal "Library" @572,5884 48x20
+                td.tn-td-title "Night.Train.2025.1080p.WEB-DL.x264.mkv" @328,5872 228x44
+                span.tn-tag.tn-tag-teal "Library" @568,5884 48x20
                 span.tn-tag.tn-tag-orange "beta.example" @644,5884 84x20
                 span.tn-badge.tn-badge-warn "Hold until 30.11." @764,5884 100x20
                 span.tn-tag.tn-tag-cyan "Cross-seed" @888,5884 76x20
@@ -1301,8 +1301,8 @@ div.tn-app @0,0 1424x6592
                 td.tn-td-status @224,5916 28x44
                   span.tn-dot.tn-s-info [img] "Note" @236,5936 8x8
                 span.tn-t-info "Loading" @264,5932 48x16
-                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @328,5916 232x44
-                span.tn-tag.tn-tag-magenta "Fund" @572,5932 40x20
+                td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @328,5916 228x44
+                span.tn-tag.tn-tag-magenta "Archive" @568,5932 52x20
                 span.tn-tag.tn-tag-blue "alpha.example" @644,5932 88x20
                 span.tn-tag.tn-tag-blue.tn-tag-progress "48%" @996,5932 36x20
                 td.tn-right @1076,5916 88x44
@@ -1314,8 +1314,8 @@ div.tn-app @0,0 1424x6592
                 td.tn-td-status @224,5960 28x44
                   span.tn-dot.tn-s-ok [img] "OK" @236,5980 8x8
                 span.tn-t-ok "Idle" @264,5976 24x16
-                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @328,5960 232x44
-                span.tn-tag.tn-tag-magenta "Fund" @572,5976 40x20
+                td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @328,5960 228x44
+                span.tn-tag.tn-tag-magenta "Archive" @568,5976 52x20
                 span.tn-tag.tn-tag-purple "gamma.example" @644,5976 100x20
                 span.tn-badge.tn-badge-warn "Hold until 28.11." @764,5976 100x20
                 td.tn-right "–" @1076,5960 88x44
@@ -1326,8 +1326,8 @@ div.tn-app @0,0 1424x6592
                 td.tn-td-status @224,6004 28x32
                   span.tn-dot.tn-s-off [img] "Off" @236,6020 8x8
                 span.tn-t-off "Stopped" @264,6012 52x16
-                td.tn-td-title "Archive.Concert.1994.FLAC" @328,6004 232x32
-                span.tn-tag.tn-tag-teal "Library" @572,6012 48x20
+                td.tn-td-title "Archive.Concert.1994.FLAC" @328,6004 228x32
+                span.tn-tag.tn-tag-teal "Library" @568,6012 48x20
                 span.tn-tag.tn-tag-blue "alpha.example" @644,6012 88x20
                 td.tn-right "–" @1076,6004 88x32
                 td.tn-right "0.00" @1164,6004 68x32
@@ -1346,11 +1346,11 @@ div.tn-app @0,0 1424x6592
                   th @252,6088 76x32
                     button.tn-th-btn @264,6088 44x32
                       span.tn-sort @300,6104 12x0
-                  th @328,6088 260x32
+                  th @328,6088 256x32
                     button.tn-th-btn @340,6088 48x32
                       span.tn-sort @376,6104 12x0
-                  th @588,6088 72x32
-                    button.tn-th-btn @600,6088 44x32
+                  th @584,6088 76x32
+                    button.tn-th-btn @596,6088 44x32
                       span.tn-sort @628,6104 12x0
                   th @660,6088 124x32
                     button.tn-th-btn @672,6088 56x32
@@ -1376,8 +1376,8 @@ div.tn-app @0,0 1424x6592
                   td.tn-td-status @224,6120 28x44
                     span.tn-dot.tn-s-ok [img] "OK" @236,6140 8x8
                   span.tn-t-ok "Sending" @264,6132 52x16
-                  td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @328,6120 260x44
-                  span.tn-tag.tn-tag-teal "Library" @600,6132 48x20
+                  td.tn-td-title "Mountain.Documentary.2026.2160p.WEB-DL.mkv" @328,6120 256x44
+                  span.tn-tag.tn-tag-teal "Library" @596,6132 48x20
                   span.tn-tag.tn-tag-orange "beta.example" @672,6132 84x20
                   span.tn-tag.tn-tag-cyan "Cross-seed" @916,6132 76x20
                   td.tn-right @1104,6120 88x44
@@ -1387,8 +1387,8 @@ div.tn-app @0,0 1424x6592
                   td.tn-td-status @224,6164 28x44
                     span.tn-dot.tn-s-info [img] "Note" @236,6184 8x8
                   span.tn-t-info "Loading" @264,6176 48x16
-                  td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @328,6164 260x44
-                  span.tn-tag.tn-tag-magenta "Fund" @600,6176 40x20
+                  td.tn-td-title "City.Lights.Restored.1080p.BluRay.x264.mkv" @328,6164 256x44
+                  span.tn-tag.tn-tag-magenta "Archive" @596,6176 52x20
                   span.tn-tag.tn-tag-blue "alpha.example" @672,6176 88x20
                   span.tn-tag.tn-tag-blue.tn-tag-progress "48%" @1024,6176 36x20
                   td.tn-right @1104,6164 88x44
@@ -1398,8 +1398,8 @@ div.tn-app @0,0 1424x6592
                   td.tn-td-status @224,6208 28x32
                     span.tn-dot.tn-s-ok [img] "OK" @236,6220 8x8
                   span.tn-t-ok "Idle" @264,6216 24x16
-                  td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @328,6208 260x32
-                  span.tn-tag.tn-tag-magenta "Fund" @600,6216 40x20
+                  td.tn-td-title "Ocean.Series.S01.1080p.WEB.mkv" @328,6208 256x32
+                  span.tn-tag.tn-tag-magenta "Archive" @596,6216 52x20
                   span.tn-tag.tn-tag-purple "gamma.example" @672,6216 100x20
                   span.tn-badge.tn-badge-warn "Hold until 28.11." @792,6216 100x20
                   td.tn-right "–" @1104,6208 88x32

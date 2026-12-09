@@ -420,20 +420,20 @@ div.tn-app @0,0 392x6752
           div.tn-card-heading @24,3836 340x20
             h3.tn-card-title "section({ onTitle, go })" @24,3836 340x20
         div.tn-card-body @12,3864 364x512
-          section.tn-section @24,3876 164x92
-            header.tn-section-head @24,3876 164x40
-              h2.tn-section-title @28,3888 112x16
+          section.tn-section @24,3876 196x92
+            header.tn-section-head @24,3876 196x40
+              h2.tn-section-title @28,3888 144x16
                 button.tn-mrail-more @28,3888 44x16
                   span.tn-ellipsis "Cast" @28,3888 24x16
                   span.tn-go @56,3888 16x16
                     svg.tn-icon @56,3888 16x16
                 span.tn-section-count "6" @80,3888 8x16
-              div.tn-section-actions @148,3876 40x40
-                button.tn-iconbtn "Cast actions" @148,3876 40x40
-                  svg.tn-icon @160,3888 16x16
-            section.tn-card @24,3924 164x44
-              div.tn-card-body @28,3924 164x44
-                p.tn-muted "The people in this film." @40,3936 140x20
+              div.tn-section-actions @180,3876 40x40
+                button.tn-iconbtn "Cast actions" @180,3876 40x40
+                  svg.tn-icon @192,3888 16x16
+            section.tn-card @24,3924 196x44
+              div.tn-card-body @28,3924 196x44
+                p.tn-muted "The people behind this title." @40,3936 172x20
           section.tn-section @24,4000 180x88
             header.tn-section-head @24,4000 180x36
               h2.tn-section-title @28,4012 128x16

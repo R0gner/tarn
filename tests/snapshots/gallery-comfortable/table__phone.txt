@@ -1318,9 +1318,9 @@ div.tn-app @0,0 392x14692
                   span.tn-lv @44,12732 196x24
                     span.tn-lv-v "S 4 / L 9" @44,12732 68x24
                 td.tn-td-tags @44,12760 332x32
-                  span.tn-tag.tn-tag-magenta "Fund" @44,12768 48x24
-                  span.tn-tag.tn-tag-blue "alpha.example" @96,12768 108x24
-                  span.tn-tag.tn-tag-blue.tn-tag-progress "48%" @212,12768 44x24
+                  span.tn-tag.tn-tag-magenta "Archive" @44,12768 64x24
+                  span.tn-tag.tn-tag-blue "alpha.example" @116,12768 108x24
+                  span.tn-tag.tn-tag-blue.tn-tag-progress "48%" @228,12768 44x24
                 td.tn-td-go @356,12656 20x24
                   svg.tn-icon @356,12660 20x20
                 td.tn-td-status @16,12816 12x24
@@ -1336,9 +1336,9 @@ div.tn-app @0,0 392x14692
                   span.tn-lv @44,12872 196x24
                     span.tn-lv-v "S 31 / L 0" @44,12872 76x24
                 td.tn-td-tags @44,12896 332x32
-                  span.tn-tag.tn-tag-magenta "Fund" @44,12904 48x24
-                  span.tn-tag.tn-tag-purple "gamma.example" @96,12904 120x24
-                  span.tn-badge.tn-badge-warn "Hold until 28.11." @224,12904 120x24
+                  span.tn-tag.tn-tag-magenta "Archive" @44,12904 64x24
+                  span.tn-tag.tn-tag-purple "gamma.example" @116,12904 120x24
+                  span.tn-badge.tn-badge-warn "Hold until 28.11." @240,12904 120x24
                 td.tn-td-go @356,12816 20x24
                   svg.tn-icon @356,12820 20x20
                 td.tn-td-status @16,12956 12x24
@@ -1400,9 +1400,9 @@ div.tn-app @0,0 392x14692
                     span.tn-lv @60,13412 176x24
                       span.tn-lv-v "S 4 / L 9" @60,13412 68x24
                   td.tn-td-tags @60,13440 296x56
-                    span.tn-tag.tn-tag-magenta "Fund" @60,13448 48x24
-                    span.tn-tag.tn-tag-blue "alpha.example" @116,13448 108x24
-                    span.tn-tag.tn-tag-blue.tn-tag-progress "48%" @228,13448 44x24
+                    span.tn-tag.tn-tag-magenta "Archive" @60,13448 64x24
+                    span.tn-tag.tn-tag-blue "alpha.example" @132,13448 108x24
+                    span.tn-tag.tn-tag-blue.tn-tag-progress "48%" @244,13448 44x24
                     span.tn-lv.tn-lv-sorted @264,13476 96x20
                       span.tn-lv-k "Size" @264,13476 32x20
                       span.tn-lv-v "13.2 GB" @300,13476 60x20
@@ -1419,8 +1419,8 @@ div.tn-app @0,0 392x14692
                     span.tn-lv @60,13576 176x24
                       span.tn-lv-v "S 31 / L 0" @60,13576 76x24
                   td.tn-td-tags @60,13604 296x60
-                    span.tn-tag.tn-tag-magenta "Fund" @60,13608 48x24
-                    span.tn-tag.tn-tag-purple "gamma.example" @116,13608 120x24
+                    span.tn-tag.tn-tag-magenta "Archive" @60,13608 64x24
+                    span.tn-tag.tn-tag-purple "gamma.example" @132,13608 120x24
                     span.tn-badge.tn-badge-warn "Hold until 28.11." @60,13636 120x24
                     span.tn-lv.tn-lv-sorted @264,13640 96x20
                       span.tn-lv-k "Size" @264,13640 32x20

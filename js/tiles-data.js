@@ -25,7 +25,7 @@ export function fitTiles(n, width, { min = 150, gap = 8, minCols = 2 } = {}) {
 
 /**
  * The figures keyFigures() draws (0.22): no empty slots – an item without a value (null, undefined, '') or a falsy item is left out, so a board can list
- * every figure and pass null where one does not apply (`H&R` without a rule). 0 and '–' stay: they are values.
+ * every figure and pass null where one does not apply (e.g. a limit without a rule). 0 and '–' stay: they are values.
  * @template {{ value?: unknown }} T
  * @param {Array<T | null | undefined | false>} items
  * @returns {T[]}

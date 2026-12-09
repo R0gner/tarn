@@ -19,7 +19,7 @@ export { CATEGORY_COLORS, categoryColor, categoryColorFor, categoryPalette } fro
 /** @typedef {{ tone?: Tone, count?: boolean, color?: CategoryColor | string }} BadgeOptions color (0.39): a category colour instead of a tone – the badge of a category (a counter per source); a status keeps tone. */
 /** @typedef {import('./category-data.js').CategoryColor} CategoryColor */
 /** @typedef {'accent' | 'ok' | 'warn' | 'bad' | 'info' | 'pending' | 'rating' | 'love' | CategoryColor} ActionTone The colour a toggle wears while on (0.39): the accent (default), a status, rating (yellow stars), love (pink heart) or a category colour. */
-/** @typedef {{ color?: CategoryColor | string, key?: string | number, label?: string, progress?: number | null }} TagOptions key (0.39): without color the chip takes the key's stable colour (categoryColorFor(key)); color: a category colour name (unknown names fall back to the neutral tag); label: the full name for assistive technology when the text is an abbreviation ('CZ' for 'CZTeam'); progress: 0..1 fills the chip from the left in a stronger tint (a download's “51 %” is its own bar). */
+/** @typedef {{ color?: CategoryColor | string, key?: string | number, label?: string, progress?: number | null }} TagOptions key (0.39): without color the chip takes the key's stable colour (categoryColorFor(key)); color: a category colour name (unknown names fall back to the neutral tag); label: the full name for assistive technology when the text is an abbreviation ('NB' for 'nas-b'); progress: 0..1 fills the chip from the left in a stronger tint (a download's “51 %” is its own bar). */
 /** @typedef {'detail' | 'view' | 'sub'} Go Where a tap leads: 'detail' = the detail opens in the view you are in (chevron), 'view' = into another view (link symbol), 'sub' = a subpage one level deeper (0.32, arrow). */
 /** @typedef {{ variant?: 'default' | 'primary' | 'ghost' | 'danger', icon?: string, iconAfter?: string, go?: 'view' | 'sub', onClick?: (e: MouseEvent) => void, disabled?: boolean, type?: 'button' | 'submit' | 'reset', title?: string, small?: boolean, className?: string }} ButtonOptions A button carries at most one symbol (with both icon and iconAfter only icon is drawn); go marks the target only (data-go), it draws no arrow. */
 /** @typedef {{ label: string, hint?: string, onClick?: (e: MouseEvent) => void, disabled?: boolean, pressed?: boolean | null, className?: string, onToggle?: (pressed: boolean, e: MouseEvent) => (void | boolean | Promise<unknown>), iconPressed?: string, tone?: ActionTone }} IconButtonOptions tone (0.39): the colour of the symbol while pressed (a green check for “seen”); without it a pressed button is only a quiet surface. onToggle makes it a toggle that flips its own state (aria-pressed) and icon (iconPressed while pressed) on a click; returning false or a promise that rejects (or resolves to false) puts it back; inside a table row it does not open the row. */
@@ -69,7 +69,7 @@ export function badge(text, { tone = 'neutral', count = false, color } = {}) {
 }
 
 /**
- * Category tag: a short name in its category's colour (a tracker, a host, a project). tag('CZ', { color: 'blue', label: 'CZTeam' }).
+ * Category tag: a short name in its category's colour (a source, a host, a project). tag('NB', { color: 'blue', label: 'nas-b' }).
  * Colour only tells categories apart, it never means a status (that is badge({ tone })). Without color: the colour of `key` (0.39, a stable hash;
  * a board with a palette passes `color: colorOf(id)`), without both neutral.
  * @param {Child} text
@@ -86,7 +86,7 @@ export function tag(text, { color, key, label, progress } = {}) {
 
 /**
  * Chips side by side (0.21): the tags and badges of one thing – a row of chips that wraps, with a small gap and no separator between them.
- * tags(tag('Library', { color: 'teal' }), tag('CZTeam', { color: 'blue' }), badge('H&R open', { tone: 'warn' })). A table column with `mobile: 'tags'`
+ * tags(tag('Library', { color: 'teal' }), tag('nas-b', { color: 'blue' }), badge('Needs review', { tone: 'warn' })). A table column with `mobile: 'tags'`
  * draws this line below the measurements by itself.
  * @param {...Child} chips
  * @returns {HTMLElement}
@@ -109,7 +109,7 @@ export function goOf(go) {
 }
 
 /**
- * A text that may hold names without spaces (a release, a file, a path) with break opportunities (`<wbr>`) after `.`, `_`, `/` in its long words:
+ * A text that may hold names without spaces (an archive, a file, a path) with break opportunities (`<wbr>`) after `.`, `_`, `/` in its long words:
  * a wrapping title breaks there instead of running out of its box. Copying, the accessible name and the hint keep the text unchanged.
  * metricRow({ wrapTitle }), mediaRow() and facts() do it themselves; anything that is not a string is returned as it is.
  * @param {Child} text

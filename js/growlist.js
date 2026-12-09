@@ -25,7 +25,7 @@ export { GROW_STEP, GROW_AHEAD };
 const KEPT = new Map();
 
 /**
- * List that grows while scrolling – use it for every list that can be longer than a screen: watchlists, search hits, logs, journals.
+ * List that grows while scrolling – use it for every list that can be longer than a screen: long live lists, search hits, logs, reports.
  * growList(items, render, { load, more, key, step, id, empty, zebra }) → element
  * Rows are the elements `render` returns (metricRow, mediaRow …), like list(). Without IntersectionObserver every known row is drawn at once.
  * @template T

@@ -261,7 +261,7 @@ export function mediaRail(items, card, o = {}) {
     place();
   };
   lazyAlong(track);
-  /* the row keeps its place when the page it stands on is taken out and put back (0.37, FUN-239): a subpage replaces the view's node, Back shows the
+  /* the row keeps its place when the page it stands on is taken out and put back (0.37): a subpage replaces the view's node, Back shows the
      same node again – a detached scroller starts again at 0. The place is remembered while the row is shown and set again when its box returns. */
   let kept = 0;
   track.addEventListener('scroll', () => { if (track.isConnected && track.clientWidth > 0) kept = track.scrollLeft; sync(); }, { passive: true });

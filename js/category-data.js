@@ -5,7 +5,7 @@
 
 /** @typedef {'blue' | 'orange' | 'purple' | 'green' | 'red' | 'teal' | 'pink' | 'yellow' | 'cyan' | 'lime' | 'brown' | 'magenta'} CategoryColor A category colour (token --tn-<name>, text --tn-<name>-text). */
 
-/** The twelve category colours, most distinct first (0.19). A board gives each of its categories (trackers, hosts, projects) one of them, stably:
+/** The twelve category colours, most distinct first (0.19). A board gives each of its categories (a source, a host, a project) one of them, stably:
  * by a fixed order of its own (e.g. the sorted ids) → `categoryColor(i)`, or by name. They carry no status – a category is always named as well. */
 export const CATEGORY_COLORS = /** @type {readonly CategoryColor[]} */ (Object.freeze(['blue', 'orange', 'purple', 'green', 'red', 'teal', 'pink', 'yellow', 'cyan', 'lime', 'brown', 'magenta']));
 

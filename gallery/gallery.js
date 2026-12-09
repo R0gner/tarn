@@ -80,9 +80,9 @@ function viewButtons() {
         state('disabled', button('Disabled', { variant: v, disabled: true })),
         state('small', button('Small', { variant: v, small: true })),
       ))),
-    demo('button() with go', `button('Search release', { icon: 'download', go: 'view', onClick })\n// one symbol, no arrow: a button names its target in its text (data-go stays for the checks)`,
+    demo('button() with go', `button('Search archive', { icon: 'download', go: 'view', onClick })\n// one symbol, no arrow: a button names its target in its text (data-go stays for the checks)`,
       stage(
-        state('jump into another view', button('Search release', { icon: 'download', go: 'view', onClick: noop })),
+        state('jump into another view', button('Search archive', { icon: 'download', go: 'view', onClick: noop })),
         state('way onto a subpage', button('Open host', { variant: 'ghost', go: 'sub', onClick: noop })),
         state('both given: icon wins', button('Download', { icon: 'download', iconAfter: 'external', onClick: noop })))),
     demo('iconButton()', `iconButton('refresh', { label: 'Reload', onClick })  // label is required\niconButton('sidebar', { label: 'Sidebar', pressed: true })`,
@@ -114,19 +114,19 @@ toggleButton({ icon: 'check', label: 'Seen', pressed: 'mixed', onToggle })   // 
         ['neutral', 'ok', 'warn', 'bad', 'info', 'pending'].map((tone) => state(tone, badge(tone === 'neutral' ? 'Backup' : STATUS_TEXT[tone], { tone }))),
         state('counter', badge('94', { count: true })),
         state('counter bad', badge('3', { count: true, tone: 'bad' })))),
-    demo('tag()', `tag('SpeedApp', { color: categoryColor(i) })      // a category (tracker, host, project) in its colour – never a status
-tag('CZ', { color: 'blue', label: 'CZTeam' })     // abbreviation: label is the full name for screen readers
+    demo('tag()', `tag('nas-a', { color: categoryColor(i) })      // a category (a source, a host, a project) in its colour – never a status
+tag('NB', { color: 'blue', label: 'nas-b' })     // abbreviation: label is the full name for screen readers
 tag('48 %', { color: 'blue', progress: 0.48 })    // the chip is its own bar: filled from the left to the share (0.21)
 tags(tag('Library', { color: 'teal' }), badge('Hold', { tone: 'warn' }))   // chips of one thing side by side, no separator (0.21)
 // stable colours: the board fixes the order (e.g. its sorted ids) → categoryColor(index); CATEGORY_COLORS lists all twelve`,
       stage(
-        CATEGORY_COLORS.slice(0, 6).map((c, i) => state(c, tag(['CZTeam', 'SeedCore', 'SpeedApp.io', 'nas-a', 'nas-b', 'media-1'][i], { color: c }))),
-        state('abbreviation', tag('CZ', { color: 'blue', label: 'CZTeam' })),
+        CATEGORY_COLORS.slice(0, 6).map((c, i) => state(c, tag(['nas-a', 'nas-b', 'media-1', 'app-1', 'app-2', 'edge-1'][i], { color: c }))),
+        state('abbreviation', tag('NB', { color: 'blue', label: 'nas-b' })),
         state('neutral (no colour)', tag('unknown')),
         state('progress 48 %', tag('48 %', { color: 'blue', progress: 0.48 })),
         state('progress 100 %', tag('100 %', { color: 'green', progress: 1 })),
-        state('tags()', tags(tag('Library', { color: 'teal' }), tag('Fund', { color: 'magenta' }), badge('Hold until 28.11.', { tone: 'warn' }))),
-        state('long name', h('div', { class: 'g-narrow-s' }, tag('a-really-long-tracker-name-that-does-not-fit.example.org', { color: 'teal' }))))),
+        state('tags()', tags(tag('Library', { color: 'teal' }), tag('Archive', { color: 'magenta' }), badge('Due 28.11.', { tone: 'warn' }))),
+        state('long name', h('div', { class: 'g-narrow-s' }, tag('a-really-long-hostname-that-does-not-fit.example.org', { color: 'teal' }))))),
   ];
 }
 
@@ -196,7 +196,7 @@ section('Recently failed', { count: 3, info: t('board.info.failed') }, card(…)
 // with fold the title row already folds; onTitle is ignored`,
       h('div', { class: 'g-stage-col' },
         state('go sub: the page of this thing', section('Cast', { count: 6, onTitle: noop, go: 'sub', actions: iconButton('more', { label: 'Cast actions' }) },
-          card({}, h('p', { class: 'tn-muted' }, 'The people in this film.')))),
+          card({}, h('p', { class: 'tn-muted' }, 'The people behind this title.')))),
         state('go view: all of them in another view', section('Photos', { count: 12, onTitle: noop, go: 'view', actions: button('All', { variant: 'ghost', small: true }) },
           card({}, h('p', { class: 'tn-muted' }, 'The photos of this listing.')))),
         state('with fold: the title folds, onTitle is ignored', section('Runs', { count: 3, fold: 'g-section-ontitle-fold', onTitle: noop, go: 'view' },
@@ -238,15 +238,15 @@ function viewRows(ctx) {
       metricRow({ title: 'No action, no chevron', sub: 'display only', value: fmtBytes(1536), status: 'unknown' }),
       metricRow({ title: 'A very long title that has to be truncated in a narrow column instead of wrapping', sub: 'a-very-long-hostname.example.internal · cron 15 3 * * 1-5', value: fmtNum(123456789, 0), valueSub: fmtDuration(200000), status: 'pending', onClick: noop }),
       metricRow({ title: 'rsync-offsite', sub: 'Monospace title', mono: true, value: '0 B', status: 'off', onClick: noop })))),
-    demo('metricRow({ wrapTitle })', `metricRow({ title: longName, sub, value, wrapTitle: true })   // the title takes up to two lines, then "…" (full text as hint)\n// a name without spaces (release, file) breaks after . _ / (breakable(), 0.34), never runs out of the row`,
+    demo('metricRow({ wrapTitle })', `metricRow({ title: longName, sub, value, wrapTitle: true })   // the title takes up to two lines, then "…" (full text as hint)\n// a name without spaces (archive, file) breaks after . _ / (breakable(), 0.34), never runs out of the row`,
       card({ flush: true }, h('div', { class: 'tn-list' },
         metricRow({ title: 'Offsite archive sync of the photo library to the second NAS in the garage, weekly full run', sub: 'nas-b · weekly', value: '3 h', status: 'ok', onClick: noop, wrapTitle: true }),
         metricRow({ title: 'Short title', sub: 'one line stays one line', value: '12', status: 'ok', onClick: noop, wrapTitle: true }),
-        metricRow({ title: '1917.2019.Hybrid.2160p.UHD.BluRay.REMUX.DV.HDR10Plus.HEVC.TrueHD.Atmos.7.1-Softboat.mkv', sub: 'a name without spaces breaks after its dots', value: '58.4 GB', status: 'ok', onClick: noop, wrapTitle: true })))),
+        metricRow({ title: 'archive.2024-06-01.weekly.full.volume-07.encrypted.verified.tar.zst', sub: 'a name without spaces breaks after its dots', value: '58.4 GB', status: 'ok', onClick: noop, wrapTitle: true })))),
     demo('breakable()', `facts(fileName, kv(…))   // facts, metricRow({ wrapTitle }) and mediaRow titles break long names themselves
 kv([['Folder', breakable(path)]])   // a name anywhere else that wraps: break opportunities after . _ / (copy and hint unchanged)`,
-      card({}, facts('1917.2019.Hybrid.2160p.UHD.BluRay.REMUX.DV.HDR10Plus.HEVC.TrueHD.Atmos.7.1-Softboat.mkv',
-        kv([['Folder', breakable('/srv/media/films/1917_(2019)/extras_and_featurettes/behind_the_scenes')], ['Size', '58.4 GB']])))),
+      card({}, facts('archive.2024-06-01.weekly.full.volume-07.encrypted.verified.tar.zst',
+        kv([['Folder', breakable('/srv/data/projects/2024/materials_and_exports/behind_the_scenes')], ['Size', '58.4 GB']])))),
     demo('mediaRow()', `mediaRow({ media: img, title, lines: [valueLine, [badge(…), text]], onClick, key })   // picture left, the title over the full width
 // (up to 3 lines, titleLines), the board's lines below; the whole row is the button – no chevron, no status dot (say the state with a badge)`,
       card({ flush: true }, h('div', { class: 'tn-list' },
@@ -519,11 +519,11 @@ filters: [
 }
 
 /* the chips line (0.21): measurements, then chips side by side below them – the area in its colour, the source, a hold as a warning chip, the progress as a filled chip */
-const AREAS = { library: ['Library', 'teal'], fund: ['Fund', 'magenta'] };
+const AREAS = { library: ['Library', 'teal'], archive: ['Archive', 'magenta'] };
 const FILES = [
   { id: 'f-1', size: 61.9e9, name: 'Mountain.Documentary.2026.2160p.WEB-DL.mkv', area: 'library', site: 'beta.example', status: 'ok', state: 'Sending', up: 1.9e6, ratio: 0.53, seeds: 12, leech: 3, progress: 1, cross: true },
-  { id: 'f-2', size: 14.2e9, name: 'City.Lights.Restored.1080p.BluRay.x264.mkv', area: 'fund', site: 'alpha.example', status: 'info', state: 'Loading', up: 23e3, down: 4.2e6, ratio: 0.01, seeds: 4, leech: 9, progress: 0.48 },
-  { id: 'f-3', size: 7.49e9, name: 'Ocean.Series.S01.1080p.WEB.mkv', area: 'fund', site: 'gamma.example', status: 'ok', state: 'Idle', up: 0, ratio: 1.22, seeds: 31, leech: 0, progress: 1, hold: 'until 28.11.' },
+  { id: 'f-2', size: 14.2e9, name: 'City.Lights.Restored.1080p.BluRay.x264.mkv', area: 'archive', site: 'alpha.example', status: 'info', state: 'Loading', up: 23e3, down: 4.2e6, ratio: 0.01, seeds: 4, leech: 9, progress: 0.48 },
+  { id: 'f-3', size: 7.49e9, name: 'Ocean.Series.S01.1080p.WEB.mkv', area: 'archive', site: 'gamma.example', status: 'ok', state: 'Idle', up: 0, ratio: 1.22, seeds: 31, leech: 0, progress: 1, hold: 'until 28.11.' },
   { id: 'f-4', size: 1.1e9, name: 'Archive.Concert.1994.FLAC', area: 'library', site: 'alpha.example', status: 'off', state: 'Stopped', up: 0, ratio: 0, seeds: 0, leech: 0, progress: 1 },
   { id: 'f-5', size: 18.4e9, name: 'Night.Train.2025.1080p.WEB-DL.x264.mkv', area: 'library', site: 'beta.example', status: 'ok', state: 'Sending', up: 410e3, ratio: 2.4, seeds: 112, leech: 13, progress: 1, hold: 'until 30.11.', cross: true },
 ];
@@ -635,7 +635,7 @@ function listSortDemo(ctx, jobs) {
   return card({ flush: true }, head, box);
 }
 
-/* a crowded head line (0.37, FUN-239): a short count beside a long sort name, the layout switch, search and filter in a narrow card – the count is
+/* a crowded head line (0.37): a short count beside a long sort name, the layout switch, search and filter in a narrow card – the count is
    what the line says and keeps its width, the sort name shortens with “…” (before: the count “52” was drawn as “5”, without “…”) */
 function narrowHeadDemo(ctx, jobs) {
   let sort = { key: 'added', dir: 'desc' }, layout = 'list';
@@ -788,12 +788,12 @@ openImageViewer(images, { index: 2, onClose: (reason, index) => … })   // caro
     demo('A detail with chips and key figures: openSheet({ sub: tags(…) }), keyFigures()', `openSheet({ title: file.name, sub: tags(statusDot('info', { label: 'Loading' }), tag('Library', { color: 'teal' }), …),   // the chips of its list row
   body: [keyFigures({ lead, items }), progress({ value, label, showValue: true }), lineChart({ …, series: [loaded, { …, dashed: true }] }), facts(…)] })`,
       stage(button('Open a detail', { onClick: () => openSheet({ title: 'City.Lights.Restored.1080p.BluRay.x264.mkv',
-        sub: tags(statusDot('info', { label: 'Loading' }), tag('Fund', { color: 'magenta' }), tag('alpha.example', { color: categoryColor(0) })),
+        sub: tags(statusDot('info', { label: 'Loading' }), tag('Archive', { color: 'magenta' }), tag('alpha.example', { color: categoryColor(0) })),
         body: detailDemo() }) }))),
     demo('openSheet() directly', `openSheet({ title, sub, body, footer: [button(…)], onClose })   // for non-detail dialogs (e.g. filter)`,
       stage(button('Open sheet', { onClick: () => { const sh = openSheet({ title: 'Example sheet', sub: 'Phone: swipe down closes; wider: panel from the right', body: [kv([['Width', '< 700 px bottom sheet'], ['otherwise', 'panel from the right']]), loading({ rows: 8 })], footer: [button('Close', { variant: 'primary', onClick: () => sh.close() })] }); } }),
         // 0.34: three long buttons in the foot – on a phone they wrap onto two rows that fill the width
-        button('Sheet with three long buttons', { onClick: () => { const sh = openSheet({ title: 'Cancel the job?', body: [kv([['Job', 'Replace release'], ['Torrents', '3, one still under H&R']])], footer: [button('Keep the job running', { onClick: () => sh.close() }), button('Cancel, keep the torrents', { onClick: () => sh.close() }), button('Cancel and remove everything', { variant: 'danger', onClick: () => sh.close() })] }); } }))),
+        button('Sheet with three long buttons', { onClick: () => { const sh = openSheet({ title: 'Cancel the job?', body: [kv([['Job', 'Rebuild index'], ['Files', '3, one still in use']])], footer: [button('Keep the job running', { onClick: () => sh.close() }), button('Cancel, keep the files', { onClick: () => sh.close() }), button('Cancel and remove everything', { variant: 'danger', onClick: () => sh.close() })] }); } }))),
     demo('A board\'s own layer: backLayer(close)', `const release = backLayer(() => hide());   // Back (browser, phone) closes it first\nclose button: release(); hide();          // closed another way: give the level back`, ownLayerDemo()),
     demo('A detail on another detail: Back in its head', `ctx.app.open(id)                       // from inside the open detail: the new one stacks on it, its head shows Back (0.40)
 sheet.update({ title, body, onBack })   // the same arrow on a sheet of your own; onBack: null hides it`,

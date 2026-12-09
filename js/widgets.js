@@ -233,7 +233,7 @@ export function menu(anchor, items, { align = 'start', label } = {}) {
     placeOverlay(el, anchor.getBoundingClientRect(), { align, within: anchor });
     void el.offsetWidth;
     /* 0.38: a hint never takes the label's room – where label and hint do not fit side by side, the hint goes below the label (a description:
-       “Replace release / Search another release and replace the file”); a short hint (a key, a reason) stays at the right end. The whole item is
+       “Rebuild archive / Choose another source and replace the files”); a short hint (a key, a reason) stays at the right end. The whole item is
        measured as well: a long hint can overflow while the label still fits */
     for (const { b, it } of rows) {
       if (it.disabled || !it.hint) continue;

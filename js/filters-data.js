@@ -86,7 +86,7 @@ export function matchFilters(row, f, get = (r, k) => r[k], { now = Date.now(), t
 
 /**
  * Does the chosen set of an options filter equal `values` exactly (any order)? The state of a checkbox that stands for a set of values
- * (filter `checks`, 0.21): “Only active” is ticked exactly while Seeding and Downloading, nothing else, are chosen.
+ * (filter `checks`, 0.21): “Only active” is ticked exactly while Running and Waiting, nothing else, are chosen.
  * @param {unknown} selected the filter's value (string[] or empty)
  * @param {unknown[]} values
  * @returns {boolean}

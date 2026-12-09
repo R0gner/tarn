@@ -33,14 +33,14 @@ export const MUTANTS = [
     patch: [{ file: 'js/notifications-data.js', from: 'await backend.events(sub.endpoint, chosen(model.events) || []);', to: '' }],
   },
   {
-    // 0.37 (FUN-239): the table watches its wrap again – turning into a list at the first draw on a phone changes the wrap's height inside the
+    // 0.37: the table watches its wrap again – turning into a list at the first draw on a phone changes the wrap's height inside the
     // observer's callback, a ResizeObserver loop (only an error event on window; verify reports it as a console error since 0.37)
     id: 'table-resize-loop',
     page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['console'],
     patch: [{ file: 'js/table.js', from: 'new ResizeObserver(refit).observe(ruler);', to: 'new ResizeObserver(refit).observe(wrap);' }],
   },
   {
-    // 0.37 (FUN-239): the tile grid watches itself again – a new column count changes its height inside the callback (tablet, tiles with charts)
+    // 0.37: the tile grid watches itself again – a new column count changes its height inside the callback (tablet, tiles with charts)
     id: 'tiles-resize-loop',
     page: 'gallery', views: ['themes'], sizes: ['tablet-s'], expect: ['console'],
     patch: [{ file: 'js/components.js', from: '  new ResizeObserver(fit).observe(ruler);', to: '  new ResizeObserver(fit).observe(el);' }],
@@ -53,7 +53,7 @@ export const MUTANTS = [
     css: '.tn-table-wrap.is-list .tn-table tbody tr > td[data-m="action"] { align-self: start !important; grid-row: 1 !important; margin-block: calc((var(--tn-sz-1lh) - max(var(--tn-sz-28), var(--tn-target-min))) / 2) !important; }',
   },
   {
-    // 0.37 (FUN-239), kept in 0.39 for rows with measurements: their toggle is centred over the whole row and leaves the title's first line
+    // 0.37, kept in 0.39 for rows with measurements: their toggle is centred over the whole row and leaves the title's first line
     id: 'action-metrics-centred',
     page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['first-line'],
     css: '.tn-table-wrap.is-list.has-metrics .tn-table tbody tr > td[data-m="action"] { align-self: center !important; grid-row: 1 / -1 !important; }',
@@ -66,37 +66,37 @@ export const MUTANTS = [
     css: '.tn-table-wrap.is-list.has-metrics .tn-table tbody tr > td[data-m="value"] { grid-area: gone !important; }',
   },
   {
-    // 0.37 (FUN-239): the row's own state name is dropped – the dot says the kit's “OK” where the board says “Seeding”
+    // 0.37: the row's own state name is dropped – the dot says the kit's “OK” where the board says “Seeding”
     id: 'table-status-name-lost',
     check: 'overlay', scenarios: ['table-status-name'], sizes: ['phone'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/table.js', from: "statusDot(st || 'unknown', stName ? { title: stName } : undefined)", to: "statusDot(st || 'unknown')" }],
   },
   {
-    // 0.37 (FUN-239): the narrow head's count gets only what the sort leaves (before 0.37) – “52” drawn as “5”, no room for “…”
+    // 0.37: the narrow head's count gets only what the sort leaves (before 0.37) – “52” drawn as “5”, no room for “…”
     id: 'thead-count-squeezed',
     page: 'gallery', views: ['table'], sizes: ['desktop'], expect: ['clip'],
     css: '.tn-thead:not(.is-wide) .tn-thead-text { flex: 1 1 0% !important; margin-right: 0 !important; } .tn-thead:not(.is-wide) .tn-thead-sort { flex-shrink: 1 !important; }',
   },
   {
-    // 0.37 (FUN-239): a sort name with no room left keeps a sliver of text instead of showing the arrow alone
+    // 0.37: a sort name with no room left keeps a sliver of text instead of showing the arrow alone
     id: 'thead-sort-sliver',
     page: 'gallery-comfortable', views: ['media'], sizes: ['phone'], expect: ['clip'],
     css: '.tn-thead-sort.is-short .tn-thead-sorttext { display: block !important; }',
   },
   {
-    // 0.37 (FUN-239): the wide head's filter buttons shrink with the search field – an options button's chevron sticks out (and a yes/no label)
+    // 0.37: the wide head's filter buttons shrink with the search field – an options button's chevron sticks out (and a yes/no label)
     id: 'thead-filters-shrink',
     page: 'gallery', views: ['density'], sizes: ['tablet-s'], expect: ['overflow', 'clip'],
     css: '.tn-thead-field { flex-shrink: 1 !important; }',
   },
   {
-    // 0.37 (FUN-239): a symbol name the kit does not have (the Heimkino board asked for “trash”) – an empty button, no word about it
+    // 0.37: a symbol name the kit does not have (a board asked for “trash”) – an empty button, no word about it
     id: 'icon-unknown',
     page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['icon'],
     patch: [{ file: 'gallery/gallery.js', from: "render: (r) => iconButton('check', { label: `Seen: ${r.title}`", to: "render: (r) => iconButton('trash', { label: `Seen: ${r.title}`" }],
   },
   {
-    // 0.38 (FUN-241): the hint takes the label's room again (“Relea…”), the fault of the Heimkino menu “Release verwalten” up to 0.37
+    // 0.38: the hint takes the label's room again (“Relea…”), the fault of a board's menu entry up to 0.37
     id: 'menu-hint-squeezes',
     check: 'overlay', scenarios: ['menu-hints'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/widgets.js', from: "b.classList.add('is-stacked');", to: 'void 0;' }],
@@ -130,7 +130,7 @@ export const MUTANTS = [
     ],
   },
   {
-    // 0.37 (FUN-239): a row forgets its place when its page is taken out and put back (Back from a subpage onto a kept view)
+    // 0.37: a row forgets its place when its page is taken out and put back (Back from a subpage onto a kept view)
     id: 'media-rail-back-lost',
     check: 'overlay', scenarios: ['media-rail-back'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/media.js', from: 'new ResizeObserver(back).observe(track);', to: 'new ResizeObserver(sync).observe(track);' }],
@@ -141,7 +141,7 @@ export const MUTANTS = [
     css: '.tn-tiles > :nth-child(2) { margin-left: -60px; }',
   },
   {
-    // 0.35 (FUN-234): a live update of a table with order 'keep' draws every row anew (before 0.35: 1.3 s per update for 151 rows on a phone, 4× CPU)
+    // 0.35: a live update of a table with order 'keep' draws every row anew (before 0.35: 1.3 s per update for 151 rows on a phone, 4× CPU)
     id: 'table-live-redraw',
     check: 'overlay', scenarios: ['table-live-keep'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/table.js', from: "if (opts.order === 'keep' && !resort && rows.length && patch(keepOrder(order, sorted(), key))) return;", to: '' }],
@@ -177,7 +177,7 @@ export const MUTANTS = [
     css: '.tn-card-btn button:not(.tn-card-hit) { pointer-events: none !important; }',
   },
   {
-    // 0.34 (K7, FUN-227): a locked segmented option can still be chosen by a tap
+    // 0.34 (K7): a locked segmented option can still be chosen by a tap
     id: 'seg-disabled-selectable',
     check: 'overlay', scenarios: ['segmented-disabled'], sizes: ['phone'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/controls.js', from: 'if (o.disabled) { if (o.reason) flashTooltip(b, o.reason); return; } set(o.value, true);', to: 'if (o.disabled && o.reason) flashTooltip(b, o.reason); set(o.value, true);' }],
@@ -195,7 +195,7 @@ export const MUTANTS = [
     patch: [{ file: 'js/controls.js', from: 'if (allowed(i)) break; }', to: 'break; }' }],
   },
   {
-    // 0.34 (K7, FUN-227): a sheet's foot keeps three long buttons in one row – on a phone they run out of the sheet
+    // 0.34 (K7): a sheet's foot keeps three long buttons in one row – on a phone they run out of the sheet
     id: 'sheet-foot-nowrap',
     check: 'overlay', scenarios: ['sheet-foot-wrap'], sizes: ['phone'], expect: ['overlay-behaviour'],
     css: '.tn-sheet-foot { flex-wrap: nowrap !important; }',
@@ -237,7 +237,7 @@ export const MUTANTS = [
     patch: [{ file: 'js/table.js', from: ", /** @type {any[]} */ (e.composedPath())", to: '' }],
   },
   {
-    // 0.33 ratingField(): the stars set the value on release only – nothing follows the finger while it drags (FUN-228; the board's old stars on touch)
+    // 0.33 ratingField(): the stars set the value on release only – nothing follows the finger while it drags (the board's old stars on touch)
     id: 'rating-drag-dead',
     check: 'overlay', scenarios: ['rating-field'], sizes: ['phone'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/inputs.js', from: "    stars.addEventListener('pointermove', (e) => { if (!inactive() && (pressed || e.pointerType === 'mouse')) show(at(e)); });\n", to: '' }],
@@ -378,7 +378,7 @@ export const MUTANTS = [
     patch: [{ file: 'js/filterbar.js', from: "onclick: () => toggle(def, o.value) },", to: "onclick: (e) => { toggle(def, o.value); const b = e.currentTarget; b.replaceWith(b.cloneNode(true)); } }," }],
   },
   {
-    // 0.28 (FUN-223): a tap on a value in a filter button's popover does nothing (the list is drawn, the choice never reaches the state)
+    // 0.28: a tap on a value in a filter button's popover does nothing (the list is drawn, the choice never reaches the state)
     id: 'thead-fpop-dead',
     check: 'overlay', scenarios: ['thead-wide'], sizes: ['desktop'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/filterbar.js', from: 'onclick: () => { toggle(def, o.value); if (def.single && onPick) onPick(); },', to: 'onclick: () => { if (def.single && onPick) onPick(); },' }],
@@ -421,7 +421,7 @@ export const MUTANTS = [
     css: '[data-density="comfortable"]:not(:root) { --tn-target-min: 0px; --tn-hit: 28px; }',
   },
   {
-    // 0.31 (found in FUN-223): chips, column-head sort buttons and toggles in rows kept their compact size in the comfortable density (34, 31, 28 px)
+    // 0.31: chips, column-head sort buttons and toggles in rows kept their compact size in the comfortable density (34, 31, 28 px)
     id: 'comfortable-target-min-lost',
     page: 'gallery-comfortable', views: ['table', 'media'], sizes: ['phone', 'desktop'], expect: ['touch48'],
     css: ':root[data-density="comfortable"] { --tn-target-min: 0px; }',
@@ -1206,7 +1206,7 @@ export const MUTANTS = [
     patch: [{ file: 'js/table.js', from: "onClick: () => setSort(flipSort(s)),", to: "onClick: () => setSort(s)," }],
   },
   {
-    // 0.20 (FUN-151): the head's search icon that does nothing (no field, no focus, typing filters nothing). Leaving out only the focus call is
+    // 0.20: the head's search icon that does nothing (no field, no focus, typing filters nothing). Leaving out only the focus call is
     // not visible in headless Chrome: the click of the tap lands on the search field's label that has just appeared under the finger and focuses it
     id: 'thead-search-dead',
     check: 'overlay', scenarios: ['table-head'], sizes: ['phone'], expect: ['overlay-behaviour'],

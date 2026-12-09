@@ -283,7 +283,7 @@ div.tn-app @0,0 1424x6036
                   span.tn-row-status @252,1056 8x8
                     span.tn-dot.tn-s-ok [img] "OK" @252,1056 8x8
                   span.tn-row-main @272,1040 1024x36
-                    span.tn-row-title.tn-clamp "1917. 2019. Hybrid. 2160p. UHD. BluRay. REMUX. DV. HDR10Plus" @272,1040 1024x20
+                    span.tn-row-title.tn-clamp "archive. 2024-06-01. weekly. full. volume-07. encrypted. ver" @272,1040 1024x20
                     span.tn-row-sub.tn-ellipsis "a name without spaces breaks after its dots" @272,1060 1024x16
                   span.tn-row-value @1304,1048 52x20
                     span.tn-num "58.4 GB" @1304,1048 52x20
@@ -297,10 +297,10 @@ div.tn-app @0,0 1424x6036
           section.tn-card @236,1232 1160x92
             div.tn-card-body @240,1232 1156x88
               section.tn-facts @252,1244 1132x64
-                h3.tn-facts-title "1917. 2019. Hybrid. 2160p. UHD. BluRay. REMUX. DV. HDR10Plus" @252,1244 1132x16
+                h3.tn-facts-title "archive. 2024-06-01. weekly. full. volume-07. encrypted. ver" @252,1244 1132x16
                 dl.tn-kv @252,1268 1132x40
                   dt "Folder" @252,1268 96x20
-                  dd "/ srv/ media/ films/ 1917_ (2019)/ extras_ and_ featurettes/" @364,1268 1020x20
+                  dd "/ srv/ data/ projects/ 2024/ materials_ and_ exports/ behind" @364,1268 1020x20
                   dt "Size" @252,1292 96x20
                   dd "58.4 GB" @364,1292 1020x20
       section.tn-card @224,1420 1184x420

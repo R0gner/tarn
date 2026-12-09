@@ -121,10 +121,10 @@ div.tn-app @0,0 392x2228
               span.tn-badge.tn-badge-bad.tn-badge-count "2" @128,448 24x20
             button.tn-seg-btn [radio] {checked=false} @160,440 72x36
               span.tn-badge.tn-badge-warn.tn-badge-count "1" @200,448 24x20
-          div.tn-seg [radiogroup] "Order" @24,512 228x44
+          div.tn-seg [radiogroup] "Order" @24,512 224x44
             button.tn-seg-btn [radio] {checked=true} @28,516 52x36
             button.tn-seg-btn [radio] {checked=false} @80,516 100x36
-            button.tn-seg-btn [radio] {checked=false} @184,516 68x36
+            button.tn-seg-btn [radio] {checked=false} @180,516 68x36
       section.tn-card @12,812 368x356
         header.tn-card-head @12,812 364x40
           div.tn-card-heading @24,824 340x20

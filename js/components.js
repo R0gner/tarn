@@ -365,7 +365,7 @@ function tileGrid(kids, className) {
   const el = h('div', { class: cls('tn-tiles', className) }, kids);
   if (typeof ResizeObserver === 'undefined') return el;
   let last = '';
-  /* the observer follows a ruler, not the grid: a new column count changes the grid's height inside the callback (a ResizeObserver loop, FUN-239);
+  /* the observer follows a ruler, not the grid: a new column count changes the grid's height inside the callback (a ResizeObserver loop);
      in a grid the ruler lies on top (position: absolute), a cell of its own would move the tiles */
   const ruler = widthRuler();
   el.append(ruler);

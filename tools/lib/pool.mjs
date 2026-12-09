@@ -32,7 +32,7 @@ export async function startWithRetry(start, retry) {
 
 /**
  * A ResizeObserver loop (a callback that changes the size of what it observes, e.g. a table that turns into a list and gets taller) only reaches
- * `window.onerror`; Chrome writes nothing to the console, so the console rule never saw it (FUN-239: the table on a phone, first draw with rows).
+ * `window.onerror`; Chrome writes nothing to the console, so the console rule never saw it (the table on a phone, first draw with rows).
  * Every page of verify reports it as a console error.
  */
 export const RESIZE_LOOP_WATCH = `addEventListener('error', (e) => { if (/^ResizeObserver loop/.test(String(e.message))) console.error('ResizeObserver loop: ' + e.message); });`;

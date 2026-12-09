@@ -51,7 +51,7 @@
   --tn-green:         light-dark(oklch(0.64 0.16 152),  oklch(0.70 0.16 152));
   --tn-graphite:      light-dark(oklch(0.58 0.012 265), oklch(0.64 0.012 265));
   --tn-accent:        var(--tn-blue);
-  /* Category colours (0.19): twelve hues a board gives its own categories (a tracker, a host, a project) – the five accents above plus seven.
+  /* Category colours (0.19): twelve hues a board gives its own categories (a source, a host, a project) – the five accents above plus seven.
      Order = CATEGORY_COLORS in js/primitives.js (most distinct first). Fill (chart line, swatch) ≥ 3:1 against the card, text (tag()) ≥ 4.5:1 on its
      tinted surface in both themes, neighbours ≥ 0.078 apart in OKLab (tests/palette.test.mjs). They carry no status: always with a label. */
   --tn-red:           light-dark(oklch(0.60 0.19 22),   oklch(0.68 0.19 22));

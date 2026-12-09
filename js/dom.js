@@ -114,7 +114,7 @@ export function tokenMs(name) {
 }
 
 /**
- * A ruler for a ResizeObserver that must only follow the width (and the type size) of its container (FUN-239): one line high, as wide as the
+ * A ruler for a ResizeObserver that must only follow the width (and the type size) of its container: one line high, as wide as the
  * container, taken out of the layout by its negative margin (base.css `[data-tn-ruler]`). Observing the container itself is a ResizeObserver
  * loop when the callback changes the container's height (a table turning into a list, a timeline drawing its rows): the error event of that loop
  * reached every board page with such a block on a phone. Put it first into the container and keep it there when the content is replaced.

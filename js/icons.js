@@ -22,7 +22,7 @@ export function icon(name, { size = 16, label } = {}) {
     'aria-hidden': label ? null : 'true', role: label ? 'img' : null, 'aria-label': label || null, focusable: 'false',
   });
   const shapes = ICONS[name];
-  /* an unknown name draws nothing (0.37, FUN-239: “trash” gave an empty button); the mark lets verify name it (geometry rule icon) */
+  /* an unknown name draws nothing (0.37: “trash” gave an empty button); the mark lets verify name it (geometry rule icon) */
   if (!shapes) svg.setAttribute('data-icon-missing', String(name));
   for (const [tag, attrs] of shapes || []) svg.append(s(tag, attrs));
   return svg;

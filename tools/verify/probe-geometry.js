@@ -110,7 +110,7 @@
     if (el.scrollWidth > el.clientWidth + o.tol || el.scrollHeight > el.clientHeight + o.tol || cs.textOverflow === 'ellipsis' || cs.whiteSpace === 'nowrap') push(findings, { rule: 'wrap-sub', sel: path(el), where: where(el), px: el.scrollWidth - el.clientWidth, text: `a sub line that wraps is cut off or ends in “…” (“${el.textContent.trim().slice(0, 40)}”)`, rect: R(el.getBoundingClientRect()), el });
   }
 
-  /* ---- icon: a symbol whose name the kit does not know draws nothing – an empty button, a row without its sign (0.37, FUN-239) ---- */
+  /* ---- icon: a symbol whose name the kit does not know draws nothing – an empty button, a row without its sign (0.37) ---- */
   for (const svg of document.querySelectorAll('svg.tn-icon[data-icon-missing]')) {
     if (ignored(svg)) continue;
     const host = svg.closest('button, a, [role], .tn-row, tr, li') || svg.parentElement;
@@ -118,7 +118,7 @@
   }
 
   /* ---- first-line: in a table's list row the toggle (mobile: 'action') stands at the title's first line – its centre on the centre of that line,
-     whatever the title's length and the sub line below (FUN-239, Heimkino episodes: a two-line title's toggle sat 11 px under its first line) ---- */
+     whatever the title's length and the sub line below (a board's episode rows: a two-line title's toggle sat 11 px under its first line) ---- */
   for (const td of document.querySelectorAll('.tn-table-wrap.is-list.has-metrics .tn-table tbody tr > td[data-m="action"]')) {
     const ctl = td.firstElementChild, title = td.parentElement.querySelector(':scope > td[data-m="title"]');
     if (!ctl || !title || ignored(td) || !visible(ctl) || !visible(title)) continue;
@@ -300,7 +300,7 @@
         if (!/^inline/.test(es.display)) break;
       }
       const clamp = s.webkitLineClamp && s.webkitLineClamp !== 'none';
-      /* an ellipsis needs room: a box narrower than one character and “…” shows a cut piece of the text and no “…” at all (0.37, FUN-239: the count
+      /* an ellipsis needs room: a box narrower than one character and “…” shows a cut piece of the text and no “…” at all (0.37: the count
          “12” of a phone table head was drawn as “1”) */
       if (overX && ell && el.clientWidth + o.tol < ellipsisRoom(el, n.nodeValue)) {
         push(findings, { rule: 'clip', sel: `${desc(el.parentElement)} > ${desc(el)}`, where: where(el), px: Math.round(ellipsisRoom(el, n.nodeValue) - el.clientWidth), text: `text cut off, no room for “…”: “${n.nodeValue.trim().slice(0, 40)}” in ${Math.round(el.clientWidth)} px`, rect: R(box), el });

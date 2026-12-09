@@ -112,7 +112,7 @@ export function timeline(o) {
   };
 
   let lastW = 0;
-  /* the observer follows a ruler, not the host: drawing the rows changes the host's height inside the callback (a ResizeObserver loop, FUN-239) */
+  /* the observer follows a ruler, not the host: drawing the rows changes the host's height inside the callback (a ResizeObserver loop) */
   const ruler = widthRuler();
   host.append(ruler);
   const ro = new ResizeObserver(() => {

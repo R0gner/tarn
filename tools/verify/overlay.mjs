@@ -283,7 +283,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'rating-field', page: 'gallery', hash: 'inputs', overlay: '.g-rate', focus: false,
-    // ratingField() (0.33, FUN-228): a tap sets the step under it (left half of a star = the half, right half = the whole star); a drag previews under
+    // ratingField() (0.33): a tap sets the step under it (left half of a star = the half, right half = the whole star); a drag previews under
     // the finger or the pressed mouse and sets on release; on touch a vertical drag scrolls the page and keeps the value; the × and the keys clear and
     // step; a failed save goes back. Every time the value is read back: the stars (aria-valuenow), the number beside them and the board's onChange
     open: (io) => io.eval(RATING_AT('.g-rate', 0.5)),
@@ -344,7 +344,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'toggle-button', page: 'gallery', hash: 'buttons', overlay: '.g-togglebtns', focus: false,
-    // toggleButton() (0.33, FUN-228): the name is visible below the symbol; a tap flips aria-pressed (and the symbol with iconPressed), "mixed" turns on;
+    // toggleButton() (0.33): the name is visible below the symbol; a tap flips aria-pressed (and the symbol with iconPressed), "mixed" turns on;
     // while a save runs the toggle is busy and ignores taps; a failed save puts the old state back. Read back after every tap
     open: (io) => io.eval(`(() => { document.querySelector('.g-togglebtns').scrollIntoView({ block: 'center', behavior: 'instant' }); document.querySelectorAll('.tn-toast').forEach((t) => t.remove()); return true; })()`),
     assert: async (io) => {
@@ -1349,8 +1349,8 @@ export const SCENARIOS = [
       return sels.flatMap((s, i) => (a[i] == null ? (i ? [] : [`${s} is not shown`]) : !(Math.abs(a[i] - (b[i] ?? NaN)) <= 0.5) ? [`${s} starts ${a[i]} px below the toolbar and sticks at ${b[i]} px (it slides before it sticks)`] : []));
     } },
   { id: 'media-rail-back', page: 'gallery', hash: 'media', overlay: '.g-rail-new', focus: false,
-    // a row keeps its place when the page it stands on is taken out and put back (0.37, FUN-239: a board keeps its view's node, a subpage replaces it,
-    // Back shows the same node – the Heimkino rows started at 0): scrolled, the section removed and put back, the row stands where it was
+    // a row keeps its place when the page it stands on is taken out and put back (0.37: a board keeps its view's node, a subpage replaces it,
+    // Back shows the same node – the rows started at 0): scrolled, the section removed and put back, the row stands where it was
     open: (io) => io.eval(`(() => { document.querySelector('.g-rail-new').scrollIntoView({ block: 'center', behavior: 'instant' }); return true; })()`),
     assert: async (io) => {
       const x0 = await io.eval(`(() => { const t = document.querySelector('.g-rail-new .tn-mrail-track'); t.scrollLeft = Math.round((t.scrollWidth - t.clientWidth) / 2); return new Promise((r) => setTimeout(() => r(t.scrollLeft), 150)); })()`);
@@ -1548,7 +1548,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'table-live-keep', page: 'gallery', hash: 'table', overlay: '.tn-toolbar-title', focus: false,
-    // live updates in place (0.35, FUN-234 torrent list): a table with order 'keep' that gets the same rows again keeps every row element (no redraw,
+    // live updates in place (0.35, a long live list): a table with order 'keep' that gets the same rows again keeps every row element (no redraw,
     // no new measuring of the whole list, the table/list mode stays); a change in one row (here: the selection) replaces only that row
     open: (io) => io.until(`(document.querySelector('.g-thead .tn-table-wrap tbody')?.rows.length || 0) >= 3`, 3000),
     assert: async (io) => {
@@ -1567,7 +1567,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'table-status-name', page: 'gallery', hash: 'table', overlay: '.tn-toolbar-title', focus: false,
-    // a row's state with the board's own name (0.37, FUN-239: the Heimkino torrent list said “OK” on the phone where its column says “Seeding”):
+    // a row's state with the board's own name (0.37: a board's list said “OK” on the phone where its column says “Running”):
     // table({ status: (r) => ({ tone, label }) }) – the list row's dot is named by the label, a plain tone keeps the kit's name
     open: (io) => io.until(`(document.querySelector('.g-bleed .tn-table-wrap tbody')?.rows.length || 0) >= 3`, 3000),
     assert: async (io) => {
@@ -1632,7 +1632,7 @@ export const SCENARIOS = [
   { id: 'sheet', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open]', focus: true,
     open: (io) => io.press('.tn-btn', 'Open sheet') },
   { id: 'count-view-source', page: 'gallery', hash: 'cards', overlay: '.tn-nav-item[href="#/datasources"] .tn-badge', focus: false, when: (sz) => sz.w >= 1000,
-    // count(ctx) of a view with its own source (0.34, K7, FUN-229): the counter at its entry comes from that source while another view is shown
+    // count(ctx) of a view with its own source (0.34, K7): the counter at its entry comes from that source while another view is shown
     // (countEvery loads it after the start) – the gallery's Data sources counts the nodes reporting; opening the view and leaving it keeps it
     open: (io) => io.until(`!!document.querySelector('.tn-nav-item[href="#/datasources"] .tn-badge')`, 3000),
     assert: async (io) => {
@@ -1649,7 +1649,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'card-click', page: 'gallery', hash: 'cards', overlay: 'dialog.tn-sheet[open], .tn-inspector:not([hidden])', focus: false,
-    // card({ onClick }) (0.34, K7, FUN-229 tracker tile): a tap anywhere on the card – here on its chart, not on the row – opens the detail; the
+    // card({ onClick }) (0.34, K7): a tap anywhere on the card – here on its chart, not on the row – opens the detail; the
     // card's button covers the card and carries aria-current; Enter on the focused card opens it, the focus ring is drawn; a control inside the
     // card keeps its own tap (the menu opens, no detail)
     open: async (io) => {
@@ -1687,20 +1687,20 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'segmented-disabled', page: 'gallery', hash: 'controls', overlay: '.tn-tooltip:not([hidden])', focus: false,
-    // 0.34 (K7, FUN-227): an option that cannot be chosen – a tap on it changes nothing and shows its reason in the hint; it is aria-disabled with the
+    // 0.34 (K7): an option that cannot be chosen – a tap on it changes nothing and shows its reason in the hint; it is aria-disabled with the
     // reason as its description; the arrow keys step over it
-    open: async (io) => { await io.press('.g-seg-locked .tn-seg-btn', 'After seeding'); await io.until(`!!document.querySelector('.tn-tooltip:not([hidden])')`, 600); },
+    open: async (io) => { await io.press('.g-seg-locked .tn-seg-btn', 'After backup'); await io.until(`!!document.querySelector('.tn-tooltip:not([hidden])')`, 600); },
     assert: async (io) => {
       const left = [];
-      const st = await io.eval(`(() => { const b = [...document.querySelectorAll('.g-seg-locked .tn-seg-btn')]; const d = b.find((x) => x.textContent.includes('After seeding'));
+      const st = await io.eval(`(() => { const b = [...document.querySelectorAll('.g-seg-locked .tn-seg-btn')]; const d = b.find((x) => x.textContent.includes('After backup'));
         const why = d && document.getElementById(d.getAttribute('aria-describedby') || '');
         return { checked: b.map((x) => x.getAttribute('aria-checked')).join(','), disabled: d?.getAttribute('aria-disabled'), why: why?.textContent || null,
           out: document.querySelector('.g-seg-locked-out')?.textContent, tip: document.querySelector('.tn-tooltip:not([hidden])')?.textContent || null }; })()`);
       if (st.checked !== 'true,false,false') left.push(`a tap on the locked option changed the choice (${st.checked})`);
       if (st.out !== 'Order: now') left.push(`a tap on the locked option called onChange (${st.out})`);
       if (st.disabled !== 'true') left.push('the locked option is not aria-disabled');
-      if (!st.why?.includes('H&R')) left.push('the locked option has no description with its reason');
-      if (!st.tip?.includes('H&R')) left.push(`a tap on the locked option does not show its reason (hint: ${st.tip})`);
+      if (!st.why?.includes('snapshot')) left.push('the locked option has no description with its reason');
+      if (!st.tip?.includes('snapshot')) left.push(`a tap on the locked option does not show its reason (hint: ${st.tip})`);
       if (!io.mobile) {
         await io.eval(`(() => { document.querySelector('.g-seg-locked .tn-seg-btn[aria-checked="true"]').focus(); return true; })()`);
         await io.key('ArrowRight', 39); await sleep(60);
@@ -1710,7 +1710,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'sheet-foot-wrap', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open] .tn-sheet-foot', focus: false,
-    // 0.34 (K7, FUN-227): three long buttons in a sheet's foot – on a phone they wrap onto rows that fill the width, wider they stand on the right;
+    // 0.34 (K7): three long buttons in a sheet's foot – on a phone they wrap onto rows that fill the width, wider they stand on the right;
     // no button runs out of the sheet or the screen
     open: (io) => io.press('.tn-btn', 'Sheet with three long buttons'),
     assert: async (io, size) => {
@@ -2400,7 +2400,7 @@ export const SCENARIOS = [
     } },
 
   { id: 'menu-hints', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true,
-    // 0.38 (FUN-241, Heimkino “Release verwalten”: “Relea…” beside its description): a hint never takes the label's room – a label that fits the menu
+    // 0.38 (a board's menu entry: “Relea…” beside its description): a hint never takes the label's room – a label that fits the menu
     // is whole, a hint that does not fit beside it stands below it inside the menu; a short hint (“V”) stays on the label's line at the right
     open: (io) => io.press('.tn-btn', 'Manage backup'),
     assert: async (io) => {
@@ -2729,7 +2729,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'table-head', page: 'gallery', hash: 'table', overlay: '.g-thead .tn-thead', focus: false, when: (sz) => sz.w < 600,
-    // 0.20 (FUN-151): the head of a list in one line. Search: the icon turns the line into a field with the focus in it, typing filters the rows at
+    // 0.20: the head of a list in one line. Search: the icon turns the line into a field with the focus in it, typing filters the rows at
     // once, Escape clears and closes. Sort: one button opens a sheet with the columns; a tap on another column sorts by it (and closes), a tap on
     // the current one turns the direction. While the sheet is open a finger dragging on the backdrop does not scroll the page, and a tap on the
     // backdrop closes the sheet without opening the row behind it.
@@ -2775,7 +2775,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'thead-wide', page: 'gallery', hash: 'table', overlay: '.tn-fpop', focus: true, when: (sz) => sz.w >= 1400, locks: true, anchored: true,
-    // 0.28 (FUN-223): the wide head. Where the line has room: the search field on the left, the filters as buttons in the line, the count on the right, no
+    // 0.28: the wide head. Where the line has room: the search field on the left, the filters as buttons in the line, the count on the right, no
     // filter icon. A filter button opens its popover (on top, focus inside); a tap on a value filters the rows at once, the popover stays open, the button
     // names the choice (one value) or counts it (several); Escape closes it and gives the focus back; a yes/no filter is a toggle; “Clear” brings all rows
     // back. Choosing never flips the line. The layout switch draws the same rows as a grid and back. The same head in a narrow box is the phone line.
@@ -2870,7 +2870,7 @@ export const SCENARIOS = [
       return left;
     } },
   { id: 'filter-checks', page: 'gallery', hash: 'table', overlay: 'dialog.tn-sheet[open]', focus: false, when: (sz) => sz.w < 600,
-    // 0.21 (FUN-151 round 4): a checkbox that stands for a set of values of one group (“Only active” = Sending + Loading) shows the same state as the chips – ticking
+    // 0.21 (round 4): a checkbox that stands for a set of values of one group (“Only active” = Sending + Loading) shows the same state as the chips – ticking
     // chooses exactly those values, choosing another one unticks it, ticking again brings back exactly the set; a yes/no filter placed `into` a group has no
     // heading of its own and sits inside that group
     open: async (io) => {

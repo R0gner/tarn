@@ -130,7 +130,7 @@ div.tn-app @0,0 392x4240
           div.tn-card-heading @32,1004 324x24
             h3.tn-card-title "button() with go" @32,1004 324x24
         div.tn-card-body @16,1040 356x332
-          button.tn-btn.tn-btn-default @32,1056 168x48
+          button.tn-btn.tn-btn-default @32,1056 172x48
             svg.tn-icon @52,1072 20x20
           button.tn-btn.tn-btn-ghost @220,1056 108x48
           button.tn-btn.tn-btn-default @32,1144 136x48
@@ -223,19 +223,19 @@ div.tn-app @0,0 392x4240
           div.tn-card-heading @32,3348 324x24
             h3.tn-card-title "tag()" @32,3348 324x24
         div.tn-card-body @16,3384 356x836
-          span.tn-tag.tn-tag-blue "CZTeam" @32,3400 68x24
-          span.tn-tag.tn-tag-orange "SeedCore" @116,3400 80x24
-          span.tn-tag.tn-tag-purple "SpeedApp.io" @212,3400 96x24
-          span.tn-tag.tn-tag-green "nas-a" @32,3464 52x24
-          span.tn-tag.tn-tag-red "nas-b" @100,3464 52x24
-          span.tn-tag.tn-tag-teal "media-1" @168,3464 64x24
-          span.tn-tag.tn-tag-blue @252,3464 36x24
-            span.tn-sr "CZTeam" @260,3476 0x0
+          span.tn-tag.tn-tag-blue "nas-a" @32,3400 52x24
+          span.tn-tag.tn-tag-orange "nas-b" @100,3400 52x24
+          span.tn-tag.tn-tag-purple "media-1" @168,3400 64x24
+          span.tn-tag.tn-tag-green "app-1" @252,3400 52x24
+          span.tn-tag.tn-tag-red "app-2" @32,3464 52x24
+          span.tn-tag.tn-tag-teal "edge-1" @104,3464 60x24
+          span.tn-tag.tn-tag-blue @176,3464 36x24
+            span.tn-sr "nas-b" @184,3476 0x0
           span.tn-tag "unknown" @32,3532 72x24
           span.tn-tag.tn-tag-blue.tn-tag-progress "48 %" @164,3532 48x24
           span.tn-tag.tn-tag-green.tn-tag-progress "100 %" @32,3596 56x24
-          span.tn-tags @32,3660 240x24
+          span.tn-tags @32,3660 220x24
             span.tn-tag.tn-tag-teal "Library" @32,3660 60x24
-            span.tn-tag.tn-tag-magenta "Fund" @100,3660 48x24
-            span.tn-badge.tn-badge-warn "Hold until 28.11." @152,3660 120x24
-          span.tn-tag.tn-tag-teal "a-really-long-tracker-name-that-does-not-fit.example.org" @32,3724 300x24
+            span.tn-tag.tn-tag-magenta "Archive" @100,3660 64x24
+            span.tn-badge.tn-badge-warn "Due 28.11." @168,3660 84x24
+          span.tn-tag.tn-tag-teal "a-really-long-hostname-that-does-not-fit.example.org" @32,3724 300x24

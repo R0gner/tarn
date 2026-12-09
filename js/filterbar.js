@@ -4,9 +4,9 @@
 //   options  values as pills (several at once unless `single`); more than `pills` (default 8): the first ones plus “Show all n” (0.20),
 //            `combo: true` a combobox with search instead
 //   bool     a checkbox (“Only …”, 0.20); `tri: true` the segment “All · Yes · No”; `into: 'key'` draws it inside the group of another filter, without a
-//            heading of its own (0.21: “Cross-seed only” inside Tracker)
+//            heading of its own (0.21: “Only synced” inside Source)
 //   checks   on an options filter: `checks: [{ label, values }]` a checkbox that stands for exactly these values of the group (0.21: “Only active” =
-//            Seeding + Downloading): ticked = those values chosen, any other choice = unticked; it has no state of its own, the chips show the values
+//            Running + Waiting): ticked = those values chosen, any other choice = unticked; it has no state of its own, the chips show the values
 //   range    a slider with two thumbs when `min` and `max` (or `steps`) are known (0.20), otherwise from/to number fields with a unit
 //   time     presets (1 h … 30 d) plus an own period (dates)
 // The sheet is shared with tableHead() (js/tablehead.js): filterSheet(defs, state, emit).
