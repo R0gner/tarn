@@ -1,5 +1,5 @@
 # gallery #/media · phone 390×844 · dunkel
-div.tn-app @0,0 392x8084
+div.tn-app @0,0 392x9356
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-276,0 264x48
       div.tn-brand @-268,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 392x8084
         svg.tn-icon @-268,1096 16x16
         span.tn-ellipsis "Buy a switch" @-244,1092 80x20
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x8084
+  div.tn-main @0,0 392x9356
     header.tn-toolbar @0,0 392x48
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @4,4 40x40
         svg.tn-icon @16,16 16x16
@@ -96,7 +96,7 @@ div.tn-app @0,0 392x8084
       div.tn-gs @344,4 40x40
         button.tn-iconbtn.tn-gs-btn "Search the shelf" @344,4 40x40
           svg.tn-icon @356,16 16x16
-    main.tn-content @0,48 392x8036
+    main.tn-content @0,48 392x9308
       section.tn-section.tn-mrail.tn-mrail-bleed @12,60 368x240
         header.tn-section-head @12,60 368x24
           h2.tn-section-title @16,64 356x16
@@ -971,3 +971,19 @@ div.tn-app @0,0 392x8084
               h2.tn-section-title "Empty row" @28,7744 336x16
             div.tn-empty.tn-empty-compact @24,7772 340x60
               div.tn-empty-title "Nothing here yet" @144,7792 104x20
+      div.tn-stack @12,8088 368x324
+        section.tn-hero.tn-hero-bleed @0,8088 392x324
+          div.tn-hero-in @0,8088 392x324
+            button.tn-hero-media.tn-hero-btn "Show photos" @0,8088 392x220
+              img.tn-hero-img @0,8088 392x220
+      section.tn-card @12,8428 368x912
+        header.tn-card-head @12,8428 364x40
+          div.tn-card-heading @24,8440 340x20
+            h3.tn-card-title "hero()" @24,8440 340x20
+        div.tn-card-body @12,8468 364x872
+          section.tn-hero @24,8480 340x192
+            div.tn-hero-in @24,8480 340x192
+              div.tn-hero-media @24,8480 340x192
+          section.tn-hero @24,8712 340x220
+            div.tn-hero-in @24,8712 340x220
+              button.tn-hero-media.tn-hero-btn "Show photos" @24,8712 340x192

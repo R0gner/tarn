@@ -1,5 +1,5 @@
 # gallery #/media · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x5912
+div.tn-app @0,0 1424x6932
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 176x44
       div.tn-brand @16,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 1424x5912
         svg.tn-icon @16,812 16x16
         span.tn-ellipsis "Buy a switch" @40,812 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x5912
+  div.tn-main @208,0 1216x6932
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -99,7 +99,7 @@ div.tn-app @0,0 1424x5912
         label.tn-search.tn-gs-field @1152,8 260x28
           svg.tn-icon @1160,12 16x16
           input.tn-input [combobox] {expanded=false} "Search the shelf" @1152,8 260x28
-    main.tn-content @208,44 1216x5868
+    main.tn-content @208,44 1216x6888
       section.tn-section.tn-mrail.tn-mrail-bleed @224,60 1184x304
         header.tn-section-head @224,60 1184x28
           h2.tn-section-title @228,64 1112x16
@@ -990,3 +990,33 @@ div.tn-app @0,0 1424x5912
               h2.tn-section-title "Empty row" @240,5688 1156x16
             div.tn-empty.tn-empty-compact @236,5716 1160x60
               div.tn-empty-title "Nothing here yet" @764,5736 104x20
+      div.tn-stack @224,5900 1184x396
+        section.tn-hero.tn-hero-bleed @224,5900 1184x396
+          div.tn-hero-in @224,5900 1184x396
+            button.tn-hero-media.tn-hero-btn "Show photos" @224,5900 1184x396
+              img.tn-hero-img @224,5900 1184x396
+            div.tn-hero-text @224,5900 1184x396
+              div.tn-hero-head @248,6120 1136x68
+                span.tn-hero-kicker "Basement" @248,6120 56x16
+                h2.tn-hero-title "Storeroom NAS" @248,6140 192x28
+                span.tn-hero-sub "Four bays, 16 TB" @248,6172 96x16
+              div.tn-hero-body @248,6196 1136x80
+                span.tn-tags @248,6196 156x20
+                  span.tn-tag.tn-tag-pink "Storage" @248,6196 52x20
+                  span.tn-tag.tn-tag-purple "Rack 2" @304,6196 48x20
+                  span.tn-badge.tn-badge-ok "Online" @356,6196 44x20
+                div.tn-toolrow @248,6248 232x28
+                  button.tn-btn.tn-btn-primary @248,6248 96x28
+                  button.tn-btn.tn-btn-default @352,6248 128x28
+                    svg.tn-icon @368,6256 16x16
+      section.tn-card @224,6316 1184x584
+        header.tn-card-head @224,6316 1184x40
+          div.tn-card-heading @236,6328 1160x20
+            h3.tn-card-title "hero()" @236,6328 1160x20
+        div.tn-card-body @224,6356 1184x544
+          section.tn-hero @236,6368 572x320
+            div.tn-hero-in @236,6368 572x320
+              div.tn-hero-media @236,6368 572x320
+          section.tn-hero @824,6368 572x352
+            div.tn-hero-in @824,6368 572x352
+              button.tn-hero-media.tn-hero-btn "Show photos" @824,6368 572x320

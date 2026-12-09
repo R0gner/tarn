@@ -93,7 +93,7 @@ export function mediaCard({ image, ratio, round, title, lines = [], badge, corne
  */
 
 /**
- * The head of a thing's page (0.41): its picture across the full width without a card frame, the title on the picture's lower edge (on the
+ * The head of a thing's page (0.42): its picture across the full width without a card frame, the title on the picture's lower edge (on the
  * media veil, always light text), the rest – chips, a reason, the page's actions – below the picture on a phone and on the picture's veil
  * where the hero is at least 600 px wide. A tap on the picture alone opens it (onImage); title, text, chips and buttons keep their own
  * meaning. hero({ image, title, sub, onImage, imageLabel, bleed: true }, tags(…), toolbarRow(…))

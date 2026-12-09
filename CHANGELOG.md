@@ -3,6 +3,24 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.42.0
+
+The head of a thing's page as a kit part, and readable reasons in a menu.
+
+### Added
+- **`hero({ image, title, kicker, sub, onImage, imageLabel, bleed }, ...kids)`** (js/media.js, docs/components.md “Cards with pictures”): the head of
+  a thing's own page – its wide picture across the full width without a card frame, the title on the picture's lower edge on the media veil, the
+  chips, a line of text and the page's actions below the picture on a phone and on the picture's veil where the hero is 600 px or wider (then at
+  least 3:1). Only the picture is a button (`onImage`, named by `imageLabel`): a tap on the title, a chip or the text never opens it.
+  `bleed: true` reaches the phone's screen edges at page level. Token `--tn-fs-hero` (26 px, comfortable 34 px). Gallery: “Cards with
+  pictures” → hero() (at page level with bleed, and its states).
+- verify: the overflow rule lets `hero({ bleed })` reach the screen edges on a phone like `card({ bleed })` and `mediaRail({ bleed })`, no further and
+  not on a desktop; mutants `hero-bleed-too-far`, `hero-bleed-desktop`.
+
+### Changed
+- `menu()`: the reason (`hint`) of a disabled item always stands on its own line under the label; beside the label a reason squeezed label and
+  reason into two narrow columns on a phone. The fit check of a hint runs again once the menu sits at its place. found by: board
+
 ## 0.41.0
 
 Rows that scroll sideways coast on after a flick on touch, and what sticks at the top of a page starts where it sticks.

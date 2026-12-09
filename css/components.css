@@ -501,7 +501,7 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-mcard-body.is-selected .tn-mcard-media { outline: var(--tn-ring) solid var(--tn-accent); outline-offset: calc(-1 * var(--tn-ring)); }
 .tn-mcard-btn:focus-visible .tn-mcard-media { outline: var(--tn-ring) solid var(--tn-focus); outline-offset: calc(-1 * var(--tn-ring)); }
 
-/* hero() (0.41): the head of a thing's page – its picture across the full width, no card frame (no border, the page's radius; on a phone with
+/* hero() (0.42): the head of a thing's page – its picture across the full width, no card frame (no border, the page's radius; on a phone with
    bleed: true edge to edge). Narrow (the hero below 600 px): the picture 16:9 with the title on its lower edge, the rest (chips, a reason, the
    actions) below it on the page. Wide: one area at least 3:1 – the picture fills it, title and the rest lie on its lower part on the media veil
    (color-scheme dark: tones and chips stay readable, text light). Only the picture is the button: the text layer lets taps through where it

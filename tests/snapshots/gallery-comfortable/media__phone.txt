@@ -1,5 +1,5 @@
 # gallery-comfortable #/media · phone 390×844 · dunkel
-div.tn-app @0,0 392x12180
+div.tn-app @0,0 392x13752
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-272,0 256x56
       div.tn-brand @-260,16 136x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 392x12180
         svg.tn-icon @-260,1316 20x20
         span.tn-ellipsis "Buy a switch" @-228,1316 104x24
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x12180
+  div.tn-main @0,0 392x13752
     header.tn-toolbar @0,0 392x56
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @8,4 48x48
         svg.tn-icon @20,16 20x20
@@ -96,7 +96,7 @@ div.tn-app @0,0 392x12180
       div.tn-gs @332,4 48x48
         button.tn-iconbtn.tn-gs-btn "Search the shelf" @332,4 48x48
           svg.tn-icon @344,16 20x20
-    main.tn-content @0,56 392x12124
+    main.tn-content @0,56 392x13696
       section.tn-section.tn-mrail.tn-mrail-bleed @16,72 360x316
         header.tn-section-head @16,72 360x48
           h2.tn-section-title @20,72 344x48
@@ -970,3 +970,19 @@ div.tn-app @0,0 392x12180
               h2.tn-section-title "Empty row" @36,11688 320x20
             div.tn-empty.tn-empty-compact @32,11720 324x72
               div.tn-empty-title "Nothing here yet" @128,11744 136x24
+      div.tn-stack @16,12184 360x356
+        section.tn-hero.tn-hero-bleed @0,12184 392x356
+          div.tn-hero-in @0,12184 392x356
+            button.tn-hero-media.tn-hero-btn "Show photos" @0,12184 392x220
+              img.tn-hero-img @0,12184 392x220
+      section.tn-card @16,12560 360x1176
+        header.tn-card-head @16,12560 356x48
+          div.tn-card-heading @32,12572 324x24
+            h3.tn-card-title "hero()" @32,12572 324x24
+        div.tn-card-body @16,12612 356x1124
+          section.tn-hero @32,12628 324x184
+            div.tn-hero-in @32,12628 324x184
+              div.tn-hero-media @32,12628 324x184
+          section.tn-hero @32,12856 324x292
+            div.tn-hero-in @32,12856 324x292
+              button.tn-hero-media.tn-hero-btn "Show photos" @32,12856 324x184

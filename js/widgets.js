@@ -106,7 +106,7 @@ export function swallowClick() {
 /**
  * Dropdown menu on a button. menu(anchor, items, { align = 'end' }). A text button as anchor gets the chevron (chevron-down) if it has none.
  * items: [{ label, icon?, onClick, danger?, disabled?, hint?, checked? } | '-' (separator)]; a disabled item stays in the menu, reachable and read
- * by assistive tech (aria-disabled), and shows its reason as `hint` on its own line under the label (dashboard-guidelines rule 11; 0.41)
+ * by assistive tech (aria-disabled), and shows its reason as `hint` on its own line under the label (dashboard-guidelines rule 11; 0.42)
  * Opens on click on anchor (visible immediately, focus in the menu); arrow keys, Esc (closes the menu first),
  * a click outside (on touch it only closes, the tap does not reach what lies below) and a real width change close it – not the address bar sliding in/out (only the height changes).
  * Sits above open sheets (overlay layer). Returns anchor.
@@ -164,7 +164,7 @@ export function menu(anchor, items, { align = 'end', label } = {}) {
       }));
     showOverlay(el, undefined, anchor);
     /* 0.38: a hint never takes the label's room – where label and hint do not fit side by side, the hint goes below the label (a description:
-       “Replace release / Search another release and replace the file”); a short hint (a key) stays at the right end. 0.41: the reason of a
+       “Replace release / Search another release and replace the file”); a short hint (a key) stays at the right end. 0.42: the reason of a
        disabled item always stands on its own line under the label (a reason is a sentence: beside the label it squeezed both on a phone), and
        the check runs again once the menu sits at its place (a phone narrows it to the screen there) */
     const stackHints = () => {
