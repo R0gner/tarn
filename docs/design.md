@@ -123,7 +123,8 @@ applies without exceptions.
 ## Hover, hints and overlays
 
 - **Overlay layer** (`js/overlay.js`): menu, toast, tooltip and data card hang in the topmost open modal dialog (else `<body>`) and are lifted into the
-  top layer with the Popover API (`popover="manual"`). They sit above open sheets, are not inert and refer to the viewport (a sheet has a `transform`).
+  top layer with the Popover API (`popover="manual"`). A dialog that is only closing (`data-closing`) is skipped: an overlay in it would go with it.
+  They sit above open sheets, are not inert and refer to the viewport (a sheet has a `transform`).
   Where the browser lacks the Popover API (`showPopover()` is feature-detected) they stay ordinary positioned elements in the host, without the top layer. Esc closes the topmost. Never build your own popups.
   Every anchored overlay (tooltip, data card, menu, info popover, combobox list, board switcher) is placed by one function, `placeOverlay()`, which keeps
   it 4 px inside the laid-out page: the viewport without the scrollbar and without the reserved gutter (below).

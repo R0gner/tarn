@@ -1,5 +1,6 @@
 // @ts-check
-// tarn · logic of confirm() and actionRun() without a DOM (testable in Node): type-to-confirm, run state. (Field validation: inputs-data.js.)
+// tarn · logic of confirm(), actionRun() and the menu's sheet title without a DOM (testable in Node): type-to-confirm, run state.
+// (Field validation: inputs-data.js.)
 
 /**
  * Type-to-confirm: the typed text must equal the expected text (surrounding spaces ignored, case matters: a host name is exact).
@@ -53,3 +54,13 @@ export function elapsedSec(run, now = Date.now()) {
  * @returns {import('./primitives.js').Status}
  */
 export const runTone = (status) => /** @type {Record<string, import('./primitives.js').Status>} */ ({ pending: 'pending', running: 'info', ok: 'ok', bad: 'bad', cancelled: 'warn' })[status] || 'unknown';
+
+/**
+ * Title of the sheet a menu opens on a phone: the explicit `label`, else the anchor's accessible name (aria-label), else its visible text
+ * (an icon has no text, so the chevron does not end up in the title). Whitespace collapses to single spaces.
+ * @param {string | null | undefined} label
+ * @param {string | null | undefined} ariaLabel
+ * @param {string | null | undefined} text
+ * @returns {string}
+ */
+export const menuTitle = (label, ariaLabel, text) => String(label || ariaLabel || text || '').replace(/\s+/g, ' ').trim();

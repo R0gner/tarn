@@ -22,7 +22,8 @@ const closeDialogs = `(async () => { for (const b of document.querySelectorAll('
 
 export const CASES = [
   {
-    id: 'menu-open', budgetClass: 'overlay', page: 'gallery', hash: 'feedback', sizes: ['phone', 'desktop'], dir: 'open', input: 'tap',
+    // menu(): a dropdown on a wide screen (menu budget) or, below 700 px, a bottom sheet with the sheet's animation (panel budget, 0.42)
+    id: 'menu-open', budgetClass: { phone: 'panel', desktop: 'overlay' }, page: 'gallery', hash: 'feedback', sizes: ['phone', 'desktop'], dir: 'open', input: 'tap',
     target: `document.querySelector('button[aria-label="Actions"]')`,
     prog: `(() => { const el = document.querySelector('.tn-menu'); return el && el.checkVisibility() ? +getComputedStyle(el).opacity : 0; })`,
     reset: `(async () => { document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); document.querySelectorAll('.tn-menu').forEach((m) => m.remove()); await ${wait(150)}; return true; })()`,

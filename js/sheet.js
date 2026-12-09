@@ -110,6 +110,7 @@ export function openSheet(opts = {}) {
   function close(reason = 'api') {
     if (closed) return;
     closed = true;
+    d.dataset.closing = '';   // the dialog still sits in the top layer while it animates out: no new overlay belongs into it (overlay.js)
     d.classList.remove('is-open');
     lock(false);
     release?.();

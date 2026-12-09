@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { setLocale } from '../js/i18n.js';
 import { validateFields } from '../js/inputs-data.js';
-import { confirmMatches, normalizeRun, isFinal, elapsedSec, runTone, RUN_STATUS } from '../js/actions-data.js';
+import { confirmMatches, normalizeRun, isFinal, elapsedSec, runTone, menuTitle, RUN_STATUS } from '../js/actions-data.js';
 
 test('validateFields: required, rules, first invalid field, language', () => {
   setLocale('en');
@@ -41,6 +41,13 @@ test('normalizeRun: status, progress, log, junk', () => {
   assert.deepEqual(r.log.map((e) => e.text), ['a', 'b']);
   assert.equal(r.endedAt, null); assert.equal(r.message, '5'); assert.equal(r.startedAt, 1000);
   assert.deepEqual(normalizeRun({ log: 'nope' }).log, []);
+});
+
+test('menuTitle: label, accessible name, visible text (no icon), whitespace', () => {
+  assert.equal(menuTitle('Actions', 'More actions', '   '), 'Actions');
+  assert.equal(menuTitle(undefined, 'More actions', '\n  More   actions \n'), 'More actions');
+  assert.equal(menuTitle('', null, 'Manage  backup'), 'Manage backup');
+  assert.equal(menuTitle(undefined, null, null), '');
 });
 
 test('isFinal, elapsedSec, runTone', () => {

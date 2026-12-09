@@ -115,6 +115,7 @@ export function viewFeedback() {
   /* 0.38: a hint that does not fit beside its label goes below it (a description); the label is never cut for it, a short hint stays at the right */
   const menuBtn3 = menu(button('Manage backup', { icon: 'settings' }), [
     { label: 'Replace the target', icon: 'refresh', hint: 'Choose another disk and copy the last backup over to it', onClick: () => toast('Target replaced') },
+    { label: 'Restore', icon: 'refresh', disabled: true, hint: 'A job for this backup is already running' },
     { label: 'Verify archive', icon: 'check', hint: 'V', onClick: () => toast('Verification started') },
     { label: 'Thin out old snapshots', icon: 'minus', disabled: true, hint: 'A job is still copying to this target' },
     '-',
@@ -123,7 +124,7 @@ export function viewFeedback() {
   return [
     h('p', { class: 'g-intro' }, 'Menus, toasts and data cards sit above open sheets (overlay layer); logs and usage bars show live state.'),
     h('div', { class: 'g-grid2' },
-      demo('menu()', `menu(iconButton('more', { label: 'Actions' }), [\n  { label: 'Run now', icon: 'refresh', onClick },\n  { label: 'Open log', hint: 'L', onClick },              // a short hint stays at the right\n  { label: 'Replace', hint: 'Choose another disk …' },  // a long one goes below the label\n  { label: 'Errors only', checked: true, onClick }, '-',\n  { label: 'Remove', danger: true, onClick }])`,
+      demo('menu()', `menu(iconButton('more', { label: 'Actions' }), [\n  { label: 'Run now', icon: 'refresh', onClick },\n  { label: 'Open log', hint: 'L', onClick },              // a short hint stays at the right\n  { label: 'Replace', hint: 'Choose another disk …' },  // a long one goes below the label\n  { label: 'Restore', disabled: true, hint: 'A job for this backup is already running' },\n  { label: 'Errors only', checked: true, onClick }, '-',\n  { label: 'Remove', danger: true, onClick }])\n// a phone shows the same entries as a bottom sheet; a text trigger carries the chevron only`,
         stage(state('icon button', menuBtn), state('button, left aligned', menuBtn2), state('long hints below the label', menuBtn3))),
       demo('toast()', `toast('Saved', { tone: 'ok' })\ntoast('Removed', { tone: 'warn', action: { label: 'Undo', onClick } })   // max. 3, 4 s`,
         stage(button('ok', { onClick: () => toast('Run started', { tone: 'ok' }) }),
@@ -180,7 +181,7 @@ openInstallHint(manualInstall(platform))                 // iPhone/iPad/Safari: 
 }
 
 export function viewShell(ctx) {
-  const sw = (label, opts) => { const b = button(label, { icon: 'grid', iconAfter: 'chevron-down' }); boardSwitcher(b, opts); return b; };
+  const sw = (label, opts) => { const b = button(label, { iconAfter: 'chevron-down' }); boardSwitcher(b, opts); return b; };
   return [
     h('p', { class: 'g-intro' }, 'The shell is createApp() with its data source, the board icon and switcher, the settings entry (theme, density, language) and install button. A board gets its look from the tokens, its behaviour from the shell.'),
     demo('boardSwitcher() and boardGrid()', `createApp({ title: 'Maintenance', icon: { icon: 'server', color: 'blue' }, boardId: 'maintenance',

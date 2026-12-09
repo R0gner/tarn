@@ -16,7 +16,9 @@ const POPOVER = typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLEleme
  * @returns {HTMLElement}
  */
 export function overlayHost() {
-  const open = document.querySelectorAll('dialog[open]:modal');
+  /* a dialog that is closing still sits in the top layer for the length of its animation; an overlay shown in it would disappear with it
+     (a toast of a menu item while the menu sheet closes) – it gets the dialog below, or the body */
+  const open = document.querySelectorAll('dialog[open]:modal:not([data-closing])');
   return /** @type {HTMLElement} */ (open[open.length - 1] || document.body);
 }
 

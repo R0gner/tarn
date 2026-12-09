@@ -1740,16 +1740,64 @@ export const SCENARIOS = [
     assert: async (io, size) => { await io.resize(size.w, size.h - 70); await sleep(150); return (await io.count('.tn-menu')) ? [] : ['menu closes on a pure height change']; } },
   { id: 'menu-width', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true,
     open: (io) => io.press('button[aria-label="Actions"]'),
-    // real width change (rotating, window): the menu closes (positive control for menu-height)
-    assert: async (io, size) => { await io.resize(size.w - 120, size.h); await sleep(150); return (await io.count('.tn-menu')) ? ['menu stays open on a width change'] : []; } },
+    // real width change (rotating, window): the menu closes (positive control for menu-height). On a phone the menu is a sheet and closes
+    // with its animation: wait until it is gone instead of a fixed pause (the count would otherwise see the closing dialog)
+    assert: async (io, size) => { await io.resize(size.w - 120, size.h); await io.gone('.tn-menu', 700); return (await io.count('.tn-menu')) ? ['menu stays open on a width change'] : []; } },
   { id: 'sheet-menu-esc', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true,
     open: (io) => io.press('dialog.tn-sheet[open] [aria-label="More actions"], .tn-inspector [aria-label="More actions"]'),
-    // Esc closes the menu first, not the sheet/detail
+    // Esc closes the menu first, not the sheet/detail. On a phone the menu is a sheet: wait for its closing animation
     assert: async (io) => {
-      await io.key('Escape'); await sleep(120);
+      await io.key('Escape'); await io.gone('.tn-menu', 700);
       const left = [];
       if (await io.count('.tn-menu')) left.push('Esc does not close the menu');
       if (!(await io.count('dialog.tn-sheet[open], .tn-inspector:not([hidden])'))) left.push('Esc closes the detail instead of the menu first');
+      return left;
+    } },
+  { id: 'menu-sheet', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true,
+    // 0.42: below 700 px a menu is a bottom sheet, above a dropdown. A disabled entry's reason is a line of its own under the label and wraps
+    // instead of being cut; Back closes the menu sheet only, the detail under it stays
+    open: (io) => io.press('dialog.tn-sheet[open] [aria-label="More actions"], .tn-inspector [aria-label="More actions"]'),
+    assert: async (io) => {
+      const left = [];
+      const st = await io.eval(`(() => {
+        const dlg = [...document.querySelectorAll('dialog.tn-sheet[data-kind="menu"]')].filter((d) => d.checkVisibility()).pop() || null;
+        const m = [...document.querySelectorAll('.tn-menu')].filter((e) => e.checkVisibility()).pop();
+        if (!m) return { missing: true };
+        const dis = [...m.querySelectorAll('.tn-menu-item')].find((b) => b.getAttribute('aria-disabled') === 'true');
+        if (!dis) return { missing: true };
+        const l = dis.querySelector('.tn-menu-label'), h = dis.querySelector('.tn-menu-hint');
+        const lr = l.getBoundingClientRect(), hr = h.getBoundingClientRect(), dr = dlg ? dlg.getBoundingClientRect() : null;
+        return { dialog: !!dlg, sheet: !!m.closest('dialog.tn-sheet[data-kind="menu"]'), bottom: dr ? Math.round(dr.bottom) : null, vh: innerHeight,
+          label: l.textContent, hint: h.textContent, below: hr.top >= lr.bottom - 1, labelCut: l.scrollWidth > l.clientWidth + 1, hintCut: h.scrollWidth > h.clientWidth + 1 };
+      })()`);
+      if (st.missing) return ['the menu shows no disabled entry with a reason'];
+      const phone = io.size.w < 700;
+      if (phone && !st.dialog) left.push('the menu on a phone is not a sheet');
+      if (phone && !st.sheet) left.push('the phone menu is not the kit menu sheet');
+      if (phone && (st.bottom == null || st.bottom < st.vh - 2)) left.push(`the menu sheet does not reach the bottom of the screen (${st.bottom} of ${st.vh})`);
+      if (!phone && st.dialog) left.push('the menu on a wide screen is a sheet (a dropdown expected)');
+      if (!st.below) left.push(`the reason of “${st.label}” does not stand under the label (${st.hint})`);
+      if (st.hintCut) left.push(`the reason of “${st.label}” is cut (“${st.hint}”)`);
+      if (phone && st.labelCut) left.push(`the label “${st.label}” is cut in the menu sheet`);
+      if (phone) {
+        await io.eval('history.back()');
+        const shut = await io.until(`!document.querySelector('dialog.tn-sheet[data-kind="menu"][open]')`, 1000);
+        if (!shut) left.push('Back does not close the menu sheet');
+        if (!(await io.count('dialog.tn-sheet[open][data-kind="detail"], .tn-inspector:not([hidden])'))) left.push('Back closes the detail under the menu sheet');
+      }
+      return left;
+    } },
+  { id: 'menu-sheet-toast', page: 'board', hash: 'jobs?open=offsite-sync', overlay: '.tn-menu', focus: true, when: (sz) => sz.w < 700,
+    // 0.42: an item that shows a toast while its menu sheet closes: the toast must not land in the closing dialog (it would go with it)
+    open: (io) => io.press('dialog.tn-sheet[open] [aria-label="More actions"]'),
+    assert: async (io) => {
+      const left = [];
+      await io.press('dialog.tn-sheet[data-kind="menu"] .tn-menu-item', 'Open log');
+      await io.gone('.tn-menu', 800);
+      const st = await io.eval(`(() => { const t = [...document.querySelectorAll('.tn-toast')].filter((e) => e.checkVisibility()).pop();
+        return t ? { text: t.textContent, closing: !!t.closest('[data-closing]') } : null; })()`);
+      if (!st) left.push('the toast of the menu item is gone after the sheet closed');
+      else if (st.closing) left.push('the toast sits in the closing menu sheet');
       return left;
     } },
   { id: 'tooltip-stays', page: 'gallery', hash: 'controls', overlay: '.tn-tooltip:not([hidden])', when: (sz) => sz.mobile,
@@ -2220,7 +2268,9 @@ export const SCENARIOS = [
       for (const x of st) {
         if (x.cut) left.push(`label “${x.label}” is cut beside its hint`);
         if (x.out) left.push(`hint of “${x.label}” sticks out of its item or the menu`);
-        if (x.short && !x.beside) left.push(`short hint of “${x.label}” left its line (expected at the right end of the label's line)`);
+        // below 700 px the menu is a sheet and every hint stands on its own line under the label; a short key hint stays at the right only in
+        // the dropdown (0.42)
+        if (io.size.w >= 700 && x.short && !x.beside) left.push(`short hint of “${x.label}” left its line (expected at the right end of the label's line)`);
         if (!x.short && x.below === false && !x.beside) left.push(`hint of “${x.label}” is neither beside nor below its label`);
       }
       return left;

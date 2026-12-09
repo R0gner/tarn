@@ -433,7 +433,7 @@ export const MUTANTS = [
     // the range control without its chevron (0.7.x): clock and "1 d" next to the freshness text read as status, not as a selector
     id: 'menu-no-chevron',
     page: 'gallery', views: ['datasources'], sizes: ['phone', 'desktop'], expect: ['trigger-chevron'],
-    patch: [{ file: 'js/widgets.js', from: "&& !anchor.querySelector(CHEVRON)) anchor.append(icon('chevron-down'));", to: "&& false) anchor.append(icon('chevron-down'));" }],
+    patch: [{ file: 'js/widgets.js', from: "&& !anchor.querySelector(CHEVRON)) {", to: "&& false) {" }],
   },
   {
     // a reload that answers at once shows nothing: no minimum time for the turning icon
