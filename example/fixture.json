@@ -224,7 +224,8 @@
     "ok",
     "ok",
     "warn"
-   ]
+   ],
+   "report": "## Scan 88\n\n| Library | Files | New |\n|---|---:|---:|\n| Films | 1,204 | 3 |\n| Series | 18,930 | 41 |\n| Music | 52,118 | 0 |\n| Photos 2024 | 9,412 | 12 |\n| Photos 2025 | 11,087 | 208 |\n| Photos 2026 | 4,519 | 377 |\n| Home videos | 312 | 0 |\n| Audiobooks | 2,047 | 5 |\n| Podcasts | 1,688 | 19 |\n| Documents | 7,730 | 2 |\n\nWaits for [Thumbnail generation](#/jobs/thumbs) on `media-1`; the next scan starts once it is done."
   },
   {
    "id": "thumbs",
@@ -266,7 +267,8 @@
     "ok",
     "ok",
     "ok"
-   ]
+   ],
+   "report": "Runs before [Media library scan](#/jobs/media-scan) on the same host."
   },
   {
    "id": "update-check",

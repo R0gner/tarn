@@ -41,6 +41,17 @@ const GS_STATE = `(() => { const i = document.querySelector('.tn-gs-field input'
 /* set the field's text as typing does (an input event) */
 const GS_TYPE = (v) => `(() => { const i = document.querySelector('dialog.tn-gs-full[open] input') || document.querySelector('.tn-gs-field input'); i.focus(); i.value = ${JSON.stringify(v)}; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`;
 
+/* 0.39 Back scenarios: the shown detail (inspector or detail sheet), a link inside it, a tap where an element is after scrolling it into its box */
+const DETAIL_OPEN = 'dialog.tn-sheet[open], .tn-inspector:not([hidden])';
+const DETAIL_SCOPE = ['dialog.tn-sheet[open][data-kind="detail"]', '.tn-inspector:not([hidden])'];
+const DETAIL_LINK = (id) => DETAIL_SCOPE.map((s) => `${s} a[href="#/jobs/${id}"]`).join(', ');
+const DETAIL_JS = `(() => { const d = [...document.querySelectorAll(${JSON.stringify(DETAIL_SCOPE.join(', '))})].filter((e) => e.checkVisibility()).pop(); if (!d) return null;
+  const b = d.querySelector('.tn-sheet-body, .tn-inspector-body'), bk = d.querySelector('.tn-sheet-back');
+  return { title: d.querySelector('.tn-sheet-title').textContent, top: Math.round(b.scrollTop), back: !!bk && bk.checkVisibility() }; })()`;
+const TAP_IN_BOX = (sel) => `(() => { const el = [...document.querySelectorAll(${JSON.stringify(sel)})].find((e) => e.checkVisibility()); el.scrollIntoView({ block: 'center', behavior: 'instant' });
+  const box = el.closest('.tn-sheet-body, .tn-inspector-body'); const b = el.getBoundingClientRect(), vv = window.visualViewport;
+  return { x: (b.left + b.width / 2 - vv.offsetLeft) * vv.scale, y: (b.top + b.height / 2 - vv.offsetTop) * vv.scale, top: box ? Math.round(box.scrollTop) : 0 }; })()`;
+
 /* Scenarios: page, hash, open(io) opens the overlay, overlay = selector of the expected overlay, focus = check focus. */
 export const SCENARIOS = [
   { id: 'menu', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true,
@@ -509,6 +520,141 @@ export const SCENARIOS = [
       if ((await io.eval('location.hash')) !== '#/jobs') left.push(`Back from the path deep link shows ${await io.eval('location.hash')} instead of #/jobs`);
       await browserBack(io);
       if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`second Back shows ${await io.eval('location.hash')} instead of the default view`);
+      return left;
+    } },
+  // ---- 0.39: Back as in a native app (js/levels.js navStack) – a detail from a detail stacks, a link is one entry more, a tab replaces, the way is
+  //      at most MAX_LEVELS long; the scroll positions of page and detail come back ----
+  { id: 'back-stack', page: 'board', hash: 'jobs', overlay: DETAIL_OPEN, focus: false,
+    // a job named in another job's report opens on top of it (as a job from an agent report): Back returns to the first detail where it was
+    // scrolled to, Back again closes it, then the default view; the detail's head shows Back only while one detail sits on another
+    open: async (io) => {
+      await io.press('.tn-content [data-key="media-scan"]');
+      await io.until(`(${DETAIL_JS})?.title === 'Media library scan'`, 1500); await io.settle();
+      const p = await io.eval(TAP_IN_BOX(DETAIL_LINK('thumbs')));
+      io.dy0 = p.top;
+      await io.tapAt(p.x, p.y);
+      await io.until(`location.hash === '#/jobs/thumbs'`, 1000); await io.settle();
+    },
+    assert: async (io) => {
+      const left = [];
+      const s1 = await io.eval(DETAIL_JS);
+      if (s1?.title !== 'Thumbnail generation') left.push(`a job linked in the open detail shows “${s1?.title ?? 'no detail'}” (${await io.eval('location.hash')}) instead of Thumbnail generation`);
+      if (!s1?.back) left.push('a detail on another detail shows no Back in its head');
+      await browserBack(io);
+      await io.until(`location.hash === '#/jobs/media-scan'`, 1000); await io.settle();
+      const h2 = await io.eval('location.hash'), s2 = await io.eval(DETAIL_JS);
+      if (h2 !== '#/jobs/media-scan' || s2?.title !== 'Media library scan') left.push(`Back from the stacked detail shows ${h2} (“${s2?.title ?? 'no detail'}”) instead of the first detail #/jobs/media-scan`);
+      else {
+        if (s2.back) left.push('the first detail still shows Back in its head');
+        if (io.dy0 > 0 && Math.abs(s2.top - io.dy0) > 2) left.push(`Back returns to the first detail scrolled to ${s2.top} instead of where it was left (${io.dy0})`);
+      }
+      if (!(io.dy0 > 0)) left.push('scenario: the first detail did not scroll before the tap, the way back to its scroll position is not checked');
+      await browserBack(io); await io.gone(DETAIL_OPEN, 800);
+      if (await io.count(DETAIL_OPEN)) left.push('the second Back does not close the first detail');
+      if ((await io.eval('location.hash')) !== '#/jobs') left.push(`the second Back shows ${await io.eval('location.hash')} instead of #/jobs`);
+      await browserBack(io);
+      if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`the third Back shows ${await io.eval('location.hash')} instead of the default view`);
+      return left;
+    } },
+  { id: 'detail-back-button', page: 'board', hash: 'jobs', overlay: DETAIL_OPEN, focus: false,
+    // the Back in the head of a stacked detail goes one level down, like the browser's Back; it adds nothing
+    open: async (io) => {
+      await io.press('.tn-content [data-key="media-scan"]');
+      await io.until(`(${DETAIL_JS})?.title === 'Media library scan'`, 1500); await io.settle();
+      await io.press(DETAIL_LINK('thumbs'));
+      await io.until(`location.hash === '#/jobs/thumbs'`, 1000); await io.settle();
+    },
+    assert: async (io) => {
+      const left = [];
+      await io.press(DETAIL_SCOPE.map((s) => s + ' .tn-sheet-back').join(', '));
+      await io.until(`location.hash === '#/jobs/media-scan'`, 1000); await io.settle();
+      const s = await io.eval(DETAIL_JS);
+      if (s?.title !== 'Media library scan') left.push(`Back in the stacked detail's head shows ${await io.eval('location.hash')} (“${s?.title ?? 'no detail'}”) instead of the first detail`);
+      await browserBack(io); await io.gone(DETAIL_OPEN, 800);
+      if ((await io.eval('location.hash')) !== '#/jobs') left.push(`after Back in the head the browser's Back shows ${await io.eval('location.hash')} instead of #/jobs`);
+      return left;
+    } },
+  { id: 'back-link', page: 'board', hash: 'overview', overlay: DETAIL_OPEN, focus: false,
+    // a detail in place on the overview, then its “Open in Jobs”: one entry more – Back returns to the overview with that detail open and the page
+    // where it was scrolled to, Back again closes the detail
+    open: async (io) => {
+      const p = await io.eval(`(() => { const rows = [...document.querySelectorAll('.tn-content .tn-row-btn[data-go="detail"]')].filter((r) => r.checkVisibility()); const r = rows[rows.length - 1];
+        const top = r.getBoundingClientRect().top + scrollY - 72; scrollTo(0, Math.max(0, Math.min(top, document.scrollingElement.scrollHeight - innerHeight)));
+        window.__y0 = Math.round(scrollY); window.__key = r.dataset.key; const b = r.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+      await io.tapAt(p.x, p.y);
+      await io.until(`!!(${DETAIL_JS})`, 1500); await io.settle();
+      io.t0 = (await io.eval(DETAIL_JS))?.title;
+      await io.press(DETAIL_SCOPE.map((s) => s + ' .tn-btn[data-go="view"]').join(', '));
+      await io.until(`location.hash.startsWith('#/jobs/')`, 1000); await io.settle();
+    },
+    assert: async (io) => {
+      const left = [];
+      const st = await io.eval(`({ hash: location.hash, key: window.__key, y0: window.__y0, w: innerWidth, nav: document.querySelector('.tn-nav-item.is-active')?.getAttribute('href') || null })`);
+      if (st.hash !== `#/jobs/${st.key}`) left.push(`“Open in Jobs” shows ${st.hash} instead of #/jobs/${st.key}`);
+      if (st.nav !== '#/jobs') left.push(`in the view the link opened the navigation marks ${st.nav} instead of #/jobs`);
+      await browserBack(io);
+      const want = `#/overview?open=${st.key}`;
+      await io.until(`location.hash === ${JSON.stringify(want)} && !!(${DETAIL_JS})`, 1000); await io.settle();
+      const b = await io.eval(`({ hash: location.hash, y: Math.round(scrollY) })`), d = await io.eval(DETAIL_JS);
+      if (b.hash !== want || d?.title !== io.t0) left.push(`Back from the view a link opened shows ${b.hash} (“${d?.title ?? 'no detail'}”) instead of the overview with the detail it came from (${want})`);
+      else if (st.y0 > 40 && Math.abs(b.y - st.y0) > 2) left.push(`Back returns to the overview scrolled to ${b.y} instead of where it was left (${st.y0})`);
+      if (st.w < 600 && st.y0 < 40) left.push(`scenario: the overview did not scroll before the tap (${st.y0}), the way back to the scroll position is not checked`);
+      await browserBack(io); await io.gone(DETAIL_OPEN, 800);
+      if (await io.count(DETAIL_OPEN)) left.push('the second Back does not close the detail');
+      if ((await io.eval('location.hash')) !== '#/overview') left.push(`the second Back shows ${await io.eval('location.hash')} instead of #/overview`);
+      return left;
+    } },
+  { id: 'back-tab', page: 'board', hash: 'history', overlay: '.tn-seg-btn[aria-checked="true"]', focus: false,
+    // a tab (a switch that writes a view parameter) replaces: Back leaves the view instead of walking through the tabs
+    open: async (io) => { await io.press('.tn-content .tn-seg-btn[data-value="48h"]'); await io.until(`location.hash === '#/history?cpu=48h'`, 1000); await io.settle(); },
+    assert: async (io) => {
+      const left = [];
+      if ((await io.eval('location.hash')) !== '#/history?cpu=48h') left.push(`the switch shows ${await io.eval('location.hash')} instead of #/history?cpu=48h`);
+      await io.press('.tn-content .tn-seg-btn[data-value="24h"]'); await io.until(`location.hash === '#/history?cpu=24h'`, 1000); await io.settle();
+      await browserBack(io);
+      if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`Back after two tab changes shows ${await io.eval('location.hash')} instead of the default view (a tab adds no level)`);
+      return left;
+    } },
+  { id: 'back-depth', page: 'board', hash: 'jobs/media-scan', overlay: DETAIL_OPEN, focus: false, when: (sz) => sz.w < 600 || sz.w >= 1000,
+    // twelve details stacked by links: the way back holds MAX_LEVELS (8) entries – seven Backs reach the default view
+    open: async (io) => {
+      await io.press(DETAIL_SCOPE.map((s) => s + ' .tn-sheet-title').join(', ')); await sleep(60);
+      for (let i = 0; i < 12; i++) {
+        const to = (await io.eval('location.hash')) === '#/jobs/thumbs' ? 'media-scan' : 'thumbs';
+        await io.press(DETAIL_LINK(to));
+        await io.until(`location.hash === '#/jobs/${to}'`, 1000);
+      }
+      await io.settle();
+    },
+    assert: async (io) => {
+      const steps = [];
+      for (let i = 0; i < 10; i++) {
+        const h0 = await io.eval('location.hash');
+        if (h0 === '#/overview') break;
+        await browserBack(io); await io.until(`location.hash !== ${JSON.stringify(h0)}`, 1000);
+        steps.push(await io.eval('location.hash'));
+      }
+      return steps.length === 7 && steps.at(-1) === '#/overview' ? [] : [`after twelve stacked details Back walks ${steps.length} steps (${steps.join(', ')}) instead of seven to the default view`];
+    } },
+  { id: 'sub-back-scroll', page: 'board', hash: 'overview', overlay: '.tn-toolbar-back', focus: false,
+    // the toolbar's Back on a subpage returns to the page below where it was left (0.38.1: the browser's own scroll restoration put it at its top)
+    open: async (io) => {
+      const p = await io.eval(`(() => { const r = document.querySelector('.tn-content .tn-row-btn[data-go="sub"]'); const top = r.getBoundingClientRect().top + scrollY - 72;
+        scrollTo(0, Math.max(0, Math.min(top, document.scrollingElement.scrollHeight - innerHeight)));
+        window.__y0 = Math.round(scrollY); const b = r.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })()`);
+      await io.tapAt(p.x, p.y);
+      await io.until(`location.hash.startsWith('#/hosts/')`, 1000); await io.settle();
+      await io.eval('(() => { scrollTo(0, document.scrollingElement.scrollHeight); return true; })()');   // read down the subpage first
+      await sleep(100);
+    },
+    assert: async (io) => {
+      const left = [];
+      await io.press('.tn-toolbar-back');
+      if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`the toolbar's Back shows ${await io.eval('location.hash')} instead of #/overview`);
+      await sleep(150);
+      const b = await io.eval(`({ y: Math.round(scrollY), y0: window.__y0, w: innerWidth })`);
+      if (b.y0 > 40 && Math.abs(b.y - b.y0) > 2) left.push(`the toolbar's Back returns to the overview scrolled to ${b.y} instead of where it was left (${b.y0})`);
+      if (b.w < 600 && b.y0 < 40) left.push(`scenario: the overview did not scroll before the tap (${b.y0}), the way back to the scroll position is not checked`);
       return left;
     } },
   { id: 'back-sheet', page: 'gallery', hash: 'states', overlay: 'dialog.tn-sheet[open]', focus: true,
@@ -2020,7 +2166,8 @@ export const SCENARIOS = [
     } },
   { id: 'global-search-phone', page: 'gallery', hash: 'foundations', overlay: 'dialog.tn-gs-full[open]', focus: 'modal', when: (sz) => sz.w < 600,
     // the phone: the toolbar's search icon opens the search over the whole screen, the keyboard focus in its field; Back closes it and changes nothing
-    // else; a pick closes it and opens the hit, leaving no entry of the search behind (Back, Back: the detail, then the start view); on a view whose
+    // else; a pick closes it and opens the hit, leaving no entry of the search behind (0.39: the hit is one entry more, Back returns to where the search
+    // began); on a view whose
     // main filter bar holds the toolbar's search the global icon steps aside (one search per view in the toolbar)
     open: (io) => io.press('.tn-gs-btn'),
     assert: async (io) => {
@@ -2038,11 +2185,10 @@ export const SCENARIOS = [
       await io.until(`/media/.test(location.hash)`, 600); await sleep(150);
       const h1 = await io.eval('location.hash');
       if (!/media/.test(h1) || !/book-1/.test(h1)) left.push(`a tap on the first hit opens ${h1} (the book's detail expected)`);
-      await browserBack(io); await sleep(250);
+      await browserBack(io); await io.until(`location.hash === '#/foundations'`, 600); await sleep(150);
       const h2 = await io.eval('location.hash');
-      await browserBack(io); await sleep(250);
-      const h3 = await io.eval('location.hash');
-      if (h2 !== '#/media' || h3 !== '#/foundations') left.push(`Back, Back after a pick: ${h2}, ${h3} (#/media, #/foundations expected – the search left an entry behind)`);
+      if (h2 !== '#/foundations') left.push(`Back after a pick shows ${h2} (#/foundations expected, where the search began – the search left an entry behind)`);
+      else if (await io.count('dialog.tn-sheet[open], .tn-inspector:not([hidden]), dialog.tn-gs-full[open]')) left.push('Back after a pick leaves the hit\'s detail or the search open');
       await io.eval(`(() => { window.tnApp.go('table'); return true; })()`); await sleep(200);
       const yield_ = await io.eval(`(() => { const v = (s) => !!document.querySelector(s)?.checkVisibility(); return { g: v('.tn-gs-btn'), f: v('.tn-tsearch-btn') }; })()`);
       if (!yield_.f || yield_.g) left.push(`on a view with a main filter bar the phone toolbar shows ${yield_.g ? 'the global search icon' : 'no global icon'} and ${yield_.f ? 'the filter search' : 'no filter search'} (only the filter search expected)`);
