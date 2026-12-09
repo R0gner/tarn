@@ -447,7 +447,7 @@ export function createApp(cfg0) {
 
   /* ---- Density: Compact ↔ Comfortable (only with createApp({ densitySwitch: true }); chosen in the settings sheet) ---- */
   /** @param {'compact' | 'comfortable'} d */
-  function chooseDensity(d) { setDensity(d, { persist: true }); }
+  function chooseDensity(d) { setDensity(d, { persist: true }); scheduleControls(); }   // the fixed controls and a pulled table head are measured again
 
   /* ---- Settings sheet (sidebar foot, every width): theme, density, language in one place ---- */
   function openSettings() {
@@ -761,14 +761,14 @@ export function createApp(cfg0) {
     const first = card?.firstElementChild?.classList.contains('tn-card-body') ? card.firstElementChild.firstElementChild : null;
     const head = first?.matches('.tn-thead.is-sticky') ? first : first?.matches('.tn-table-wrap') ? first.querySelector(':scope > .tn-table > thead th') : null;
     const ok = !!card && head instanceof HTMLElement && head.offsetHeight > 0 && getComputedStyle(head).position === 'sticky' && atTop(card);
-    if (pulled && (pulled !== card || !ok)) { pulled.classList.remove('is-pulled'); pulled.style.removeProperty('--tn-pull'); stickRo?.unobserve(pulled); pulled = null; }
+    if (pulled && (pulled !== card || !ok)) { pulled.classList.remove('is-pulled'); pulled.style.removeProperty('--tn-pull'); pulled = null; }
     if (!ok || !card) return;
     const was = card.classList.contains('is-pulled') ? parseFloat(card.style.getPropertyValue('--tn-pull')) || 0 : 0;
     const gap = Math.round((card.getBoundingClientRect().top + was - content.getBoundingClientRect().top + parseFloat(getComputedStyle(card).borderTopWidth) - acc) * 100) / 100;
     if (gap < 0.5) { if (was) { card.classList.remove('is-pulled'); card.style.removeProperty('--tn-pull'); } return; }
     if (gap !== was) card.style.setProperty('--tn-pull', `${gap}px`);
     card.classList.add('is-pulled');
-    if (pulled !== card) { pulled = card; stickRo?.observe(card); }   // its height follows density and width: measured again
+    pulled = card;   // measured again on every change of the content, the width and the density (not observed: a table inside switches its own layout by its width)
   }
   function syncControls() {
     const fb = /** @type {HTMLElement | undefined} */ ([...content.querySelectorAll('.tn-filterbar:not([data-inline])')].find((el) => !el.closest('.tn-card'))) || null;
