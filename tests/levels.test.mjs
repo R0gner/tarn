@@ -1,7 +1,7 @@
 // tarn · back by levels (js/levels.js): stack per route, Back steps, history plan.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { levelOf, stackFor, subStackFor, originOf, pageBack, boardBack, withLayer, withoutLayer, backStep, plan } from '../js/levels.js';
+import { levelOf, stackFor, subStackFor, navStack, capped, MAX_LEVELS, originOf, pageBack, boardBack, withLayer, withoutLayer, backStep, plan } from '../js/levels.js';
 import { compilePaths, parseHash, buildHash } from '../js/router.js';
 
 const D = 'overview';
@@ -176,4 +176,115 @@ test('boardBack: the board\'s own Back when app.show() gave one (its history ret
 test('stackFor with paths: hashes through the board\'s paths', () => {
   assert.deepEqual(hashes(stackFor(r('jobs', { open: 'a' }), D, undefined, fns)), ['#/overview', '#/jobs', '#/jobs/a']);
   assert.deepEqual(hashes(stackFor(r('jobs'), D, { hash: '#/overview?q=x' }, fns)), ['#/overview?q=x', '#/jobs']);
+});
+
+/* ---- the way the user went (0.39): navStack ---- */
+const isSub = (v) => v === 'host';
+const nav = (prev, route, o = {}) => navStack(prev, route, D, { ...fns, isSub, parent: 'hosts', ...o });
+const backs = (st, n) => { const out = []; for (let i = 0; i < n; i++) { st = backStep(st, 1).stack; out.push(st.at(-1).hash); } return out; };
+
+test('navStack top: a navigation entry starts over at the top level; the history never grows with it', () => {
+  let st = nav([], r(D));
+  for (const v of ['jobs', 'hosts', 'deploy']) { st = nav(st, r(v), { how: 'top' }); assert.equal(st.length, 2); }
+  assert.deepEqual(hashes(st), ['#/overview', '#/deploy']);
+  st = nav(nav(st, r('jobs', { open: 'a' }), { how: 'top' }), r('hosts'), { how: 'top' });
+  assert.deepEqual(hashes(st), ['#/overview', '#/hosts']);
+  assert.deepEqual(hashes(nav(st, r(D), { how: 'top' })), ['#/overview']);
+  // the default view below keeps where it was left (y) and its filters
+  st = nav([{ hash: '#/overview?q=x', y: 300 }], r('jobs'), { how: 'top' });
+  assert.deepEqual(hashes(st), ['#/overview?q=x', '#/jobs']);
+  assert.equal(st[0].y, 300);
+});
+
+test('navStack link: a jump into another view is one entry more; Back returns to the view and detail it came from', () => {
+  // agent report → "Open in Torrents": Back shows the report again, then the agent, then the default view
+  let st = nav(nav(nav([], r(D)), r('agent'), { how: 'top' }), r('agent', { open: 'report' }));
+  assert.deepEqual(hashes(st), ['#/overview', '#/agent', '#/agent?open=report']);
+  st[2].y = 120; st[2].dy = 480;
+  st = nav(st, r('torrents', { open: 't1' }));
+  assert.deepEqual(hashes(st), ['#/overview', '#/agent', '#/agent?open=report', '#/torrents?open=t1']);
+  assert.deepEqual(backs(st, 3), ['#/agent?open=report', '#/agent', '#/overview']);
+  assert.equal(backStep(st, 1).stack.at(-1).dy, 480);   // the entry Back returns to knows where its page and detail were
+  // ✕ on the detail a link opened: the view's own list takes its place; Back still returns to the report
+  const closed = nav(st, r('torrents'));
+  assert.deepEqual(hashes(closed), ['#/overview', '#/agent', '#/agent?open=report', '#/torrents']);
+  // a link to a view without a detail: one entry as well
+  assert.deepEqual(hashes(nav(nav([], r(D)), r('jobs'))), ['#/overview', '#/jobs']);
+  assert.deepEqual(hashes(nav(nav(nav([], r('hosts')), r('hosts'), {}), r('jobs'))), ['#/overview', '#/hosts', '#/jobs']);
+});
+
+test('navStack detail levels: from the open detail it stacks, from the list it replaces, closing goes down to the page', () => {
+  let st = nav([], r('jobs'));
+  st = nav(st, r('jobs', { open: 'a' }));                       // a row of the list
+  assert.deepEqual(hashes(st), ['#/overview', '#/jobs', '#/jobs/a']);
+  st = nav(st, r('jobs', { open: 'b' }), { stack: true });      // a row inside detail a (a job named in a report)
+  st = nav(st, r('jobs', { open: 'c' }), { stack: true });
+  assert.deepEqual(hashes(st), ['#/overview', '#/jobs', '#/jobs/a', '#/jobs/b', '#/jobs/c']);
+  assert.deepEqual(backs(st, 4), ['#/jobs/b', '#/jobs/a', '#/jobs', '#/overview']);
+  // a row of the list while details are stacked (the inspector beside it): the new detail takes their place
+  assert.deepEqual(hashes(nav(st, r('jobs', { open: 'x' }))), ['#/overview', '#/jobs', '#/jobs/x']);
+  // the same detail again changes nothing
+  assert.deepEqual(hashes(nav(st, r('jobs', { open: 'c' }), { stack: true })), hashes(st));
+  // ✕, Esc, swipe: all details of the page close
+  assert.deepEqual(hashes(nav(st, r('jobs'))), ['#/overview', '#/jobs']);
+  // a detail of a thing another view owns, in place on the default view, and one from inside it
+  st = nav(nav(nav([], r(D)), r(D, { open: 'j1' })), r(D, { open: 'j2' }), { stack: true });
+  assert.deepEqual(hashes(st), ['#/overview', '#/overview?open=j1', '#/overview?open=j2']);
+});
+
+test('navStack parameters: tab, filter and range of the same page replace and keep its open details', () => {
+  let st = nav(nav(nav([], r('library', { tab: 'gallery' })), r('library', { tab: 'gallery', open: 'a' })), r('library', { tab: 'gallery', open: 'b' }), { stack: true });
+  assert.deepEqual(hashes(nav(st, r('library', { tab: 'gallery', range: '7d', open: 'b' }))),
+    ['#/overview', '#/library?tab=gallery&range=7d', '#/library?tab=gallery&range=7d&open=a', '#/library?tab=gallery&range=7d&open=b']);
+  // another tab without a detail: the page with the new tab, Back leaves the view
+  st = nav(st, r('library', { tab: 'diary' }));
+  assert.deepEqual(hashes(st), ['#/overview', '#/library?tab=diary']);
+  assert.deepEqual(backs(st, 1), ['#/overview']);
+});
+
+test('navStack replace: the new page takes the place of the top page and its details, never of the base entry', () => {
+  let st = nav(nav(nav(nav([], r(D)), r('agent'), { how: 'top' }), r('agent', { open: 'r' })), r('search', { id: '1' }));
+  assert.deepEqual(hashes(nav(st, r('search', { id: '2' }), { how: 'replace' })), ['#/overview', '#/agent', '#/agent?open=r', '#/search?id=2']);
+  assert.deepEqual(hashes(nav(nav([], r(D)), r('jobs'), { how: 'replace' })), ['#/overview', '#/jobs']);
+  // a subpage keeps its rule (0.38.1): it replaces the subpage on top
+  st = nav(nav(nav([], r('hosts')), r('host', { id: 'a' })), r('host', { id: 'b' }), { how: 'replace' });
+  assert.deepEqual(hashes(st), ['#/overview', '#/hosts', '#/hosts/b']);
+});
+
+test('navStack subpages: the rules of subStackFor; a detail from a detail on the subpage stacks; the toolbar Back drops all of them', () => {
+  let st = nav(nav([], r('hosts')), r('host', { id: 'a' }));
+  assert.deepEqual(hashes(st), ['#/overview', '#/hosts', '#/hosts/a']);
+  assert.deepEqual(st.map((e) => !!e.sub), [false, false, true]);
+  st = nav(nav(st, r('host', { id: 'a', open: 'j1' })), r('host', { id: 'a', open: 'j2' }), { stack: true });
+  assert.deepEqual(hashes(st), ['#/overview', '#/hosts', '#/hosts/a', '#/hosts/a?open=j1', '#/hosts/a?open=j2']);
+  assert.ok(st.every((e, i) => i < 2 || e.sub));
+  assert.deepEqual(hashes(pageBack(st, fns.parse)), ['#/overview', '#/hosts']);
+  // the same subpage further down is returned to (it is in the stack at most once)
+  st = nav(nav(st, r('host', { id: 'b' })), r('host', { id: 'a' }));
+  assert.deepEqual(hashes(st), ['#/overview', '#/hosts', '#/hosts/a']);
+  // a deep link: its parent and the default view below
+  assert.deepEqual(hashes(nav([], r('host', { id: 'a', open: 'j' }))), ['#/overview', '#/hosts', '#/hosts/a', '#/hosts/a?open=j']);
+  // a view from a link on a subpage: one entry on top, Back returns to the subpage
+  st = nav(nav(nav([], r('hosts')), r('host', { id: 'a' })), r('jobs', { open: 'j' }));
+  assert.deepEqual(hashes(st), ['#/overview', '#/hosts', '#/hosts/a', '#/jobs/j']);
+});
+
+test('navStack deep links: the lower levels as stackFor fills them in', () => {
+  assert.deepEqual(hashes(nav([], r('jobs', { open: 'a' }))), ['#/overview', '#/jobs', '#/jobs/a']);
+  assert.deepEqual(hashes(nav([], r(D))), ['#/overview']);
+});
+
+test('navStack depth: never more than MAX_LEVELS entries below the layers; the oldest above the base go, start and end stay', () => {
+  assert.equal(MAX_LEVELS, 8);
+  let st = nav(nav([], r('jobs')), r('jobs', { open: 'j0' }));
+  for (let i = 1; i <= 12; i++) st = nav(st, r('jobs', { open: `j${i}` }), { stack: true });
+  assert.equal(st.length, MAX_LEVELS);
+  assert.equal(st[0].hash, '#/overview');
+  assert.equal(st.at(-1).hash, '#/jobs/j12');
+  assert.equal(st[1].hash, '#/jobs/j6');
+  // with a layer on top: the layer stays, the count is of the pages below it
+  const withL = capped(withLayer([...st, { hash: '#/jobs/j13' }], 3));
+  assert.equal(withL.filter((e) => e.layer == null).length, MAX_LEVELS);
+  assert.equal(withL.at(-1).layer, 3);
+  assert.equal(capped(st.slice(0, 3)).length, 3);
 });

@@ -12,8 +12,8 @@ import { edgeBlocked } from './swipe-data.js';
 import { scopeDensity } from './density.js';
 
 /** @typedef {import('./dom.js').Child} Child */
-/** @typedef {{ title?: string, sub?: Child, body?: Child, footer?: Child | null, kind?: string, back?: boolean, onClose?: (reason: 'x' | 'esc' | 'scrim' | 'swipe' | 'api' | 'back') => void, from?: Element | 'compact' | 'comfortable' }} SheetOptions kind goes to data-kind (styling hook). from (0.31): the element the sheet opens from – the sheet takes its density (density per view); default the shown view's. back: false = the sheet takes no history entry (the shell's detail sheet lives in the URL). sub: a text or (0.22) a node – the chips of the thing under its title, `tags(statusDot(…), tag(…))`, the same as in its list row. */
-/** @typedef {{ title?: string, sub?: Child, body?: Child, footer?: Child | null, keepScroll?: boolean }} SheetUpdate Only the keys that are present change; keepScroll keeps the body scroll position when the body is replaced. */
+/** @typedef {{ title?: string, sub?: Child, body?: Child, footer?: Child | null, kind?: string, back?: boolean, onBack?: (() => void) | null, onClose?: (reason: 'x' | 'esc' | 'scrim' | 'swipe' | 'api' | 'back') => void, from?: Element | 'compact' | 'comfortable' }} SheetOptions kind goes to data-kind (styling hook). onBack (0.39): a Back arrow in front of the title that calls it (the shell's detail sheet while it sits on another detail). from (0.31): the element the sheet opens from – the sheet takes its density (density per view); default the shown view's. back: false = the sheet takes no history entry (the shell's detail sheet lives in the URL). sub: a text or (0.22) a node – the chips of the thing under its title, `tags(statusDot(…), tag(…))`, the same as in its list row. */
+/** @typedef {{ title?: string, sub?: Child, body?: Child, footer?: Child | null, keepScroll?: boolean, onBack?: (() => void) | null }} SheetUpdate Only the keys that are present change; keepScroll keeps the body scroll position when the body is replaced; onBack: show (a function) or hide (null) the Back arrow. */
 /** @typedef {{ el: HTMLDialogElement, body: HTMLElement, update: (o?: SheetUpdate) => void, close: (reason?: string) => void }} Sheet */
 
 /** Breakpoint panel ↔ bottom sheet in px. Must match the @media (max-width: 699px) in css/components.css. */
@@ -85,9 +85,14 @@ export function openSheet(opts = {}) {
   const bodyEl = h('div', { class: 'tn-sheet-body', tabindex: '-1' });
   const footEl = h('div', { class: 'tn-sheet-foot' });
   const closeBtn = h('button', { class: 'tn-iconbtn', type: 'button', 'aria-label': t('common.close'), onclick: () => close('x') }, icon('x'));
+  /** @type {(() => void) | null} */
+  let onBack = null;
+  /* in the head only while there is somewhere to go back to: the close button stays the head's only button otherwise */
+  const backBtn = h('button', { class: 'tn-iconbtn tn-sheet-back', type: 'button', 'aria-label': t('shell.back'), onclick: () => onBack?.() }, icon('arrow-left'));
+  const headEl = h('header', { class: 'tn-sheet-head' }, h('div', { class: 'tn-sheet-heading' }, titleEl, subEl), closeBtn);
   const d = h('dialog', { class: 'tn-sheet', 'aria-labelledby': null },
     h('div', { class: 'tn-sheet-grip', 'aria-hidden': 'true' }),
-    h('header', { class: 'tn-sheet-head' }, h('div', { class: 'tn-sheet-heading' }, titleEl, subEl), closeBtn),
+    headEl,
     bodyEl, footEl);
   if (opts.kind) d.dataset.kind = opts.kind;
   scopeDensity(d, opts.from);
@@ -99,6 +104,7 @@ export function openSheet(opts = {}) {
     if ('sub' in o) { mount(subEl, o.sub ?? null); subEl.hidden = o.sub == null || o.sub === ''; }
     if ('body' in o) { const keep = o.keepScroll ? bodyEl.scrollTop : 0; mount(bodyEl, o.body); bodyEl.scrollTop = keep; }
     if ('footer' in o) { mount(footEl, o.footer); footEl.hidden = !o.footer; }
+    if ('onBack' in o) { onBack = o.onBack || null; if (onBack && !backBtn.isConnected) headEl.prepend(backBtn); else if (!onBack) backBtn.remove(); }
   }
   /** @param {string} [reason] */
   function close(reason = 'api') {
@@ -112,7 +118,7 @@ export function openSheet(opts = {}) {
     if (ms <= 0) done(); else setTimeout(done, ms + 30);
     opts.onClose?.(/** @type {'x' | 'esc' | 'scrim' | 'swipe' | 'api' | 'back'} */ (reason));
   }
-  update({ title: opts.title, sub: opts.sub, body: opts.body, footer: opts.footer ?? null });
+  update({ title: opts.title, sub: opts.sub, body: opts.body, footer: opts.footer ?? null, onBack: opts.onBack ?? null });
 
   d.addEventListener('cancel', (e) => { e.preventDefault(); close('esc'); });
   d.addEventListener('click', (e) => { if (e.target === d) close('scrim'); });

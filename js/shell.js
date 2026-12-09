@@ -15,7 +15,7 @@ import { banner, empty, toolbarRow, kv, list, metricRow, card } from './componen
 import { VERSION } from './version.js';
 import { openSheet, lockScroll, setBackHook } from './sheet.js';
 import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams, compilePaths } from './router.js';
-import { stackFor, subStackFor, originOf, pageBack, boardBack, withLayer, withoutLayer, backStep, plan } from './levels.js';
+import { navStack, subStackFor, originOf, pageBack, boardBack, withLayer, withoutLayer, backStep, plan } from './levels.js';
 import { fmtAgo, fmtFull, fmtDuration, setByteUnits } from './format.js';
 import { favicon } from './favicon.js';
 import { getDensity, setDensity, setViewDensity, scopeDensity } from './density.js';
@@ -81,7 +81,7 @@ import { globalSearch } from './search.js';
  *   search?: import('./search-data.js').SearchConfig,   // the search over everything in the toolbar (0.35): run(q, { signal, mode, update }) → groups of hits; docs/shell.md “Global search”
  * }} AppConfig Options of createApp(). title, boards, categories and view labels may be functions (evaluated after the locale is set).
  */
-/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string>, replace?: boolean }) => void, back: () => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null, back?: (() => void) | null }) => void, search: import('./search.js').SearchApi | null }} App Returned by createApp(). go({ replace }) (0.38.1): a subpage takes the place of the subpage on top instead of stacking. back() (0.38.1): what the toolbar's Back does (a subpage returns to the page below as it was left; elsewhere one step back in the history). search (0.35): open, close and refresh the global search (null without createApp({ search })). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent); back: what the toolbar's Back on that subpage does (0.36.1; default: set the origin's hash). */
+/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string>, replace?: boolean }) => void, back: () => void, open: (id: string, o?: { stack?: boolean }) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null, back?: (() => void) | null }) => void, search: import('./search.js').SearchApi | null }} App Returned by createApp(). go({ replace }) (0.38.1): a subpage takes the place of the subpage on top instead of stacking. back() (0.38.1): what the toolbar's Back does (a subpage returns to the page below as it was left; elsewhere one step back in the history). search (0.35): open, close and refresh the global search (null without createApp({ search })). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent); back: what the toolbar's Back on that subpage does (0.36.1; default: set the origin's hash). */
 
 const DESKTOP = window.matchMedia('(min-width: 1000px)');
 const PHONE = window.matchMedia('(max-width: 599px)');
@@ -279,9 +279,11 @@ export function createApp(cfg0) {
   const inspTitle = h('h2', { class: 'tn-sheet-title' });
   const inspSub = h('div', { class: 'tn-sheet-sub' });
   const inspBody = h('div', { class: 'tn-inspector-body' });
-  const inspector = h('aside', { class: 'tn-inspector', 'aria-label': t('shell.details'), hidden: true },
-    h('header', { class: 'tn-sheet-head' }, h('div', { class: 'tn-sheet-heading' }, inspTitle, inspSub),
-      iconButton('x', { label: t('shell.detailsClose'), onClick: () => closeDetail() })), inspBody);
+  /* Back in the detail's head (0.39): shown while the detail sits on another one of the same page (a job opened from a report); one level down */
+  const inspBack = iconButton('arrow-left', { label: t('shell.back'), onClick: () => history.back(), className: 'tn-sheet-back' });
+  const inspHead = h('header', { class: 'tn-sheet-head' }, h('div', { class: 'tn-sheet-heading' }, inspTitle, inspSub),
+    iconButton('x', { label: t('shell.detailsClose'), onClick: () => closeDetail() }));
+  const inspector = h('aside', { class: 'tn-inspector', 'aria-label': t('shell.details'), hidden: true }, inspHead, inspBody);
   const mainEl = h('div', { class: 'tn-main' }, toolbar, banners, content);
   const appEl = h('div', { class: 'tn-app' }, sidebar, scrim, mainEl, inspector);
   if (rail) appEl.dataset.rail = '';
@@ -816,24 +818,38 @@ export function createApp(cfg0) {
     const d = v.detail?.(id, /** @type {ViewContext} */ (ctx(v)));
     return d || { title: t('shell.notFound'), body: empty({ title: t('shell.itemNotFound'), text: t('shell.itemNotFoundText', { id }) }) };
   }
-  function showDetail(id, { keepScroll = false } = {}) {
+  /** @param {string} id @param {{ keepScroll?: boolean, top?: number }} [o] top: the scroll position to return to (Back onto a detail, 0.39) */
+  function showDetail(id, { keepScroll = false, top } = {}) {
     const d = detailContent(id);
     const dens = views.get(/** @type {string} */ (cur.view))?.density === 'comfortable' ? 'comfortable' : 'compact';
+    const onBack = stackedDetail() ? () => history.back() : null;
     setViewDensity(dens);
     scopeDensity(inspector, dens);
     if (inspectorMode()) {
       if (sheet) { closing = true; sheet.close('api'); closing = false; sheet = null; }
+      if (onBack && !inspBack.isConnected) inspHead.prepend(inspBack); else if (!onBack) inspBack.remove();
       inspTitle.textContent = d.title || '';
       mount(inspSub, d.sub ?? null); inspSub.hidden = d.sub == null || d.sub === '';
       const keep = keepScroll ? inspBody.scrollTop : 0;
-      mount(inspBody, d.body); inspBody.scrollTop = keep;
+      mount(inspBody, d.body); inspBody.scrollTop = top ?? keep;
       inspector.hidden = false; appEl.dataset.inspector = 'open';
     } else {
       hideInspector();
-      if (sheet) { sheet.update({ title: d.title, sub: d.sub, body: d.body, keepScroll }); scopeDensity(sheet.el, dens); }
-      else sheet = openSheet({ title: d.title, sub: d.sub, body: d.body, kind: 'detail', back: false, from: dens, onClose: () => { sheet = null; if (!closing) closeDetail(); } });
+      if (sheet) { sheet.update({ title: d.title, sub: d.sub, body: d.body, keepScroll, onBack }); scopeDensity(sheet.el, dens); }
+      else sheet = openSheet({ title: d.title, sub: d.sub, body: d.body, kind: 'detail', back: false, from: dens, onBack, onClose: () => { sheet = null; if (!closing) closeDetail(); } });
+      if (top != null) sheet.body.scrollTop = top;
     }
     markSelected();
+  }
+  /** The scroll position of the open detail (inspector or sheet). @returns {number | undefined} */
+  const detailScroll = () => (!cur.open ? undefined : Math.round(inspectorMode() ? inspBody.scrollTop : sheet ? sheet.body.scrollTop : 0));
+  /** The detail shown sits on another detail of the same page (0.39): its head shows Back. */
+  function stackedDetail() {
+    if (!levels) return false;
+    const pages = model.filter((e) => e.layer == null);
+    if (pages.length < 2) return false;
+    const a = parseOwn(/** @type {import('./levels.js').Entry} */ (pages.at(-1)).hash), b = parseOwn(/** @type {import('./levels.js').Entry} */ (pages.at(-2)).hash);
+    return !!(a.params.open && b.params.open) && pageKey(a.view, a.params) === pageKey(b.view, b.params);
   }
   function hideInspector() { inspector.hidden = true; appEl.dataset.inspector = ''; }
   function hideDetail() {
@@ -862,8 +878,9 @@ export function createApp(cfg0) {
   const pageKey = (view, params) => (isSub(view) ? hashOf(view, viewParams(params)).split('?')[0] : view);
   let curKey = '';
   /** Show a route (view, detail); the URL is the caller's business. `y`: the scroll position to return to when the page changes (Back from a
-   * subpage), else the top. @param {import('./levels.js').Route} route @param {{ y?: number }} [o] */
-  function applyRoute({ view, params }, { y } = {}) {
+   * subpage, from a page a link opened), else the top; `dy` the same for the detail it opens (0.39). @param {import('./levels.js').Route} route
+   * @param {{ y?: number, dy?: number }} [o] */
+  function applyRoute({ view, params }, { y, dy } = {}) {
     const open = params.open || null;
     const key = pageKey(view, params);
     const viewChanged = key !== curKey;
@@ -884,7 +901,7 @@ export function createApp(cfg0) {
     if (openChanged) {
       cur.open = open;
       if (!open) pushedOpen = false;
-      open ? showDetail(open) : hideDetail();
+      open ? showDetail(open, { top: dy }) : hideDetail();
     }
     /* same view, other parameters (or a range the source took): one redraw like refresh(): focus, caret, scroll and the open detail stay;
        opening or closing a detail alone draws nothing */
@@ -900,19 +917,21 @@ export function createApp(cfg0) {
   /** @type {import('./levels.js').Entry[]} */
   let model = [];
   let phys = 0, expected = 0, queued = false, touched = false, layerSeq = 0, exitUntil = 0;
+  let inDetail = false;   // the last tap or key went into the open detail (0.39)
+  const DETAIL_AT = '.tn-inspector, dialog.tn-sheet[data-kind="detail"]';
   const layerClose = new Map();
   const guard = () => (levels && cfg.exitHint !== false && APP_MODE.matches && Date.now() >= exitUntil ? 1 : 0);
   const state = () => ({ tnp: phys, tns: model.filter((e) => e.layer == null) });
-  /** @param {import('./levels.js').Route} route @param {{ replace?: boolean }} [o] replace: a subpage takes the place of the subpage on top (0.38.1) */
-  function navigate(route, { replace = false } = {}) {
+  /** @param {import('./levels.js').Route} route
+   * @param {{ how?: import('./levels.js').NavKind, stack?: boolean }} [o] how (0.39): 'top' a navigation entry, 'link' anything else (default),
+   * 'replace' app.go({ replace }); stack: a detail opened from inside the open detail stacks on it (js/levels.js navStack) */
+  function navigate(route, { how = 'link', stack = false } = {}) {
     if (!views.has(route.view)) route = { view: defaultView, params: {} };
     const dropped = model.filter((e) => e.layer != null);   // a route change closes sheets, dialogs and the drawer
-    if (isSub(route.view)) {
-      /* a subpage sits on the page shown (0.32): that page keeps where it was scrolled to, Back returns there */
-      const here = model.filter((e) => e.layer == null).at(-1);
-      if (here && cur.view && pageKey(route.view, route.params) !== curKey) here.y = Math.round(window.scrollY);
-      model = subStackFor(route, defaultView, model, { ...hashFns, parent: parentOf(route), replace });
-    } else model = stackFor(route, defaultView, model[0], hashFns);
+    /* the entry shown keeps where it was scrolled to, the page and its open detail (0.39): Back onto it returns there */
+    const here = model.filter((e) => e.layer == null).at(-1);
+    if (here && cur.view) { here.y = Math.round(window.scrollY); here.dy = detailScroll(); }
+    model = navStack(model, route, defaultView, { ...hashFns, how, stack, isSub, parent: parentOf(route) });
     for (const e of dropped) closeLayer(e.layer);
     applyRoute(route);
     schedule();
@@ -932,7 +951,7 @@ export function createApp(cfg0) {
     model = next;
     for (const e of dropped) closeLayer(e.layer);
     const top = /** @type {import('./levels.js').Entry} */ (model.at(-1));
-    applyRoute(parseOwn(top.hash), { y: top.y });
+    applyRoute(parseOwn(top.hash), { y: top.y, dy: top.dy });
     schedule();
   }
   /** A subpage opened directly stands on its assumed parent; when the data arrives the parent may say better (a thing in a list the data names):
@@ -988,7 +1007,7 @@ export function createApp(cfg0) {
     model = step.stack;
     for (const e of step.closed) if (e.layer != null) closeLayer(e.layer);
     const top = model[model.length - 1];
-    applyRoute(parseOwn(top.hash), { y: top.layer == null ? top.y : undefined });   // back from a subpage: where the page below was left
+    applyRoute(parseOwn(top.hash), top.layer == null ? { y: top.y, dy: top.dy } : {});   // back onto a page or detail: where it was left
     phys = Math.min(st.tnp, want());
     if (step.exit && guard()) {   // installed app, Back on the default view: the hint; a second Back within EXIT_MS leaves, after that the guard is back
       exitUntil = Date.now() + EXIT_MS;
@@ -1008,12 +1027,14 @@ export function createApp(cfg0) {
     const act = (/** @type {Event} */ e) => { if (e.isTrusted) touched = true; };
     for (const ev of ['pointerdown', 'pointerup', 'touchend', 'mousedown', 'keydown']) window.addEventListener(ev, act, { capture: true });
     for (const ev of ['click', 'keyup']) window.addEventListener(ev, schedule);
-    /* links to #/view (navigation, content) go through the model instead of adding an entry */
+    /* where the last tap or key went: app.open() from inside the open detail stacks the new detail on it, from the list it replaces (0.39) */
+    for (const ev of ['pointerdown', 'keydown', 'click']) document.addEventListener(ev, (e) => { inDetail = e.target instanceof Element && !!e.target.closest(DETAIL_AT); }, { capture: true });
+    /* links to #/view go through the model: from the navigation the top level, from the content one entry more (Back returns) */
     document.addEventListener('click', (e) => {
       const a = /** @type {Element} */ (e.target).closest?.('a[href^="#/"]');
       if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.getAttribute('target')) return;
       e.preventDefault();
-      navigate(readHash(a.getAttribute('href')));
+      navigate(readHash(a.getAttribute('href')), { how: navEl.contains(a) ? 'top' : 'link', stack: !!a.closest(DETAIL_AT) });
     });
   } else if (!own) window.addEventListener('hashchange', onRoute);
   document.addEventListener('keydown', (e) => {
@@ -1031,14 +1052,14 @@ export function createApp(cfg0) {
       // a detail opens only through `open`; an `open` inside params (a copy of an older route) is dropped
       if (params) params = viewParams(params);
       // back 'levels': the history follows the levels (js/levels.js); same view with other params replaces; replace: a subpage takes the top one's place
-      if (levels) { if (!open && view === cur.view && !params) return; navigate({ view, params: { ...params, ...(open ? { open } : {}) } }, { replace: !!replace }); return; }
+      if (levels) { if (!open && view === cur.view && !params) return; navigate({ view, params: { ...params, ...(open ? { open } : {}) } }, { how: replace ? 'replace' : 'link', stack: inDetail }); return; }
       // back 'history': one history entry per call; with open, “Back” only closes the detail and does not stay in the new view
       if (open) { location.hash = hashOf(view, { ...params, open }); pushedOpen = view === cur.view; }
       else if (view !== cur.view) location.hash = hashOf(view, params);
       else if (params) { history.replaceState(history.state, '', hashOf(view, params)); onRoute(); }   // same view, other params: replace
     },
-    open(id) {
-      if (levels) { navigate({ view: /** @type {string} */ (cur.view), params: { ...cur.params, open: id } }); return; }
+    open(id, { stack } = {}) {
+      if (levels) { navigate({ view: /** @type {string} */ (cur.view), params: { ...cur.params, open: id } }, { stack: stack ?? inDetail }); return; }
       location.hash = hashOf(cur.view, { ...cur.params, open: id }); pushedOpen = true;
     },
     closeDetail,
