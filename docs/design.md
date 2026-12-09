@@ -28,6 +28,7 @@ follows `prefers-color-scheme`; manual: `<html data-theme="light|dark">`).
 | Accents (chart and tile colours) | `--tn-blue`, `--tn-purple`, `--tn-pink`, `--tn-orange`, `--tn-green`, `--tn-graphite`; `--tn-accent` (blue) |
 | Category colours (0.19) | twelve hues in the order of `CATEGORY_COLORS`: `blue orange purple green red teal pink yellow cyan lime brown magenta` – the five accents plus `--tn-red`, `--tn-teal`, `--tn-yellow`, `--tn-cyan`, `--tn-lime`, `--tn-brown`, `--tn-magenta`; each also as text `--tn-<name>-text` (≥ 4.5:1 on its 15 % surface) |
 | Page edge (0.19) | `--tn-page-x`: the side padding of the page (16 px, phone 12 px); the shell's content uses it, a page without the shell should too (`card({ bleed })` relies on it) |
+| Ratings (0.39) | `--tn-rating` (yellow: stars), `--tn-love` (pink: a heart, a like); each with `-text` and `-bg` |
 | Status | `--tn-ok`, `--tn-warn`, `--tn-bad`, `--tn-unknown`, `--tn-pending`, `--tn-info`; as text `--tn-*-text` (darker in light for ≥ 4.5:1); as surface `--tn-*-bg` |
 | Buttons, focus | `--tn-primary` (primary button background, ≥ 5:1 with white text), `--tn-focus`, `--tn-ring` |
 | Type | `--tn-font` (Inter), `--tn-mono` (IBM Plex Mono), `--tn-fs-xs/section/label/body/lg/stat/input`, `--tn-lh`, `--tn-fw-label` (500), `--tn-fw-strong` (600), `--tn-ls-tight` |
@@ -38,14 +39,42 @@ follows `prefers-color-scheme`; manual: `<html data-theme="light|dark">`).
 | Sizes | `--tn-row-h`, `--tn-hit`, `--tn-toolbar-h`, `--tn-input-h`, `--tn-icon`, `--tn-dot`, `--tn-sidebar-w`, `--tn-inspector-w`, control heights (`--tn-btn-sm-h`, `--tn-seg-h`, `--tn-pill-h`, …); fixed component dimensions as `--tn-sz-<px>` (and `em`, `ch`, `vw` forms) |
 | Motion | `--tn-t-open` 150 ms, `--tn-t-close` 120 ms, `--tn-t-lead` −16 ms, pressed flash after a tap `--tn-t-tap` 140 ms (colour only, kept under reduced motion), loops `--tn-t-loop-pulse`, `-indet`, `-spin` |
 
-**Category colours** tell the categories of one board apart (its trackers, hosts, projects): `tag(name, { color })` in rows and details, the same name as
-`color` of the chart series that stands for that category. The board fixes the assignment (`categoryColor(i)` over an order of its own, e.g. its sorted ids,
-or a fixed map) so a category keeps its colour on every view; never derive it from a status. Measured in `tests/palette.test.mjs`: every fill ≥ 3:1 against
+**Category colours** tell the categories of one board apart (its sources, hosts, projects): `tag(name, { color })` in rows and details, the same name as
+`color` of the chart series that stands for that category. The board fixes the assignment (one `categoryPalette()`, 0.39; see [colours](#colours)) so a
+category keeps its colour on every view; never derive it from a status. Measured in `tests/palette.test.mjs`: every fill ≥ 3:1 against
 the card, every text ≥ 4.5:1 on its surface, any two hues ≥ 0.075 apart in OKLab, in light and dark. Neighbours in the order differ most; past twelve
 categories the colours repeat – then the name carries the difference alone.
 
 Chart colours are token names: `blue green orange purple pink graphite`, a category colour or a status, never a colour value. Literals for colours, sizes, radii and
 durations live only in `tokens.css`; a missing size is added there as a named token, not written into a component.
+
+## Colours
+
+A page in only grey and one blue loses its character: every chip looks alike and every action looks equally urgent. Tarn gives colour four jobs, and
+only these (gallery page *Colours*):
+
+| Job | What | Building blocks |
+|---|---|---|
+| **Category** – which one | twelve hues (`CATEGORY_COLORS`), one per category of the board, the same on every view, in chips, table cells and chart series | `tag(name, { color })`, `badge(n, { color })`, `categoryPalette()` |
+| **Status** – how it is | `ok` green, `warn` amber, `bad` red, `info` blue, `pending` purple, `unknown`/`off` grey | `statusDot`, `badge({ tone })`, `banner`, `mark(icon, { tone })` |
+| **Rating** – how much it is liked | `--tn-rating` (yellow stars), `--tn-love` (pink heart) | `ratingField` (its stars), `mark('star-filled', { tone: 'rating' })`, `toggleButton({ tone: 'love' })` |
+| **Action** – what to do | the accent (`--tn-primary`) for the one primary action of an area; a switch that is on wears its tone | `button({ variant })`, `toggleButton({ tone })`, `iconButton({ tone })` |
+
+**A colour per key.** `const colorOf = categoryPalette({ fixed, order })` is the board's one source: `fixed` maps a key to a colour name or a position,
+`order` gives the board's own order (position i → `categoryColor(i)`), every other key gets the stable hash of its text (`categoryColorFor(key)`, FNV-1a;
+the same on every view, in every session). Build it once next to the data (`parse`) and use `colorOf(id)` in every view: chips, table cells, the chart
+series of the same category. A board that does not list its categories may write `tag(name, { key: id })` – the hash alone; two keys can then share a
+colour, so a board that knows its categories lists them in `order`.
+
+**Tones.** `ACTION_TONES` are the colours a switch wears while on and a `mark()` wears: `accent` (default), the statuses, `rating`, `love` and the twelve
+category colours. Each is a class `tn-tone-<name>` with a symbol colour `--tn-tone-fg` (≥ 3:1 on its surface over the card: the text colour in light,
+the fill in dark; rating and love their fill) and a surface `--tn-tone-bg` (15 % of the hue). A check that says done or seen is green (`mark('check',
+{ tone: 'ok' })`, `iconButton('check', { tone: 'ok' })`); a heart is pink, a star yellow.
+
+**Actions.** Per area (a card, a sheet, the detail, the view outside its cards) at most one primary button – the accent says “this is the thing to do
+here”. Every other action is `default` (outline) or `ghost`, a dangerous one `danger`. verify rule `primary-once`.
+
+**Brand marks** (a service's logo beside its rating) are pictures of the board, not kit colours.
 
 ### Breakpoints
 

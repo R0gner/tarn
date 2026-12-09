@@ -11,15 +11,15 @@ const state = (label, el) => h('div', { class: 'g-state' }, el, h('span', { clas
 const stage = (...k) => h('div', { class: 'g-stage' }, k);
 const noop = () => {};
 
-// invented categories: sources of a download list, the board fixes their order; one more source appears later and takes its hash
+// invented categories: the sources of a file list, the board fixes their order; one more source appears later and takes its hash
 const SOURCES = ['alpha.example', 'beta.example', 'gamma.example', 'delta.example'];
 const colorOf = categoryPalette({ order: SOURCES, fixed: { 'archive.example': 'brown' } });
 const ROWS = [
-  { id: 'r-1', name: 'Mountain.Documentary.2026.2160p', source: 'beta.example', kind: 'Film', size: '61.9 GB', done: true },
-  { id: 'r-2', name: 'City.Lights.Restored.1080p', source: 'alpha.example', kind: 'Film', size: '14.2 GB', done: false },
-  { id: 'r-3', name: 'Ocean.Series.S01.1080p', source: 'gamma.example', kind: 'Series', size: '7.5 GB', done: true },
-  { id: 'r-4', name: 'Archive.Concert.1994.FLAC', source: 'archive.example', kind: 'Music', size: '1.1 GB', done: false },
-  { id: 'r-5', name: 'Night.Train.2025.1080p', source: 'omega.example', kind: 'Film', size: '18.4 GB', done: true },
+  { id: 'r-1', name: 'survey-2026-north.tar', source: 'beta.example', kind: 'Archive', size: '61.9 GB', done: true },
+  { id: 'r-2', name: 'site-photos-october', source: 'alpha.example', kind: 'Images', size: '14.2 GB', done: false },
+  { id: 'r-3', name: 'quarterly-report-q3.pdf', source: 'gamma.example', kind: 'Document', size: '7.5 MB', done: true },
+  { id: 'r-4', name: 'sensor-log-1994.csv', source: 'archive.example', kind: 'Table', size: '1.1 GB', done: false },
+  { id: 'r-5', name: 'backup-nas-b-weekly', source: 'omega.example', kind: 'Archive', size: '18.4 GB', done: true },
 ];
 
 /** The twelve hues in both schemes side by side: a swatch and a chip each. */
@@ -70,12 +70,12 @@ iconButton('check', { label: t('…'), pressed, tone: 'ok', onToggle })   // a r
         state('iconButton · ok', iconButton('check', { label: 'Seen', pressed: true, tone: 'ok', onToggle: noop })))),
     demo('One primary action per area', `toolbarRow(
   button('Download', { variant: 'primary', icon: 'download', onClick }),   // the one thing to do here: the accent
-  button('Trailer', { icon: 'external', onClick }),                        // the others: default (outline) …
+  button('Preview', { icon: 'external', onClick }),                        // the others: default (outline) …
   button('Not now', { variant: 'ghost', onClick }))                        // … or ghost
 // a card, a sheet, the detail or the view outside its cards holds at most one primary button (verify rule primary-once)`,
       stage(toolbarRow(
         button('Download', { variant: 'primary', icon: 'download', onClick: () => toast('Download started', { tone: 'ok' }) }),
-        button('Trailer', { icon: 'external', onClick: noop }),
+        button('Preview', { icon: 'external', onClick: noop }),
         button('Not now', { variant: 'ghost', onClick: noop }))),
       stage(h('div', { class: 'g-togglebtns' }, toolbarRow(
         toggleButton({ icon: 'check', label: 'Seen', tone: 'ok', onToggle: noop }),

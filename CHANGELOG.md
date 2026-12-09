@@ -3,6 +3,31 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.39.0
+
+A colour concept: categories, statuses, ratings and actions each have their colour, so a page is no longer grey on grey with every action in the
+accent (docs/design.md “Colours”, gallery page *Colours*).
+
+### Added
+- **A colour per key**: `categoryPalette({ fixed, order })` returns the board's one `colorOf(key)` – a fixed colour (name or position), else the
+  position in the board's order, else `categoryColorFor(key)`, a stable hash (FNV-1a) of the key's text: the same colour on every view and in every
+  session. `tag(text, { key })` takes the key's hash colour without a palette; `badge(text, { color })` is a category's badge (a counter per source).
+- **Rating tokens**: `--tn-rating` (yellow, stars) and `--tn-love` (pink, a heart), each with `-text` and `-bg`; fill ≥ 3:1 against the card and
+  on its own surface, text ≥ 4.5:1, light and dark (tests/palette.test.mjs).
+- **Tones for switches**: `toggleButton({ tone })` and `iconButton({ tone })` wear their own colour while on – `'love'` a pink heart, `'ok'` a green
+  check, `'rating'` a yellow star, any status or category colour (`ACTION_TONES`); without a tone “on” stays the accent.
+- **`mark(icon, { tone, label })`**: a state as a symbol in its colour (the green check of a done row, a yellow star beside a rating).
+- **verify content rule `primary-once`**: more than one primary button in one card, sheet, detail or view outside its cards. Mutant `primary-twice`.
+- **Gallery page *Colours*** (Core · Tokens): the palette in both schemes, a palette per key, the tones, switches in their tone, an action group with
+  one primary action, a list with coloured chips and a green check. Symbol `swatch-book` (Lucide).
+
+### Changed
+- **ratingField's stars are `--tn-rating`** (yellow) instead of the accent.
+- **A plain list row's toggle stands in the middle of the row** (over title, chips and sub line, like the chevron beside it); 0.37 had put it at the
+  title's first line, where a check looked lifted above the row's middle. Rows with measurements keep it at the title's first line. verify rule
+  `row-middle` (mutant `action-first-line`); `first-line` now checks rows with measurements only (mutant `action-metrics-centred` replaces
+  `action-row-centred`). found by: board
+
 ## 0.38.1
 
 From a board's clean-up after its move onto the kit: the board dropped its own router and lets the shell own the URL; three things it

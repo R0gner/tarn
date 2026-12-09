@@ -85,9 +85,11 @@ toolbarRow(
   toggleButton({ icon: 'heart', iconPressed: 'heart-filled', label: t('film.favourite'), pressed: film.fav, onToggle: (on) => api.fav(film.id, on) }));
 ```
 
-- **On is the accent** (the symbol in the accent on its light tint, as a chosen pill); there are no colours per switch. `iconPressed` shows the on state in the symbol
-  as well (`heart` → `heart-filled`), so it never rests on colour alone.
-- **`pressed: 'mixed'`** is “partly” (a season half seen): the symbol (`iconMixed`, default `icon`) in the accent without the tint; a tap turns it on.
+- **On is the accent** (the symbol in the accent on its light tint, as a chosen pill), or the switch's own `tone` (0.39): `tone: 'love'` for a heart (pink),
+  `'ok'` for seen or done (green), `'rating'` for a star (yellow), a status or a category colour – `ACTION_TONES` lists them. A tone tells switches of
+  one thing apart at a glance; take it from what the switch means, the same on every view. `iconPressed` shows the on state in the symbol as well
+  (`heart` → `heart-filled`), so it never rests on colour alone. The switch `toggle()` (a setting) stays the accent.
+- **`pressed: 'mixed'`** is “partly” (a group half done): the symbol (`iconMixed`, default `icon`) in its tone without the tint; a tap turns it on.
 - The name says what the switch is, not what a tap does, and it stays the same in both states. `el.setPressed(v)` sets the state without `onToggle` (the same
   film's other switches after a save). A switch without a name is `iconButton({ onToggle })`; a setting that takes effect at once with its text beside it is `toggle()`.
 
@@ -190,6 +192,9 @@ and retries; after 8 failed polls in a row it stops and offers *Try again*. The 
 
 ## Rules for boards
 
+- **One primary action per area** (0.39): a card, a sheet, the detail or the view outside its cards holds at most one `button({ variant: 'primary' })` –
+  the one thing to do there, in the accent. Every other action is `default` (outline) or `ghost`; a dangerous one `danger`. Switches are
+  `toggleButton` in their tone, not buttons. verify rule `primary-once`.
 - **Every action gives feedback** (`toast` or `actionRun`), **every dangerous action asks first** (`confirm({ danger: true })`, with `typeToConfirm` when a name
   or data is at stake).
 - Fields only through `field()`; several fields that are sent together only through `form()`.

@@ -57,7 +57,8 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
     sent together: `form({ fields, onSubmit })` (validation, “Running …”, no double submit). Filters by data type: `filterBar({ filters: [{ type:
     'options' | 'bool' | 'range' | 'time' }] })` + `matchFilters()`. **Every action gives feedback** (`toast` or `actionRun`), **every dangerous action
     asks first** with `confirm({ danger: true })` (`typeToConfirm` when a name or data is at stake, e.g. a host). Never `window.confirm`, `alert`
-    or `prompt`.
+    or `prompt`. **One primary action per area** (a card, a sheet, the detail, the view outside its cards): the accent marks the one thing to do,
+    the others are `default` or `ghost`; a switch that is on wears its tone (`toggleButton({ tone })`, docs/design.md “Colours”; verify `primary-once`).
 
 14. **A view answers one question and needs no explanation** ([docs/dashboard-guidelines.md](docs/dashboard-guidelines.md)). What does not serve the
     question goes into a detail or is left out. Labels are short nouns, values carry their unit, a sub-line is one fact; status says what is the case.
@@ -141,7 +142,7 @@ settings entry at the bottom of the sidebar (the phone's drawer); do not add too
 | the answer at the top of a detail (time left, rate, ratio, a deadline) | `keyFigures({ lead: { value, sub }, items: [{ label, value, sub, tone }] })`; the thing's chips under the title: `openSheet({ sub: tags(…) })` / `detail()` → `{ sub: tags(…) }` |
 | a tile of a thing (more than one row: name, bar, trend, marks) that opens its detail | `card({ flush: true, onClick: () => ctx.app.open(id), label, key: id }, metricRow({ title, value, status }), body)` – the whole card is the button (0.34) |
 | a key figure with a goal | `statTile({ label, value, unit, sub, status, onClick })`, trend as `sub: sparkline({ values })`; any number in a row: `tiles(a, b, c, d, e)` (rows close by themselves), `tiles({ className }, …)` |
-| a category in its colour (a tracker, a host) | `tag(name, { color: categoryColor(i) })`; the board fixes the order, the chart series of that category takes the same `color`; several chips of one thing `tags(tag(…), badge(…))`, in a list row as columns `mobile: 'tags'` (a line of chips, no “·”) |
+| a category in its colour (a source, a host) | one `const colorOf = categoryPalette({ fixed, order })` for the board, `tag(name, { color: colorOf(id) })` in every view (unlisted keys get a stable hash; without a palette `tag(name, { key: id })`); the chart series of that category takes the same `color`; several chips of one thing `tags(tag(…), badge(…))`, in a list row as columns `mobile: 'tags'` (a line of chips, no “·”) |
 | the view's main list on a phone edge to edge | `card({ flush: true, bleed: true }, table(…))` (page level only) |
 | a list of things | `card({ flush: true }, list(items, (x) => metricRow({ … })))`; a reason that must be read in full (problem rows): `metricRow({ wrapSub: true })` |
 | a quiet note under a list or card ("+13 frequent runs hidden") | `card({ flush: true, footer: t('…') }, list(…))`, under a section `section(title, { footer })` – one short sentence, never a second heading |
@@ -162,8 +163,9 @@ settings entry at the bottom of the sidebar (the phone's drawer); do not add too
 | a small share/fill level | `donut()` |
 | a log | `log(entries)` |
 | several boards, switching between them | `createApp({ icon, boards, categories, boardId })`; `boards` as an array or the URL of a shared JSON file (same origin), entries `{ id, name, href, icon?, category? }`, only invented or your own addresses |
+| a state as a coloured symbol (done, seen, a star beside a number) | `mark('check', { tone: 'ok', label })`, `mark('star-filled', { tone: 'rating' })` – see docs/design.md “Colours” |
 | a rating (stars, half steps) | `ratingField({ value, onChange })` – tap, drag, keys, clear; in a form `type: 'rating'`; only shown `readOnly: true`; in a list cell `icon('star-filled')` and the number |
-| a thing's switches with their names (Watchlist, Seen, Favourite) | `toggleButton({ icon, iconPressed, label, pressed, onToggle })` in a `toolbarRow`; on = accent, `'mixed'` = partly; saving rolls back like `iconButton({ onToggle })` |
+| a thing's switches with their names (Watchlist, Seen, Favourite) | `toggleButton({ icon, iconPressed, label, pressed, onToggle, tone })` in a `toolbarRow`; on = accent or its `tone` (`'love'` heart, `'ok'` seen), `'mixed'` = partly; saving rolls back like `iconButton({ onToggle })` |
 | a field with label, help, validation | `field({ label, help, required, rules }, textField(…) \| numberField({ unit, min, max }) \| select(…) \| combobox({ options, multiple }) \| dateField(…))`; `checkbox()` / `toggle()` carry their own label |
 | a form (several fields, send) | `form({ fields: [{ name, type, label, … }], onSubmit })` – in a sheet `openSheet({ body: f, footer: f.buttons() })` |
 | filters by data type | `filterBar({ filters: [{ key, label, type: 'options' \| 'bool' \| 'range' \| 'time', … }] })` + `matchFilters(row, state.f, get, { now })` |

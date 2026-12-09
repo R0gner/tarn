@@ -394,7 +394,17 @@
       for (let li = 0; li < lines.length; li++) {
         const l = lines[li], byH = new Map();
         for (const x of l) { const k = Math.round(x.r.height); const key = [...byH.keys()].find((q) => Math.abs(q - k) <= 1) ?? k; (byH.get(key) || byH.set(key, []).get(key)).push(x); }
-        lines.splice(li, 1, ...byH.values()); li += byH.size - 1;
+        // two boxes of equal height that do not overlap stand in different rows: a box spanning both rows (a list row's toggle in the middle, 0.39)
+        // joined them into one line – title and sub line were compared as if side by side
+        const groups = [...byH.values()].flatMap((g) => {
+          const out = [];
+          for (const x of g) {
+            const o2 = out.find((q) => q.some((y) => Math.min(y.r.bottom, x.r.bottom) - Math.max(y.r.top, x.r.top) > Math.min(y.r.height, x.r.height) * 0.5));
+            o2 ? o2.push(x) : out.push([x]);
+          }
+          return out;
+        });
+        lines.splice(li, 1, ...groups); li += groups.length - 1;
       }
     }
     for (const line of lines) {
