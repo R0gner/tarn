@@ -46,6 +46,8 @@
 @media (hover: hover) { .tn-iconbtn:hover { background: var(--tn-hover); color: var(--tn-text); } }
 .tn-iconbtn.is-down, .tn-iconbtn.is-pressed { background: var(--tn-press); }
 .tn-iconbtn[aria-pressed="true"] { background: var(--tn-selected); color: var(--tn-text); }
+/* a pressed icon button with a tone (0.39): the symbol in the tone on the tone's surface – the green check of a seen row */
+.tn-iconbtn[class*="tn-tone-"][aria-pressed="true"] { background: var(--tn-tone-bg); color: var(--tn-tone-fg); }
 /* touch: the target of an icon button is at least 44 px, also when it is drawn smaller (a toggle in a table row) */
 @media (pointer: coarse) { .tn-iconbtn::before { content: ''; position: absolute; inset: min(0px, calc(50% - var(--tn-sz-44) / 2)); } }
 
@@ -61,10 +63,11 @@
 .tn-togglebtn.is-hover { background: var(--tn-hover); color: var(--tn-text); }
 @media (hover: hover) { .tn-togglebtn:hover { background: var(--tn-hover); color: var(--tn-text); } }
 .tn-togglebtn.is-down, .tn-togglebtn.is-pressed { background: var(--tn-press); }
-.tn-togglebtn[aria-pressed="true"] { background: var(--tn-info-bg); color: var(--tn-text); }
-@media (hover: hover) { .tn-togglebtn[aria-pressed="true"]:hover { background: color-mix(in oklch, var(--tn-info-bg), var(--tn-text) 6%); } }
-.tn-togglebtn[aria-pressed="true"].is-down { background: color-mix(in oklch, var(--tn-info-bg), var(--tn-text) 12%); }
-.tn-togglebtn[aria-pressed="true"] > .tn-icon, .tn-togglebtn[aria-pressed="mixed"] > .tn-icon { color: var(--tn-accent); }
+/* on: the tone's surface, the symbol in the tone (0.39: a toggle may wear its own tone – the heart pink, seen green; default the accent) */
+.tn-togglebtn[aria-pressed="true"] { background: var(--tn-tone-bg, var(--tn-info-bg)); color: var(--tn-text); }
+@media (hover: hover) { .tn-togglebtn[aria-pressed="true"]:hover { background: color-mix(in oklch, var(--tn-tone-bg, var(--tn-info-bg)), var(--tn-text) 6%); } }
+.tn-togglebtn[aria-pressed="true"].is-down { background: color-mix(in oklch, var(--tn-tone-bg, var(--tn-info-bg)), var(--tn-text) 12%); }
+.tn-togglebtn[aria-pressed="true"] > .tn-icon, .tn-togglebtn[aria-pressed="mixed"] > .tn-icon { color: var(--tn-tone-fg, var(--tn-accent)); }
 .tn-togglebtn[aria-busy="true"] { cursor: progress; }
 .tn-togglebtn:disabled { opacity: .45; pointer-events: none; }
 
@@ -97,6 +100,8 @@
 .tn-badge-bad { background: var(--tn-bad-bg); color: var(--tn-bad-text); }
 .tn-badge-info, .tn-badge-accent { background: var(--tn-info-bg); color: var(--tn-info-text); }
 .tn-badge-pending { background: var(--tn-pending-bg); color: var(--tn-pending-text); }
+/* badge({ color }) (0.39): a category's badge – the tag's surface and text (the tag class sets --tc / --tc-text) */
+.tn-badge-cat { background: color-mix(in oklch, var(--tc) 15%, transparent); color: var(--tc-text); }
 
 /* Category tag (tag()): a short name in its category colour – tells categories apart, never a status. Surface 15 % of the hue, text the
    hue's -text token (≥ 4.5:1 on that surface, tests/palette.test.mjs). */
@@ -129,6 +134,31 @@
 .tn-tag-lime { --tc: var(--tn-lime); --tc-text: var(--tn-lime-text); }
 .tn-tag-brown { --tc: var(--tn-brown); --tc-text: var(--tn-brown-text); }
 .tn-tag-magenta { --tc: var(--tn-magenta); --tc-text: var(--tn-magenta-text); }
+
+/* Tones (0.39): the colour a toggle wears while on and a mark() wears – --tn-tone-fg the symbol (≥ 3:1 on the tone's surface over the card: the text
+   colour in light, the fill in dark; rating and love their fill), --tn-tone-bg the surface. Only toggleButton, iconButton({ tone }) and mark() read them. */
+.tn-tone-accent { --tn-tone-fg: var(--tn-accent); --tn-tone-bg: var(--tn-info-bg); }
+.tn-tone-ok { --tn-tone-fg: light-dark(var(--tn-ok-text), var(--tn-ok)); --tn-tone-bg: var(--tn-ok-bg); }
+.tn-tone-warn { --tn-tone-fg: light-dark(var(--tn-warn-text), var(--tn-warn)); --tn-tone-bg: var(--tn-warn-bg); }
+.tn-tone-bad { --tn-tone-fg: light-dark(var(--tn-bad-text), var(--tn-bad)); --tn-tone-bg: var(--tn-bad-bg); }
+.tn-tone-info { --tn-tone-fg: light-dark(var(--tn-info-text), var(--tn-info)); --tn-tone-bg: var(--tn-info-bg); }
+.tn-tone-pending { --tn-tone-fg: light-dark(var(--tn-pending-text), var(--tn-pending)); --tn-tone-bg: var(--tn-pending-bg); }
+.tn-tone-rating { --tn-tone-fg: var(--tn-rating); --tn-tone-bg: var(--tn-rating-bg); }
+.tn-tone-love { --tn-tone-fg: var(--tn-love); --tn-tone-bg: var(--tn-love-bg); }
+.tn-tone-blue { --tn-tone-fg: light-dark(var(--tn-blue-text), var(--tn-blue)); --tn-tone-bg: color-mix(in oklch, var(--tn-blue) 15%, transparent); }
+.tn-tone-orange { --tn-tone-fg: light-dark(var(--tn-orange-text), var(--tn-orange)); --tn-tone-bg: color-mix(in oklch, var(--tn-orange) 15%, transparent); }
+.tn-tone-purple { --tn-tone-fg: light-dark(var(--tn-purple-text), var(--tn-purple)); --tn-tone-bg: color-mix(in oklch, var(--tn-purple) 15%, transparent); }
+.tn-tone-green { --tn-tone-fg: light-dark(var(--tn-green-text), var(--tn-green)); --tn-tone-bg: color-mix(in oklch, var(--tn-green) 15%, transparent); }
+.tn-tone-red { --tn-tone-fg: light-dark(var(--tn-red-text), var(--tn-red)); --tn-tone-bg: color-mix(in oklch, var(--tn-red) 15%, transparent); }
+.tn-tone-teal { --tn-tone-fg: light-dark(var(--tn-teal-text), var(--tn-teal)); --tn-tone-bg: color-mix(in oklch, var(--tn-teal) 15%, transparent); }
+.tn-tone-pink { --tn-tone-fg: light-dark(var(--tn-pink-text), var(--tn-pink)); --tn-tone-bg: color-mix(in oklch, var(--tn-pink) 15%, transparent); }
+.tn-tone-yellow { --tn-tone-fg: light-dark(var(--tn-yellow-text), var(--tn-yellow)); --tn-tone-bg: color-mix(in oklch, var(--tn-yellow) 15%, transparent); }
+.tn-tone-cyan { --tn-tone-fg: light-dark(var(--tn-cyan-text), var(--tn-cyan)); --tn-tone-bg: color-mix(in oklch, var(--tn-cyan) 15%, transparent); }
+.tn-tone-lime { --tn-tone-fg: light-dark(var(--tn-lime-text), var(--tn-lime)); --tn-tone-bg: color-mix(in oklch, var(--tn-lime) 15%, transparent); }
+.tn-tone-brown { --tn-tone-fg: light-dark(var(--tn-brown-text), var(--tn-brown)); --tn-tone-bg: color-mix(in oklch, var(--tn-brown) 15%, transparent); }
+.tn-tone-magenta { --tn-tone-fg: light-dark(var(--tn-magenta-text), var(--tn-magenta)); --tn-tone-bg: color-mix(in oklch, var(--tn-magenta) 15%, transparent); }
+/* mark() (0.39): a symbol in its tone, no surface – the green check in a list row, a yellow star beside a number */
+.tn-mark { display: inline-grid; place-items: center; flex: none; color: var(--tn-tone-fg, var(--tn-text-2)); vertical-align: middle; }
 
 /* ============ Pills (date range presets; the shell filter bar uses them too) ============ */
 .tn-pills { display: flex; flex-wrap: wrap; gap: var(--tn-sp-6); }
@@ -281,7 +311,7 @@ input[type="number"].tn-input-el { appearance: textfield; }
 .tn-tick-input:focus-visible + .tn-check-box, .tn-tick-input:focus-visible + .tn-toggle-track { outline: var(--tn-ring) solid var(--tn-focus); outline-offset: var(--tn-sp-1); }
 
 /* ratingField (0.33): one slider of stars (the whole row is the target, a vertical drag on touch belongs to the page), the value, a small clear
-   button that keeps its place while there is no rating (nothing moves when the first star is set). Filled stars are the accent, empty ones an outline. */
+   button that keeps its place while there is no rating (nothing moves when the first star is set). Filled stars are --tn-rating (0.39, before the accent), empty ones an outline. */
 .tn-rating { display: inline-flex; align-items: center; gap: var(--tn-s1); max-width: 100%; vertical-align: middle; }
 .tn-rating-stars {
   display: inline-flex; flex: 0 1 auto; min-width: 0; border-radius: var(--tn-r-sm); color: var(--tn-text-3); cursor: pointer;
@@ -290,8 +320,8 @@ input[type="number"].tn-input-el { appearance: textfield; }
 /* a star shrinks a little where the row has no room (a comfortable phone: five 48 px stars, the number and the ×); the slider keeps its height */
 .tn-rating-star { display: grid; place-items: center; flex: 0 1 var(--tn-rating-star); min-width: 0; height: var(--tn-rating-star); }
 .tn-rating-star > .tn-icon { width: calc(var(--tn-rating-star) - 2 * var(--tn-sp-3)); height: calc(var(--tn-rating-star) - 2 * var(--tn-sp-3)); max-width: 100%; }
-.tn-rating-star.is-on { color: var(--tn-accent); }
-.tn-rating.is-preview .tn-rating-star.is-on { color: color-mix(in oklch, var(--tn-accent) 65%, var(--tn-text-3)); }   /* under the pointer, not set yet */
+.tn-rating-star.is-on { color: var(--tn-rating); }   /* 0.39: the rating token (yellow), was the accent */
+.tn-rating.is-preview .tn-rating-star.is-on { color: color-mix(in oklch, var(--tn-rating) 65%, var(--tn-text-3)); }   /* under the pointer, not set yet */
 .tn-rating-value { flex: none; min-width: var(--tn-sz-3ch); font-size: var(--tn-fs-body); font-weight: var(--tn-fw-strong); color: var(--tn-text); }
 .tn-rating-clear { flex: none; }
 .tn-rating.is-empty .tn-rating-clear { visibility: hidden; }

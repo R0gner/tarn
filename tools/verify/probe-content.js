@@ -9,6 +9,8 @@
 //                not show the visible link symbol (arrow-up-right) or still shows the chevron; an element that stays in the view
 //                (data-go="detail") shows the link symbol; one that opens a subpage (data-go="sub", 0.32) shows the chevron or the link symbol,
 //                or – unless it is a picture (mediaRow, mediaCard) – no arrow. Symbols are found by their path, not by a class the same code sets
+//   primary-once more than one primary button (button({ variant: 'primary' })) in one area: a card, a sheet or dialog, the inspector, the view outside its
+//                cards (0.39). The accent marks the one thing to do there; the others are default or ghost. A gallery state demo (.g-state) does not count
 // Limits (opts): words, row, tile, card, section, info; measured on the gallery and the sample board (docs/checks.md "Content").
 (function tnContent(opts) {
   const o = Object.assign({ words: 5, row: 120, tile: 40, card: 100, section: 60, info: 280, measure: false }, opts || {});
@@ -95,6 +97,22 @@
     const name = norm(el.getAttribute('aria-label') || el.textContent || '').slice(0, 40);
     findings.push({ rule: 'go-symbol', sel: desc(el), where: name || desc(el), el,
       text: `${go === 'view' ? 'jump into another view' : go === 'sub' ? 'way onto a subpage' : 'row/tile'} “${name}” ${bad} (go: '${go}')` });
+  }
+
+  /* ---- primary-once: at most one primary action per area (0.39) – a card, a sheet or dialog, the inspector, the view outside its cards ---- */
+  const AREA = '.tn-card, dialog, .tn-inspector, .tn-content';
+  const byArea = new Map();
+  for (const b of document.querySelectorAll('.tn-btn-primary')) {
+    if (ignored(b) || !visible(b) || b.closest('.g-state')) continue;
+    const area = b.closest(AREA) || document.body;
+    if (!byArea.has(area)) byArea.set(area, []);
+    byArea.get(area).push(b);
+  }
+  for (const [area, list] of byArea) {
+    if (list.length < 2) continue;
+    const names = list.map((b) => `“${norm(b.getAttribute('aria-label') || b.textContent || '').slice(0, 24)}”`).join(', ');
+    findings.push({ rule: 'primary-once', sel: desc(area), where: where(area), el: list[1],
+      text: `${list.length} primary actions in one ${area.matches('.tn-card') ? 'card' : area.matches('dialog') ? 'sheet' : area.matches('.tn-inspector') ? 'detail' : 'view'}: ${names} – one in the accent, the others default or ghost` });
   }
 
   let i = document.querySelectorAll('[data-verify-hit]').length;

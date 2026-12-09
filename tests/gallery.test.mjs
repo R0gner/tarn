@@ -22,6 +22,6 @@ test('gallery navigation: core views are the ones that need no shell', () => {
   let part = null;
   const byPart = { Core: [], Shell: [] };
   for (const v of views) { if (v.group) part = v.group.split(' · ')[0]; byPart[part].push(v.id); }
-  assert.deepEqual(byPart.Core, ['foundations', 'themes', 'buttons', 'controls', 'inputs', 'forms']);
+  assert.deepEqual(byPart.Core, ['foundations', 'themes', 'colours', 'buttons', 'controls', 'inputs', 'forms']);
   assert.ok(['cards', 'rows', 'table', 'actions', 'feedback', 'charts', 'markdown', 'states', 'shell'].every((id) => byPart.Shell.includes(id)));
 });

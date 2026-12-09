@@ -75,4 +75,5 @@ the files. A symbol of several rows is drawn from those files in order; *(filled
 | `star-half` | `star.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/star.svg | `c59da86b889569387db28e69ad00a89f96af22863ad9eea9aa12c4876a14338c` |
 | `star-half` | `star-half.svg` (filled) | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/star-half.svg | `183ecfc569ae94182894fef14e961578001a98ae216ae46861cea7994cc8df57` |
 | `sun` | `sun.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/sun.svg | `a3955c8b0425fcc5c9ba12d2bdd77fe53b2cd5dd05e7742a56f342e996fb2ef8` |
+| `swatch-book` | `swatch-book.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/swatch-book.svg | `08e8ae6cead6b01282961d90a891a1d4332495b8fe8df616a17b2b2e249d37cc` |
 | `x` | `x.svg` | https://raw.githubusercontent.com/lucide-icons/lucide/1.70.0/icons/x.svg | `4a9cdab38fbb96162e7dace28e33f4ca0e49d8963a6162abc3d4691b7d675117` |

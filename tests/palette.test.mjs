@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { CATEGORY_COLORS, categoryColor } from '../js/category-data.js';
+import { CATEGORY_COLORS, categoryColor, categoryColorFor, categoryPalette } from '../js/category-data.js';
 
 const css = (f) => fs.readFileSync(new URL('../css/' + f, import.meta.url), 'utf8');
 const tokens = css('tokens.css');
@@ -80,4 +80,49 @@ test('tag progress (0.21): the surface stays the 15 % tint (so the text contrast
   assert.ok(m, '.tn-tag-progress in core.css');
   assert.match(m[1], /linear-gradient\(var\(--tc\), var\(--tc\)\) left bottom \/ calc\(var\(--tn-p, 0\) \* 100%\)/, 'the bar: the full hue, p of the width');
   assert.match(m[1], /,\s*color-mix\(in oklch, var\(--tc\) 15%, transparent\);\s*$/, 'the last layer is the 15 % surface of every tag');
+});
+
+test('categoryColorFor (0.39): a stable hash – the same key the same colour, always one of the twelve, spread over the palette', () => {
+  assert.equal(categoryColorFor('alpha.example'), categoryColorFor('alpha.example'));
+  assert.equal(categoryColorFor(42), categoryColorFor('42'));
+  for (const k of ['', null, undefined, 'x', 'ÄÖÜ', 'a'.repeat(500)]) assert.ok(CATEGORY_COLORS.includes(categoryColorFor(k)), String(k));
+  // fixed values: a change of the hash would recolour every board's unlisted categories
+  assert.deepEqual(['alpha', 'beta', 'gamma', 'delta'].map(categoryColorFor), ['magenta', 'magenta', 'pink', 'orange']);
+  const used = new Set(Array.from({ length: 200 }, (_, i) => categoryColorFor('key-' + i)));
+  assert.equal(used.size, 12, 'two hundred keys reach every hue');
+});
+
+test('categoryPalette (0.39): fixed → position in order → hash; keys compared as text; unknown fixed names ignored', () => {
+  const colorOf = categoryPalette({ order: ['a', 'b', 'c'], fixed: { c: 'brown', d: 5, e: 'chartreuse' } });
+  assert.equal(colorOf('a'), 'blue');
+  assert.equal(colorOf('b'), 'orange');
+  assert.equal(colorOf('c'), 'brown', 'fixed wins over the order');
+  assert.equal(colorOf('d'), categoryColor(5), 'a position');
+  assert.equal(colorOf('e'), categoryColorFor('e'), 'an unknown name falls back to the hash');
+  assert.equal(colorOf('zzz'), categoryColorFor('zzz'));
+  assert.equal(categoryPalette({ order: [3, 7] })('7'), 'orange', 'numbers and their text are the same key');
+  assert.equal(categoryPalette()('x'), categoryColorFor('x'), 'no options: the hash');
+  assert.equal(categoryPalette({ order: ['a', 'a', 'b'] })('b'), 'purple', 'a repeated key keeps its first place, the next keeps its position');
+});
+
+test('rating and love (0.39): fill ≥ 3:1 against the card and on its own 15 % surface, text ≥ 4.5:1 on that surface, light and dark', () => {
+  for (const c of ['rating', 'love']) {
+    const fill = lightDark(c), text = lightDark(c + '-text');
+    ['light', 'dark'].forEach((theme, k) => {
+      const f = linear(oklch(fill[k])), surface = over(f, CARD[theme], 0.15);
+      assert.ok(contrast(f, CARD[theme]) >= 3, c + ' fill ' + theme + ' ' + contrast(f, CARD[theme]).toFixed(2));
+      assert.ok(contrast(f, surface) >= 3, c + ' fill on its surface ' + theme + ' ' + contrast(f, surface).toFixed(2));
+      const tc = contrast(linear(oklch(text[k])), surface);
+      assert.ok(tc >= 4.5, c + ' text ' + theme + ' ' + tc.toFixed(2));
+    });
+    assert.match(tokens, new RegExp('--tn-' + c + '-bg:\\s*color-mix\\(in oklch, var\\(--tn-' + c + '\\) 15%, transparent\\);'), c + '-bg');
+  }
+});
+
+test('tones (0.39): a class per tone with a symbol colour and a surface; ratingField stars are the rating token', () => {
+  const core = css('core.css');
+  for (const tone of ['accent', 'ok', 'warn', 'bad', 'info', 'pending', 'rating', 'love', ...CATEGORY_COLORS]) {
+    assert.match(core, new RegExp('\\.tn-tone-' + tone + ' \\{ --tn-tone-fg: [^;]+; --tn-tone-bg: [^;]+; \\}'), 'tone class ' + tone);
+  }
+  assert.match(core, /\.tn-rating-star\.is-on \{ color: var\(--tn-rating\); \}/);
 });

@@ -20,6 +20,7 @@ export const RULES = [
   [/^gallery\/gallery-forms\.js$/, G('forms', 'actions')],
   [/^gallery\/gallery-chat\.js$/, G('chat')],
   [/^gallery\/gallery-media\.js$/, G('media')],
+  [/^gallery\/gallery-colours\.js$/, G('colours')],
   [/^gallery\/gallery2\.js$/, G('themes', 'controls', 'feedback', 'charts', 'shell')],
   [/^gallery\//, G()],
   // the starter page (core only)

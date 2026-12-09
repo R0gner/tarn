@@ -3,7 +3,7 @@
 // Doubles as a self-test of the app shell. The gallery text is English; kit texts follow the language (en, de).
 import {
   h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, toggleButton, card, section, statTile, keyFigures, progress, lineChart,
-  metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
+  metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor, categoryColorFor, categoryPalette, mark, ACTION_TONES,
   mediaGrid, menu, confirm, segmented, toggle, tooltip, breakable,
   cols, stack, sparkline, GO_ICONS, goMark, openSheet, backLayer, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
@@ -17,6 +17,7 @@ import { REPORT, SECURITY_CASES } from './markdown-sample.js';
 import { mockPush } from './mock-push.js';
 import { viewDataSources, dataSourcesSource, dataSourcesReady } from './gallery-data.js';
 import { gallerySearch } from './gallery-search.js';
+import { viewColours } from './gallery-colours.js';
 
 /* ---- helpers ---- */
 const code = (txt) => h('pre', { class: 'g-code' }, txt.trim());
@@ -321,13 +322,14 @@ export function serviceColumns(onWatch) {
 
 // transfers (invented): a page-level list with a category tag per row and a measurement only loading rows have (optional)
 const SITES = ['alpha.example', 'beta.example', 'gamma.example'];
+const siteColor = categoryPalette({ order: SITES });   // one source for the sites' colours on every page of the gallery (0.39)
 const TRANSFERS = [
   { id: 'tr-1', name: 'Mountain.Documentary.2026.2160p.WEB-DL.mkv', site: 'beta.example', state: 'Sending', status: 'ok', rate: 1.9e6, sent: 33.5e9, progress: 1 },
   { id: 'tr-2', name: 'City.Lights.Restored.1080p.BluRay.x264.mkv', site: 'alpha.example', state: 'Loading', status: 'info', rate: 23e3, sent: 1.6e9, progress: 0.48 },
   { id: 'tr-3', name: 'Ocean.Series.S01.1080p.WEB.mkv', site: 'gamma.example', state: 'Idle', status: 'ok', rate: 0, sent: 8.3e9, progress: 1, hold: 'until 28.11.' },
   { id: 'tr-4', name: 'Archive.Concert.1994.FLAC', site: 'alpha.example', state: 'Stopped', status: 'off', rate: 0, sent: 0, progress: 1 },
 ];
-// episodes (invented): a list with a toggle and titles that take two lines on a phone – the toggle stands at the title's first line (0.37)
+// episodes (invented): a list with a toggle and titles that take two lines on a phone – the toggle stands in the middle of the row (0.39), green while seen
 const EPISODES = [
   { id: 'ep-1', title: 'The long night before the harvest festival on the northern shore', date: '2 Oct 2026', runtime: '52 min', seen: true },
   { id: 'ep-2', title: 'Pilot', date: '9 Oct 2026', runtime: '48 min', seen: true },
@@ -337,7 +339,7 @@ const EPISODES = [
 function episodeColumns() {
   return [
     { key: 'seen', label: 'Seen', sortable: false, mobile: 'action',
-      render: (r) => iconButton('check', { label: `Seen: ${r.title}`, pressed: r.seen, onToggle: (on) => { r.seen = on; toast(on ? 'Marked as seen' : 'Marked as not seen'); } }) },
+      render: (r) => iconButton('check', { label: `Seen: ${r.title}`, pressed: r.seen, tone: 'ok', onToggle: (on) => { r.seen = on; toast(on ? 'Marked as seen' : 'Marked as not seen'); } }) },
     { key: 'title', label: 'Episode', mobile: 'title', sortable: false },
     { key: 'date', label: 'Aired', mobile: 'sub', sortable: false },
     { key: 'runtime', label: 'Runtime', align: 'right', mobile: 'sub', sortable: false },
@@ -348,7 +350,7 @@ function transferColumns() {
   return [
     { key: 'state', label: 'State', get: (r) => r.state, render: (r) => statusDot(r.status, { label: r.state }), mobile: 'hide' },
     { key: 'name', label: 'Name', mobile: 'title' },
-    { key: 'site', label: 'Source', render: (r) => tag(r.site, { color: categoryColor(SITES.indexOf(r.site)) }), mobile: 'sub' },
+    { key: 'site', label: 'Source', render: (r) => tag(r.site, { color: siteColor(r.site) }), mobile: 'sub' },
     { key: 'rate', label: 'Rate', align: 'right', mobile: 'metric', render: (r) => (r.rate ? `${fmtBytes(r.rate)}/s` : '–') },
     { key: 'sent', label: 'Sent', align: 'right', mobile: 'metric', render: (r) => fmtBytes(r.sent) },
     { key: 'progress', label: 'Progress', align: 'right', mobile: 'metric', optional: true, render: (r) => (r.progress < 1 ? fmtPct(r.progress, 0) : null) },
@@ -439,12 +441,13 @@ table({ columns: [
 card({ flush: true, bleed: true }, table({ columns, rows, onRow }))
 // the row's state with the board's own name (0.37): the dot before the title on the phone says “Sending”, not the kit's “OK”; the wide table has its own column
 table({ columns, rows, status: (r) => ({ tone: r.status, label: r.state }), statusWide: false })
-// a toggle in a list row stands at the title's first line, also when the title takes two lines (0.37)
-{ key: 'seen', label: 'Seen', sortable: false, mobile: 'action', render: (r) => iconButton('check', { label: t('…'), pressed: r.seen, onToggle }) }
+// a toggle in a list row stands in the middle of the row like the chevron (0.39; in a row with measurements at the title's first line); tone: 'ok' = green while on
+{ key: 'seen', label: 'Seen', sortable: false, mobile: 'action', render: (r) => iconButton('check', { label: t('…'), pressed: r.seen, tone: 'ok', onToggle }) }
 // a measurement only some rows have (progress while loading): optional: true leaves its place empty instead of “–”
 { key: 'progress', label: 'Progress', align: 'right', mobile: 'metric', optional: true, render: (r) => (r.progress < 1 ? fmtPct(r.progress, 0) : null) }
-// the category in its colour in the sub line
-{ key: 'site', label: 'Source', render: (r) => tag(r.site, { color: categoryColor(SITES.indexOf(r.site)) }) }`),
+// the category in its colour in the sub line: one palette for every view (0.39)
+const colorOf = categoryPalette({ order: SITES })
+{ key: 'site', label: 'Source', render: (r) => tag(r.site, { color: colorOf(r.site) }) }`),
     h('div', { class: 'g-grid2' },
       section('Empty', {}, card({ flush: true }, table({ columns: jobColumns(), rows: [], empty: 'No jobs in this selection' }))),
       section('Narrow container (list mode)', {}, h('div', { class: 'g-narrow' }, card({ flush: true }, table({ columns: jobColumns(), rows: jobs.slice(0, 4), status: (j) => j.status, onRow: (j) => ctx.app.open(j.id), rowKey: (j) => j.id }))))),
@@ -515,7 +518,7 @@ function fileColumns() {
     { key: 'state', label: 'State', get: (r) => r.state, render: (r) => h('span', { class: `tn-t-${r.status}` }, r.state), mobile: 'hide', sortList: false },
     { key: 'name', label: 'Name', mobile: 'title' },
     { key: 'area', label: 'Area', sortList: false, render: (r) => tag(AREAS[r.area][0], { color: AREAS[r.area][1] }), mobile: 'tags' },
-    { key: 'site', label: 'Source', sortList: false, render: (r) => tag(r.site, { color: categoryColor(SITES.indexOf(r.site)) }), mobile: 'tags' },
+    { key: 'site', label: 'Source', sortList: false, render: (r) => tag(r.site, { color: siteColor(r.site) }), mobile: 'tags' },
     { key: 'hold', label: 'Hold', sortList: false, get: (r) => r.hold ?? '', render: (r) => (r.hold ? badge(`Hold ${r.hold}`, { tone: 'warn' }) : null), mobile: 'tags' },
     { key: 'cross', label: 'Cross-seed', sortList: false, get: (r) => (r.cross ? 1 : 0), render: (r) => (r.cross ? tag('Cross-seed', { color: 'cyan' }) : null), mobile: 'tags' },
     { key: 'progress', label: 'Progress', get: (r) => r.progress, render: (r) => (r.progress < 1 ? tag(fmtPct(r.progress, 0), { color: 'blue', progress: r.progress }) : null), mobile: 'tags' },
@@ -803,6 +806,7 @@ function detailDemo() {
 const VIEWS = [
   { id: 'foundations', group: 'Core · Tokens', label: 'Foundations', icon: 'grid', render: viewBasics },
   { id: 'themes', label: 'Light and dark', icon: 'contrast', render: viewThemes },
+  { id: 'colours', label: 'Colours', icon: 'swatch-book', render: viewColours },
   { id: 'buttons', group: 'Core · Primitives', label: 'Buttons and status', icon: 'check', render: viewButtons },
   { id: 'controls', label: 'Controls', icon: 'more', render: viewControls },
   { id: 'inputs', label: 'Inputs', icon: 'edit', render: viewInputs },

@@ -46,11 +46,17 @@ export const MUTANTS = [
     patch: [{ file: 'js/components.js', from: '  new ResizeObserver(fit).observe(ruler);', to: '  new ResizeObserver(fit).observe(el);' }],
   },
   {
-    // 0.37 (FUN-239): the toggle of a list row is centred over the whole row again (title and sub line) – a two-line title's toggle sits under its
-    // first line, a one-line title's between title and sub line
-    id: 'action-row-centred',
+    // 0.39: the toggle of a plain list row stands at the title's first line again (as 0.37 had it) – a check above the row's middle, beside a
+    // chevron in the middle
+    id: 'action-first-line',
+    page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['row-middle'],
+    css: '.tn-table-wrap.is-list .tn-table tbody tr > td[data-m="action"] { align-self: start !important; grid-row: 1 !important; margin-block: calc((var(--tn-sz-1lh) - max(var(--tn-sz-28), var(--tn-target-min))) / 2) !important; }',
+  },
+  {
+    // 0.37 (FUN-239), kept in 0.39 for rows with measurements: their toggle is centred over the whole row and leaves the title's first line
+    id: 'action-metrics-centred',
     page: 'gallery', views: ['table'], sizes: ['phone'], expect: ['first-line'],
-    css: '.tn-table-wrap.is-list .tn-table td[data-m="action"] { align-self: center !important; margin-block: 0 !important; grid-row: 1 / -1; }',
+    css: '.tn-table-wrap.is-list.has-metrics .tn-table tbody tr > td[data-m="action"] { align-self: center !important; grid-row: 1 / -1 !important; }',
   },
   {
     // 0.37 (FUN-239): the row's own state name is dropped – the dot says the kit's “OK” where the board says “Seeding”
@@ -892,6 +898,12 @@ export const MUTANTS = [
     id: 'push-unstamped',
     check: 'overlay', scenarios: ['back-unstamped'], sizes: ['phone'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/shell.js', from: "if (p.push && typeof history.state?.tnp !== 'number') history.replaceState(state(), '', location.hash || top);", to: '' }],
+  },
+  {
+    // 0.39: a second primary button in one card – two actions in the accent, neither is the one to do
+    id: 'primary-twice',
+    page: 'gallery', views: ['themes'], sizes: ['phone'], expect: ['primary-once'],
+    patch: [{ file: 'gallery/gallery2.js', from: "button('Reload', { icon: 'refresh' }), button('Save', { variant: 'primary' })", to: "button('Reload', { icon: 'refresh', variant: 'primary' }), button('Save', { variant: 'primary' })" }],
   },
   {
     // K3 (0.32): the way onto a subpage shows the chevron – it looks like a detail that opens in place, the page change comes as a surprise
