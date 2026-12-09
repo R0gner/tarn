@@ -342,8 +342,8 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
   .tn-card-bleed .tn-thead { border-radius: 0; }
   /* in a swipe pane (segmented({ pane, swipe })) the pane clips sideways (overflow-x: clip, the neighbour slides in from beside it) and cut the
      bleed off by the page edge (0.23). A pane that holds a bleed card reaches the screen edges itself and keeps the content where it was
-     (padding = the same page edge); bleed is page level only, so such a pane is page level too */
-  .tn-segpane-swipe:has(.tn-card-bleed) { margin-inline: calc(-1 * var(--tn-page-x)); padding-inline: var(--tn-page-x); }
+     (padding = the same page edge); bleed is page level only, so such a pane is page level too. The same for a bleed hero (0.47.1) */
+  .tn-segpane-swipe:has(.tn-card-bleed, .tn-hero-bleed) { margin-inline: calc(-1 * var(--tn-page-x)); padding-inline: var(--tn-page-x); }
 }
 
 .tn-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s2); min-width: 0; }

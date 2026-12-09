@@ -3,6 +3,14 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.47.1
+
+A bleed hero in a swipe pane reaches the screen edges.
+
+### Fixed
+- **`hero({ bleed: true })` in `segmented({ pane, swipe })`** (0.47.1): the swipe pane clips sideways and cut the hero off by the page edge
+  on a phone; a pane that holds a bleed hero now reaches the screen edges itself, as it already did for a bleed card.
+
 ## 0.47.0
 
 A hero picture can lead to the thing's page: a teaser on an overview opens the page, not the image viewer.
