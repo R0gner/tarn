@@ -1,5 +1,5 @@
 # gallery-comfortable #/media · phone 390×844 · dunkel
-div.tn-app @0,0 392x12104
+div.tn-app @0,0 392x12180
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-272,0 256x56
       div.tn-brand @-260,16 136x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 392x12104
         svg.tn-icon @-260,1316 20x20
         span.tn-ellipsis "Buy a switch" @-228,1316 104x24
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x12104
+  div.tn-main @0,0 392x12180
     header.tn-toolbar @0,0 392x56
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @8,4 48x48
         svg.tn-icon @20,16 20x20
@@ -96,7 +96,7 @@ div.tn-app @0,0 392x12104
       div.tn-gs @332,4 48x48
         button.tn-iconbtn.tn-gs-btn "Search the shelf" @332,4 48x48
           svg.tn-icon @344,16 20x20
-    main.tn-content @0,56 392x12048
+    main.tn-content @0,56 392x12124
       section.tn-section.tn-mrail.tn-mrail-bleed @16,72 360x316
         header.tn-section-head @16,72 360x48
           h2.tn-section-title @20,72 344x48
@@ -818,11 +818,11 @@ div.tn-app @0,0 392x12104
               div.tn-card-body @36,10756 324x72
                 div.tn-empty.tn-empty-compact @36,10756 324x72
                   div.tn-empty-title "No books on this shelf" @104,10780 184x24
-      section.tn-card @16,10868 360x1220
+      section.tn-card @16,10868 360x1296
         header.tn-card-head @16,10868 356x48
           div.tn-card-heading @32,10880 324x24
             h3.tn-card-title "mediaRail()" @32,10880 324x24
-        div.tn-card-body @16,10920 356x1168
+        div.tn-card-body @16,10920 356x1244
           section.tn-section.tn-mrail @32,10936 324x236
             header.tn-section-head @32,10936 324x48
               h2.tn-section-title @36,10936 308x48

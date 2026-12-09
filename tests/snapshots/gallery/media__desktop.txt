@@ -1,5 +1,5 @@
 # gallery #/media · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x5896
+div.tn-app @0,0 1424x5912
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 176x44
       div.tn-brand @16,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 1424x5896
         svg.tn-icon @16,812 16x16
         span.tn-ellipsis "Buy a switch" @40,812 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x5896
+  div.tn-main @208,0 1216x5912
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -99,7 +99,7 @@ div.tn-app @0,0 1424x5896
         label.tn-search.tn-gs-field @1152,8 260x28
           svg.tn-icon @1160,12 16x16
           input.tn-input [combobox] {expanded=false} "Search the shelf" @1152,8 260x28
-    main.tn-content @208,44 1216x5852
+    main.tn-content @208,44 1216x5868
       section.tn-section.tn-mrail.tn-mrail-bleed @224,60 1184x304
         header.tn-section-head @224,60 1184x28
           h2.tn-section-title @228,64 1112x16
@@ -833,11 +833,11 @@ div.tn-app @0,0 1424x5896
               div.tn-card-body @1020,3280 372x60
                 div.tn-empty.tn-empty-compact @1020,3280 372x60
                   div.tn-empty-title "No books on this shelf" @1140,3300 140x20
-      section.tn-card @224,4868 1184x996
+      section.tn-card @224,4868 1184x1016
         header.tn-card-head @224,4868 1184x40
           div.tn-card-heading @236,4880 1160x20
             h3.tn-card-title "mediaRail()" @236,4880 1160x20
-        div.tn-card-body @224,4908 1184x956
+        div.tn-card-body @224,4908 1184x972
           section.tn-section.tn-mrail @236,4920 1160x228
             header.tn-section-head @236,4920 1160x28
               h2.tn-section-title @240,4928 1088x16

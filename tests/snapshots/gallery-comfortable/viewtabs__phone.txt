@@ -1,5 +1,5 @@
 # gallery-comfortable #/viewtabs · phone 390×844 · dunkel
-div.tn-app @0,0 392x880
+div.tn-app @0,0 392x876
   aside.tn-sidebar @-284,0 280x844
     div.tn-sidebar-head @-272,0 256x56
       div.tn-brand @-260,16 136x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 392x880
         svg.tn-icon @-260,1316 20x20
         span.tn-ellipsis "Buy a switch" @-228,1316 104x24
   div.tn-scrim @0,0 392x844
-  div.tn-main @0,0 392x880
+  div.tn-main @0,0 392x876
     header.tn-toolbar @0,0 392x56
       button.tn-iconbtn.tn-sb-toggle {expanded=false} "Toggle sidebar" @8,4 48x48
         svg.tn-icon @20,16 20x20
@@ -96,115 +96,115 @@ div.tn-app @0,0 392x880
       div.tn-gs @332,4 48x48
         button.tn-iconbtn.tn-gs-btn "Search views, books and authors" @332,4 48x48
           svg.tn-icon @344,16 20x20
-    main.tn-content @0,56 392x824
-      div.tn-segset @16,72 360x792
-        div.tn-segbar @16,60 360x84
-          div.tn-seg [radiogroup] "Hosts" @16,72 320x60
-            button.tn-seg-btn [radio] {checked=true} @20,76 92x48
-              span.tn-badge.tn-badge-neutral.tn-badge-count "12" @60,88 32x24
-            button.tn-seg-btn [radio] {checked=false} @112,76 132x48
-              span.tn-badge.tn-badge-bad.tn-badge-count "5" @204,88 24x24
-            button.tn-seg-btn [radio] {checked=false} @248,76 88x48
-              span.tn-badge.tn-badge-neutral.tn-badge-count "0" @292,88 24x24
-        div.tn-segpane.tn-segpane-swipe @0,152 392x712
-          div.tn-segpane-track @16,152 360x712
-            div.tn-segpane-body @16,152 360x712
-              section.tn-card.tn-card-flush.tn-card-bleed @0,152 392x712
-                div.tn-card-body @0,152 392x712
-                  div.tn-list [list] @0,152 392x712
-                    button.tn-row.tn-row-btn @0,152 392x60
-                      span.tn-row-status @16,176 12x12
-                        span.tn-dot.tn-s-ok [img] "OK" @16,176 12x12
-                      span.tn-row-main @44,156 296x48
-                        span.tn-row-title.tn-ellipsis "nas-a" @44,156 296x24
-                        span.tn-row-sub.tn-ellipsis "10 services" @44,180 296x20
-                      span.tn-go @356,172 20x20
-                        svg.tn-icon @356,172 20x20
-                    button.tn-row.tn-row-btn @0,208 392x60
-                      span.tn-row-status @16,236 12x12
-                        span.tn-dot.tn-s-warn [img] "Warning" @16,236 12x12
-                      span.tn-row-main @44,216 296x48
-                        span.tn-row-title.tn-ellipsis "nas-b" @44,216 296x24
-                        span.tn-row-sub.tn-ellipsis "11 services" @44,240 296x20
-                      span.tn-go @356,228 20x20
-                        svg.tn-icon @356,228 20x20
-                    button.tn-row.tn-row-btn @0,268 392x60
-                      span.tn-row-status @16,292 12x12
-                        span.tn-dot.tn-s-ok [img] "OK" @16,292 12x12
-                      span.tn-row-main @44,276 296x48
-                        span.tn-row-title.tn-ellipsis "pi-kitchen" @44,276 296x24
-                        span.tn-row-sub.tn-ellipsis "12 services" @44,300 296x20
-                      span.tn-go @356,288 20x20
-                        svg.tn-icon @356,288 20x20
-                    button.tn-row.tn-row-btn @0,328 392x60
-                      span.tn-row-status @16,352 12x12
-                        span.tn-dot.tn-s-bad [img] "Error" @16,352 12x12
-                      span.tn-row-main @44,336 296x48
-                        span.tn-row-title.tn-ellipsis "pi-garage" @44,336 296x24
-                        span.tn-row-sub.tn-ellipsis "13 services" @44,360 296x20
-                      span.tn-go @356,348 20x20
-                        svg.tn-icon @356,348 20x20
-                    button.tn-row.tn-row-btn @0,388 392x60
-                      span.tn-row-status @16,412 12x12
-                        span.tn-dot.tn-s-ok [img] "OK" @16,412 12x12
-                      span.tn-row-main @44,396 296x48
-                        span.tn-row-title.tn-ellipsis "mini-01" @44,396 296x24
-                        span.tn-row-sub.tn-ellipsis "14 services" @44,420 296x20
-                      span.tn-go @356,408 20x20
-                        svg.tn-icon @356,408 20x20
-                    button.tn-row.tn-row-btn @0,448 392x60
-                      span.tn-row-status @16,472 12x12
-                        span.tn-dot.tn-s-warn [img] "Warning" @16,472 12x12
-                      span.tn-row-main @44,452 296x48
-                        span.tn-row-title.tn-ellipsis "mini-02" @44,452 296x24
-                        span.tn-row-sub.tn-ellipsis "15 services" @44,480 296x20
-                      span.tn-go @356,468 20x20
-                        svg.tn-icon @356,468 20x20
-                    button.tn-row.tn-row-btn @0,508 392x60
-                      span.tn-row-status @16,532 12x12
-                        span.tn-dot.tn-s-ok [img] "OK" @16,532 12x12
-                      span.tn-row-main @44,512 296x48
-                        span.tn-row-title.tn-ellipsis "backup-offsite" @44,512 296x24
-                        span.tn-row-sub.tn-ellipsis "16 services" @44,536 296x20
-                      span.tn-go @356,528 20x20
-                        svg.tn-icon @356,528 20x20
-                    button.tn-row.tn-row-btn @0,564 392x60
-                      span.tn-row-status @16,592 12x12
-                        span.tn-dot.tn-s-ok [img] "OK" @16,592 12x12
-                      span.tn-row-main @44,572 296x48
-                        span.tn-row-title.tn-ellipsis "router" @44,572 296x24
-                        span.tn-row-sub.tn-ellipsis "17 services" @44,596 296x20
-                      span.tn-go @356,584 20x20
-                        svg.tn-icon @356,584 20x20
-                    button.tn-row.tn-row-btn @0,624 392x60
-                      span.tn-row-status @16,652 12x12
-                        span.tn-dot.tn-s-bad [img] "Error" @16,652 12x12
-                      span.tn-row-main @44,632 296x48
-                        span.tn-row-title.tn-ellipsis "ap-upstairs" @44,632 296x24
-                        span.tn-row-sub.tn-ellipsis "18 services" @44,656 296x20
-                      span.tn-go @356,644 20x20
-                        svg.tn-icon @356,644 20x20
-                    button.tn-row.tn-row-btn @0,684 392x60
-                      span.tn-row-status @16,708 12x12
-                        span.tn-dot.tn-s-warn [img] "Warning" @16,708 12x12
-                      span.tn-row-main @44,692 296x48
-                        span.tn-row-title.tn-ellipsis "ap-cellar" @44,692 296x24
-                        span.tn-row-sub.tn-ellipsis "19 services" @44,716 296x20
-                      span.tn-go @356,704 20x20
-                        svg.tn-icon @356,704 20x20
-                    button.tn-row.tn-row-btn @0,744 392x60
-                      span.tn-row-status @16,768 12x12
-                        span.tn-dot.tn-s-ok [img] "OK" @16,768 12x12
-                      span.tn-row-main @44,752 296x48
-                        span.tn-row-title.tn-ellipsis "printer" @44,752 296x24
-                        span.tn-row-sub.tn-ellipsis "20 services" @44,776 296x20
-                      span.tn-go @356,764 20x20
-                        svg.tn-icon @356,764 20x20
-                    button.tn-row.tn-row-btn @0,804 392x60
-                      span.tn-row-status @16,828 12x12
-                        span.tn-dot.tn-s-ok [img] "OK" @16,828 12x12
-                      span.tn-row-main @44,812 296x48
-                        span.tn-row-title.tn-ellipsis "tv-living" @44,812 296x24
-                        span.tn-row-sub.tn-ellipsis "21 services" @44,836 296x20
-                      span.tn-go @356,824 20x20
-                        svg.tn-icon @356,824 20x20
+    main.tn-content @0,56 392x820
+      div.tn-segset @16,72 360x788
+        div.tn-segbar @16,56 360x84
+          div.tn-seg [radiogroup] "Hosts" @16,68 320x60
+            button.tn-seg-btn [radio] {checked=true} @20,72 92x48
+              span.tn-badge.tn-badge-neutral.tn-badge-count "12" @60,84 32x24
+            button.tn-seg-btn [radio] {checked=false} @112,72 132x48
+              span.tn-badge.tn-badge-bad.tn-badge-count "5" @204,84 24x24
+            button.tn-seg-btn [radio] {checked=false} @248,72 88x48
+              span.tn-badge.tn-badge-neutral.tn-badge-count "0" @292,84 24x24
+        div.tn-segpane.tn-segpane-swipe @0,148 392x712
+          div.tn-segpane-track @16,148 360x712
+            div.tn-segpane-body @16,148 360x712
+              section.tn-card.tn-card-flush.tn-card-bleed @0,148 392x712
+                div.tn-card-body @0,148 392x712
+                  div.tn-list [list] @0,148 392x712
+                    button.tn-row.tn-row-btn @0,148 392x60
+                      span.tn-row-status @16,172 12x12
+                        span.tn-dot.tn-s-ok [img] "OK" @16,172 12x12
+                      span.tn-row-main @44,152 296x48
+                        span.tn-row-title.tn-ellipsis "nas-a" @44,152 296x24
+                        span.tn-row-sub.tn-ellipsis "10 services" @44,176 296x20
+                      span.tn-go @356,168 20x20
+                        svg.tn-icon @356,168 20x20
+                    button.tn-row.tn-row-btn @0,204 392x60
+                      span.tn-row-status @16,232 12x12
+                        span.tn-dot.tn-s-warn [img] "Warning" @16,232 12x12
+                      span.tn-row-main @44,212 296x48
+                        span.tn-row-title.tn-ellipsis "nas-b" @44,212 296x24
+                        span.tn-row-sub.tn-ellipsis "11 services" @44,236 296x20
+                      span.tn-go @356,224 20x20
+                        svg.tn-icon @356,224 20x20
+                    button.tn-row.tn-row-btn @0,264 392x60
+                      span.tn-row-status @16,288 12x12
+                        span.tn-dot.tn-s-ok [img] "OK" @16,288 12x12
+                      span.tn-row-main @44,272 296x48
+                        span.tn-row-title.tn-ellipsis "pi-kitchen" @44,272 296x24
+                        span.tn-row-sub.tn-ellipsis "12 services" @44,296 296x20
+                      span.tn-go @356,284 20x20
+                        svg.tn-icon @356,284 20x20
+                    button.tn-row.tn-row-btn @0,324 392x60
+                      span.tn-row-status @16,348 12x12
+                        span.tn-dot.tn-s-bad [img] "Error" @16,348 12x12
+                      span.tn-row-main @44,332 296x48
+                        span.tn-row-title.tn-ellipsis "pi-garage" @44,332 296x24
+                        span.tn-row-sub.tn-ellipsis "13 services" @44,356 296x20
+                      span.tn-go @356,344 20x20
+                        svg.tn-icon @356,344 20x20
+                    button.tn-row.tn-row-btn @0,384 392x60
+                      span.tn-row-status @16,408 12x12
+                        span.tn-dot.tn-s-ok [img] "OK" @16,408 12x12
+                      span.tn-row-main @44,392 296x48
+                        span.tn-row-title.tn-ellipsis "mini-01" @44,392 296x24
+                        span.tn-row-sub.tn-ellipsis "14 services" @44,416 296x20
+                      span.tn-go @356,404 20x20
+                        svg.tn-icon @356,404 20x20
+                    button.tn-row.tn-row-btn @0,444 392x60
+                      span.tn-row-status @16,468 12x12
+                        span.tn-dot.tn-s-warn [img] "Warning" @16,468 12x12
+                      span.tn-row-main @44,448 296x48
+                        span.tn-row-title.tn-ellipsis "mini-02" @44,448 296x24
+                        span.tn-row-sub.tn-ellipsis "15 services" @44,476 296x20
+                      span.tn-go @356,464 20x20
+                        svg.tn-icon @356,464 20x20
+                    button.tn-row.tn-row-btn @0,504 392x60
+                      span.tn-row-status @16,528 12x12
+                        span.tn-dot.tn-s-ok [img] "OK" @16,528 12x12
+                      span.tn-row-main @44,508 296x48
+                        span.tn-row-title.tn-ellipsis "backup-offsite" @44,508 296x24
+                        span.tn-row-sub.tn-ellipsis "16 services" @44,532 296x20
+                      span.tn-go @356,524 20x20
+                        svg.tn-icon @356,524 20x20
+                    button.tn-row.tn-row-btn @0,560 392x60
+                      span.tn-row-status @16,588 12x12
+                        span.tn-dot.tn-s-ok [img] "OK" @16,588 12x12
+                      span.tn-row-main @44,568 296x48
+                        span.tn-row-title.tn-ellipsis "router" @44,568 296x24
+                        span.tn-row-sub.tn-ellipsis "17 services" @44,592 296x20
+                      span.tn-go @356,580 20x20
+                        svg.tn-icon @356,580 20x20
+                    button.tn-row.tn-row-btn @0,620 392x60
+                      span.tn-row-status @16,648 12x12
+                        span.tn-dot.tn-s-bad [img] "Error" @16,648 12x12
+                      span.tn-row-main @44,628 296x48
+                        span.tn-row-title.tn-ellipsis "ap-upstairs" @44,628 296x24
+                        span.tn-row-sub.tn-ellipsis "18 services" @44,652 296x20
+                      span.tn-go @356,640 20x20
+                        svg.tn-icon @356,640 20x20
+                    button.tn-row.tn-row-btn @0,680 392x60
+                      span.tn-row-status @16,704 12x12
+                        span.tn-dot.tn-s-warn [img] "Warning" @16,704 12x12
+                      span.tn-row-main @44,688 296x48
+                        span.tn-row-title.tn-ellipsis "ap-cellar" @44,688 296x24
+                        span.tn-row-sub.tn-ellipsis "19 services" @44,712 296x20
+                      span.tn-go @356,700 20x20
+                        svg.tn-icon @356,700 20x20
+                    button.tn-row.tn-row-btn @0,740 392x60
+                      span.tn-row-status @16,764 12x12
+                        span.tn-dot.tn-s-ok [img] "OK" @16,764 12x12
+                      span.tn-row-main @44,748 296x48
+                        span.tn-row-title.tn-ellipsis "printer" @44,748 296x24
+                        span.tn-row-sub.tn-ellipsis "20 services" @44,772 296x20
+                      span.tn-go @356,760 20x20
+                        svg.tn-icon @356,760 20x20
+                    button.tn-row.tn-row-btn @0,800 392x60
+                      span.tn-row-status @16,824 12x12
+                        span.tn-dot.tn-s-ok [img] "OK" @16,824 12x12
+                      span.tn-row-main @44,808 296x48
+                        span.tn-row-title.tn-ellipsis "tv-living" @44,808 296x24
+                        span.tn-row-sub.tn-ellipsis "21 services" @44,832 296x20
+                      span.tn-go @356,820 20x20
+                        svg.tn-icon @356,820 20x20

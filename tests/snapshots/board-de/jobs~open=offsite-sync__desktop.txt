@@ -39,280 +39,280 @@ div.tn-app @0,0 1424x900
         label.tn-search.tn-gs-field @772,8 260x28
           svg.tn-icon @780,12 16x16
           input.tn-input [combobox] {expanded=false} "Jobs und Hosts suchen" @772,8 260x28
-    main.tn-content @208,44 836x588
-      div.tn-filterbar.is-main @224,52 804x68
-        div.tn-filter-row @224,60 804x28
-          label.tn-search @224,60 720x28
-            svg.tn-icon @232,68 16x16
-            input.tn-input "Jobs durchsuchen …" @224,60 720x28
-          button.tn-btn.tn-btn-default @952,60 76x28
-            svg.tn-icon @964,68 16x16
-        div.tn-filter-row2 @224,96 804x16
-          div.tn-filter-info "12 von 12" @972,96 60x16
-      section.tn-card.tn-card-flush @224,132 804x468
-        div.tn-card-body @224,132 804x464
-          div.tn-table-wrap.tn-table-click @224,132 804x464
-            table.tn-table @224,132 804x464
-              th.tn-td-status "Status" @224,132 28x32
-              th @252,132 144x32
-                button.tn-th-btn @264,132 48x32
-                  span.tn-sort @304,148 12x0
-              th @396,132 80x32
-                button.tn-th-btn @408,132 44x32
-                  span.tn-sort @436,148 12x0
-              th @472,132 76x32
-                button.tn-th-btn @484,132 32x32
-                  span.tn-sort @508,148 12x0
-              th "Zeitplan" @548,132 124x32
-              th.is-sorted {sort=ascending} @672,132 96x32
-                button.tn-th-btn @684,132 52x32
-                  span.tn-sort @728,144 12x12
-                    svg.tn-icon @728,144 12x12
-              th "Letzte Läufe" @772,132 120x32
-              th.tn-right @892,132 108x32
-                button.tn-th-btn @904,132 84x32
-                  span.tn-sort @904,148 12x0
-              th.tn-td-go @1000,132 28x32
-              td.tn-td-status @224,164 28x44
-                span.tn-dot.tn-s-bad [img] "Fehler" @236,184 8x8
-              td.tn-td-title "Offsite archive sync" @252,164 144x44
-              td.tn-wrap "täglich 04:15" @548,164 124x44
-              div.tn-heat [img] "12 Läufe, 6 fehlgeschlagen" @784,180 96x12
-                span.tn-heat-cell.tn-s-bad @784,180 8x12
-                span.tn-heat-cell.tn-s-bad @792,180 8x12
-                span.tn-heat-cell.tn-s-ok @800,180 8x12
-                span.tn-heat-cell.tn-s-bad @808,180 8x12
-                span.tn-heat-cell.tn-s-ok @816,180 8x12
-                span.tn-heat-cell.tn-s-ok @824,180 8x12
-                span.tn-heat-cell.tn-s-warn @832,180 8x12
-                span.tn-heat-cell.tn-s-bad @840,180 8x12
-                span.tn-heat-cell.tn-s-ok @848,180 8x12
-                span.tn-heat-cell.tn-s-ok @856,180 8x12
-                span.tn-heat-cell.tn-s-bad @864,180 8x12
-                span.tn-heat-cell.tn-s-bad @872,180 8x12
-              td.tn-right "vor 4 Std." @892,164 108x44
-              td.tn-td-go @1000,164 28x44
-                svg.tn-icon @1000,180 16x16
-              td.tn-td-status @224,208 28x32
-                span.tn-dot.tn-s-warn [img] "Warnung" @236,224 8x8
-              td.tn-td-title "Media library scan" @252,208 144x32
-              td.tn-wrap "alle 2 Std." @548,208 124x32
-              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,220 96x12
-                span.tn-heat-cell.tn-s-ok @784,220 8x12
-                span.tn-heat-cell.tn-s-warn @792,220 8x12
-                span.tn-heat-cell.tn-s-ok @800,220 8x12
-                span.tn-heat-cell.tn-s-ok @808,220 8x12
-                span.tn-heat-cell.tn-s-ok @816,220 8x12
-                span.tn-heat-cell.tn-s-ok @824,220 8x12
-                span.tn-heat-cell.tn-s-ok @832,220 8x12
-                span.tn-heat-cell.tn-s-ok @840,220 8x12
-                span.tn-heat-cell.tn-s-ok @848,220 8x12
-                span.tn-heat-cell.tn-s-ok @856,220 8x12
-                span.tn-heat-cell.tn-s-ok @864,220 8x12
-                span.tn-heat-cell.tn-s-warn @872,220 8x12
-              td.tn-right "vor 40 Min." @892,208 108x32
-              td.tn-td-go @1000,208 28x32
-                svg.tn-icon @1000,216 16x16
-              td.tn-td-status @224,240 28x44
-                span.tn-dot.tn-s-pending [img] "Ausstehend" @236,260 8x8
-              td.tn-td-title "Package update check" @252,240 144x44
-              td.tn-wrap "einmalig 10.11. 12:00" @548,240 124x44
-              div.tn-heat [img] "0 Läufe, 0 fehlgeschlagen" @784,256 96x12
-                span.tn-heat-cell.tn-heat-none @784,256 8x12
-                span.tn-heat-cell.tn-heat-none @792,256 8x12
-                span.tn-heat-cell.tn-heat-none @800,256 8x12
-                span.tn-heat-cell.tn-heat-none @808,256 8x12
-                span.tn-heat-cell.tn-heat-none @816,256 8x12
-                span.tn-heat-cell.tn-heat-none @824,256 8x12
-                span.tn-heat-cell.tn-heat-none @832,256 8x12
-                span.tn-heat-cell.tn-heat-none @840,256 8x12
-                span.tn-heat-cell.tn-heat-none @848,256 8x12
-                span.tn-heat-cell.tn-heat-none @856,256 8x12
-                span.tn-heat-cell.tn-heat-none @864,256 8x12
-                span.tn-heat-cell.tn-heat-none @872,256 8x12
-              td.tn-right "–" @892,240 108x44
-              td.tn-td-go @1000,240 28x44
-                svg.tn-icon @1000,256 16x16
-              td.tn-td-status @224,284 28x32
-                span.tn-dot.tn-s-unknown [img] "Unbekannt" @236,300 8x8
-              td.tn-td-title "DNS reachability" @252,284 144x32
-              td.tn-wrap "alle 15 min" @548,284 124x32
-              div.tn-heat [img] "12 Läufe, 1 fehlgeschlagen" @784,296 96x12
-                span.tn-heat-cell.tn-s-ok @784,296 8x12
-                span.tn-heat-cell.tn-s-ok @792,296 8x12
-                span.tn-heat-cell.tn-s-ok @800,296 8x12
-                span.tn-heat-cell.tn-s-ok @808,296 8x12
-                span.tn-heat-cell.tn-s-ok @816,296 8x12
-                span.tn-heat-cell.tn-s-ok @824,296 8x12
-                span.tn-heat-cell.tn-s-bad @832,296 8x12
-                span.tn-heat-cell.tn-s-ok @840,296 8x12
-                span.tn-heat-cell.tn-s-ok @848,296 8x12
-                span.tn-heat-cell.tn-s-ok @856,296 8x12
-                span.tn-heat-cell.tn-s-ok @864,296 8x12
-                span.tn-heat-cell.tn-s-ok @872,296 8x12
-              td.tn-right "vor 3 Std." @892,284 108x32
-              td.tn-td-go @1000,284 28x32
-                svg.tn-icon @1000,292 16x16
-              td.tn-td-status @224,316 28x32
-                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,332 8x8
-              td.tn-td-title "Photo backup" @252,316 144x32
-              td.tn-wrap "täglich 02:30" @548,316 124x32
-              div.tn-heat [img] "12 Läufe, 1 fehlgeschlagen" @784,328 96x12
-                span.tn-heat-cell.tn-s-ok @784,328 8x12
-                span.tn-heat-cell.tn-s-bad @792,328 8x12
-                span.tn-heat-cell.tn-s-ok @800,328 8x12
-                span.tn-heat-cell.tn-s-ok @808,328 8x12
-                span.tn-heat-cell.tn-s-ok @816,328 8x12
-                span.tn-heat-cell.tn-s-ok @824,328 8x12
-                span.tn-heat-cell.tn-s-ok @832,328 8x12
-                span.tn-heat-cell.tn-s-ok @840,328 8x12
-                span.tn-heat-cell.tn-s-ok @848,328 8x12
-                span.tn-heat-cell.tn-s-ok @856,328 8x12
-                span.tn-heat-cell.tn-s-ok @864,328 8x12
-                span.tn-heat-cell.tn-s-ok @872,328 8x12
-              td.tn-right "vor 6 Std." @892,316 108x32
-              td.tn-td-go @1000,316 28x32
-                svg.tn-icon @1000,324 16x16
-              td.tn-td-status @224,348 28x32
-                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,364 8x8
-              td.tn-td-title "Document backup" @252,348 144x32
-              td.tn-wrap "täglich 03:00" @548,348 124x32
-              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,360 96x12
-                span.tn-heat-cell.tn-s-ok @784,360 8x12
-                span.tn-heat-cell.tn-s-ok @792,360 8x12
-                span.tn-heat-cell.tn-s-ok @800,360 8x12
-                span.tn-heat-cell.tn-s-ok @808,360 8x12
-                span.tn-heat-cell.tn-s-ok @816,360 8x12
-                span.tn-heat-cell.tn-s-ok @824,360 8x12
-                span.tn-heat-cell.tn-s-ok @832,360 8x12
-                span.tn-heat-cell.tn-s-ok @840,360 8x12
-                span.tn-heat-cell.tn-s-ok @848,360 8x12
-                span.tn-heat-cell.tn-s-ok @856,360 8x12
-                span.tn-heat-cell.tn-s-ok @864,360 8x12
-                span.tn-heat-cell.tn-s-ok @872,360 8x12
-              td.tn-right "vor 6 Std." @892,348 108x32
-              td.tn-td-go @1000,348 28x32
-                svg.tn-icon @1000,356 16x16
-              td.tn-td-status @224,380 28x44
-                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,400 8x8
-              td.tn-td-title "Wiki database dump" @252,380 144x44
-              td.tn-wrap "täglich 01:00" @548,380 124x44
-              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,396 96x12
-                span.tn-heat-cell.tn-s-ok @784,396 8x12
-                span.tn-heat-cell.tn-s-ok @792,396 8x12
-                span.tn-heat-cell.tn-s-ok @800,396 8x12
-                span.tn-heat-cell.tn-s-ok @808,396 8x12
-                span.tn-heat-cell.tn-s-ok @816,396 8x12
-                span.tn-heat-cell.tn-s-ok @824,396 8x12
-                span.tn-heat-cell.tn-s-ok @832,396 8x12
-                span.tn-heat-cell.tn-s-ok @840,396 8x12
-                span.tn-heat-cell.tn-s-ok @848,396 8x12
-                span.tn-heat-cell.tn-s-ok @856,396 8x12
-                span.tn-heat-cell.tn-s-ok @864,396 8x12
-                span.tn-heat-cell.tn-s-ok @872,396 8x12
-              td.tn-right "vor 8 Std." @892,380 108x44
-              td.tn-td-go @1000,380 28x44
-                svg.tn-icon @1000,396 16x16
-              td.tn-td-status @224,424 28x44
-                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,448 8x8
-              td.tn-td-title "Thumbnail generation" @252,424 144x44
-              td.tn-wrap "alle 5 min" @548,424 124x44
-              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,444 96x12
-                span.tn-heat-cell.tn-s-ok @784,444 8x12
-                span.tn-heat-cell.tn-s-ok @792,444 8x12
-                span.tn-heat-cell.tn-s-ok @800,444 8x12
-                span.tn-heat-cell.tn-s-ok @808,444 8x12
-                span.tn-heat-cell.tn-s-ok @816,444 8x12
-                span.tn-heat-cell.tn-s-ok @824,444 8x12
-                span.tn-heat-cell.tn-s-ok @832,444 8x12
-                span.tn-heat-cell.tn-s-ok @840,444 8x12
-                span.tn-heat-cell.tn-s-ok @848,444 8x12
-                span.tn-heat-cell.tn-s-ok @856,444 8x12
-                span.tn-heat-cell.tn-s-ok @864,444 8x12
-                span.tn-heat-cell.tn-s-ok @872,444 8x12
-              td.tn-right "vor 2 Min." @892,424 108x44
-              td.tn-td-go @1000,424 28x44
-                svg.tn-icon @1000,440 16x16
-              td.tn-td-status @224,472 28x32
-                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,484 8x8
-              td.tn-td-title "Certificate renewal" @252,472 144x32
-              td.tn-wrap "So 05:00" @548,472 124x32
-              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,480 96x12
-                span.tn-heat-cell.tn-s-ok @784,480 8x12
-                span.tn-heat-cell.tn-s-ok @792,480 8x12
-                span.tn-heat-cell.tn-s-ok @800,480 8x12
-                span.tn-heat-cell.tn-s-ok @808,480 8x12
-                span.tn-heat-cell.tn-s-ok @816,480 8x12
-                span.tn-heat-cell.tn-s-ok @824,480 8x12
-                span.tn-heat-cell.tn-s-ok @832,480 8x12
-                span.tn-heat-cell.tn-s-ok @840,480 8x12
-                span.tn-heat-cell.tn-s-ok @848,480 8x12
-                span.tn-heat-cell.tn-s-warn @856,480 8x12
-                span.tn-heat-cell.tn-s-ok @864,480 8x12
-                span.tn-heat-cell.tn-s-ok @872,480 8x12
-              td.tn-right "gestern" @892,472 108x32
-              td.tn-td-go @1000,472 28x32
-                svg.tn-icon @1000,480 16x16
-              td.tn-td-status @224,504 28x32
-                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,516 8x8
-              td.tn-td-title "Log cleanup" @252,504 144x32
-              td.tn-wrap "täglich 00:10" @548,504 124x32
-              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,512 96x12
-                span.tn-heat-cell.tn-s-ok @784,512 8x12
-                span.tn-heat-cell.tn-s-ok @792,512 8x12
-                span.tn-heat-cell.tn-s-ok @800,512 8x12
-                span.tn-heat-cell.tn-s-ok @808,512 8x12
-                span.tn-heat-cell.tn-s-ok @816,512 8x12
-                span.tn-heat-cell.tn-s-ok @824,512 8x12
-                span.tn-heat-cell.tn-s-ok @832,512 8x12
-                span.tn-heat-cell.tn-s-ok @840,512 8x12
-                span.tn-heat-cell.tn-s-ok @848,512 8x12
-                span.tn-heat-cell.tn-s-ok @856,512 8x12
-                span.tn-heat-cell.tn-s-ok @864,512 8x12
-                span.tn-heat-cell.tn-s-ok @872,512 8x12
-              td.tn-right "vor 9 Std." @892,504 108x32
-              td.tn-td-go @1000,504 28x32
-                svg.tn-icon @1000,512 16x16
-              td.tn-td-status @224,536 28x32
-                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,548 8x8
-              td.tn-td-title "Disk SMART check" @252,536 144x32
-              td.tn-wrap "Mo 06:00" @548,536 124x32
-              div.tn-heat [img] "12 Läufe, 1 fehlgeschlagen" @784,544 96x12
-                span.tn-heat-cell.tn-s-ok @784,544 8x12
-                span.tn-heat-cell.tn-s-ok @792,544 8x12
-                span.tn-heat-cell.tn-s-ok @800,544 8x12
-                span.tn-heat-cell.tn-s-ok @808,544 8x12
-                span.tn-heat-cell.tn-s-ok @816,544 8x12
-                span.tn-heat-cell.tn-s-ok @824,544 8x12
-                span.tn-heat-cell.tn-s-ok @832,544 8x12
-                span.tn-heat-cell.tn-s-ok @840,544 8x12
-                span.tn-heat-cell.tn-s-ok @848,544 8x12
-                span.tn-heat-cell.tn-s-ok @856,544 8x12
-                span.tn-heat-cell.tn-s-ok @864,544 8x12
-                span.tn-heat-cell.tn-s-bad @872,544 8x12
-              td.tn-right "vor 5 Tagen" @892,536 108x32
-              td.tn-td-go @1000,536 28x32
-                svg.tn-icon @1000,544 16x16
-              td.tn-td-status @224,568 28x32
-                span.tn-dot.tn-s-off [img] "Aus" @236,580 8x8
-              td.tn-td-title "Mirror repos" @252,568 144x32
-              td.tn-wrap "Deaktiviert" @548,568 124x32
-              div.tn-heat [img] "12 Läufe, 2 fehlgeschlagen" @784,576 96x12
-                span.tn-heat-cell.tn-s-ok @784,576 8x12
-                span.tn-heat-cell.tn-s-ok @792,576 8x12
-                span.tn-heat-cell.tn-s-bad @800,576 8x12
-                span.tn-heat-cell.tn-s-ok @808,576 8x12
-                span.tn-heat-cell.tn-s-ok @816,576 8x12
-                span.tn-heat-cell.tn-s-ok @824,576 8x12
-                span.tn-heat-cell.tn-s-ok @832,576 8x12
-                span.tn-heat-cell.tn-s-ok @840,576 8x12
-                span.tn-heat-cell.tn-s-ok @848,576 8x12
-                span.tn-heat-cell.tn-s-bad @856,576 8x12
-                span.tn-heat-cell.tn-s-warn @864,576 8x12
-                span.tn-heat-cell.tn-s-ok @872,576 8x12
-              td.tn-right "vor 21 Tagen" @892,568 108x32
-              td.tn-td-go @1000,568 28x32
-                svg.tn-icon @1000,576 16x16
+    main.tn-content @208,44 836x568
+      div.tn-filterbar.is-main @224,44 804x68
+        div.tn-filter-row @224,52 804x28
+          label.tn-search @224,52 720x28
+            svg.tn-icon @232,60 16x16
+            input.tn-input "Jobs durchsuchen …" @224,52 720x28
+          button.tn-btn.tn-btn-default @952,52 76x28
+            svg.tn-icon @964,60 16x16
+        div.tn-filter-row2 @224,88 804x16
+          div.tn-filter-info "12 von 12" @972,88 60x16
+      section.tn-card.tn-card-flush.is-pulled @224,112 804x468
+        div.tn-card-body @224,112 804x464
+          div.tn-table-wrap.tn-table-click @224,112 804x464
+            table.tn-table @224,112 804x464
+              th.tn-td-status "Status" @224,112 28x32
+              th @252,112 144x32
+                button.tn-th-btn @264,112 48x32
+                  span.tn-sort @304,128 12x0
+              th @396,112 80x32
+                button.tn-th-btn @408,112 44x32
+                  span.tn-sort @436,128 12x0
+              th @472,112 76x32
+                button.tn-th-btn @484,112 32x32
+                  span.tn-sort @508,128 12x0
+              th "Zeitplan" @548,112 124x32
+              th.is-sorted {sort=ascending} @672,112 96x32
+                button.tn-th-btn @684,112 52x32
+                  span.tn-sort @728,124 12x12
+                    svg.tn-icon @728,124 12x12
+              th "Letzte Läufe" @772,112 120x32
+              th.tn-right @892,112 108x32
+                button.tn-th-btn @904,112 84x32
+                  span.tn-sort @904,128 12x0
+              th.tn-td-go @1000,112 28x32
+              td.tn-td-status @224,144 28x44
+                span.tn-dot.tn-s-bad [img] "Fehler" @236,164 8x8
+              td.tn-td-title "Offsite archive sync" @252,144 144x44
+              td.tn-wrap "täglich 04:15" @548,144 124x44
+              div.tn-heat [img] "12 Läufe, 6 fehlgeschlagen" @784,160 96x12
+                span.tn-heat-cell.tn-s-bad @784,160 8x12
+                span.tn-heat-cell.tn-s-bad @792,160 8x12
+                span.tn-heat-cell.tn-s-ok @800,160 8x12
+                span.tn-heat-cell.tn-s-bad @808,160 8x12
+                span.tn-heat-cell.tn-s-ok @816,160 8x12
+                span.tn-heat-cell.tn-s-ok @824,160 8x12
+                span.tn-heat-cell.tn-s-warn @832,160 8x12
+                span.tn-heat-cell.tn-s-bad @840,160 8x12
+                span.tn-heat-cell.tn-s-ok @848,160 8x12
+                span.tn-heat-cell.tn-s-ok @856,160 8x12
+                span.tn-heat-cell.tn-s-bad @864,160 8x12
+                span.tn-heat-cell.tn-s-bad @872,160 8x12
+              td.tn-right "vor 4 Std." @892,144 108x44
+              td.tn-td-go @1000,144 28x44
+                svg.tn-icon @1000,160 16x16
+              td.tn-td-status @224,188 28x32
+                span.tn-dot.tn-s-warn [img] "Warnung" @236,204 8x8
+              td.tn-td-title "Media library scan" @252,188 144x32
+              td.tn-wrap "alle 2 Std." @548,188 124x32
+              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,200 96x12
+                span.tn-heat-cell.tn-s-ok @784,200 8x12
+                span.tn-heat-cell.tn-s-warn @792,200 8x12
+                span.tn-heat-cell.tn-s-ok @800,200 8x12
+                span.tn-heat-cell.tn-s-ok @808,200 8x12
+                span.tn-heat-cell.tn-s-ok @816,200 8x12
+                span.tn-heat-cell.tn-s-ok @824,200 8x12
+                span.tn-heat-cell.tn-s-ok @832,200 8x12
+                span.tn-heat-cell.tn-s-ok @840,200 8x12
+                span.tn-heat-cell.tn-s-ok @848,200 8x12
+                span.tn-heat-cell.tn-s-ok @856,200 8x12
+                span.tn-heat-cell.tn-s-ok @864,200 8x12
+                span.tn-heat-cell.tn-s-warn @872,200 8x12
+              td.tn-right "vor 40 Min." @892,188 108x32
+              td.tn-td-go @1000,188 28x32
+                svg.tn-icon @1000,196 16x16
+              td.tn-td-status @224,220 28x44
+                span.tn-dot.tn-s-pending [img] "Ausstehend" @236,240 8x8
+              td.tn-td-title "Package update check" @252,220 144x44
+              td.tn-wrap "einmalig 10.11. 12:00" @548,220 124x44
+              div.tn-heat [img] "0 Läufe, 0 fehlgeschlagen" @784,236 96x12
+                span.tn-heat-cell.tn-heat-none @784,236 8x12
+                span.tn-heat-cell.tn-heat-none @792,236 8x12
+                span.tn-heat-cell.tn-heat-none @800,236 8x12
+                span.tn-heat-cell.tn-heat-none @808,236 8x12
+                span.tn-heat-cell.tn-heat-none @816,236 8x12
+                span.tn-heat-cell.tn-heat-none @824,236 8x12
+                span.tn-heat-cell.tn-heat-none @832,236 8x12
+                span.tn-heat-cell.tn-heat-none @840,236 8x12
+                span.tn-heat-cell.tn-heat-none @848,236 8x12
+                span.tn-heat-cell.tn-heat-none @856,236 8x12
+                span.tn-heat-cell.tn-heat-none @864,236 8x12
+                span.tn-heat-cell.tn-heat-none @872,236 8x12
+              td.tn-right "–" @892,220 108x44
+              td.tn-td-go @1000,220 28x44
+                svg.tn-icon @1000,236 16x16
+              td.tn-td-status @224,264 28x32
+                span.tn-dot.tn-s-unknown [img] "Unbekannt" @236,280 8x8
+              td.tn-td-title "DNS reachability" @252,264 144x32
+              td.tn-wrap "alle 15 min" @548,264 124x32
+              div.tn-heat [img] "12 Läufe, 1 fehlgeschlagen" @784,276 96x12
+                span.tn-heat-cell.tn-s-ok @784,276 8x12
+                span.tn-heat-cell.tn-s-ok @792,276 8x12
+                span.tn-heat-cell.tn-s-ok @800,276 8x12
+                span.tn-heat-cell.tn-s-ok @808,276 8x12
+                span.tn-heat-cell.tn-s-ok @816,276 8x12
+                span.tn-heat-cell.tn-s-ok @824,276 8x12
+                span.tn-heat-cell.tn-s-bad @832,276 8x12
+                span.tn-heat-cell.tn-s-ok @840,276 8x12
+                span.tn-heat-cell.tn-s-ok @848,276 8x12
+                span.tn-heat-cell.tn-s-ok @856,276 8x12
+                span.tn-heat-cell.tn-s-ok @864,276 8x12
+                span.tn-heat-cell.tn-s-ok @872,276 8x12
+              td.tn-right "vor 3 Std." @892,264 108x32
+              td.tn-td-go @1000,264 28x32
+                svg.tn-icon @1000,272 16x16
+              td.tn-td-status @224,296 28x32
+                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,312 8x8
+              td.tn-td-title "Photo backup" @252,296 144x32
+              td.tn-wrap "täglich 02:30" @548,296 124x32
+              div.tn-heat [img] "12 Läufe, 1 fehlgeschlagen" @784,308 96x12
+                span.tn-heat-cell.tn-s-ok @784,308 8x12
+                span.tn-heat-cell.tn-s-bad @792,308 8x12
+                span.tn-heat-cell.tn-s-ok @800,308 8x12
+                span.tn-heat-cell.tn-s-ok @808,308 8x12
+                span.tn-heat-cell.tn-s-ok @816,308 8x12
+                span.tn-heat-cell.tn-s-ok @824,308 8x12
+                span.tn-heat-cell.tn-s-ok @832,308 8x12
+                span.tn-heat-cell.tn-s-ok @840,308 8x12
+                span.tn-heat-cell.tn-s-ok @848,308 8x12
+                span.tn-heat-cell.tn-s-ok @856,308 8x12
+                span.tn-heat-cell.tn-s-ok @864,308 8x12
+                span.tn-heat-cell.tn-s-ok @872,308 8x12
+              td.tn-right "vor 6 Std." @892,296 108x32
+              td.tn-td-go @1000,296 28x32
+                svg.tn-icon @1000,304 16x16
+              td.tn-td-status @224,328 28x32
+                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,344 8x8
+              td.tn-td-title "Document backup" @252,328 144x32
+              td.tn-wrap "täglich 03:00" @548,328 124x32
+              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,340 96x12
+                span.tn-heat-cell.tn-s-ok @784,340 8x12
+                span.tn-heat-cell.tn-s-ok @792,340 8x12
+                span.tn-heat-cell.tn-s-ok @800,340 8x12
+                span.tn-heat-cell.tn-s-ok @808,340 8x12
+                span.tn-heat-cell.tn-s-ok @816,340 8x12
+                span.tn-heat-cell.tn-s-ok @824,340 8x12
+                span.tn-heat-cell.tn-s-ok @832,340 8x12
+                span.tn-heat-cell.tn-s-ok @840,340 8x12
+                span.tn-heat-cell.tn-s-ok @848,340 8x12
+                span.tn-heat-cell.tn-s-ok @856,340 8x12
+                span.tn-heat-cell.tn-s-ok @864,340 8x12
+                span.tn-heat-cell.tn-s-ok @872,340 8x12
+              td.tn-right "vor 6 Std." @892,328 108x32
+              td.tn-td-go @1000,328 28x32
+                svg.tn-icon @1000,336 16x16
+              td.tn-td-status @224,360 28x44
+                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,380 8x8
+              td.tn-td-title "Wiki database dump" @252,360 144x44
+              td.tn-wrap "täglich 01:00" @548,360 124x44
+              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,376 96x12
+                span.tn-heat-cell.tn-s-ok @784,376 8x12
+                span.tn-heat-cell.tn-s-ok @792,376 8x12
+                span.tn-heat-cell.tn-s-ok @800,376 8x12
+                span.tn-heat-cell.tn-s-ok @808,376 8x12
+                span.tn-heat-cell.tn-s-ok @816,376 8x12
+                span.tn-heat-cell.tn-s-ok @824,376 8x12
+                span.tn-heat-cell.tn-s-ok @832,376 8x12
+                span.tn-heat-cell.tn-s-ok @840,376 8x12
+                span.tn-heat-cell.tn-s-ok @848,376 8x12
+                span.tn-heat-cell.tn-s-ok @856,376 8x12
+                span.tn-heat-cell.tn-s-ok @864,376 8x12
+                span.tn-heat-cell.tn-s-ok @872,376 8x12
+              td.tn-right "vor 8 Std." @892,360 108x44
+              td.tn-td-go @1000,360 28x44
+                svg.tn-icon @1000,376 16x16
+              td.tn-td-status @224,404 28x44
+                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,424 8x8
+              td.tn-td-title "Thumbnail generation" @252,404 144x44
+              td.tn-wrap "alle 5 min" @548,404 124x44
+              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,420 96x12
+                span.tn-heat-cell.tn-s-ok @784,420 8x12
+                span.tn-heat-cell.tn-s-ok @792,420 8x12
+                span.tn-heat-cell.tn-s-ok @800,420 8x12
+                span.tn-heat-cell.tn-s-ok @808,420 8x12
+                span.tn-heat-cell.tn-s-ok @816,420 8x12
+                span.tn-heat-cell.tn-s-ok @824,420 8x12
+                span.tn-heat-cell.tn-s-ok @832,420 8x12
+                span.tn-heat-cell.tn-s-ok @840,420 8x12
+                span.tn-heat-cell.tn-s-ok @848,420 8x12
+                span.tn-heat-cell.tn-s-ok @856,420 8x12
+                span.tn-heat-cell.tn-s-ok @864,420 8x12
+                span.tn-heat-cell.tn-s-ok @872,420 8x12
+              td.tn-right "vor 2 Min." @892,404 108x44
+              td.tn-td-go @1000,404 28x44
+                svg.tn-icon @1000,420 16x16
+              td.tn-td-status @224,448 28x32
+                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,464 8x8
+              td.tn-td-title "Certificate renewal" @252,448 144x32
+              td.tn-wrap "So 05:00" @548,448 124x32
+              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,460 96x12
+                span.tn-heat-cell.tn-s-ok @784,460 8x12
+                span.tn-heat-cell.tn-s-ok @792,460 8x12
+                span.tn-heat-cell.tn-s-ok @800,460 8x12
+                span.tn-heat-cell.tn-s-ok @808,460 8x12
+                span.tn-heat-cell.tn-s-ok @816,460 8x12
+                span.tn-heat-cell.tn-s-ok @824,460 8x12
+                span.tn-heat-cell.tn-s-ok @832,460 8x12
+                span.tn-heat-cell.tn-s-ok @840,460 8x12
+                span.tn-heat-cell.tn-s-ok @848,460 8x12
+                span.tn-heat-cell.tn-s-warn @856,460 8x12
+                span.tn-heat-cell.tn-s-ok @864,460 8x12
+                span.tn-heat-cell.tn-s-ok @872,460 8x12
+              td.tn-right "gestern" @892,448 108x32
+              td.tn-td-go @1000,448 28x32
+                svg.tn-icon @1000,456 16x16
+              td.tn-td-status @224,480 28x32
+                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,496 8x8
+              td.tn-td-title "Log cleanup" @252,480 144x32
+              td.tn-wrap "täglich 00:10" @548,480 124x32
+              div.tn-heat [img] "12 Läufe, 0 fehlgeschlagen" @784,492 96x12
+                span.tn-heat-cell.tn-s-ok @784,492 8x12
+                span.tn-heat-cell.tn-s-ok @792,492 8x12
+                span.tn-heat-cell.tn-s-ok @800,492 8x12
+                span.tn-heat-cell.tn-s-ok @808,492 8x12
+                span.tn-heat-cell.tn-s-ok @816,492 8x12
+                span.tn-heat-cell.tn-s-ok @824,492 8x12
+                span.tn-heat-cell.tn-s-ok @832,492 8x12
+                span.tn-heat-cell.tn-s-ok @840,492 8x12
+                span.tn-heat-cell.tn-s-ok @848,492 8x12
+                span.tn-heat-cell.tn-s-ok @856,492 8x12
+                span.tn-heat-cell.tn-s-ok @864,492 8x12
+                span.tn-heat-cell.tn-s-ok @872,492 8x12
+              td.tn-right "vor 9 Std." @892,480 108x32
+              td.tn-td-go @1000,480 28x32
+                svg.tn-icon @1000,488 16x16
+              td.tn-td-status @224,512 28x32
+                span.tn-dot.tn-s-ok [img] "In Ordnung" @236,528 8x8
+              td.tn-td-title "Disk SMART check" @252,512 144x32
+              td.tn-wrap "Mo 06:00" @548,512 124x32
+              div.tn-heat [img] "12 Läufe, 1 fehlgeschlagen" @784,524 96x12
+                span.tn-heat-cell.tn-s-ok @784,524 8x12
+                span.tn-heat-cell.tn-s-ok @792,524 8x12
+                span.tn-heat-cell.tn-s-ok @800,524 8x12
+                span.tn-heat-cell.tn-s-ok @808,524 8x12
+                span.tn-heat-cell.tn-s-ok @816,524 8x12
+                span.tn-heat-cell.tn-s-ok @824,524 8x12
+                span.tn-heat-cell.tn-s-ok @832,524 8x12
+                span.tn-heat-cell.tn-s-ok @840,524 8x12
+                span.tn-heat-cell.tn-s-ok @848,524 8x12
+                span.tn-heat-cell.tn-s-ok @856,524 8x12
+                span.tn-heat-cell.tn-s-ok @864,524 8x12
+                span.tn-heat-cell.tn-s-bad @872,524 8x12
+              td.tn-right "vor 5 Tagen" @892,512 108x32
+              td.tn-td-go @1000,512 28x32
+                svg.tn-icon @1000,520 16x16
+              td.tn-td-status @224,544 28x32
+                span.tn-dot.tn-s-off [img] "Aus" @236,560 8x8
+              td.tn-td-title "Mirror repos" @252,544 144x32
+              td.tn-wrap "Deaktiviert" @548,544 124x32
+              div.tn-heat [img] "12 Läufe, 2 fehlgeschlagen" @784,556 96x12
+                span.tn-heat-cell.tn-s-ok @784,556 8x12
+                span.tn-heat-cell.tn-s-ok @792,556 8x12
+                span.tn-heat-cell.tn-s-bad @800,556 8x12
+                span.tn-heat-cell.tn-s-ok @808,556 8x12
+                span.tn-heat-cell.tn-s-ok @816,556 8x12
+                span.tn-heat-cell.tn-s-ok @824,556 8x12
+                span.tn-heat-cell.tn-s-ok @832,556 8x12
+                span.tn-heat-cell.tn-s-ok @840,556 8x12
+                span.tn-heat-cell.tn-s-ok @848,556 8x12
+                span.tn-heat-cell.tn-s-bad @856,556 8x12
+                span.tn-heat-cell.tn-s-warn @864,556 8x12
+                span.tn-heat-cell.tn-s-ok @872,556 8x12
+              td.tn-right "vor 21 Tagen" @892,544 108x32
+              td.tn-td-go @1000,544 28x32
+                svg.tn-icon @1000,552 16x16
   aside.tn-inspector "Details" @1044,0 380x900
     header.tn-sheet-head @1048,0 380x44
       div.tn-sheet-heading @1064,4 320x36

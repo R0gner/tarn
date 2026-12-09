@@ -39,277 +39,277 @@ div.tn-app @0,0 1424x900
         label.tn-search.tn-gs-field @1152,8 260x28
           svg.tn-icon @1160,12 16x16
           input.tn-input [combobox] {expanded=false} "Search jobs and hosts" @1152,8 260x28
-    main.tn-content @208,44 1216x536
-      div.tn-filterbar.is-main @224,52 1184x68
-        div.tn-filter-row @224,60 1184x28
-          label.tn-search @224,60 1100x28
-            svg.tn-icon @232,68 16x16
-            input.tn-input "Search jobs …" @224,60 1100x28
-          button.tn-btn.tn-btn-default @1332,60 76x28
-            svg.tn-icon @1344,68 16x16
-        div.tn-filter-row2 @224,96 1184x16
-          div.tn-filter-info "12 of 12" @1360,96 48x16
-      section.tn-card.tn-card-flush @224,132 1184x416
-        div.tn-card-body @224,132 1184x416
-          div.tn-table-wrap.tn-table-click @224,132 1184x416
-            table.tn-table @224,132 1184x416
-              th.tn-td-status "Status" @224,132 28x32
-              th @252,132 216x32
-                button.tn-th-btn @264,132 48x32
-                  span.tn-sort @304,148 12x0
-              th @468,132 104x32
-                button.tn-th-btn @480,132 44x32
-                  span.tn-sort @512,148 12x0
-              th @568,132 136x32
-                button.tn-th-btn @580,132 44x32
-                  span.tn-sort @616,148 12x0
-              th "Schedule" @704,132 220x32
-              th.is-sorted {sort=ascending} @924,132 108x32
-                button.tn-th-btn @936,132 52x32
-                  span.tn-sort @976,144 12x12
-                    svg.tn-icon @976,144 12x12
-              th "Latest runs" @1032,132 216x32
-              th.tn-right @1248,132 132x32
-                button.tn-th-btn @1304,132 64x32
-                  span.tn-sort @1304,148 12x0
-              th.tn-td-go @1380,132 28x32
-              td.tn-td-status @224,164 28x32
-                span.tn-dot.tn-s-bad [img] "Error" @236,180 8x8
-              td.tn-td-title "Offsite archive sync" @252,164 216x32
-              td.tn-wrap "daily 04:15 AM" @704,164 220x32
-              div.tn-heat [img] "12 runs, 6 failed" @1044,176 192x12
-                span.tn-heat-cell.tn-s-bad @1044,176 12x12
-                span.tn-heat-cell.tn-s-bad @1056,176 12x12
-                span.tn-heat-cell.tn-s-ok @1068,176 12x12
-                span.tn-heat-cell.tn-s-bad @1080,176 12x12
-                span.tn-heat-cell.tn-s-ok @1092,176 12x12
-                span.tn-heat-cell.tn-s-ok @1104,176 12x12
-                span.tn-heat-cell.tn-s-warn @1116,176 12x12
-                span.tn-heat-cell.tn-s-bad @1128,176 12x12
-                span.tn-heat-cell.tn-s-ok @1140,176 12x12
-                span.tn-heat-cell.tn-s-ok @1152,176 12x12
-                span.tn-heat-cell.tn-s-bad @1164,176 12x12
-                span.tn-heat-cell.tn-s-bad @1176,176 12x12
-              td.tn-right "4 hr. ago" @1248,164 132x32
-              td.tn-td-go @1380,164 28x32
-                svg.tn-icon @1380,172 16x16
-              td.tn-td-status @224,196 28x32
-                span.tn-dot.tn-s-warn [img] "Warning" @236,212 8x8
-              td.tn-td-title "Media library scan" @252,196 216x32
-              td.tn-wrap "every 2 h" @704,196 220x32
-              div.tn-heat [img] "12 runs, 0 failed" @1044,208 192x12
-                span.tn-heat-cell.tn-s-ok @1044,208 12x12
-                span.tn-heat-cell.tn-s-warn @1056,208 12x12
-                span.tn-heat-cell.tn-s-ok @1068,208 12x12
-                span.tn-heat-cell.tn-s-ok @1080,208 12x12
-                span.tn-heat-cell.tn-s-ok @1092,208 12x12
-                span.tn-heat-cell.tn-s-ok @1104,208 12x12
-                span.tn-heat-cell.tn-s-ok @1116,208 12x12
-                span.tn-heat-cell.tn-s-ok @1128,208 12x12
-                span.tn-heat-cell.tn-s-ok @1140,208 12x12
-                span.tn-heat-cell.tn-s-ok @1152,208 12x12
-                span.tn-heat-cell.tn-s-ok @1164,208 12x12
-                span.tn-heat-cell.tn-s-warn @1176,208 12x12
-              td.tn-right "40 min. ago" @1248,196 132x32
-              td.tn-td-go @1380,196 28x32
-                svg.tn-icon @1380,204 16x16
-              td.tn-td-status @224,228 28x32
-                span.tn-dot.tn-s-pending [img] "Pending" @236,244 8x8
-              td.tn-td-title "Package update check" @252,228 216x32
-              td.tn-wrap "once, 11/10, 12:00 PM" @704,228 220x32
-              div.tn-heat [img] "0 runs, 0 failed" @1044,240 192x12
-                span.tn-heat-cell.tn-heat-none @1044,240 12x12
-                span.tn-heat-cell.tn-heat-none @1056,240 12x12
-                span.tn-heat-cell.tn-heat-none @1068,240 12x12
-                span.tn-heat-cell.tn-heat-none @1080,240 12x12
-                span.tn-heat-cell.tn-heat-none @1092,240 12x12
-                span.tn-heat-cell.tn-heat-none @1104,240 12x12
-                span.tn-heat-cell.tn-heat-none @1116,240 12x12
-                span.tn-heat-cell.tn-heat-none @1128,240 12x12
-                span.tn-heat-cell.tn-heat-none @1140,240 12x12
-                span.tn-heat-cell.tn-heat-none @1152,240 12x12
-                span.tn-heat-cell.tn-heat-none @1164,240 12x12
-                span.tn-heat-cell.tn-heat-none @1176,240 12x12
-              td.tn-right "–" @1248,228 132x32
-              td.tn-td-go @1380,228 28x32
-                svg.tn-icon @1380,236 16x16
-              td.tn-td-status @224,260 28x32
-                span.tn-dot.tn-s-unknown [img] "Unknown" @236,276 8x8
-              td.tn-td-title "DNS reachability" @252,260 216x32
-              td.tn-wrap "every 15 min" @704,260 220x32
-              div.tn-heat [img] "12 runs, 1 failed" @1044,272 192x12
-                span.tn-heat-cell.tn-s-ok @1044,272 12x12
-                span.tn-heat-cell.tn-s-ok @1056,272 12x12
-                span.tn-heat-cell.tn-s-ok @1068,272 12x12
-                span.tn-heat-cell.tn-s-ok @1080,272 12x12
-                span.tn-heat-cell.tn-s-ok @1092,272 12x12
-                span.tn-heat-cell.tn-s-ok @1104,272 12x12
-                span.tn-heat-cell.tn-s-bad @1116,272 12x12
-                span.tn-heat-cell.tn-s-ok @1128,272 12x12
-                span.tn-heat-cell.tn-s-ok @1140,272 12x12
-                span.tn-heat-cell.tn-s-ok @1152,272 12x12
-                span.tn-heat-cell.tn-s-ok @1164,272 12x12
-                span.tn-heat-cell.tn-s-ok @1176,272 12x12
-              td.tn-right "3 hr. ago" @1248,260 132x32
-              td.tn-td-go @1380,260 28x32
-                svg.tn-icon @1380,268 16x16
-              td.tn-td-status @224,292 28x32
-                span.tn-dot.tn-s-ok [img] "OK" @236,308 8x8
-              td.tn-td-title "Photo backup" @252,292 216x32
-              td.tn-wrap "daily 02:30 AM" @704,292 220x32
-              div.tn-heat [img] "12 runs, 1 failed" @1044,304 192x12
-                span.tn-heat-cell.tn-s-ok @1044,304 12x12
-                span.tn-heat-cell.tn-s-bad @1056,304 12x12
-                span.tn-heat-cell.tn-s-ok @1068,304 12x12
-                span.tn-heat-cell.tn-s-ok @1080,304 12x12
-                span.tn-heat-cell.tn-s-ok @1092,304 12x12
-                span.tn-heat-cell.tn-s-ok @1104,304 12x12
-                span.tn-heat-cell.tn-s-ok @1116,304 12x12
-                span.tn-heat-cell.tn-s-ok @1128,304 12x12
-                span.tn-heat-cell.tn-s-ok @1140,304 12x12
-                span.tn-heat-cell.tn-s-ok @1152,304 12x12
-                span.tn-heat-cell.tn-s-ok @1164,304 12x12
-                span.tn-heat-cell.tn-s-ok @1176,304 12x12
-              td.tn-right "6 hr. ago" @1248,292 132x32
-              td.tn-td-go @1380,292 28x32
-                svg.tn-icon @1380,300 16x16
-              td.tn-td-status @224,324 28x32
-                span.tn-dot.tn-s-ok [img] "OK" @236,340 8x8
-              td.tn-td-title "Document backup" @252,324 216x32
-              td.tn-wrap "daily 03:00 AM" @704,324 220x32
-              div.tn-heat [img] "12 runs, 0 failed" @1044,336 192x12
-                span.tn-heat-cell.tn-s-ok @1044,336 12x12
-                span.tn-heat-cell.tn-s-ok @1056,336 12x12
-                span.tn-heat-cell.tn-s-ok @1068,336 12x12
-                span.tn-heat-cell.tn-s-ok @1080,336 12x12
-                span.tn-heat-cell.tn-s-ok @1092,336 12x12
-                span.tn-heat-cell.tn-s-ok @1104,336 12x12
-                span.tn-heat-cell.tn-s-ok @1116,336 12x12
-                span.tn-heat-cell.tn-s-ok @1128,336 12x12
-                span.tn-heat-cell.tn-s-ok @1140,336 12x12
-                span.tn-heat-cell.tn-s-ok @1152,336 12x12
-                span.tn-heat-cell.tn-s-ok @1164,336 12x12
-                span.tn-heat-cell.tn-s-ok @1176,336 12x12
-              td.tn-right "6 hr. ago" @1248,324 132x32
-              td.tn-td-go @1380,324 28x32
-                svg.tn-icon @1380,332 16x16
-              td.tn-td-status @224,356 28x32
-                span.tn-dot.tn-s-ok [img] "OK" @236,372 8x8
-              td.tn-td-title "Wiki database dump" @252,356 216x32
-              td.tn-wrap "daily 01:00 AM" @704,356 220x32
-              div.tn-heat [img] "12 runs, 0 failed" @1044,368 192x12
-                span.tn-heat-cell.tn-s-ok @1044,368 12x12
-                span.tn-heat-cell.tn-s-ok @1056,368 12x12
-                span.tn-heat-cell.tn-s-ok @1068,368 12x12
-                span.tn-heat-cell.tn-s-ok @1080,368 12x12
-                span.tn-heat-cell.tn-s-ok @1092,368 12x12
-                span.tn-heat-cell.tn-s-ok @1104,368 12x12
-                span.tn-heat-cell.tn-s-ok @1116,368 12x12
-                span.tn-heat-cell.tn-s-ok @1128,368 12x12
-                span.tn-heat-cell.tn-s-ok @1140,368 12x12
-                span.tn-heat-cell.tn-s-ok @1152,368 12x12
-                span.tn-heat-cell.tn-s-ok @1164,368 12x12
-                span.tn-heat-cell.tn-s-ok @1176,368 12x12
-              td.tn-right "8 hr. ago" @1248,356 132x32
-              td.tn-td-go @1380,356 28x32
-                svg.tn-icon @1380,364 16x16
-              td.tn-td-status @224,388 28x32
-                span.tn-dot.tn-s-ok [img] "OK" @236,404 8x8
-              td.tn-td-title "Thumbnail generation" @252,388 216x32
-              td.tn-wrap "every 5 min" @704,388 220x32
-              div.tn-heat [img] "12 runs, 0 failed" @1044,400 192x12
-                span.tn-heat-cell.tn-s-ok @1044,400 12x12
-                span.tn-heat-cell.tn-s-ok @1056,400 12x12
-                span.tn-heat-cell.tn-s-ok @1068,400 12x12
-                span.tn-heat-cell.tn-s-ok @1080,400 12x12
-                span.tn-heat-cell.tn-s-ok @1092,400 12x12
-                span.tn-heat-cell.tn-s-ok @1104,400 12x12
-                span.tn-heat-cell.tn-s-ok @1116,400 12x12
-                span.tn-heat-cell.tn-s-ok @1128,400 12x12
-                span.tn-heat-cell.tn-s-ok @1140,400 12x12
-                span.tn-heat-cell.tn-s-ok @1152,400 12x12
-                span.tn-heat-cell.tn-s-ok @1164,400 12x12
-                span.tn-heat-cell.tn-s-ok @1176,400 12x12
-              td.tn-right "2 min. ago" @1248,388 132x32
-              td.tn-td-go @1380,388 28x32
-                svg.tn-icon @1380,396 16x16
-              td.tn-td-status @224,420 28x32
-                span.tn-dot.tn-s-ok [img] "OK" @236,436 8x8
-              td.tn-td-title "Certificate renewal" @252,420 216x32
-              td.tn-wrap "Sun 05:00 AM" @704,420 220x32
-              div.tn-heat [img] "12 runs, 0 failed" @1044,432 192x12
-                span.tn-heat-cell.tn-s-ok @1044,432 12x12
-                span.tn-heat-cell.tn-s-ok @1056,432 12x12
-                span.tn-heat-cell.tn-s-ok @1068,432 12x12
-                span.tn-heat-cell.tn-s-ok @1080,432 12x12
-                span.tn-heat-cell.tn-s-ok @1092,432 12x12
-                span.tn-heat-cell.tn-s-ok @1104,432 12x12
-                span.tn-heat-cell.tn-s-ok @1116,432 12x12
-                span.tn-heat-cell.tn-s-ok @1128,432 12x12
-                span.tn-heat-cell.tn-s-ok @1140,432 12x12
-                span.tn-heat-cell.tn-s-warn @1152,432 12x12
-                span.tn-heat-cell.tn-s-ok @1164,432 12x12
-                span.tn-heat-cell.tn-s-ok @1176,432 12x12
-              td.tn-right "yesterday" @1248,420 132x32
-              td.tn-td-go @1380,420 28x32
-                svg.tn-icon @1380,428 16x16
-              td.tn-td-status @224,452 28x32
-                span.tn-dot.tn-s-ok [img] "OK" @236,468 8x8
-              td.tn-td-title "Log cleanup" @252,452 216x32
-              td.tn-wrap "daily 12:10 AM" @704,452 220x32
-              div.tn-heat [img] "12 runs, 0 failed" @1044,464 192x12
-                span.tn-heat-cell.tn-s-ok @1044,464 12x12
-                span.tn-heat-cell.tn-s-ok @1056,464 12x12
-                span.tn-heat-cell.tn-s-ok @1068,464 12x12
-                span.tn-heat-cell.tn-s-ok @1080,464 12x12
-                span.tn-heat-cell.tn-s-ok @1092,464 12x12
-                span.tn-heat-cell.tn-s-ok @1104,464 12x12
-                span.tn-heat-cell.tn-s-ok @1116,464 12x12
-                span.tn-heat-cell.tn-s-ok @1128,464 12x12
-                span.tn-heat-cell.tn-s-ok @1140,464 12x12
-                span.tn-heat-cell.tn-s-ok @1152,464 12x12
-                span.tn-heat-cell.tn-s-ok @1164,464 12x12
-                span.tn-heat-cell.tn-s-ok @1176,464 12x12
-              td.tn-right "9 hr. ago" @1248,452 132x32
-              td.tn-td-go @1380,452 28x32
-                svg.tn-icon @1380,460 16x16
-              td.tn-td-status @224,484 28x32
-                span.tn-dot.tn-s-ok [img] "OK" @236,500 8x8
-              td.tn-td-title "Disk SMART check" @252,484 216x32
-              td.tn-wrap "Mon 06:00 AM" @704,484 220x32
-              div.tn-heat [img] "12 runs, 1 failed" @1044,496 192x12
-                span.tn-heat-cell.tn-s-ok @1044,496 12x12
-                span.tn-heat-cell.tn-s-ok @1056,496 12x12
-                span.tn-heat-cell.tn-s-ok @1068,496 12x12
-                span.tn-heat-cell.tn-s-ok @1080,496 12x12
-                span.tn-heat-cell.tn-s-ok @1092,496 12x12
-                span.tn-heat-cell.tn-s-ok @1104,496 12x12
-                span.tn-heat-cell.tn-s-ok @1116,496 12x12
-                span.tn-heat-cell.tn-s-ok @1128,496 12x12
-                span.tn-heat-cell.tn-s-ok @1140,496 12x12
-                span.tn-heat-cell.tn-s-ok @1152,496 12x12
-                span.tn-heat-cell.tn-s-ok @1164,496 12x12
-                span.tn-heat-cell.tn-s-bad @1176,496 12x12
-              td.tn-right "5 days ago" @1248,484 132x32
-              td.tn-td-go @1380,484 28x32
-                svg.tn-icon @1380,492 16x16
-              td.tn-td-status @224,516 28x32
-                span.tn-dot.tn-s-off [img] "Off" @236,532 8x8
-              td.tn-td-title "Mirror repos" @252,516 216x32
-              td.tn-wrap "Disabled" @704,516 220x32
-              div.tn-heat [img] "12 runs, 2 failed" @1044,528 192x12
-                span.tn-heat-cell.tn-s-ok @1044,528 12x12
-                span.tn-heat-cell.tn-s-ok @1056,528 12x12
-                span.tn-heat-cell.tn-s-bad @1068,528 12x12
-                span.tn-heat-cell.tn-s-ok @1080,528 12x12
-                span.tn-heat-cell.tn-s-ok @1092,528 12x12
-                span.tn-heat-cell.tn-s-ok @1104,528 12x12
-                span.tn-heat-cell.tn-s-ok @1116,528 12x12
-                span.tn-heat-cell.tn-s-ok @1128,528 12x12
-                span.tn-heat-cell.tn-s-ok @1140,528 12x12
-                span.tn-heat-cell.tn-s-bad @1152,528 12x12
-                span.tn-heat-cell.tn-s-warn @1164,528 12x12
-                span.tn-heat-cell.tn-s-ok @1176,528 12x12
-              td.tn-right "21 days ago" @1248,516 132x32
-              td.tn-td-go @1380,516 28x32
-                svg.tn-icon @1380,524 16x16
+    main.tn-content @208,44 1216x516
+      div.tn-filterbar.is-main @224,44 1184x68
+        div.tn-filter-row @224,52 1184x28
+          label.tn-search @224,52 1100x28
+            svg.tn-icon @232,60 16x16
+            input.tn-input "Search jobs …" @224,52 1100x28
+          button.tn-btn.tn-btn-default @1332,52 76x28
+            svg.tn-icon @1344,60 16x16
+        div.tn-filter-row2 @224,88 1184x16
+          div.tn-filter-info "12 of 12" @1360,88 48x16
+      section.tn-card.tn-card-flush.is-pulled @224,112 1184x416
+        div.tn-card-body @224,112 1184x416
+          div.tn-table-wrap.tn-table-click @224,112 1184x416
+            table.tn-table @224,112 1184x416
+              th.tn-td-status "Status" @224,112 28x32
+              th @252,112 216x32
+                button.tn-th-btn @264,112 48x32
+                  span.tn-sort @304,128 12x0
+              th @468,112 104x32
+                button.tn-th-btn @480,112 44x32
+                  span.tn-sort @512,128 12x0
+              th @568,112 136x32
+                button.tn-th-btn @580,112 44x32
+                  span.tn-sort @616,128 12x0
+              th "Schedule" @704,112 220x32
+              th.is-sorted {sort=ascending} @924,112 108x32
+                button.tn-th-btn @936,112 52x32
+                  span.tn-sort @976,124 12x12
+                    svg.tn-icon @976,124 12x12
+              th "Latest runs" @1032,112 216x32
+              th.tn-right @1248,112 132x32
+                button.tn-th-btn @1304,112 64x32
+                  span.tn-sort @1304,128 12x0
+              th.tn-td-go @1380,112 28x32
+              td.tn-td-status @224,144 28x32
+                span.tn-dot.tn-s-bad [img] "Error" @236,156 8x8
+              td.tn-td-title "Offsite archive sync" @252,144 216x32
+              td.tn-wrap "daily 04:15 AM" @704,144 220x32
+              div.tn-heat [img] "12 runs, 6 failed" @1044,156 192x12
+                span.tn-heat-cell.tn-s-bad @1044,156 12x12
+                span.tn-heat-cell.tn-s-bad @1056,156 12x12
+                span.tn-heat-cell.tn-s-ok @1068,156 12x12
+                span.tn-heat-cell.tn-s-bad @1080,156 12x12
+                span.tn-heat-cell.tn-s-ok @1092,156 12x12
+                span.tn-heat-cell.tn-s-ok @1104,156 12x12
+                span.tn-heat-cell.tn-s-warn @1116,156 12x12
+                span.tn-heat-cell.tn-s-bad @1128,156 12x12
+                span.tn-heat-cell.tn-s-ok @1140,156 12x12
+                span.tn-heat-cell.tn-s-ok @1152,156 12x12
+                span.tn-heat-cell.tn-s-bad @1164,156 12x12
+                span.tn-heat-cell.tn-s-bad @1176,156 12x12
+              td.tn-right "4 hr. ago" @1248,144 132x32
+              td.tn-td-go @1380,144 28x32
+                svg.tn-icon @1380,152 16x16
+              td.tn-td-status @224,176 28x32
+                span.tn-dot.tn-s-warn [img] "Warning" @236,188 8x8
+              td.tn-td-title "Media library scan" @252,176 216x32
+              td.tn-wrap "every 2 h" @704,176 220x32
+              div.tn-heat [img] "12 runs, 0 failed" @1044,188 192x12
+                span.tn-heat-cell.tn-s-ok @1044,188 12x12
+                span.tn-heat-cell.tn-s-warn @1056,188 12x12
+                span.tn-heat-cell.tn-s-ok @1068,188 12x12
+                span.tn-heat-cell.tn-s-ok @1080,188 12x12
+                span.tn-heat-cell.tn-s-ok @1092,188 12x12
+                span.tn-heat-cell.tn-s-ok @1104,188 12x12
+                span.tn-heat-cell.tn-s-ok @1116,188 12x12
+                span.tn-heat-cell.tn-s-ok @1128,188 12x12
+                span.tn-heat-cell.tn-s-ok @1140,188 12x12
+                span.tn-heat-cell.tn-s-ok @1152,188 12x12
+                span.tn-heat-cell.tn-s-ok @1164,188 12x12
+                span.tn-heat-cell.tn-s-warn @1176,188 12x12
+              td.tn-right "40 min. ago" @1248,176 132x32
+              td.tn-td-go @1380,176 28x32
+                svg.tn-icon @1380,184 16x16
+              td.tn-td-status @224,208 28x32
+                span.tn-dot.tn-s-pending [img] "Pending" @236,220 8x8
+              td.tn-td-title "Package update check" @252,208 216x32
+              td.tn-wrap "once, 11/10, 12:00 PM" @704,208 220x32
+              div.tn-heat [img] "0 runs, 0 failed" @1044,220 192x12
+                span.tn-heat-cell.tn-heat-none @1044,220 12x12
+                span.tn-heat-cell.tn-heat-none @1056,220 12x12
+                span.tn-heat-cell.tn-heat-none @1068,220 12x12
+                span.tn-heat-cell.tn-heat-none @1080,220 12x12
+                span.tn-heat-cell.tn-heat-none @1092,220 12x12
+                span.tn-heat-cell.tn-heat-none @1104,220 12x12
+                span.tn-heat-cell.tn-heat-none @1116,220 12x12
+                span.tn-heat-cell.tn-heat-none @1128,220 12x12
+                span.tn-heat-cell.tn-heat-none @1140,220 12x12
+                span.tn-heat-cell.tn-heat-none @1152,220 12x12
+                span.tn-heat-cell.tn-heat-none @1164,220 12x12
+                span.tn-heat-cell.tn-heat-none @1176,220 12x12
+              td.tn-right "–" @1248,208 132x32
+              td.tn-td-go @1380,208 28x32
+                svg.tn-icon @1380,216 16x16
+              td.tn-td-status @224,240 28x32
+                span.tn-dot.tn-s-unknown [img] "Unknown" @236,252 8x8
+              td.tn-td-title "DNS reachability" @252,240 216x32
+              td.tn-wrap "every 15 min" @704,240 220x32
+              div.tn-heat [img] "12 runs, 1 failed" @1044,252 192x12
+                span.tn-heat-cell.tn-s-ok @1044,252 12x12
+                span.tn-heat-cell.tn-s-ok @1056,252 12x12
+                span.tn-heat-cell.tn-s-ok @1068,252 12x12
+                span.tn-heat-cell.tn-s-ok @1080,252 12x12
+                span.tn-heat-cell.tn-s-ok @1092,252 12x12
+                span.tn-heat-cell.tn-s-ok @1104,252 12x12
+                span.tn-heat-cell.tn-s-bad @1116,252 12x12
+                span.tn-heat-cell.tn-s-ok @1128,252 12x12
+                span.tn-heat-cell.tn-s-ok @1140,252 12x12
+                span.tn-heat-cell.tn-s-ok @1152,252 12x12
+                span.tn-heat-cell.tn-s-ok @1164,252 12x12
+                span.tn-heat-cell.tn-s-ok @1176,252 12x12
+              td.tn-right "3 hr. ago" @1248,240 132x32
+              td.tn-td-go @1380,240 28x32
+                svg.tn-icon @1380,248 16x16
+              td.tn-td-status @224,272 28x32
+                span.tn-dot.tn-s-ok [img] "OK" @236,284 8x8
+              td.tn-td-title "Photo backup" @252,272 216x32
+              td.tn-wrap "daily 02:30 AM" @704,272 220x32
+              div.tn-heat [img] "12 runs, 1 failed" @1044,284 192x12
+                span.tn-heat-cell.tn-s-ok @1044,284 12x12
+                span.tn-heat-cell.tn-s-bad @1056,284 12x12
+                span.tn-heat-cell.tn-s-ok @1068,284 12x12
+                span.tn-heat-cell.tn-s-ok @1080,284 12x12
+                span.tn-heat-cell.tn-s-ok @1092,284 12x12
+                span.tn-heat-cell.tn-s-ok @1104,284 12x12
+                span.tn-heat-cell.tn-s-ok @1116,284 12x12
+                span.tn-heat-cell.tn-s-ok @1128,284 12x12
+                span.tn-heat-cell.tn-s-ok @1140,284 12x12
+                span.tn-heat-cell.tn-s-ok @1152,284 12x12
+                span.tn-heat-cell.tn-s-ok @1164,284 12x12
+                span.tn-heat-cell.tn-s-ok @1176,284 12x12
+              td.tn-right "6 hr. ago" @1248,272 132x32
+              td.tn-td-go @1380,272 28x32
+                svg.tn-icon @1380,280 16x16
+              td.tn-td-status @224,304 28x32
+                span.tn-dot.tn-s-ok [img] "OK" @236,316 8x8
+              td.tn-td-title "Document backup" @252,304 216x32
+              td.tn-wrap "daily 03:00 AM" @704,304 220x32
+              div.tn-heat [img] "12 runs, 0 failed" @1044,316 192x12
+                span.tn-heat-cell.tn-s-ok @1044,316 12x12
+                span.tn-heat-cell.tn-s-ok @1056,316 12x12
+                span.tn-heat-cell.tn-s-ok @1068,316 12x12
+                span.tn-heat-cell.tn-s-ok @1080,316 12x12
+                span.tn-heat-cell.tn-s-ok @1092,316 12x12
+                span.tn-heat-cell.tn-s-ok @1104,316 12x12
+                span.tn-heat-cell.tn-s-ok @1116,316 12x12
+                span.tn-heat-cell.tn-s-ok @1128,316 12x12
+                span.tn-heat-cell.tn-s-ok @1140,316 12x12
+                span.tn-heat-cell.tn-s-ok @1152,316 12x12
+                span.tn-heat-cell.tn-s-ok @1164,316 12x12
+                span.tn-heat-cell.tn-s-ok @1176,316 12x12
+              td.tn-right "6 hr. ago" @1248,304 132x32
+              td.tn-td-go @1380,304 28x32
+                svg.tn-icon @1380,312 16x16
+              td.tn-td-status @224,336 28x32
+                span.tn-dot.tn-s-ok [img] "OK" @236,348 8x8
+              td.tn-td-title "Wiki database dump" @252,336 216x32
+              td.tn-wrap "daily 01:00 AM" @704,336 220x32
+              div.tn-heat [img] "12 runs, 0 failed" @1044,348 192x12
+                span.tn-heat-cell.tn-s-ok @1044,348 12x12
+                span.tn-heat-cell.tn-s-ok @1056,348 12x12
+                span.tn-heat-cell.tn-s-ok @1068,348 12x12
+                span.tn-heat-cell.tn-s-ok @1080,348 12x12
+                span.tn-heat-cell.tn-s-ok @1092,348 12x12
+                span.tn-heat-cell.tn-s-ok @1104,348 12x12
+                span.tn-heat-cell.tn-s-ok @1116,348 12x12
+                span.tn-heat-cell.tn-s-ok @1128,348 12x12
+                span.tn-heat-cell.tn-s-ok @1140,348 12x12
+                span.tn-heat-cell.tn-s-ok @1152,348 12x12
+                span.tn-heat-cell.tn-s-ok @1164,348 12x12
+                span.tn-heat-cell.tn-s-ok @1176,348 12x12
+              td.tn-right "8 hr. ago" @1248,336 132x32
+              td.tn-td-go @1380,336 28x32
+                svg.tn-icon @1380,344 16x16
+              td.tn-td-status @224,368 28x32
+                span.tn-dot.tn-s-ok [img] "OK" @236,380 8x8
+              td.tn-td-title "Thumbnail generation" @252,368 216x32
+              td.tn-wrap "every 5 min" @704,368 220x32
+              div.tn-heat [img] "12 runs, 0 failed" @1044,380 192x12
+                span.tn-heat-cell.tn-s-ok @1044,380 12x12
+                span.tn-heat-cell.tn-s-ok @1056,380 12x12
+                span.tn-heat-cell.tn-s-ok @1068,380 12x12
+                span.tn-heat-cell.tn-s-ok @1080,380 12x12
+                span.tn-heat-cell.tn-s-ok @1092,380 12x12
+                span.tn-heat-cell.tn-s-ok @1104,380 12x12
+                span.tn-heat-cell.tn-s-ok @1116,380 12x12
+                span.tn-heat-cell.tn-s-ok @1128,380 12x12
+                span.tn-heat-cell.tn-s-ok @1140,380 12x12
+                span.tn-heat-cell.tn-s-ok @1152,380 12x12
+                span.tn-heat-cell.tn-s-ok @1164,380 12x12
+                span.tn-heat-cell.tn-s-ok @1176,380 12x12
+              td.tn-right "2 min. ago" @1248,368 132x32
+              td.tn-td-go @1380,368 28x32
+                svg.tn-icon @1380,376 16x16
+              td.tn-td-status @224,400 28x32
+                span.tn-dot.tn-s-ok [img] "OK" @236,412 8x8
+              td.tn-td-title "Certificate renewal" @252,400 216x32
+              td.tn-wrap "Sun 05:00 AM" @704,400 220x32
+              div.tn-heat [img] "12 runs, 0 failed" @1044,412 192x12
+                span.tn-heat-cell.tn-s-ok @1044,412 12x12
+                span.tn-heat-cell.tn-s-ok @1056,412 12x12
+                span.tn-heat-cell.tn-s-ok @1068,412 12x12
+                span.tn-heat-cell.tn-s-ok @1080,412 12x12
+                span.tn-heat-cell.tn-s-ok @1092,412 12x12
+                span.tn-heat-cell.tn-s-ok @1104,412 12x12
+                span.tn-heat-cell.tn-s-ok @1116,412 12x12
+                span.tn-heat-cell.tn-s-ok @1128,412 12x12
+                span.tn-heat-cell.tn-s-ok @1140,412 12x12
+                span.tn-heat-cell.tn-s-warn @1152,412 12x12
+                span.tn-heat-cell.tn-s-ok @1164,412 12x12
+                span.tn-heat-cell.tn-s-ok @1176,412 12x12
+              td.tn-right "yesterday" @1248,400 132x32
+              td.tn-td-go @1380,400 28x32
+                svg.tn-icon @1380,408 16x16
+              td.tn-td-status @224,432 28x32
+                span.tn-dot.tn-s-ok [img] "OK" @236,444 8x8
+              td.tn-td-title "Log cleanup" @252,432 216x32
+              td.tn-wrap "daily 12:10 AM" @704,432 220x32
+              div.tn-heat [img] "12 runs, 0 failed" @1044,444 192x12
+                span.tn-heat-cell.tn-s-ok @1044,444 12x12
+                span.tn-heat-cell.tn-s-ok @1056,444 12x12
+                span.tn-heat-cell.tn-s-ok @1068,444 12x12
+                span.tn-heat-cell.tn-s-ok @1080,444 12x12
+                span.tn-heat-cell.tn-s-ok @1092,444 12x12
+                span.tn-heat-cell.tn-s-ok @1104,444 12x12
+                span.tn-heat-cell.tn-s-ok @1116,444 12x12
+                span.tn-heat-cell.tn-s-ok @1128,444 12x12
+                span.tn-heat-cell.tn-s-ok @1140,444 12x12
+                span.tn-heat-cell.tn-s-ok @1152,444 12x12
+                span.tn-heat-cell.tn-s-ok @1164,444 12x12
+                span.tn-heat-cell.tn-s-ok @1176,444 12x12
+              td.tn-right "9 hr. ago" @1248,432 132x32
+              td.tn-td-go @1380,432 28x32
+                svg.tn-icon @1380,440 16x16
+              td.tn-td-status @224,464 28x32
+                span.tn-dot.tn-s-ok [img] "OK" @236,476 8x8
+              td.tn-td-title "Disk SMART check" @252,464 216x32
+              td.tn-wrap "Mon 06:00 AM" @704,464 220x32
+              div.tn-heat [img] "12 runs, 1 failed" @1044,476 192x12
+                span.tn-heat-cell.tn-s-ok @1044,476 12x12
+                span.tn-heat-cell.tn-s-ok @1056,476 12x12
+                span.tn-heat-cell.tn-s-ok @1068,476 12x12
+                span.tn-heat-cell.tn-s-ok @1080,476 12x12
+                span.tn-heat-cell.tn-s-ok @1092,476 12x12
+                span.tn-heat-cell.tn-s-ok @1104,476 12x12
+                span.tn-heat-cell.tn-s-ok @1116,476 12x12
+                span.tn-heat-cell.tn-s-ok @1128,476 12x12
+                span.tn-heat-cell.tn-s-ok @1140,476 12x12
+                span.tn-heat-cell.tn-s-ok @1152,476 12x12
+                span.tn-heat-cell.tn-s-ok @1164,476 12x12
+                span.tn-heat-cell.tn-s-bad @1176,476 12x12
+              td.tn-right "5 days ago" @1248,464 132x32
+              td.tn-td-go @1380,464 28x32
+                svg.tn-icon @1380,472 16x16
+              td.tn-td-status @224,496 28x32
+                span.tn-dot.tn-s-off [img] "Off" @236,508 8x8
+              td.tn-td-title "Mirror repos" @252,496 216x32
+              td.tn-wrap "Disabled" @704,496 220x32
+              div.tn-heat [img] "12 runs, 2 failed" @1044,508 192x12
+                span.tn-heat-cell.tn-s-ok @1044,508 12x12
+                span.tn-heat-cell.tn-s-ok @1056,508 12x12
+                span.tn-heat-cell.tn-s-bad @1068,508 12x12
+                span.tn-heat-cell.tn-s-ok @1080,508 12x12
+                span.tn-heat-cell.tn-s-ok @1092,508 12x12
+                span.tn-heat-cell.tn-s-ok @1104,508 12x12
+                span.tn-heat-cell.tn-s-ok @1116,508 12x12
+                span.tn-heat-cell.tn-s-ok @1128,508 12x12
+                span.tn-heat-cell.tn-s-ok @1140,508 12x12
+                span.tn-heat-cell.tn-s-bad @1152,508 12x12
+                span.tn-heat-cell.tn-s-warn @1164,508 12x12
+                span.tn-heat-cell.tn-s-ok @1176,508 12x12
+              td.tn-right "21 days ago" @1248,496 132x32
+              td.tn-td-go @1380,496 28x32
+                svg.tn-icon @1380,504 16x16
