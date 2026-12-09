@@ -1,5 +1,5 @@
 # gallery #/media · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x6948
+div.tn-app @0,0 1424x7280
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 176x44
       div.tn-brand @16,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 1424x6948
         svg.tn-icon @16,812 16x16
         span.tn-ellipsis "Buy a switch" @40,812 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x6948
+  div.tn-main @208,0 1216x7280
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -99,7 +99,7 @@ div.tn-app @0,0 1424x6948
         label.tn-search.tn-gs-field @1152,8 260x28
           svg.tn-icon @1160,12 16x16
           input.tn-input [combobox] {expanded=false} "Search the shelf" @1152,8 260x28
-    main.tn-content @208,44 1216x6904
+    main.tn-content @208,44 1216x7236
       section.tn-section.tn-mrail.tn-mrail-bleed @224,60 1184x304
         header.tn-section-head @224,60 1184x28
           h2.tn-section-title @228,64 1112x16
@@ -990,40 +990,88 @@ div.tn-app @0,0 1424x6948
               h2.tn-section-title "Empty row" @240,5688 1156x16
             div.tn-empty.tn-empty-compact @236,5716 1160x60
               div.tn-empty-title "Nothing here yet" @764,5736 104x20
-      div.tn-stack @224,5900 1184x396
-        section.tn-hero.tn-hero-bleed @224,5900 1184x396
-          div.tn-hero-in @224,5900 1184x396
-            button.tn-hero-media.tn-hero-btn "Show photos" @224,5900 1184x396
-              img.tn-hero-img @224,5900 1184x396
-            div.tn-hero-text @224,5900 1184x396
-              div.tn-hero-head @248,6120 1136x68
-                span.tn-hero-kicker "Basement" @248,6120 56x16
-                h2.tn-hero-title "Storeroom NAS" @248,6140 192x28
-                span.tn-hero-sub "Four bays, 16 TB" @248,6172 96x16
-              div.tn-hero-body @248,6196 1136x80
-                span.tn-tags @248,6196 156x20
-                  span.tn-tag.tn-tag-pink "Storage" @248,6196 52x20
-                  span.tn-tag.tn-tag-purple "Rack 2" @304,6196 48x20
-                  span.tn-badge.tn-badge-ok "Online" @356,6196 44x20
-                div.tn-toolrow @248,6248 232x28
-                  button.tn-btn.tn-btn-primary @248,6248 96x28
-                  button.tn-btn.tn-btn-default @352,6248 128x28
-                    svg.tn-icon @368,6256 16x16
-      section.tn-card @224,6316 1184x600
-        header.tn-card-head @224,6316 1184x40
-          div.tn-card-heading @236,6328 1160x20
-            h3.tn-card-title "hero()" @236,6328 1160x20
-        div.tn-card-body @224,6356 1184x556
-          section.tn-hero.is-empty @236,6368 376x212
-            div.tn-hero-in @236,6368 376x212
-              div.tn-hero-media @236,6368 376x212
-          section.tn-hero.is-empty @628,6368 376x240
-            div.tn-hero-in @628,6368 376x240
-              button.tn-hero-media.tn-hero-btn.is-empty "Show photos" @628,6368 376x212
-          section.tn-hero @1020,6368 376x276
-            div.tn-hero-in @1020,6368 376x276
-              button.tn-hero-media.tn-hero-btn "Open device page" @1020,6368 376x212
-                img.tn-hero-img @1020,6368 376x212
-          div.tn-toolrow @236,6680 1160x28
-            button.tn-btn.tn-btn-default @236,6680 180x28
-            button.tn-btn.tn-btn-default @424,6680 196x28
+      section.tn-card @224,5900 1184x312
+        header.tn-card-head @224,5904 1184x40
+          div.tn-card-heading @236,5912 1160x20
+            h3.tn-card-title "imageStrip()" @236,5912 1160x20
+        div.tn-card-body @224,5944 1184x268
+          div.tn-imgstrip-wrap @236,5956 1160x144
+            span.tn-imgstrip-nav @1336,5956 60x28
+              button.tn-iconbtn "Previous in Devices" @1336,5956 28x28
+                svg.tn-icon @1344,5960 16x16
+              button.tn-iconbtn "Next in Devices" @1368,5956 28x28
+                svg.tn-icon @1376,5960 16x16
+            ul.tn-imgstrip [list] "Devices" @236,5988 1160x112
+              li.tn-imgstrip-item @240,5988 128x96
+                button.tn-imgstrip-btn "Garage camera, image 1 of 12" @240,5988 128x96
+                  img.tn-imgstrip-img @240,5992 128x96
+              li.tn-imgstrip-item @376,5988 128x96
+                button.tn-imgstrip-btn "Hall thermostat, image 2 of 12" @376,5988 128x96
+                  img.tn-imgstrip-img @376,5992 128x96
+              li.tn-imgstrip-item @512,5988 128x96
+                button.tn-imgstrip-btn "Kitchen speaker, image 3 of 12" @512,5988 128x96
+                  img.tn-imgstrip-img @512,5992 128x96
+              li.tn-imgstrip-item @648,5988 128x96
+                button.tn-imgstrip-btn "Storeroom NAS, image 4 of 12" @648,5988 128x96
+                  img.tn-imgstrip-img @648,5992 128x96
+              li.tn-imgstrip-item @784,5988 128x96
+                button.tn-imgstrip-btn "Garden light, image 5 of 12" @784,5988 128x96
+                  img.tn-imgstrip-img @784,5992 128x96
+              li.tn-imgstrip-item @920,5988 128x96
+                button.tn-imgstrip-btn "Office printer, image 6 of 12" @920,5988 128x96
+                  img.tn-imgstrip-img @920,5992 128x96
+              li.tn-imgstrip-item @1056,5988 128x96
+                button.tn-imgstrip-btn "Garage camera, image 7 of 12" @1056,5988 128x96
+                  img.tn-imgstrip-img @1056,5992 128x96
+              li.tn-imgstrip-item @1192,5988 128x96
+                button.tn-imgstrip-btn "Hall thermostat, image 8 of 12" @1192,5988 128x96
+                  img.tn-imgstrip-img @1192,5992 128x96
+              li.tn-imgstrip-item @1328,5988 128x96
+                button.tn-imgstrip-btn "Kitchen speaker, image 9 of 12" @1328,5988 128x96
+                  img.tn-imgstrip-img @1328,5992 128x96
+              li.tn-imgstrip-item @1464,5988 128x96
+                button.tn-imgstrip-btn "Storeroom NAS, image 10 of 12" @1464,5988 128x96
+                  img.tn-imgstrip-img @1464,5992 128x96
+              li.tn-imgstrip-item @1600,5988 128x96
+                button.tn-imgstrip-btn "Garden light, image 11 of 12" @1600,5988 128x96
+                  img.tn-imgstrip-img @1600,5992 128x96
+              li.tn-imgstrip-item @1736,5988 128x96
+                button.tn-imgstrip-btn "Office printer, image 12 of 12" @1736,5988 128x96
+                  img.tn-imgstrip-img @1736,5992 128x96
+      div.tn-stack @224,6232 1184x396
+        section.tn-hero.tn-hero-bleed @224,6232 1184x396
+          div.tn-hero-in @224,6232 1184x396
+            button.tn-hero-media.tn-hero-btn "Show photos" @224,6232 1184x396
+              img.tn-hero-img @224,6232 1184x396
+            div.tn-hero-text @224,6232 1184x396
+              div.tn-hero-head @248,6452 1136x68
+                span.tn-hero-kicker "Basement" @248,6452 56x16
+                h2.tn-hero-title "Storeroom NAS" @248,6472 192x28
+                span.tn-hero-sub "Four bays, 16 TB" @248,6504 96x16
+              div.tn-hero-body @248,6528 1136x80
+                span.tn-tags @248,6528 156x20
+                  span.tn-tag.tn-tag-pink "Storage" @248,6528 52x20
+                  span.tn-tag.tn-tag-purple "Rack 2" @304,6528 48x20
+                  span.tn-badge.tn-badge-ok "Online" @356,6528 44x20
+                div.tn-toolrow @248,6580 232x28
+                  button.tn-btn.tn-btn-primary @248,6580 96x28
+                  button.tn-btn.tn-btn-default @352,6580 128x28
+                    svg.tn-icon @368,6584 16x16
+      section.tn-card @224,6648 1184x600
+        header.tn-card-head @224,6648 1184x40
+          div.tn-card-heading @236,6660 1160x20
+            h3.tn-card-title "hero()" @236,6660 1160x20
+        div.tn-card-body @224,6688 1184x556
+          section.tn-hero.is-empty @236,6700 376x212
+            div.tn-hero-in @236,6700 376x212
+              div.tn-hero-media @236,6700 376x212
+          section.tn-hero.is-empty @628,6700 376x240
+            div.tn-hero-in @628,6700 376x240
+              button.tn-hero-media.tn-hero-btn.is-empty "Show photos" @628,6700 376x212
+          section.tn-hero @1020,6700 376x276
+            div.tn-hero-in @1020,6700 376x276
+              button.tn-hero-media.tn-hero-btn "Open device page" @1020,6700 376x212
+                img.tn-hero-img @1020,6700 376x212
+          div.tn-toolrow @236,7012 1160x28
+            button.tn-btn.tn-btn-default @236,7012 180x28
+            button.tn-btn.tn-btn-default @424,7012 196x28
