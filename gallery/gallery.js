@@ -5,7 +5,7 @@ import {
   h, icon, ICON_NAMES, createApp, dataSource, statusDot, badge, button, iconButton, toggleButton, card, section, statTile, keyFigures, progress, lineChart,
   metricRow, mediaRow, list, growList, table, filterBar, tableHead, matchFilters, kv, facts, banner, empty, error, loading, tiles, toolbarRow, tag, tags, CATEGORY_COLORS, categoryColor,
   mediaGrid, menu, confirm, segmented, toggle, tooltip, breakable,
-  cols, stack, sparkline, GO_ICONS, goMark, openSheet, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
+  cols, stack, sparkline, GO_ICONS, goMark, openSheet, backLayer, imageStrip, openImageViewer, normalizeImages, markdown, INFO_MAX, infoButton, fmtBytes, fmtDuration, fmtAgo, fmtNum, fmtPct, fmtWhen, matchQuery, sortRows, STATUS_TEXT, toast, getLocale,
 } from '../js/tarn.js';
 import { viewControls, viewFeedback, viewShell, viewCharts, viewThemes, viewTabsInView, NOTIF_EVENTS } from './gallery2.js';
 import { VERSION } from '../js/version.js';
@@ -768,7 +768,19 @@ openImageViewer(images, { index: 2, onClose: (reason, index) => … })   // caro
       stage(button('Open sheet', { onClick: () => { const sh = openSheet({ title: 'Example sheet', sub: 'Phone: swipe down closes; wider: panel from the right', body: [kv([['Width', '< 700 px bottom sheet'], ['otherwise', 'panel from the right']]), loading({ rows: 8 })], footer: [button('Close', { variant: 'primary', onClick: () => sh.close() })] }); } }),
         // 0.34: three long buttons in the foot – on a phone they wrap onto two rows that fill the width
         button('Sheet with three long buttons', { onClick: () => { const sh = openSheet({ title: 'Cancel the job?', body: [kv([['Job', 'Replace release'], ['Torrents', '3, one still under H&R']])], footer: [button('Keep the job running', { onClick: () => sh.close() }), button('Cancel, keep the torrents', { onClick: () => sh.close() }), button('Cancel and remove everything', { variant: 'danger', onClick: () => sh.close() })] }); } }))),
+    demo('A board\'s own layer: backLayer(close)', `const release = backLayer(() => hide());   // Back (browser, phone) closes it first\nclose button: release(); hide();          // closed another way: give the level back`, ownLayerDemo()),
   ];
+}
+
+/* 0.38.1: a layer the board draws itself (e.g. a map's three-step sheet) takes one Back level like a sheet: Back closes it first */
+function ownLayerDemo() {
+  let release = null;
+  const panel = banner('An own layer is open. Back closes it.', { tone: 'info' });
+  panel.hidden = true;
+  const hide = () => { panel.hidden = true; };
+  const open = () => { if (!panel.hidden) return; panel.hidden = false; release = backLayer(() => { release = null; hide(); }); };
+  const close = () => { if (release) release(); release = null; hide(); };
+  return stage(toolbarRow(button('Open own layer', { onClick: open }), button('Close it', { onClick: close })), panel);
 }
 
 /* a download's detail (0.22): key figures on top, the progress, the history with the forecast from now to the end, then the facts */

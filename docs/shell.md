@@ -105,7 +105,8 @@ source.start();
 
 | Call | Does |
 |---|---|
-| `app.go(view, { open?, params? })` | navigates (`#/view?open=id`); same view with other `params` replaces the entry |
+| `app.go(view, { open?, params?, replace? })` | navigates (`#/view?open=id`); same view with other `params` replaces the entry; `replace: true` (0.38.1) lets a [subpage](#subpages) take the place of the subpage on top instead of stacking on it (another season of the same series): Back skips the one it replaced |
+| `app.back()` | (0.38.1) what the toolbar's Back does: on a subpage the page below as it was left, elsewhere one step back – a form page after Save or Delete |
 | `app.open(id)` | opens the detail of `id` in the current view |
 | `app.closeDetail()` | closes the detail |
 | `app.refresh()` | redraws the current view and detail |
@@ -219,6 +220,10 @@ the user visited:
   is promised for it.
 - Sheets and dialogs take a history entry only inside a `createApp()` page; on a plain page (core only) they take none. `openSheet({ back: false })`
   opts a sheet out; its `onClose` reason for Back is `'back'`.
+- **A layer the board draws itself** (0.38.1; e.g. a map's three-step sheet that is a board block) takes the same level: `const release =
+  backLayer(() => hide())` when it opens – Back calls the function and closes only that layer –, and `release()` when it closes another way (its ✕,
+  a swipe). A board never pushes history entries of its own: the shell's model would not know them and Back would leave the view instead. A route
+  change (another view, other parameters) closes open layers, so set the parameters first and open the layer after. Gallery: “A board's own layer”.
 - `back: 'history'` keeps the behaviour before 0.6.0: every view change and every detail is its own entry.
 
 The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.test.mjs`); verify drives the real history in its overlay scenarios

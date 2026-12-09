@@ -50,14 +50,16 @@ export function stackFor(route, defaultView, base, { build = buildHash, parse = 
  * The entries for a subpage. It sits on what the history holds now (`prev`, the model; its layers close): the page it was opened from, a detail
  * open there included, stays below it. The same page already in the stack (same path, other query: a tab of it, or a link back to it) is returned
  * to – the entries above it go. With nothing below (a deep link, a reload without state) the origin is `parent` (default: the default view),
- * marked `from` so the shell may correct it once the data says better.
+ * marked `from` so the shell may correct it once the data says better. `replace` (0.38.1): the new subpage takes the place of the subpage on top
+ * (a season of the same series, another variant of the same thing) instead of stacking on it – Back skips the one it replaced.
  * @param {Route} route
  * @param {string} defaultView
  * @param {Entry[]} prev
- * @param {HashFns & { parent?: string }} [o]
+ * @param {HashFns & { parent?: string, replace?: boolean }} [o]
  * @returns {Entry[]}
  */
-export function subStackFor(route, defaultView, prev, { parent = defaultView, build = buildHash, parse = (h) => parseHash(h, defaultView) } = {}) {
+export function subStackFor(route, defaultView, prev, { parent = defaultView, build = buildHash, parse = (h) => parseHash(h, defaultView), replace = false } = {}) {
+  if (replace) prev = pageBack(prev, parse) || prev;
   const { open, ...rest } = route.params;
   /** @type {Entry} */
   const own = { hash: build(route.view, rest), sub: true };

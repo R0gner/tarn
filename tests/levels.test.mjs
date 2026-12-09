@@ -114,6 +114,19 @@ test('subStackFor: a subpage from a subpage stacks; the same page again is retur
   assert.equal(sub(r('host', { id: 'a' }), below)[1].y, 640);
 });
 
+test('subStackFor replace (0.38.1): the new subpage takes the place of the one on top; Back skips it; below a view it stacks as usual', () => {
+  let st = sub(r('host', { id: 'a' }), stackFor(r('hosts'), D, undefined, fns));
+  st = subStackFor(r('host', { id: 'b' }), D, st, { ...fns, replace: true });       // a sibling (another season): replaces a
+  assert.deepEqual(hashes(st), ['#/overview', '#/hosts', '#/hosts/b']);
+  assert.equal(originOf(st)?.hash, '#/hosts');
+  assert.deepEqual(hashes(pageBack(st, fns.parse)), ['#/overview', '#/hosts']);     // Back goes to the page it was opened from
+  // its open detail and layers go with the page it replaces
+  st = subStackFor(r('host', { id: 'c' }), D, withLayer(sub(r('host', { id: 'b', open: 'cpu' }), stackFor(r('hosts'), D, undefined, fns)), 4), { ...fns, replace: true });
+  assert.deepEqual(hashes(st), ['#/overview', '#/hosts', '#/hosts/c']);
+  // nothing to replace (the top is no subpage): it stacks
+  assert.deepEqual(hashes(subStackFor(r('host', { id: 'a' }), D, stackFor(r('hosts'), D, undefined, fns), { ...fns, replace: true })), ['#/overview', '#/hosts', '#/hosts/a']);
+});
+
 test('subStackFor: a deep link (nothing below) stands on its parent, marked as assumed', () => {
   let st = sub(r('host', { id: 'a' }), [], 'hosts');
   assert.deepEqual(hashes(st), ['#/overview', '#/hosts', '#/hosts/a']);

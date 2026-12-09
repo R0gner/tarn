@@ -16,7 +16,7 @@ export { filterBar, matchFilters } from './filterbar.js';
 export { tableHead } from './tablehead.js';
 export { confirm } from './confirm.js';
 export { actionRun } from './actionrun.js';
-export { openSheet } from './sheet.js';
+export { openSheet, backLayer } from './sheet.js';
 export { imageStrip, openImageViewer } from './images.js';
 export { normalizeImages } from './images-data.js';
 export { markdown } from './markdown.js';

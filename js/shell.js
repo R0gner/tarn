@@ -81,7 +81,7 @@ import { globalSearch } from './search.js';
  *   search?: import('./search-data.js').SearchConfig,   // the search over everything in the toolbar (0.35): run(q, { signal, mode, update }) → groups of hits; docs/shell.md “Global search”
  * }} AppConfig Options of createApp(). title, boards, categories and view labels may be functions (evaluated after the locale is set).
  */
-/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string> }) => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null, back?: (() => void) | null }) => void, search: import('./search.js').SearchApi | null }} App Returned by createApp(). search (0.35): open, close and refresh the global search (null without createApp({ search })). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent); back: what the toolbar's Back on that subpage does (0.36.1; default: set the origin's hash). */
+/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string>, replace?: boolean }) => void, back: () => void, open: (id: string) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null, back?: (() => void) | null }) => void, search: import('./search.js').SearchApi | null }} App Returned by createApp(). go({ replace }) (0.38.1): a subpage takes the place of the subpage on top instead of stacking. back() (0.38.1): what the toolbar's Back does (a subpage returns to the page below as it was left; elsewhere one step back in the history). search (0.35): open, close and refresh the global search (null without createApp({ search })). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent); back: what the toolbar's Back on that subpage does (0.36.1; default: set the origin's hash). */
 
 const DESKTOP = window.matchMedia('(min-width: 1000px)');
 const PHONE = window.matchMedia('(max-width: 599px)');
@@ -903,15 +903,15 @@ export function createApp(cfg0) {
   const layerClose = new Map();
   const guard = () => (levels && cfg.exitHint !== false && APP_MODE.matches && Date.now() >= exitUntil ? 1 : 0);
   const state = () => ({ tnp: phys, tns: model.filter((e) => e.layer == null) });
-  /** @param {import('./levels.js').Route} route */
-  function navigate(route) {
+  /** @param {import('./levels.js').Route} route @param {{ replace?: boolean }} [o] replace: a subpage takes the place of the subpage on top (0.38.1) */
+  function navigate(route, { replace = false } = {}) {
     if (!views.has(route.view)) route = { view: defaultView, params: {} };
     const dropped = model.filter((e) => e.layer != null);   // a route change closes sheets, dialogs and the drawer
     if (isSub(route.view)) {
       /* a subpage sits on the page shown (0.32): that page keeps where it was scrolled to, Back returns there */
       const here = model.filter((e) => e.layer == null).at(-1);
       if (here && cur.view && pageKey(route.view, route.params) !== curKey) here.y = Math.round(window.scrollY);
-      model = subStackFor(route, defaultView, model, { ...hashFns, parent: parentOf(route) });
+      model = subStackFor(route, defaultView, model, { ...hashFns, parent: parentOf(route), replace });
     } else model = stackFor(route, defaultView, model[0], hashFns);
     for (const e of dropped) closeLayer(e.layer);
     applyRoute(route);
@@ -1023,11 +1023,11 @@ export function createApp(cfg0) {
     el: appEl,
     get view() { return cur.view; },
     get openId() { return cur.open; },
-    go(view, { open, params } = {}) {
+    go(view, { open, params, replace } = {}) {
       // a detail opens only through `open`; an `open` inside params (a copy of an older route) is dropped
       if (params) params = viewParams(params);
-      // back 'levels': the history follows the levels (js/levels.js); same view with other params replaces
-      if (levels) { if (!open && view === cur.view && !params) return; navigate({ view, params: { ...params, ...(open ? { open } : {}) } }); return; }
+      // back 'levels': the history follows the levels (js/levels.js); same view with other params replaces; replace: a subpage takes the top one's place
+      if (levels) { if (!open && view === cur.view && !params) return; navigate({ view, params: { ...params, ...(open ? { open } : {}) } }, { replace: !!replace }); return; }
       // back 'history': one history entry per call; with open, “Back” only closes the detail and does not stay in the new view
       if (open) { location.hash = hashOf(view, { ...params, open }); pushedOpen = view === cur.view; }
       else if (view !== cur.view) location.hash = hashOf(view, params);
@@ -1038,6 +1038,8 @@ export function createApp(cfg0) {
       location.hash = hashOf(cur.view, { ...cur.params, open: id }); pushedOpen = true;
     },
     closeDetail,
+    /** What the toolbar's Back does (0.38.1): on a subpage the page below as it was left, elsewhere one step back – e.g. a form page after Save. */
+    back() { if (cur.view && isSub(cur.view)) backPage(); else history.back(); },
     /** Redraw the view (and open detail), e.g. after new data. */
     refresh() { if (!cur.view) return; renderView({ keepField: true }); if (cur.open) showDetail(cur.open, { keepScroll: true }); },
     setCount(id, n, tone) { counts.set(id, n == null ? null : { n, tone }); renderNav(); },

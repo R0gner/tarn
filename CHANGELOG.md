@@ -5,7 +5,18 @@ While the major version is 0, minor versions may change the API; every change is
 
 ## 0.38.1
 
-From a board's clean-up after its move onto the kit.
+From a board's clean-up after its move onto the kit: the board dropped its own router and lets the shell own the URL; three things it
+needed for that were missing.
+
+### Added
+- **`backLayer(close)` is exported**: a layer the board draws itself (e.g. a map's three-step sheet) takes one Back level like a sheet, Back
+  closes it first; the function returns the release for when it closes another way. Before, only the kit's own sheets, dialogs and the image
+  viewer had it, and a board's own `history.pushState` made Back leave the view (the shell's model did not know the entry). Gallery: “A board's own
+  layer”; docs/shell.md “Back”. found by: board
+- **`app.go(view, { params, replace: true })`**: a subpage takes the place of the subpage on top instead of stacking on it – another item of the
+  same kind chosen on the subpage; Back returns to the page it was opened from. `subStackFor(…, { replace })` in `js/levels.js`, unit test. found by: board
+- **`app.back()`**: what the toolbar's Back does (a subpage returns to the page below as it was left, elsewhere one step back), for a form page that
+  closes itself after Save or Delete. found by: board
 
 ### Fixed
 - **Lint `i18n` no longer reads code between two string literals as text**: the rule matched quotes pairwise across the code, so the closing quote
