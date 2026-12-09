@@ -3,6 +3,29 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.43.0
+
+A dense list row for things with a name, a year and many chips: the year after the title, a value on the title's line.
+
+### Added
+- **`mobile: 'suffix'`** for a table column: a short quiet fact right after the title on its line in list mode (a year after a name, a version), inside
+  the title's two-line clamp; a wide table keeps it as its own column. Gallery: Colours › “A dense row: a suffix, a value, measurements, chips”.
+- **`wide: false`** for a table column: the opposite of `mobile: 'hide'` – a chip, measurement or sub-line value only the list row shows, no column
+  in the wide table (a phone row's chips that a wide table has no room for). Pure part `wideColumns()`, unit test.
+
+### Fixed
+- **A value in a row with measurements** (`mobile: 'value'` beside `mobile: 'metric'` columns) stands on the title's first line, right of the title.
+  The grid of such a row had no place for it: it fell into an implicit line of its own below the measurements and chips and made every row one
+  line taller. It is one line high, its content centred on the line (a mark beside a number on the text baseline made the line 3 px taller).
+  verify rule `first-line` checks the value as well, mutant `value-own-line`.
+  found by: board
+- **A mark in the toggle's place of a row with measurements** (`mobile: 'action'` with `mark('check')` instead of a toggle) is centred on the title's
+  first line like a toggle; it sat at the top of that line, 6 px above the title.
+  found by: verify first-line/gallery colours/–
+- **A table in a wrapper below a `tableHead()`** (a grid/table switch): its head row sticks right below the table head; before it stuck at the head's
+  own height and slid behind it. verify scenario `sticky-top` checks it, mutant `thead-wrapped-under-head`.
+  found by: board
+
 ## 0.42.0
 
 The head of a thing's page as a kit part, and readable reasons in a menu.
