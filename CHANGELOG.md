@@ -3,6 +3,17 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.47.0
+
+A hero picture can lead to the thing's page: a teaser on an overview opens the page, not the image viewer.
+
+### Added
+- **`hero({ go: 'sub' })`** (0.47): a hero picture can lead to the thing's page (a teaser on an overview) instead of opening its images.
+  `go` works together with `onImage`, the picture button carries `data-go="sub"` and shows the pointer instead of the zoom cursor; a button
+  with the same target in `kids` names the page.
+- verify rule **`go-symbol`**: a hero picture counts as a picture (`data-go="sub"` needs no arrow); a hero picture with `go` that still shows
+  the zoom cursor is a finding. Mutant `hero-go-zoom`.
+
 ## 0.46.0
 
 A button carries at most one symbol, a menu opens as a sheet from below on a phone, and an open menu or popover holds the page behind it.
