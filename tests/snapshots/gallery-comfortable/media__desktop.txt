@@ -1,5 +1,5 @@
 # gallery-comfortable #/media · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x10144
+div.tn-app @0,0 1424x10180
   aside.tn-sidebar @0,0 280x900
     div.tn-sidebar-head @12,0 240x56
       div.tn-brand @24,16 136x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 1424x10144
         svg.tn-icon @24,1316 20x20
         span.tn-ellipsis "Buy a switch" @56,1316 104x24
   div.tn-scrim @0,0 1424x900
-  div.tn-main @280,0 1144x10144
+  div.tn-main @280,0 1144x10180
     header.tn-toolbar @280,0 1144x56
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @292,4 48x48
         svg.tn-icon @308,16 20x20
@@ -99,7 +99,7 @@ div.tn-app @0,0 1424x10144
         label.tn-search.tn-gs-field @1148,4 260x48
           svg.tn-icon @1160,16 20x20
           input.tn-input [combobox] {expanded=false} "Search the shelf" @1148,4 260x48
-    main.tn-content @280,56 1144x10088
+    main.tn-content @280,56 1144x10124
       section.tn-section.tn-mrail.tn-mrail-bleed @300,76 1104x416
         header.tn-section-head @300,76 1104x48
           h2.tn-section-title @304,76 988x48
@@ -1009,17 +1009,21 @@ div.tn-app @0,0 1424x10144
                   button.tn-btn.tn-btn-primary @332,9260 124x48
                   button.tn-btn.tn-btn-default @468,9260 164x48
                     svg.tn-icon @484,9276 20x20
-      section.tn-card @300,9356 1104x744
+      section.tn-card @300,9356 1104x780
         header.tn-card-head @300,9360 1104x48
           div.tn-card-heading @316,9372 1072x24
             h3.tn-card-title "hero()" @316,9372 1072x24
-        div.tn-card-body @300,9408 1104x692
-          section.tn-hero.is-empty @316,9424 524x296
-            div.tn-hero-in @316,9424 524x296
-              div.tn-hero-media @316,9424 524x296
-          section.tn-hero.is-empty @864,9424 524x336
-            div.tn-hero-in @864,9424 524x336
-              button.tn-hero-media.tn-hero-btn.is-empty "Show photos" @864,9424 524x296
-          div.tn-toolrow @316,9800 1072x48
-            button.tn-btn.tn-btn-default @316,9800 224x48
-            button.tn-btn.tn-btn-default @556,9800 248x48
+        div.tn-card-body @300,9408 1104x728
+          section.tn-hero.is-empty @316,9424 344x192
+            div.tn-hero-in @316,9424 344x192
+              div.tn-hero-media @316,9424 344x192
+          section.tn-hero.is-empty @680,9424 344x252
+            div.tn-hero-in @680,9424 344x252
+              button.tn-hero-media.tn-hero-btn.is-empty "Show photos" @680,9424 344x192
+          section.tn-hero @1044,9424 344x292
+            div.tn-hero-in @1044,9424 344x292
+              button.tn-hero-media.tn-hero-btn "Open device page" @1044,9424 344x192
+                img.tn-hero-img @1044,9424 344x192
+          div.tn-toolrow @316,9760 1072x48
+            button.tn-btn.tn-btn-default @316,9760 224x48
+            button.tn-btn.tn-btn-default @556,9760 248x48
