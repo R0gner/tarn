@@ -8,8 +8,9 @@
 //   go-symbol    an element marked as a jump into another view (data-go="view": metricRow/statTile/mediaRow/table with go: 'view') does
 //                not show the visible link symbol (arrow-up-right) or still shows the chevron; an element that stays in the view
 //                (data-go="detail") shows the link symbol; one that opens a subpage (data-go="sub", 0.32) shows the chevron or the link symbol,
-//                or – unless it is a picture (mediaRow, mediaCard) – no arrow. Symbols are found by their path, not by a class the same code sets.
-//                A button (data-go on .tn-btn) shows no arrow at all: it names its target in its text.
+//                or – unless it is a picture (mediaRow, mediaCard, a hero picture) – no arrow. Symbols are found by their path, not by a class the
+//                same code sets. A button (data-go on .tn-btn) shows no arrow at all: it names its target in its text. A hero picture with data-go
+//                (hero({ go: 'sub' }), 0.47) leads to a page: it keeps the pointer instead of the zoom cursor, which is a finding of its own.
 //   one-icon     a visible text button (.tn-btn, not .tn-btn-icononly) shows more than one symbol: a button carries at most one (icon before
 //                the text or iconAfter behind it, never both)
 //   primary-once more than one primary button (button({ variant: 'primary' })) in one area: a card, a section, a form, a sheet or dialog, the inspector,
@@ -100,7 +101,7 @@
     /* a list row that opens a detail shows its chevron, also beside a toggle of its own (0.25; a phone row with measurements and the eye had none) */
     const listRow = el.matches('tr') && !!el.closest('.tn-table-wrap.is-list');
     /* a subpage arrow: a picture says by itself that it opens (no symbol, like its detail case); everything else shows the arrow */
-    const picture = el.matches('.tn-mrow, .tn-mcard-body');
+    const picture = el.matches('.tn-mrow, .tn-mcard-body, .tn-hero-btn');
     const bad = go === 'view' ? (!link ? 'shows no link symbol' : chev || sub ? 'shows the chevron as well' : '')
       : go === 'sub' ? (chev || link ? 'opens a subpage but shows the chevron or the link symbol' : !sub && !picture ? 'opens a subpage but shows no arrow' : '')
       : link || sub ? 'stays in the view but shows the link symbol'
@@ -108,6 +109,13 @@
     if (!bad) continue;
     findings.push({ rule: 'go-symbol', sel: desc(el), where: name || desc(el), el,
       text: `${go === 'view' ? 'jump into another view' : go === 'sub' ? 'way onto a subpage' : 'row/tile'} “${name}” ${bad} (go: '${go}')` });
+  }
+  /* a hero picture that leads to a page must not promise the image viewer: the pointer, not the zoom cursor (0.47) */
+  for (const el of document.querySelectorAll('.tn-hero-btn[data-go]')) {
+    if (ignored(el) || !visible(el) || getComputedStyle(el).cursor !== 'zoom-in') continue;
+    const name = norm(el.getAttribute('aria-label') || el.textContent || '').slice(0, 40);
+    findings.push({ rule: 'go-symbol', sel: desc(el), where: name || desc(el), el,
+      text: `picture “${name}” leads to a page but shows the zoom cursor` });
   }
 
   /* ---- one-icon: a text button carries at most one symbol (icon or iconAfter, never both – a trigger of its own adds none) ---- */

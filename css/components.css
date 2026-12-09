@@ -534,6 +534,7 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-hero-media::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
 .tn-hero-img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .tn-hero-btn { cursor: zoom-in; user-select: none; -webkit-user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tn-hero-btn[data-go] { cursor: pointer; }   /* 0.47: the picture leads to a page, not into the image viewer */
 .tn-hero-btn:focus-visible { outline: none; }
 .tn-hero-btn:focus-visible::after { box-shadow: inset 0 0 0 var(--tn-ring) var(--tn-focus); }
 .tn-hero-btn.is-hover::after { background: var(--tn-hover); }

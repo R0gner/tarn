@@ -84,14 +84,15 @@ export function mediaCard({ image, ratio, round, title, lines = [], badge, corne
 
 /**
  * @typedef {{ image?: string | { src?: string | null, alt?: string | null } | null, title: Child, kicker?: Child, sub?: Child,
- *   onImage?: (e: MouseEvent) => void, imageLabel?: string, bleed?: boolean, head?: boolean, className?: string }} HeroOptions
+ *   onImage?: (e: MouseEvent) => void, imageLabel?: string, bleed?: boolean, head?: boolean, go?: 'sub', className?: string }} HeroOptions
  * image: the thing's wide picture (a backdrop, a photo of a place) as a URL or { src, alt }; none or a broken one leaves the calm surface.
  * title: the thing's name (the page's heading, h2), kicker: one short line above it (the parent thing: a series above its season), sub: one
  * line below it (an original title, a place). onImage: a tap on the picture – and only on the picture, never on its text – opens it (the board's
  * image viewer); imageLabel names that button (required with onImage, e.g. “Show images”). bleed: at page level on a phone the picture reaches
  * the screen edges (as card({ bleed })). head: the hero is the head of its page (the first block of the view's content): on a phone the picture
  * starts at the screen's top edge under the transparent toolbar, wider the toolbar hides its title while the picture is in view; without a picture
- * (or a broken one) nothing changes and the toolbar keeps its title (docs/shell.md “A hero as the page head”).
+ * (or a broken one) nothing changes and the toolbar keeps its title (docs/shell.md “A hero as the page head”). go: 'sub' with onImage makes the
+ * picture lead to the thing's page (a teaser on an overview) instead of opening its images; it then shows the pointer, not the zoom cursor.
  */
 
 /**
@@ -100,15 +101,18 @@ export function mediaCard({ image, ratio, round, title, lines = [], badge, corne
  * where the hero is at least 600 px wide. A tap on the picture alone opens it (onImage); title, text, chips and buttons keep their own
  * meaning. hero({ image, title, sub, onImage, imageLabel, bleed: true }, tags(…), toolbarRow(…))
  * head: true makes the hero the head of its page (the shell marks the app while it starts the content with a visible picture).
+ * go: 'sub' with onImage turns the picture into a teaser: a tap leads to the thing's page (the pointer replaces the zoom cursor), the images
+ * of the thing open elsewhere. A button with the same target in kids names that page.
  * @param {HeroOptions} o
  * @param {...Child} kids what follows the title: chips (tags()), one line of text, the actions (toolbarRow())
  * @returns {HTMLElement}
  */
-export function hero({ image, title, kicker, sub, onImage, imageLabel, bleed, head, className }, ...kids) {
+export function hero({ image, title, kicker, sub, onImage, imageLabel, bleed, head, go, className }, ...kids) {
   const pic = mediaImage(image);
   const media = h(onImage ? 'button' : 'div', {
     class: cls('tn-hero-media', onImage && 'tn-hero-btn'), type: onImage ? 'button' : null, onclick: onImage || null,
     'aria-label': onImage ? (imageLabel || plain(title) || null) : null, 'aria-hidden': onImage ? null : 'true',
+    'data-go': onImage && go === 'sub' ? 'sub' : null,
   });
   /** @type {HTMLElement | null} */
   let root = null;

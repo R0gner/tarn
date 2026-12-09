@@ -861,6 +861,12 @@ export const MUTANTS = [
     css: '.tn-app[data-hero-head]:not([data-hero-scrolled]) .tn-toolbar .tn-iconbtn { background-color: transparent !important; }',
   },
   {
+    // 0.47 hero({ go: 'sub' }): the picture leads to the thing's page but shows the zoom cursor
+    id: 'hero-go-zoom',
+    page: 'gallery', views: ['media'], sizes: ['desktop'], expect: ['go-symbol'],
+    css: '.tn-hero-btn[data-go] { cursor: zoom-in !important; }',
+  },
+  {
     // earlier timeline fault: overflow-x auto alone makes overflow-y auto; the bars' hit area sticks out a few px below the grid, so a vertical
     // swipe on the timeline scrolled the timeline by about a millimetre and the page did not move
     id: 'timeline-scrolls-vertically',

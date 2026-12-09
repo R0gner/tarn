@@ -207,11 +207,16 @@ card({ flush: true, bleed: true }, head, mediaGrid(rows, (b) => mediaCard({ … 
   toolbarRow(button('Back up now', { variant: 'primary' }), button('Web interface', { icon: 'external' })))
 // the head of a thing's page: its picture across the full width (no card frame; bleed: true edge to edge on a phone), the title on the picture;
 // below 600 px the rest goes under the picture, wider it lies on the picture's veil. Only a tap on the picture calls onImage.
-hero({ head: true, bleed: true, image: photo, title: 'Storeroom NAS', … }, tags(…))   // the page's head: the picture starts under the toolbar`,
+hero({ head: true, bleed: true, image: photo, title: 'Storeroom NAS', … }, tags(…))   // the page's head: the picture starts under the toolbar
+hero({ image: photo, kicker: 'Recommended', title: 'Kitchen speaker', go: 'sub', onImage: () => app.go('device', { params: { id: 'dev-3' } }) },
+  h('p', null, 'Because you use the storeroom NAS'), toolbarRow(button('Device page', { go: 'sub' })))   // the picture leads to the thing's page`,
       h('div', { class: 'g-grid2' },
         state('title only, no picture', hero({ title: 'Hall thermostat' })),
         state('long title, broken picture', hero({ image: './manifest.webmanifest', kicker: 'Garden', title: 'The outdoor lighting controller beside the north gate of the garden', onImage: noop, imageLabel: 'Show photos' },
-          tags(badge('Offline', { tone: 'bad' }))))),
+          tags(badge('Offline', { tone: 'bad' })))),
+        state("teaser: the picture leads to the page (go: 'sub')", hero({ image: DEVICES[2].photo, kicker: 'Recommended', title: DEVICES[2].name, go: 'sub', imageLabel: 'Open device page', onImage: () => ctx.app.go('device', { params: { id: DEVICES[2].id } }) },
+          h('p', null, 'Because you use the storeroom NAS'),
+          toolbarRow(button('Device page', { variant: 'primary', go: 'sub', onClick: () => ctx.app.go('device', { params: { id: DEVICES[2].id } }) }))))),
       toolbarRow(
         button('Device page with a picture', { go: 'sub', className: 'g-hero-page-link', onClick: () => ctx.app.go('device', { params: { id: DEVICES[3].id } }) }),
         button('Device page without a picture', { go: 'sub', className: 'g-hero-page-link-empty', onClick: () => ctx.app.go('device', { params: { id: 'no-picture' } }) }))),
