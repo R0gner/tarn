@@ -102,6 +102,9 @@ const metrics = promSource({
   ask for the same grid.
 - **Values.** Sample values arrive as strings and become numbers; `NaN` and `±Inf` become `null`. A scalar result becomes one row; a matrix answer to an
   instant query gives the last value of each series.
+- **The one number.** `promValue(rows, match?)` takes the rows of an instant query and returns the `value` of the first row; with `match`
+  (`{ instance: 'nas-b' }`) the first row whose labels contain all pairs; `null` when there is none. `fmtNum(promValue(ctx.data.load))` puts it
+  into a `statTile()`.
 - **Escaping.** `promEscape(value)` escapes a value for a double-quoted label matcher (`{job="…"}`): backslash, double quote, line breaks.
   `promEscape(value, { regex: true })` also escapes regex metacharacters for `=~`. Put only escaped values into an expression.
 - **Errors.** An HTTP error (`HTTP 502`), `status: "error"` in the body (its `error` text is shown), a body that is not JSON, a timeout: each makes the query

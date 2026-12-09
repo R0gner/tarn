@@ -30,11 +30,11 @@ There is no `innerHTML` anywhere; text is set as text.
 | `mark(icon, { tone = 'ok', label })` | (0.39) a state as a symbol in its tone, no surface – the green check of a done or seen row (`mark('check', { tone: 'ok', label: t('…seen') })`), a yellow star beside a rating (`tone: 'rating'`), a pink heart (`'love'`). Not a button; `label` is its accessible name (without it the text beside it must say the state). Tones: [colours](design.md#colours) |
 | `badge(text, { tone = 'neutral', count, color })` | `tone`: a status, `'neutral'` or `'accent'`; `count: true` for a counter; `color` (0.39): a category colour instead of a tone – a category's counter (`badge('12', { color: colorOf(id), count: true })`) |
 | `tag(text, { color, key, label, progress })` | a category in its colour (a source, a host): `color` one of `CATEGORY_COLORS`; without it `key` (0.39) gives the key's stable colour (`categoryColorFor(key)`); without both neutral. `label` the full name for screen readers when `text` is short (`tag('NB', { color: 'blue', label: 'nas-b' })`). Colour tells categories apart, it never means a status – that is `badge({ tone })`. A stable colour per category: one `categoryPalette({ fixed, order })` for the whole board (0.39; `categoryColor(i)` over an order the board fixes, 0.19) – see [colours](design.md#colours). `progress: 0..1` (0.21): a bar along the chip's lower edge, the full hue up to the share – a download's “↓ 51 %” is its own bar (the surface stays the 15 % tint, so the text keeps its contrast) |
-| `tags(...chips)` | chips of one thing side by side (0.21): wraps, small gap, no separator – `tags(tag('Library', { color: 'teal' }), tag('CZTeam', { color: 'blue' }), badge('H&R open', { tone: 'warn' }))`; a table column with `mobile: 'tags'` draws this line below the measurements itself |
+| `tags(...chips)` | chips of one thing side by side (0.21): wraps, small gap, no separator – `tags(tag('Backups', { color: 'teal' }), tag('nas-b', { color: 'blue' }), badge('Read-only', { tone: 'warn' }))`; a table column with `mobile: 'tags'` draws this line below the measurements itself |
 | `button(label, o)` | `variant` `'default' \| 'primary' \| 'ghost' \| 'danger'`, `icon`, `iconAfter`, `go: 'view' \| 'sub'`, `onClick`, `disabled`, `type`, `title` (the name and hint of an icon-only button), `small`, `className`. At most one symbol: with both `icon` and `iconAfter` only `icon` is drawn. `go` marks where the button leads (`data-go`) and draws no arrow – the text names the target (see “Where a tap leads” below) |
 | `iconButton(name, { label, hint, onClick, disabled, pressed, className, onToggle, iconPressed, tone })` | `label` is required (aria-label and hint); `pressed` makes it a toggle button; `tone` (0.39) colours the symbol and its surface while pressed (a row's seen check: `tone: 'ok'`, green; without it a pressed button is a quiet surface). `onToggle(pressed, e)` makes it a toggle that flips its own `aria-pressed` on a click and shows `iconPressed` while pressed (watch: `iconButton('eye-off', { label: t('…watch'), iconPressed: 'eye', pressed, onToggle })`); the label stays the same, the state is `aria-pressed`. When saving fails, `onToggle` returns `false` or a promise that rejects (or resolves to `false`): the button goes back to its old state; while the promise runs it is `aria-busy` and ignores further clicks. On touch every icon button has a target of at least 44 px, also when it is drawn smaller (in a table row 28 px); inside a `table({ onRow })` row it does not open the row |
 | `toggleButton({ icon, label, iconPressed, iconMixed, pressed, onToggle, disabled, className, tone })` | (0.33) a switch with its name below the symbol – a thing's *Watchlist*, *Seen*, *Favourite*. `pressed` `true`, `false` or `'mixed'` (partly on; a tap turns it on); on = accent (symbol in the accent on its tint) or its own `tone` (0.39: `'love'` for a heart, `'ok'` for seen, `'rating'` for a star, a status or a category colour), `iconPressed` shows it in the symbol too (`heart` → `heart-filled`). Saving and roll-back as `iconButton({ onToggle })`; `el.setPressed(v)` without `onToggle`, `el.pressed`. See [inputs and actions](inputs-and-actions.md#switches-with-a-name) |
-| `segmented({ options, value, onChange, label, small, pane?, swipe? })` | 2–5 options `{ value, label?, icon?, title?, count?, tone?, disabled?, reason? }`; `count` shows a counter behind the label, coloured by `tone` as in the sidebar; an icon-only option needs `title`. `disabled: true` (0.34) locks an option that exists but cannot be chosen now: muted, the arrow keys and the swipe step over it, a tap changes nothing and shows `reason` in the hint (also on hover and focus; screen readers get it as the description) – say why in a few words (“The old release is under H&R for 3 more days”) instead of hiding the option or explaining it below the control. `el.setValue(v)` (no `onChange`), `el.value`. With `pane: (value) => content` it returns the control with the content of the chosen option below it ([Swipe between parts](#swipe-between-parts)); `swipe: true` adds the touch gesture |
+| `segmented({ options, value, onChange, label, small, pane?, swipe? })` | 2–5 options `{ value, label?, icon?, title?, count?, tone?, disabled?, reason? }`; `count` shows a counter behind the label, coloured by `tone` as in the sidebar; an icon-only option needs `title`. `disabled: true` (0.34) locks an option that exists but cannot be chosen now: muted, the arrow keys and the swipe step over it, a tap changes nothing and shows `reason` in the hint (also on hover and focus; screen readers get it as the description) – say why in a few words (“The old release is kept for 3 more days”) instead of hiding the option or explaining it below the control. `el.setValue(v)` (no `onChange`), `el.value`. With `pane: (value) => content` it returns the control with the content of the chosen option below it ([Swipe between parts](#swipe-between-parts)); `swipe: true` adds the touch gesture |
 | `tabs({ tabs, value, onChange })` | `tabs: [{ id, label, count?, tone?, render? }]`; sub-areas inside a detail. `el.setValue(id)` |
 | `progress({ value, tone, label, showValue })` | `value` 0–1, `null` = indeterminate |
 | `tooltip(el, text)` | the small hint, see [design language](design.md#hover-hints-and-overlays); `hideTooltip()` closes it. `text` may be a function asked when the hint shows (`null`: none; 0.29) |
@@ -49,8 +49,8 @@ There is no `innerHTML` anywhere; text is set as text.
 | `cols(...kids)` | columns side by side when there is room, stacked otherwise. `cols({ min: 280 }, a, b, c)` sets the minimum column width |
 | `stack(...kids)` | vertical stack with the default spacing |
 | `toolbarRow(...kids)` | button group inside a card or detail |
-| `card({ title, sub, actions, flush, bleed, footer, info, className, onClick, go, label, key, selected }, ...kids)` | the container; `onClick` (0.34) makes the whole card one button – a tile of a thing (a tracker, a host) that is more than one row: a tap anywhere on it, Enter or Space, the focus ring around the card, the symbol of `go` top right (chevron for its detail); `label` names it (default: the title), `key`/`selected` as on `metricRow` (the shell marks the card whose detail is open); controls inside (a menu, a link) keep their own tap; put no row with its own `onClick` inside; `flush: true` removes the padding for lists and tables; `bleed: true` (0.19): the view's main list reaches the screen edges on a phone (< 600 px: no page padding, border and radius beside the rows; the rows keep `--tn-page-x` as inner padding, so their text lines up with the content above) – only at page level, never in a sheet or another card; also inside a page-level `segmented({ pane, swipe: true })` (0.23: the swipe pane reaches the screen edges itself); `footer` is one quiet line under the content (“+13 frequent runs hidden”); `info` see below |
-| `section(title, { count, actions, footer, info, className, fold, onTitle, go }, ...kids)` | a titled group without a box, optional counter; `fold: 'id'` (folded) or `{ id, open: true }` makes the title row a button that folds the content, the state survives redraws by id (0.12.0). `onTitle` makes the title the way to all of the section's things (a cast, all images, a whole catalog) – the same heading button as `mediaRail()`, the counter stays beside it and `actions` on the right; `go: 'sub'` shows the arrow onto a subpage, `go: 'view'` the link symbol into another view. With `fold` the title row already folds and `onTitle` is ignored. Sections one under the other have a 16 px gap above every heading but the first, in a grid (`stack()`) or a plain wrapper alike (0.26.1; also nested in a section or fold, where the parent gap of 8 px is topped up to 16 px, 0.26.2) |
+| `card({ title, sub, actions, flush, bleed, footer, info, className, onClick, go, label, key, selected }, ...kids)` | the container; `onClick` (0.34) makes the whole card one button – a tile of a thing (a host, a project) that is more than one row: a tap anywhere on it, Enter or Space, the focus ring around the card, the symbol of `go` top right (chevron for its detail); `label` names it (default: the title), `key`/`selected` as on `metricRow` (the shell marks the card whose detail is open); controls inside (a menu, a link) keep their own tap; put no row with its own `onClick` inside; `flush: true` removes the padding for lists and tables; `bleed: true` (0.19): the view's main list reaches the screen edges on a phone (< 600 px: no page padding, border and radius beside the rows; the rows keep `--tn-page-x` as inner padding, so their text lines up with the content above) – only at page level, never in a sheet or another card; also inside a page-level `segmented({ pane, swipe: true })` (0.23: the swipe pane reaches the screen edges itself); `footer` is one quiet line under the content (“+13 frequent runs hidden”); `info` see below |
+| `section(title, { count, actions, footer, info, className, fold, onTitle, go }, ...kids)` | a titled group without a box, optional counter; `fold: 'id'` (folded) or `{ id, open: true }` makes the title row a button that folds the content, the state survives redraws by id (0.12.0). `onTitle` makes the title the way to all of the section's things (all chapters, all images, a whole catalog) – the same heading button as `mediaRail()`, the counter stays beside it and `actions` on the right; `go: 'sub'` shows the arrow onto a subpage, `go: 'view'` the link symbol into another view. With `fold` the title row already folds and `onTitle` is ignored. Sections one under the other have a 16 px gap above every heading but the first, in a grid (`stack()`) or a plain wrapper alike (0.26.1; also nested in a section or fold, where the parent gap of 8 px is topped up to 16 px, 0.26.2) |
 
 **`info`: an explanation behind a small “i”.** For a display that cannot be read without a key (what a colour, an edge or an axis means): a string or node
 (boards pass `t()` text), a few plain sentences, at most `INFO_MAX` (280) characters. The “i” sits next to the title; a tap, Enter or Space opens the text
@@ -72,7 +72,7 @@ Never a disclaimer or a method note ([what goes on a view](dashboard-guidelines.
 | `facts(title, ...kids)` | a titled group inside a detail, usually around `kv` |
 | `banner(text, { tone = 'info', action })` | a notice or error line on top of a view or detail |
 | `empty({ title, text, action, compact, icon })` | nothing to show |
-| `error({ title, text, onRetry, compact })` | a failure with a retry button |
+| `error({ title, text, onRetry, compact })` | a failure with a retry button; the function is also exported as `errorState({ … })` |
 | `loading({ rows = 3, tiles = 0, label })` | skeleton for a view that has no data yet |
 
 Detail layout, top to bottom: `banner()` → (0.22) what matters now, `keyFigures()` with its chart → `facts('Status', kv(…))` → history (`heatRow`, chart) → `facts('Events', log(…))` → `facts('Technical', kv(…, { mono: true }))` →
@@ -80,7 +80,7 @@ actions (`toolbarRow`, `menu`).
 
 ## Cards with pictures
 
-Things that are recognised by their picture – a book, a film, a device, a person – as upright cards: in a **grid** that grows while the reader scrolls, or
+Things that are recognised by their picture – a book, a device, a person – as upright cards: in a **grid** that grows while the reader scrolls, or
 in a **row** that scrolls sideways. A list row with a small picture beside a long title stays `mediaRow()` (listings, search hits).
 
 ```js
@@ -128,7 +128,7 @@ table({
 - It becomes a list (`.is-list`) when the container is narrower than 600 px or the columns no longer fit. `mobile` assigns a column its place
   there; without it the first column is the title, the last right-aligned one the value (unless a column is a `metric`), the rest the sub line (joined with “·”).
   The title takes up to two lines before it ends in “…”.
-- **A suffix** (`mobile: 'suffix'`, 0.43): a short, quiet fact right after the title on its line – the year after a film's or book's name, a version
+- **A suffix** (`mobile: 'suffix'`, 0.43): a short, quiet fact right after the title on its line – the year after a book's name, a version
   after a package. In list mode it stands inside the title cell (in its two-line clamp, never alone on a line of its own), in a wide table it is a
   normal column. Not for anything long or that must be read in full: that is the sub line or a chip.
 - **The value in a row with measurements** (0.43): a column `mobile: 'value'` stands on the title's first line, right of it (left of a toggle and
@@ -145,12 +145,12 @@ table({
   beside it – a check is the row's state (0.37 put it at the title's first line, a two-line row's check looked lifted). verify rule `row-middle`. In a
   row with measurements it stays at the title's first line: that line is as tall as the toggle and the dot, the title and the chevron are centred on
   it (0.37); verify rule `first-line`. A check that says done or seen wears `tone: 'ok'` (green).
-- **The state with the board's own name** (0.37): `status: (row) => ({ tone: 'ok', label: 'Seeding' })` – the dot keeps the tone's colour and is named
+- **The state with the board's own name** (0.37): `status: (row) => ({ tone: 'ok', label: 'Running' })` – the dot keeps the tone's colour and is named
   by the board's word (screen reader, snapshot) instead of the kit's general “OK”. A plain tone (`status: (row) => 'ok'`) keeps the kit's name. With
-  `statusWide: false` the wide table shows its own state column, the phone list the named dot before the title (the Heimkino torrent list: “Seeding”).
+  `statusWide: false` the wide table shows its own state column, the phone list the named dot before the title (a jobs list: “Running”).
 - **The measurement line** (two to six metrics) is one grid with **one column template for the whole list**, so the same measurement stands at the
   same x in every row. The rule, measured once the rows are drawn (again on a width change and when more rows load): each measurement needs its
-  label plus the value width that 80 % of the real values reach (`METRIC_FIT_SHARE`; a “–” does not count, 0.19 – in a torrent list 95 of 104 rows have no
+  label plus the value width that 80 % of the real values reach (`METRIC_FIT_SHARE`; a “–” does not count, 0.19 – in a download list 95 of 104 rows have no
   rate, and the dash made every real rate move below its label; label + dash still fit on one line); as many measurements stand side by side as fit, each track as wide as
   the widest measurement in it, at most six; then the lines are balanced (five where four fit → 3 + 2). More measurements wrap to a second line
   of the same grid, aligned like the first. Spare room is shared in proportion to the needs. **A measurement is never cut** (a cut number is a
@@ -176,18 +176,18 @@ table({
   between the measurements and the sub line: every tags column with a value, side by side and wrapping, **no separator** (the sub line joins with “·”,
   which reads as a blob of text when it carries five things). A column without a value adds nothing; a row without any chip has no line. In a wide table the
   cells stay normal cells. Colour the chips by what they tell: a category in its colour (`tag`), a warning as `badge({ tone: 'warn' })`, a progress as
-  `tag(text, { progress })`. The row of the Heimkino torrent list: dot (state) + name, three measurements, then area (Library / Fund in their own colours),
-  tracker, “H&R open”, “Cross-seed” and the progress of a download as chips. `short: ''` on a metric: a measurement **without a label** whose value says
+  `tag(text, { progress })`. The row of a download list: dot (state) + name, three measurements, then area (Library / Archive in their own colours),
+  source, “Read-only”, “Verified” and the progress of a transfer as chips. `short: ''` on a metric: a measurement **without a label** whose value says
   what it is (“S 12 / L 3”); the grid keeps its place.
 - `whenSorted: true` (0.22): a column the list row does not show (`mobile: 'hide'`, or `hidden` with a `render`) appears labelled in the row while the list
-  is sorted by it – at the end of the chips line, right-aligned (a list without chips: first in the sub line). Who sorts the torrent list by size sees
+  is sorted by it – at the end of the chips line, right-aligned (a list without chips: first in the sub line). Who sorts the download list by size sees
   “Size 61.9 GB” in every row; otherwise the row keeps its three measurements. Not for the default sort (every row would carry it all the time).
 - `wide: false` (0.43): the opposite of `mobile: 'hide'` – a chip, measurement or sub-line value only the list row shows; the wide table has no column
   for it. For what a phone row needs and a wide table has no room for (the sources of a thing as chips beside many other columns). Title, suffix,
   value and toggle are drawn in their own cell and keep it. Pure part: `wideColumns` in `js/table-data.js`.
 - `sortList: false` (0.21): the column is not offered in the phone's sort list (a `tableHead`'s sort sheet and the table's own sort bar) – for what a phone
   filters rather than sorts (a state, an area, a source); a wide table's header still sorts by it. Together with `hidden: true` the sheet can offer exactly
-  the keys that make sense (name, rates, ratio, size, “Seeders”, “Leechers”, added).
+  the keys that make sense (name, rate, size, state, added).
 - `hidden: true` (0.20): a sort key without a column of its own – no header, no cell, but it is offered for sorting (the list's sort and a `tableHead`'s
   sort sheet; the head's sort button stays visible in table mode while the table is sorted by it). For a stable default order (“added”) whose date
   would only take the name's room in a wide table.
@@ -197,7 +197,7 @@ table({
   default sort for such a list (name, added), so even the first order means something. Pure part: `keepOrder` in `js/table-data.js`.
   Such an update works **in place** (0.35): when the rows are the same in the same order, only the drawn rows whose content changed are replaced, the
   others stay the same elements (focus, the rows drawn so far, the table/list mode and the scroll position stay; a tap hands over the fresh row), and only
-  the replaced rows' measurements are measured again. A 151-row torrent list polled every 2.5 s cost 1.3 s per update on a phone (4× CPU) before,
+  the replaced rows' measurements are measured again. A 151-row download list polled every 2.5 s cost 1.3 s per update on a phone (4× CPU) before,
   now about 0.1 s. Rows added or gone, a new sort or `resort` draw the list anew as before. verify scenario `table-live-keep`.
 - The element fires `tn-table-sort` (detail: the sort) when its sort changes and `tn-table-mode` (detail: `{ list }`) when it turns into a list or back;
   `sortBar: false` leaves out its own sort bar (a `tableHead()` carries the sort, see below).
@@ -209,8 +209,8 @@ table({
 ```js
 const tbl = table({ columns, rows, rowKey, onRow, sort: { key: 'added', dir: 'desc' }, sortBar: false, order: 'keep' });
 const head = tableHead({
-  table: tbl, placeholder: t('torrents.search'), filters,                      // the same filter definitions as filterBar
-  count: (s) => '104 torrents · 3.82 TB', info: (s) => '↑ 4.7 MB/s · ↓ 8.6 MB/s',   // first line; optional second, quieter line
+  table: tbl, placeholder: t('downloads.search'), filters,                      // the same filter definitions as filterBar
+  count: (s) => '104 downloads · 3.82 TB', info: (s) => '↑ 4.7 MB/s · ↓ 8.6 MB/s',   // first line; optional second, quieter line
   onChange: (s) => { tbl.update({ rows: filter(s), resort: true }); head.refresh(); },
 });
 card({ flush: true, bleed: true }, head, tbl);   // the head sits in the card, straight above its table
@@ -230,7 +230,7 @@ Built for the phone: no search field, no filter bar, no tiles above the list; th
   column headers sort and the button hides.
 - **A crowded line** (0.37): the count is what the line says – it keeps its width and the sort name shortens first (with “…”); with no room left even
   for one letter and “…” the sort button shows only its arrow (its name stays in its label). Only then does the count shorten, with “…”. Before, the
-  count got what the sort left: “52” was drawn as “5” with no “…” (Heimkino gallery, phone). verify's `clip` rule counts an ellipsis that has no room
+  count got what the sort left: “52” was drawn as “5” with no “…” (gallery, phone). verify's `clip` rule counts an ellipsis that has no room
   for one letter and “…” as a cut.
 - **A list without a table** (0.23: `metricRow`, `mediaRow`, several groups below one head): `tableHead({ sort: { options: [{ key, label, short?, align?,
   firstDir? }], value: { key, dir }, onChange(sort) } })` gives it the same button and sheet; the board sorts its rows itself (`sortRows`) in `onChange`
@@ -247,7 +247,7 @@ Built for the phone: no search field, no filter bar, no tiles above the list; th
 wide screen (a library, a big list with five or more filters). Where the line has room, it reads from left to right:
 
 ```
-[ (search) Search films     ]  [Genre ▾] [Rating ▾] [✓ Favourite] [Added ▾]          [Added ↓]  [▦|☰]   1,204 films
+[ (search) Search books     ]  [Shelf ▾] [Rating ▾] [✓ Favourite] [Added ▾]          [Added ↓]  [▦|☰]   1,204 books
 ```
 
 - **Search field on the left** (`search: 'field'`): always open, typing filters at once, Escape clears it. Where the line has no room it is the search icon
@@ -257,7 +257,7 @@ wide screen (a library, a big list with five or more filters). Where the line ha
   at once, `single` closes after the choice; above 8 values or with `combo` a search above the list), `range` the slider, `time` the presets, `tri`
   the segment; the checkboxes placed `into` it and `checks` stand below, “Clear” at the bottom. The popover is a kit overlay (above sheets); Escape, a
   tap outside, Tab out of it and a width change close it, the focus goes back to the button. An active button is marked and names its choice (one
-  value: “Genre: Drama”; several: their number). The chips line is left out (the buttons show the same), the filter icon too.
+  value: “Shelf: Fiction”; several: their number). The chips line is left out (the buttons show the same), the filter icon too.
 - **Sort, layout and count on the right.** The count may shorten with “…” before anything else does.
 - **Where it has no room** (measured: the head's own width, not a breakpoint, so a head in a narrow card is narrow on a desktop) it is the phone line:
   count, sort, layout, search icon, filter icon with the sheet of all filters, chips. The measurement leaves out the values of active filters (they shorten
@@ -271,10 +271,10 @@ wide screen (a library, a big list with five or more filters). Where the line ha
 
 ```js
 const head = tableHead({
-  table: tbl, search: 'field', filtersShown: 'auto', placeholder: t('films.search'), filters,
-  layout: { value: 'grid', options: [{ value: 'grid', icon: 'grid', label: t('films.grid') }, { value: 'table', icon: 'list', label: t('films.table') }],
+  table: tbl, search: 'field', filtersShown: 'auto', placeholder: t('books.search'), filters,
+  layout: { value: 'grid', options: [{ value: 'grid', icon: 'grid', label: t('books.grid') }, { value: 'table', icon: 'list', label: t('books.table') }],
     onChange: (v) => body.replaceChildren(v === 'grid' ? grid() : tbl) },
-  count: (s) => t('films.count', { n: rows(s).length }),
+  count: (s) => t('books.count', { n: rows(s).length }),
   onChange: (s) => { tbl.update({ rows: rows(s), resort: true }); head.refresh(); },
 });
 card({ flush: true, bleed: true }, head, body);
@@ -400,8 +400,11 @@ chat.setDraft('Go ahead with:\n- …');                                         
 ## Format and sort helpers
 
 `fmtNum(n, digits, min?)` (at most `digits`, at least `min` decimals: `fmtNum(9.9, 2, 2)` → “9.90”), `fmtPct(ratio, digits)`, `fmtBytes(b)` (binary, or decimal with `createApp({ bytes: 'decimal' })` / `setByteUnits('decimal')`), `fmtDuration(sec)`, `fmtAgo(sec)`, `fmtTime`, `fmtDate`, `fmtDay`, `fmtShort`, `fmtFull`
-and `fmtWhen(t, now)` format with the active locale and time zone; they return “–” for `null`. `sortRows(rows, get, dir)`, `compareValues(a, b)`,
-`matchQuery(text, query)` (all words, accent- and case-insensitive) are the matching sort and search helpers.
+and `fmtWhen(t, now)` format with the active locale and time zone; they return “–” for `null`. `getByteUnits()` reads the page's counting
+(`'binary'` or `'decimal'`, the value `setByteUnits()` and `createApp({ bytes })` set). `softParts(text)` cuts a long name without spaces into its
+break opportunities after `.`, `_`, `/` and `\` (only words over 20 characters; the parts joined are the text again). `sortRows(rows, get, dir)`,
+`compareValues(a, b)`, `matchQuery(text, query)` (all words, accent- and case-insensitive) are the matching sort and search helpers;
+`collator.compare(a, b)` is the natural (digits compare by value), accent- and case-insensitive string order in the active locale that they build on.
 
 ## Swipe between parts
 

@@ -52,11 +52,11 @@ checkbox({ label: t('job.dry'), help: t('job.dryHelp'), checked: true });   togg
 
 ## Rating
 
-`ratingField()` (0.33) is a row of stars that rates one thing: a film, a book, a run. It works on its own (rate at once and save) and inside `field()`
+`ratingField()` (0.33) is a row of stars that rates one thing: a book, a device, a run. It works on its own (rate at once and save) and inside `field()`
 and `form()` (`type: 'rating'`).
 
 ```js
-ratingField({ value: film.stars, label: t('film.rating'), onChange: (v) => api.rate(film.id, v) });   // a rejected save puts the old stars back
+ratingField({ value: book.stars, label: t('book.rating'), onChange: (v) => api.rate(book.id, v) });   // a rejected save puts the old stars back
 field({ label: t('entry.rating'), required: true }, ratingField({ step: 1 }));                       // whole stars in a form
 ratingField({ value: 4.5, readOnly: true });                                                         // shows a rating, nothing to tap
 ```
@@ -80,9 +80,9 @@ the symbol with its name below, `aria-pressed` for the state. A tap flips it at 
 
 ```js
 toolbarRow(
-  toggleButton({ icon: 'bookmark', label: t('film.watchlist'), pressed: film.watchlist, onToggle: (on) => api.watchlist(film.id, on) }),
-  toggleButton({ icon: 'check', label: t('film.seen'), pressed: show.seen === 'some' ? 'mixed' : show.seen === 'all', onToggle: (on) => api.seen(show.id, on) }),
-  toggleButton({ icon: 'heart', iconPressed: 'heart-filled', label: t('film.favourite'), pressed: film.fav, onToggle: (on) => api.fav(film.id, on) }));
+  toggleButton({ icon: 'bookmark', label: t('book.watchlist'), pressed: book.watchlist, onToggle: (on) => api.watchlist(book.id, on) }),
+  toggleButton({ icon: 'check', label: t('book.seen'), pressed: set.seen === 'some' ? 'mixed' : set.seen === 'all', onToggle: (on) => api.seen(set.id, on) }),
+  toggleButton({ icon: 'heart', iconPressed: 'heart-filled', label: t('book.favourite'), pressed: book.fav, onToggle: (on) => api.fav(book.id, on) }));
 ```
 
 - **On is the accent** (the symbol in the accent on its light tint, as a chosen pill), or the switch's own `tone` (0.39): `tone: 'love'` for a heart (pink),
@@ -91,7 +91,7 @@ toolbarRow(
   (`heart` → `heart-filled`), so it never rests on colour alone. The switch `toggle()` (a setting) stays the accent.
 - **`pressed: 'mixed'`** is “partly” (a group half done): the symbol (`iconMixed`, default `icon`) in its tone without the tint; a tap turns it on.
 - The name says what the switch is, not what a tap does, and it stays the same in both states. `el.setPressed(v)` sets the state without `onToggle` (the same
-  film's other switches after a save). A switch without a name is `iconButton({ onToggle })`; a setting that takes effect at once with its text beside it is `toggle()`.
+  book's other switches after a save). A switch without a name is `iconButton({ onToggle })`; a setting that takes effect at once with its text beside it is `toggle()`.
 
 ## Filters
 
@@ -117,10 +117,10 @@ const fb = filterBar({
 rows.filter((row) => matchFilters(row, state.f, (row, key) => ({ failing: row.fails > 0, duration: row.sec / 60, last: row.lastAt })[key] ?? row[key]));
 ```
 
-- **Checkboxes inside a group** (0.21): a yes/no filter needs only its box and its text, not a heading of its own. `{ type: 'bool', into: 'tracker', check: '…' }` draws the
+- **Checkboxes inside a group** (0.21): a yes/no filter needs only its box and its text, not a heading of its own. `{ type: 'bool', into: 'source', check: '…' }` draws the
   checkbox inside the group of the filter with that key (its “Clear” clears both). An `options` filter can carry `checks: [{ label, values }]`: a checkbox
   that stands for exactly those values of the group – ticking chooses them (the chips show them), choosing anything else unticks it, so box and chips never
-  disagree (“Only active” = *Seeding* + *Downloading*). The box has no state of its own: no key in `f`, no chip of its own. Pure part: `presetOn` in `js/filters-data.js`.
+  disagree (“Only active” = *Running* + *Queued*). The box has no state of its own: no key in `f`, no chip of its own. Pure part: `presetOn` in `js/filters-data.js`.
 - The state is `{ q, f }`: the search text and a map from filter key to value. `matchFilters(row, f, get?, { now?, timeZone? })` applies every type (the type
   follows from the value); `get(row, key)` reads a value that is not simply `row[key]`. A row without a number or a time does not match a range or time
   filter. `matchQuery(text, query)` does the search words.

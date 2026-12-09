@@ -141,15 +141,15 @@ createApp({
     { path: 'catalog/item/:id', view: 'item' },                  // #/catalog/item/42 → view 'item', params { id: '42' }
     { path: 'catalog/item/:id/part/:n', view: 'part' },
     { path: 'jobs/:open', view: 'jobs' },                        // a detail by path: #/jobs/157 = #/jobs?open=157
-    { path: 'seen/gallery', view: 'library', params: { tab: 'seen' } },   // a fixed parameter the path stands for
+    { path: 'catalog/new', view: 'catalog', params: { tab: 'new' } },   // a fixed parameter the path stands for
   ],
-  redirect: (hash) => (hash.startsWith('#/journal') ? hash.replace('#/journal', '#/seen') : null),   // old addresses
+  redirect: (hash) => (hash.startsWith('#/books') ? hash.replace('#/books', '#/catalog') : null),   // old addresses
 });
 ```
 
 - A segment `:name` takes one value into `params.name` (`:open` is the detail); other segments must match as written. The first matching path
   wins; the query adds parameters (the path's win). A hash no path matches is read as before (`#/view?…`), so `#/view?open=id` keeps working.
-- The same rules **write** the address: `app.go('item', { params: { id: 42, tab: 'cast' } })` → `#/catalog/item/42?tab=cast`. Of a view's paths the
+- The same rules **write** the address: `app.go('item', { params: { id: 42, tab: 'chapters' } })` → `#/catalog/item/42?tab=chapters`. Of a view's paths the
   one whose names are all given (and whose fixed `params` match) and which takes the most of them is used; none fits → `#/item?id=42`. Links in the
   navigation, the Back levels and a deep link opened as `#/jobs?open=157` are written as the path (`#/jobs/157`).
 - `redirect(hash)` is asked before every hash from outside is read (a typed or opened address, a link, a notification); a hash in return is read
@@ -239,10 +239,11 @@ The rules (0.40; `navStack` in `js/levels.js`):
   is promised for it.
 - Sheets and dialogs take a history entry only inside a `createApp()` page; on a plain page (core only) they take none. `openSheet({ back: false })`
   opts a sheet out; its `onClose` reason for Back is `'back'`.
-- **A layer the board draws itself** (0.38.1; e.g. a map's three-step sheet that is a board block) takes the same level: `const release =
-  backLayer(() => hide())` when it opens – Back calls the function and closes only that layer –, and `release()` when it closes another way (its ✕,
-  a swipe). A board never pushes history entries of its own: the shell's model would not know them and Back would leave the view instead. A route
-  change (another view, other parameters) closes open layers, so set the parameters first and open the layer after. Gallery: “A board's own layer”.
+- **A layer the board draws itself** (0.38.1; e.g. a map's three-step sheet that is a board block) takes the same level: `backLayer(close)` registers
+  the layer's close function and returns the release (`const release = backLayer(() => hide())` when it opens) – Back calls the function and closes
+  only that layer –, and `release()` when it closes another way (its ✕, a swipe). Without `createApp()` nothing happens. A board never pushes history
+  entries of its own: the shell's model would not know them and Back would leave the view instead. A route change (another view, other parameters)
+  closes open layers, so set the parameters first and open the layer after. Gallery: “A board's own layer”.
 - `back: 'history'` keeps the behaviour before 0.6.0: every view change and every detail is its own entry.
 
 The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.test.mjs`); verify drives the real history in its overlay scenarios
@@ -342,7 +343,7 @@ search open), `onPick`, `go` (`'view'` or `'sub'`: the symbol at the end, as on 
 - **Phone:** the search covers the screen (a modal dialog: Back closes it, as a sheet), with Back, the field and ✕ in a bar like the toolbar; the
   keyboard opens with it. A toolbar too narrow for the title and the field (a desktop with the inspector open) shows the icon as well (0.38).
 - **Own router** (`router: 'board'`): the shell adds no history entries, so Back does not close the full-screen search by itself; a board that
-  keeps its own history gives it an entry (Heimkino: `views/suche.js`).
+  keeps its own history gives it an entry (a board: `views/search.js`).
 - **One search per view in the toolbar.** A view's own list search stays where it is: a `tableHead` search lives in the list's head; a main filter bar
   (`filterBar()`) holds the toolbar's search icon on the phone, so the global search icon steps aside on that view (from 600 px the global field is in
   the toolbar, the filter bar in the content). `ViewDef.search: false` hides the global search on a view; `search: '<mode>'` makes the toolbar's field
@@ -426,7 +427,7 @@ link, a command). The sample board's overview and history follow the pattern; ov
 
 ## Subpages
 
-A thing whose page is too big for a detail (a film with its cast and pictures, a host with its charts and jobs) gets a **subpage** (0.32): a view with
+A thing whose page is too big for a detail (a book with its chapters and pictures, a host with its charts and jobs) gets a **subpage** (0.32): a view with
 `sub: true`, usually with a path for its id.
 
 ```js
@@ -459,7 +460,7 @@ createApp({
 
 ## A hero as the page head
 
-A subpage of one thing (a film, a device, a place) can start with `hero({ head: true, bleed: true, … })` instead of a title above a picture
+A subpage of one thing (a book, a device, a place) can start with `hero({ head: true, bleed: true, … })` instead of a title above a picture
 (0.45; `hero()` in [components](components.md#cards-with-pictures)). The hero must be the **first block of the view's content** – a wrapper is
 fine as long as it adds no room of its own (`div > stack > hero`). The shell checks this after every drawing and every change of the content and
 marks the app (`data-hero-head`); it also observes the picture (`data-hero-scrolled`).
@@ -496,6 +497,8 @@ createApp({
 
 - **Choice:** forced `locale` (or `?lang=de` in the URL, for previews and tests) > the choice stored from the language menu (`tn-locale`) >
   `navigator.languages` matched against the offered languages > `fallbackLocale` > English. `<html lang>` is set.
+- **The rule itself:** `resolveLocale({ locale, locales, languages, stored, fallback })` is the pure function behind that choice: it returns
+  `{ locale, offered, forced }` and limits the result to the offered locales; without a match the fallback if it is offered, else `'en'`.
 - **Language choice** (settings sheet in the sidebar foot): offered only when more than one language is offered and none is forced. “Automatic” is the first
   entry; a choice is stored and applied by reloading.
 - **Texts:** `t(key, vars)` with `{name}` placeholders and plural forms (`{ one, other }` with `vars.count`). A missing key shows English and warns in the
@@ -512,18 +515,19 @@ createApp({
   `js/theme-init.js` before the first paint (`data-theme` on `<html>`).
 - **Density:** `compact` (default) or `comfortable` (car screens, big fingers: larger type, more space, every interactive element ≥ 48 px).
   `<html data-density="comfortable">` (a plain page sets it itself, like `starter/`), `setDensity('comfortable', { persist: true })` (stored as
-  `tn-density`, applied by `theme-init.js`) or `createApp({ densitySwitch: true })`. It does not depend on the pointer. Components never branch on the
+  `tn-density`, applied by `theme-init.js`) or `createApp({ densitySwitch: true })`. `DENSITIES` lists both values; `getDensity()` reads the one in
+  effect on the page (`'compact'` or `'comfortable'`). It does not depend on the pointer. Components never branch on the
   density (lint rule `density`); the values are tokens, see [design language](design.md#density).
 
 ### Density per view
 
 One board, two densities (0.31): a view says `density: 'comfortable'` and gets the comfortable values while the frame and the other views stay
-compact – e.g. the film views of a home-cinema board loose and big, its operations views dense.
+compact – e.g. the reading views of a library board loose and big, its operations views dense.
 
 ```js
 createApp({ views: [
   { id: 'library', label: 'Library', density: 'comfortable', render, detail },   // type 17 px, rows 56 px, every control ≥ 48 px
-  { id: 'torrents', label: 'Torrents', render, detail },                           // compact as the page
+  { id: 'backups', label: 'Backups', render, detail },                             // compact as the page
 ] })
 ```
 

@@ -13,7 +13,7 @@ their values in a data card on hover or touch.
 | the last runs, ok or failed | `heatRow({ items })` |
 | a schedule, overlapping runs | `timeline({ start, end, rows })` |
 
-**Colours:** a series colour is a token name: `blue green orange purple pink graphite`, a category colour (`red teal yellow cyan lime brown magenta` besides the first five; [design](design.md)) or a status (`ok warn bad unknown pending info`). A series that stands for a category (a tracker) wears that category's colour, the same as its `tag()`. Without `color`
+**Colours:** a series colour is a token name: `blue green orange purple pink graphite`, a category colour (`red teal yellow cyan lime brown magenta` besides the first five; [design](design.md)) or a status (`ok warn bad unknown pending info`). A series that stands for a category (a host) wears that category's colour, the same as its `tag()`. Without `color`
 the series take the palette in that order. Status colours only where the series means that status. Values may contain `null`/`undefined`; a line breaks
 there.
 

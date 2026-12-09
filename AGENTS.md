@@ -98,7 +98,7 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
 |---|---|---|
 | `node tools/verify.mjs [--quick]` | everything except frame measurement; ≤ 10 lines, exit 0/1/2 | ≈ 5 min (quick ≈ 1 min) |
 | `node tools/verify.mjs --types` | JSDoc types of `js/` through `tsc` (pinned version via npx; skipped offline) | ≈ 1 s |
-| `node tools/lint.mjs [-v]` | tokens, transitions, no innerHTML, timers, gallery coverage, emoji, texts via `t()`, core/shell classification and import direction | < 1 s |
+| `node tools/lint.mjs [-v]` | tokens, transitions, no innerHTML, timers, gallery and docs coverage, emoji, texts via `t()`, core/shell classification and import direction | < 1 s |
 | `node tools/tempo.mjs --attach http://127.0.0.1:<port>` | response times against budgets (visible Chrome) | ≈ 10 min |
 | `node tools/tempo-markdown.mjs --attach http://127.0.0.1:<port>` | 50 KB report with `markdown()` under 4× CPU (budget 50 ms) | ≈ 20 s |
 | `node tools/verify.mjs --update` | deliberately rewrite snapshots | ≈ 30 s |
@@ -112,6 +112,18 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
 3. `node tools/release.mjs` (dry run: preflight, gate, every step printed), then `node tools/release.mjs --yes`: fast-forward main, annotated tag
    `vX.Y.Z`, push main and the tag; it runs the full selftest itself when no stamp matches. `.github/workflows/release.yml` checks that the tag
    equals `v` + `VERSION` and creates the GitHub release by itself; do not create it by hand. Details and the board side: docs/releasing.md.
+
+## Commits
+
+The kit is shared by every board; its history, comments and texts read without knowing any one board.
+
+1. A commit message says what changed in the kit and why, in the kit's own words: **no ticket numbers** of a board's project (`FUN-123`,
+   `W2C-4`, `HL-7`), **no board names**, no details of one board's data or views (its films, its trackers, its menu entries). A fault a board found is
+   described as the kit fault it is; `found by: board` in the CHANGELOG says where it came from.
+2. The same holds for code comments, JSDoc, gallery demos, docs and CHANGELOG entries: neutral examples (hosts, books, backups, projects).
+3. `verify` checks the messages of the commits since the last release tag (lint stage, rule `commit-message`: ticket numbers and board names;
+   skipped without git or tag). A finding is fixed by rewording the unpushed commit before the release (`git commit --amend`, `git rebase -i`).
+   Pushed history is never rewritten without the owner's explicit go.
 
 ## Create a new board
 
@@ -201,4 +213,5 @@ settings entry at the bottom of the sidebar (the phone's drawer); do not add too
 - [ ] Long names/paths wrap or are truncated (`…`), nothing makes the page wider; long words are never broken letter by letter.
 - [ ] Back closes the detail; `#/view?open=id` opened directly shows it.
 - [ ] A control that changes what a view shows (tab, switch, filter, sort) is clicked in the check and the content read afterwards, not only opened by link.
-- [ ] For kit changes: gallery entry added and gallery + sample board re-checked (it affects all boards).
+- [ ] For kit changes: gallery entry and docs entry (purpose, options, example) added – lint rules `gallery` and `docs` – and gallery + sample board re-checked (it affects all boards).
+- [ ] Commit messages, comments and texts without ticket numbers, board names or one board's details (see “Commits”).
