@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { lintCss, lintJs, lintHtml, lintLegacy, lintClassified, lintLayers, lintStarter, iconNames } from '../tools/lint.mjs';
+import { lintCss, lintJs, lintHtml, lintLegacy, lintClassified, lintLayers, lintStarter, iconNames, stringLiterals } from '../tools/lint.mjs';
 
 function run(fn, name, src, opts) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tn-lint-'));
@@ -78,6 +78,19 @@ test('JS: visible text must come from t()', () => {
   const r = run(lintJs, 'x.js', `h('button', { 'aria-label': 'Close panel' }, 'Save changes'); const o = { label: 'Müll', title: t('x.title'), sub: \`\${a}\` }; toast('Done now');
 const ok = { label: 'x', class: 'tn-btn', value: 'a-b' };`, { i18n: true });
   assert.deepEqual(r.filter((x) => x.startsWith('i18n')).sort(), ["i18n 'aria-label': „Close panel“", 'i18n label: „Müll“', 'i18n „Done now“', 'i18n „Müll“', 'i18n „Save changes“'].sort());
+});
+
+test('JS: a regex between two string literals is no visible text', () => {
+  // a board's words(): the closing quote of '' and the opening quote of 'ss' enclosed „).toLowerCase().replace(/ß/g, “ (0.38.0)
+  const code = `const w = String(s).normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/ß/g, 'ss').split(/[^\\p{L}]+/u);
+const q = s.replace(/['"]/g, '') + 'ok'; const d = a / 2 + b / 4; const e = x.split("/"); const f = \`a\${b}c\`;`;
+  assert.deepEqual(run(lintJs, 'x.js', code, { i18n: true }).filter((x) => x.startsWith('i18n')), []);
+  assert.deepEqual(stringLiterals(code).map((s) => s.body), ['NFKD', '', 'ss', '', 'ok', '/', 'a${b}c']);
+  // still found: umlauts and emoji in a real literal next to a regex
+  const bad = `x.replace(/ä/g, 'ae') + 'Größe'; const y = "it's Müll"; toast('Fertig \u{1F389}');`;
+  const r = run(lintJs, 'x.js', bad, { i18n: true });
+  assert.deepEqual(r.filter((x) => x.startsWith('i18n') && x.includes('„')).sort(), ['i18n „Größe“', 'i18n „it\'s Müll“', 'i18n „Fertig \u{1F389}“'].sort());
+  assert.equal(r.filter((x) => x.startsWith('emoji')).length, 1);
 });
 
 test('legacy: old name and prefix are found outside the allowed files', () => {

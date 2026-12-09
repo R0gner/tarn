@@ -3,6 +3,18 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.38.1
+
+From a board's clean-up after its move onto the kit.
+
+### Fixed
+- **Lint `i18n` no longer reads code between two string literals as text**: the rule matched quotes pairwise across the code, so the closing quote
+  of an empty string and the opening quote of the next literal enclosed what stood between them; with a regular expression there
+  (`.replace(/x/g, '').replace(/ß/g, 'ss')`) it reported „).replace(/ß/g, “ as visible text, and the board had to rewrite correct code to get past
+  it. Literals are now read left to right as a tokenizer does, regular expression literals are skipped (`stringLiterals()` in `tools/lint.mjs`,
+  also used by the `emoji` rule). A real literal with an umlaut next to a regex is still found, and so is one with the other quote inside
+  ("it's Müll", which the old pattern missed). found by: board
+
 ## 0.38.0
 
 From the Heimkino board's move of its release search and global search (FUN-243 B11, FUN-241).
