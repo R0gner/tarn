@@ -73,6 +73,10 @@
 @media (hover: hover) { .tn-menu-item:hover { background: var(--tn-hover); outline: none; } }
 .tn-menu-item.is-down { background: var(--tn-press); }
 .tn-menu-item[aria-disabled="true"] { cursor: default; }
+/* 0.44: neighbouring entries are separated by a hairline, as the kit's lists do (.tn-list > .tn-row + .tn-row); an explicit group separator '-'
+   (.tn-menu-sep) keeps its space around it and stays the stronger break. The line sits on the item's edge, so a hover or focus area does not
+   cover it and no height jumps (border-box). */
+.tn-menu-item + .tn-menu-item { border-top: 1px solid var(--tn-sep); }
 .tn-menu-item[aria-disabled="true"] > :not(.tn-menu-hint, .tn-menu-text), .tn-menu-item[aria-disabled="true"] .tn-menu-label { opacity: .45; }   /* the reason stays readable */
 .tn-menu-item.is-danger { color: var(--tn-bad-text); }
 .tn-menu-ic { display: inline-grid; place-items: center; width: var(--tn-s4); color: var(--tn-text-2); flex: none; }
@@ -84,7 +88,10 @@
 .tn-menu-item.is-stacked > .tn-menu-text { flex-direction: column; align-items: flex-start; }
 .tn-menu-item.is-stacked .tn-menu-label { max-width: 100%; }
 .tn-menu-item.is-stacked .tn-menu-hint { margin-left: 0; padding-left: 0; white-space: normal; }
-.tn-menu-sep { height: var(--tn-sz-1); margin: var(--tn-s1); background: var(--tn-sep); }
+.tn-menu-sep { height: var(--tn-sz-1); margin: var(--tn-s2) var(--tn-s1); background: var(--tn-sep); }
+/* 0.44: after an explicit group separator the hairline of the next entry is left out – the separator keeps its air above and below and stays the
+   stronger break between groups */
+.tn-menu-sep + .tn-menu-item { border-top: 0; }
 /* 0.44: menu() below 700 px – the same items as a list in a bottom sheet. Entries take the full width and the height of a row in the sheet;
    the label wraps (nothing is cut); the hint is a line of its own under the label, in the label's size and the quiet text colour, and wraps.
    Only tokens: no own colours, sizes or radii. */
