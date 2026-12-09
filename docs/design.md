@@ -71,7 +71,7 @@ category colours. Each is a class `tn-tone-<name>` with a symbol colour `--tn-to
 the fill in dark; rating and love their fill) and a surface `--tn-tone-bg` (15 % of the hue). A check that says done or seen is green (`mark('check',
 { tone: 'ok' })`, `iconButton('check', { tone: 'ok' })`); a heart is pink, a star yellow.
 
-**Actions.** Per area (a card, a sheet, the detail, the view outside its cards) at most one primary button – the accent says “this is the thing to do
+**Actions.** Per area (a card, a section, a form, a sheet, the detail, the view outside these) at most one primary button – the accent says “this is the thing to do
 here”. Every other action is `default` (outline) or `ghost`, a dangerous one `danger`. verify rule `primary-once`.
 
 **Brand marks** (a service's logo beside its rating) are pictures of the board, not kit colours.

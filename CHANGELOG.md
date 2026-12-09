@@ -17,7 +17,7 @@ accent (docs/design.md “Colours”, gallery page *Colours*).
 - **Tones for switches**: `toggleButton({ tone })` and `iconButton({ tone })` wear their own colour while on – `'love'` a pink heart, `'ok'` a green
   check, `'rating'` a yellow star, any status or category colour (`ACTION_TONES`); without a tone “on” stays the accent.
 - **`mark(icon, { tone, label })`**: a state as a symbol in its colour (the green check of a done row, a yellow star beside a rating).
-- **verify content rule `primary-once`**: more than one primary button in one card, sheet, detail or view outside its cards. Mutant `primary-twice`.
+- **verify content rule `primary-once`**: more than one primary button in one card, section, form, sheet, detail or view outside these. Mutant `primary-twice`.
 - **Gallery page *Colours*** (Core · Tokens): the palette in both schemes, a palette per key, the tones, switches in their tone, an action group with
   one primary action, a list with coloured chips and a green check. Symbol `swatch-book` (Lucide).
 

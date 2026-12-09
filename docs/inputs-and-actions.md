@@ -192,7 +192,7 @@ and retries; after 8 failed polls in a row it stops and offers *Try again*. The 
 
 ## Rules for boards
 
-- **One primary action per area** (0.39): a card, a sheet, the detail or the view outside its cards holds at most one `button({ variant: 'primary' })` –
+- **One primary action per area** (0.39): a card, a section, a form, a sheet, the detail or the view outside these holds at most one `button({ variant: 'primary' })` –
   the one thing to do there, in the accent. Every other action is `default` (outline) or `ghost`; a dangerous one `danger`. Switches are
   `toggleButton` in their tone, not buttons. verify rule `primary-once`.
 - **Every action gives feedback** (`toast` or `actionRun`), **every dangerous action asks first** (`confirm({ danger: true })`, with `typeToConfirm` when a name

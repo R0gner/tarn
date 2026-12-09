@@ -57,7 +57,7 @@ building block, tool and option is `docs/` (index: `docs/README.md`); this file 
     sent together: `form({ fields, onSubmit })` (validation, “Running …”, no double submit). Filters by data type: `filterBar({ filters: [{ type:
     'options' | 'bool' | 'range' | 'time' }] })` + `matchFilters()`. **Every action gives feedback** (`toast` or `actionRun`), **every dangerous action
     asks first** with `confirm({ danger: true })` (`typeToConfirm` when a name or data is at stake, e.g. a host). Never `window.confirm`, `alert`
-    or `prompt`. **One primary action per area** (a card, a sheet, the detail, the view outside its cards): the accent marks the one thing to do,
+    or `prompt`. **One primary action per area** (a card, a section, a form, a sheet, the detail): the accent marks the one thing to do,
     the others are `default` or `ghost`; a switch that is on wears its tone (`toggleButton({ tone })`, docs/design.md “Colours”; verify `primary-once`).
 
 14. **A view answers one question and needs no explanation** ([docs/dashboard-guidelines.md](docs/dashboard-guidelines.md)). What does not serve the

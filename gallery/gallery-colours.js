@@ -72,7 +72,7 @@ iconButton('check', { label: t('…'), pressed, tone: 'ok', onToggle })   // a r
   button('Download', { variant: 'primary', icon: 'download', onClick }),   // the one thing to do here: the accent
   button('Preview', { icon: 'external', onClick }),                        // the others: default (outline) …
   button('Not now', { variant: 'ghost', onClick }))                        // … or ghost
-// a card, a sheet, the detail or the view outside its cards holds at most one primary button (verify rule primary-once)`,
+// a card, a section, a form, a sheet or the detail holds at most one primary button (verify rule primary-once)`,
       stage(toolbarRow(
         button('Download', { variant: 'primary', icon: 'download', onClick: () => toast('Download started', { tone: 'ok' }) }),
         button('Preview', { icon: 'external', onClick: noop }),
