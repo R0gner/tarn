@@ -5,7 +5,7 @@
 // Levels: 0 = the default view; 1 = any other view; 2 = an open layer (detail via ?open=, sheet, dialog, phone drawer).
 // A subpage (ViewDef sub, 0.32) is a page one level above the page it was opened from (its origin): Back returns there. A subpage opened from a
 // subpage sits on that one; a page already in the stack is returned to instead of added again, so the stack holds each page at most once.
-// Since 0.39 the stack is the way the user went, as in a native app (navStack):
+// Since 0.40 the stack is the way the user went, as in a native app (navStack):
 //   navigation entry → A   top level: base entry and A (replaces what was there)   filter/sort/tab of A   replace (same view, other parameters)
 //   detail from A          sits on top of A                                         a detail from a detail  stacks on it (Back returns to the first)
 //   a link to B (Open in…) a new entry on top: Back returns to A as it was left     ✕/Esc/swipe on a detail  closes the details of the page
@@ -14,11 +14,11 @@
 // Non-URL layers (sheet, dialog, drawer) are entries with the hash of the entry below and a `layer` id.
 import { parseHash, buildHash, viewParams } from './router.js';
 
-/** Most entries the stack holds below its layers (0.39): a longer way drops the oldest ones above the base entry. */
+/** Most entries the stack holds below its layers (0.40): a longer way drops the oldest ones above the base entry. */
 export const MAX_LEVELS = 8;
 
 /** @typedef {{ view: string, params: Record<string, string> }} Route */
-/** @typedef {{ hash: string, layer?: number, sub?: boolean, y?: number, dy?: number, from?: string }} Entry One history entry of the model; `layer` marks a sheet, dialog or drawer on top of the entry below; `sub` a subpage (or its open detail); `y` the scroll position the page was left at for an entry above it (Back returns there); `dy` (0.39) the scroll position of its open detail when another entry went on top; `from` on a subpage opened directly (deep link): the view assumed as its origin. */
+/** @typedef {{ hash: string, layer?: number, sub?: boolean, y?: number, dy?: number, from?: string }} Entry One history entry of the model; `layer` marks a sheet, dialog or drawer on top of the entry below; `sub` a subpage (or its open detail); `y` the scroll position the page was left at for an entry above it (Back returns there); `dy` (0.40) the scroll position of its open detail when another entry went on top; `from` on a subpage opened directly (deep link): the view assumed as its origin. */
 /** @typedef {{ build?: (view: string, params: Record<string, string>) => string, parse?: (hash: string) => Route }} HashFns How the shell writes and reads hashes (its paths, 0.32); default: buildHash/parseHash without paths. */
 /** @typedef {{ go?: number, push: number, replace: boolean }} Plan What the shell does to the browser history: go(n) back, or replace the current entry and push `push` entries. */
 
@@ -49,7 +49,7 @@ export function stackFor(route, defaultView, base, { build = buildHash, parse = 
   const own = { hash: build(route.view, rest) };
   /** @type {Entry} */
   const low = { hash: baseHash };
-  if (base && !base.layer && base.hash === baseHash && base.y != null) low.y = base.y;   // the default view comes back where it was left (0.39)
+  if (base && !base.layer && base.hash === baseHash && base.y != null) low.y = base.y;   // the default view comes back where it was left (0.40)
   const under = route.view === defaultView ? [own] : [low, own];
   return open ? [...under, { hash: build(route.view, route.params) }] : under;
 }
@@ -79,10 +79,10 @@ export function subStackFor(route, defaultView, prev, { parent = defaultView, bu
   return open ? [...under, own, { hash: build(route.view, route.params), sub: true }] : [...under, own];
 }
 
-/** @typedef {'top' | 'link' | 'replace'} NavKind How a route was reached (0.39): `top` a navigation entry (sidebar, drawer, a board's tab bar), `link` everything else (a link or button in the content, app.go(), app.open(), a typed address), `replace` app.go({ replace: true }). */
+/** @typedef {'top' | 'link' | 'replace'} NavKind How a route was reached (0.40): `top` a navigation entry (sidebar, drawer, a board's tab bar), `link` everything else (a link or button in the content, app.go(), app.open(), a typed address), `replace` app.go({ replace: true }). */
 
 /**
- * The entries after a navigation (0.39), lowest first: the stack as the user went, like a native app.
+ * The entries after a navigation (0.40), lowest first: the stack as the user went, like a native app.
  * - `top`: a navigation entry starts over at the top level (stackFor: base entry and that view).
  * - The same page as the top one (the same view; a subpage: the same path): other parameters (tab, filter, sort, range) replace on the page's
  *   entries and keep its open details; a detail opens on top of the page; one detail from another (`stack`: the tap was inside the open detail)
@@ -173,7 +173,7 @@ export function originOf(stack) {
 export function pageBack(stack, parse = (h) => parseHash(h)) {
   const pages = stack.filter((e) => e.layer == null);
   if (!pages.at(-1)?.sub) return null;
-  while (parse(/** @type {Entry} */ (pages.at(-1)).hash).params.open && pages.at(-2)?.sub) pages.pop();   // its details (0.39: stacked ones too) go with it
+  while (parse(/** @type {Entry} */ (pages.at(-1)).hash).params.open && pages.at(-2)?.sub) pages.pop();   // its details (0.40: stacked ones too) go with it
   pages.pop();
   return pages.length ? pages : null;
 }

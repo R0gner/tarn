@@ -279,7 +279,7 @@ export function createApp(cfg0) {
   const inspTitle = h('h2', { class: 'tn-sheet-title' });
   const inspSub = h('div', { class: 'tn-sheet-sub' });
   const inspBody = h('div', { class: 'tn-inspector-body' });
-  /* Back in the detail's head (0.39): shown while the detail sits on another one of the same page (a job opened from a report); one level down */
+  /* Back in the detail's head (0.40): shown while the detail sits on another one of the same page (a job opened from a report); one level down */
   const inspBack = iconButton('arrow-left', { label: t('shell.back'), onClick: () => history.back(), className: 'tn-sheet-back' });
   const inspHead = h('header', { class: 'tn-sheet-head' }, h('div', { class: 'tn-sheet-heading' }, inspTitle, inspSub),
     iconButton('x', { label: t('shell.detailsClose'), onClick: () => closeDetail() }));
@@ -818,7 +818,7 @@ export function createApp(cfg0) {
     const d = v.detail?.(id, /** @type {ViewContext} */ (ctx(v)));
     return d || { title: t('shell.notFound'), body: empty({ title: t('shell.itemNotFound'), text: t('shell.itemNotFoundText', { id }) }) };
   }
-  /** @param {string} id @param {{ keepScroll?: boolean, top?: number }} [o] top: the scroll position to return to (Back onto a detail, 0.39) */
+  /** @param {string} id @param {{ keepScroll?: boolean, top?: number }} [o] top: the scroll position to return to (Back onto a detail, 0.40) */
   function showDetail(id, { keepScroll = false, top } = {}) {
     const d = detailContent(id);
     const dens = views.get(/** @type {string} */ (cur.view))?.density === 'comfortable' ? 'comfortable' : 'compact';
@@ -843,7 +843,7 @@ export function createApp(cfg0) {
   }
   /** The scroll position of the open detail (inspector or sheet). @returns {number | undefined} */
   const detailScroll = () => (!cur.open ? undefined : Math.round(inspectorMode() ? inspBody.scrollTop : sheet ? sheet.body.scrollTop : 0));
-  /** The detail shown sits on another detail of the same page (0.39): its head shows Back. */
+  /** The detail shown sits on another detail of the same page (0.40): its head shows Back. */
   function stackedDetail() {
     if (!levels) return false;
     const pages = model.filter((e) => e.layer == null);
@@ -878,7 +878,7 @@ export function createApp(cfg0) {
   const pageKey = (view, params) => (isSub(view) ? hashOf(view, viewParams(params)).split('?')[0] : view);
   let curKey = '';
   /** Show a route (view, detail); the URL is the caller's business. `y`: the scroll position to return to when the page changes (Back from a
-   * subpage, from a page a link opened), else the top; `dy` the same for the detail it opens (0.39). @param {import('./levels.js').Route} route
+   * subpage, from a page a link opened), else the top; `dy` the same for the detail it opens (0.40). @param {import('./levels.js').Route} route
    * @param {{ y?: number, dy?: number }} [o] */
   function applyRoute({ view, params }, { y, dy } = {}) {
     const open = params.open || null;
@@ -917,18 +917,18 @@ export function createApp(cfg0) {
   /** @type {import('./levels.js').Entry[]} */
   let model = [];
   let phys = 0, expected = 0, queued = false, touched = false, layerSeq = 0, exitUntil = 0;
-  let inDetail = false;   // the last tap or key went into the open detail (0.39)
+  let inDetail = false;   // the last tap or key went into the open detail (0.40)
   const DETAIL_AT = '.tn-inspector, dialog.tn-sheet[data-kind="detail"]';
   const layerClose = new Map();
   const guard = () => (levels && cfg.exitHint !== false && APP_MODE.matches && Date.now() >= exitUntil ? 1 : 0);
   const state = () => ({ tnp: phys, tns: model.filter((e) => e.layer == null) });
   /** @param {import('./levels.js').Route} route
-   * @param {{ how?: import('./levels.js').NavKind, stack?: boolean }} [o] how (0.39): 'top' a navigation entry, 'link' anything else (default),
+   * @param {{ how?: import('./levels.js').NavKind, stack?: boolean }} [o] how (0.40): 'top' a navigation entry, 'link' anything else (default),
    * 'replace' app.go({ replace }); stack: a detail opened from inside the open detail stacks on it (js/levels.js navStack) */
   function navigate(route, { how = 'link', stack = false } = {}) {
     if (!views.has(route.view)) route = { view: defaultView, params: {} };
     const dropped = model.filter((e) => e.layer != null);   // a route change closes sheets, dialogs and the drawer
-    /* the entry shown keeps where it was scrolled to, the page and its open detail (0.39): Back onto it returns there */
+    /* the entry shown keeps where it was scrolled to, the page and its open detail (0.40): Back onto it returns there */
     const here = model.filter((e) => e.layer == null).at(-1);
     if (here && cur.view) { here.y = Math.round(window.scrollY); here.dy = detailScroll(); }
     model = navStack(model, route, defaultView, { ...hashFns, how, stack, isSub, parent: parentOf(route) });
@@ -1027,7 +1027,7 @@ export function createApp(cfg0) {
     const act = (/** @type {Event} */ e) => { if (e.isTrusted) touched = true; };
     for (const ev of ['pointerdown', 'pointerup', 'touchend', 'mousedown', 'keydown']) window.addEventListener(ev, act, { capture: true });
     for (const ev of ['click', 'keyup']) window.addEventListener(ev, schedule);
-    /* where the last tap or key went: app.open() from inside the open detail stacks the new detail on it, from the list it replaces (0.39) */
+    /* where the last tap or key went: app.open() from inside the open detail stacks the new detail on it, from the list it replaces (0.40) */
     for (const ev of ['pointerdown', 'keydown', 'click']) document.addEventListener(ev, (e) => { inDetail = e.target instanceof Element && !!e.target.closest(DETAIL_AT); }, { capture: true });
     /* links to #/view go through the model: from the navigation the top level, from the content one entry more (Back returns) */
     document.addEventListener('click', (e) => {

@@ -3,6 +3,41 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.40.0
+
+Back as in a native app: it goes back the way the user came – a detail on a detail, a jump into another view and back again – instead of one
+detail level per view.
+
+### Changed
+- **Back goes the way the user came** (`navStack` in `js/levels.js`, docs/shell.md “Back”, a table of the rules):
+  - a detail opened from inside the open detail (a row or a link `#/view?open=…` in it, `app.open()`) stacks on it; Back returns to the first
+    detail where it was scrolled to. Before, it replaced it and Back closed both.
+  - a link or button in the content into another view (“Open in …”, a tile, `app.go()`, a hit of the global search, an address set from outside
+    while the board is open) is one entry more; Back returns to the view and detail it came from, page and detail where they were scrolled to.
+    Before, the new view replaced the one below: Back went to the new view's list, then to the default view, and the view the user came from
+    was gone.
+  - an entry of the navigation (sidebar, phone drawer) still starts over at the top level; a tab, filter, sort or range of the same view still
+    replaces (Back leaves the view – a tab is a way of looking at the same thing, not a place the user went to).
+  - ✕, Esc and a swipe close all details of the page; a row of the list while details are stacked (the inspector beside it) takes their place.
+  - at most `MAX_LEVELS` (8) entries: a longer way drops the oldest entries above the base entry.
+  found by: board
+- `app.go(view, { replace: true })` works for any view (0.38.1: subpages only); `app.open(id, { stack })` overrides where the tap came from
+  (a board that opens a detail after a request).
+
+### Added
+- **Back in the head of a stacked detail** (inspector, panel and bottom sheet alike): one level down, like the browser's Back. The button is in the
+  head only while there is a detail below; `openSheet({ onBack })` / `sheet.update({ onBack })` give a sheet of your own the same arrow. Gallery
+  states: “A detail on another detail”.
+- verify scenarios on the sample board: `back-stack`, `detail-back-button`, `back-link`, `back-tab`, `back-depth`, and `sub-back-scroll` (the
+  toolbar's Back on a subpage returns to where the page below was scrolled to – the 0.38.1 fix had only the board's own test; the browser's own
+  scroll restoration behind it does not reproduce in headless Chrome, the scenario checks the result). Mutants `detail-no-stack`,
+  `detail-scroll-lost`, `detail-back-dead`, `link-replaces`, `tab-pushes`, `no-depth-limit`, `sub-back-button-scroll-lost`. The sample board's
+  jobs “Media library scan” and “Thumbnail generation” link each other in their reports.
+
+### Checks
+- `global-search-phone`: a pick is one entry more, Back returns to where the search began (before: the hit's detail, then the start view).
+- `view-change-pushes`, `sub-forgets-origin`, `sub-scroll-lost` patch the moved code (same faults).
+
 ## 0.39.1
 
 A board that keeps its search over everything on one view only.
@@ -409,165 +444,3 @@ The last two contrast warnings of the board check and a missing mouse hit area (
   tests/contrast.test.mjs (every tone has the nav surface). found by: board (`web/verify/run.sh`, contrast warning 1/2)
 - **Small text on a selected row (dark) reaches 4.5:1.** The selected tint (white 6.5 %) lies over the card and lowers the contrast of what sits on it: `--tn-text-3` dark `0.64` → `0.67` (4.15 → 4.67 on a selected card row),
   dark status texts ok `0.70` → `0.715`, bad `0.725` → `0.74`, info `0.695` → `0.72`, pending `0.71` → `0.73` (ok/bad/info/pending 4.2–4.5 → ≥ 4.5 on page and card; warn was above). Light is unchanged (≥ 4.6 on a selected card row).
-  tests/contrast.test.mjs: new surface "selected row" (card; dark also page) for badges and muted text; red with the old tokens. found by: board (contrast warning 2/2, desktop containers?open=wiki, dark); also seen in the Markt-Scout
-- **The normal segmented switch got the 24 px mouse hit area as well.** 0.25.1 gave it only to `.tn-seg-sm`; the tabs of the board (“Befunde”, “Läufe”, “systemd-Timer”, “Crontab”, plain `.tn-seg`, drawn 22 px) had none.
-  `.tn-seg-btn::before` under `not (pointer: coarse)`, no visual change; test in tests/contrast.test.mjs. found by: board (ui-probe audit, desktop, round 14 sweep)
-
-## 0.25.1
-
-Small text stronger, German days as "Tg.", and Tarn's compact tap-target size written down as a rule (Homelab Board, round 13).
-
-### Changed
-- **German days read "Tg."** (`unit.d`: "2 T 7 Std." → "2 Tg. 7 Std."; the filter pills "7 T." / "30 T." → "7 Tg." / "30 Tg."). The other languages keep their units (en/es "d", fr "j").
-  tests/format.test.mjs, tests/i18n.test.mjs; snapshots rewritten (intended, gallery-de table phone and desktop: the unit is 12 px wider, the following column moves 4 px). found by: review (owner decision 29.11.)
-- **Small text reaches 4.5:1 in both themes – tokens only, no per-component change.** Measured on the gallery and the sample board (light/dark, desktop) before → after:
-  status badges light 4.09–4.10 (ok, warn, bad) → ≥ 4.6, info 4.33 → ≥ 4.6; dark bad 3.79–3.86 → 4.56, info 4.03 → 4.57, pending 3.81–4.16 → 4.62 (`--tn-*-text`);
-  sidebar group labels and every muted dark text (`--tn-text-3`: group labels, tab counts, log time, section counts, tooltips) dark 3.6–4.0 → 4.6–5.5 (`oklch(0.56)` → `0.64`), light text-3 on the sunken page 4.0 → 4.6 (`0.55` → `0.52`);
-  neutral badge in an active sidebar item light 4.06–4.10 → 4.62 (`--tn-text-2` `0.50` → `0.47`);
-  filter count and primary button (white on `--tn-primary`) dark 3.14 → 4.53 (`oklch(0.57 0.17 256)`, no longer the accent; light stays 5.37);
-  tag text light 3.8–4.1 off the card (page, zebra) → ≥ 4.55 (twelve `--tn-*-text` darker by 0.03–0.04 L). Dark tags, ok/warn badges in dark and the comfortable (high contrast) values are unchanged.
-  New tests/contrast.test.mjs computes all of this from the tokens (five tests, red on 0.25.0). docs/design.md "Contrast". found by: board (UI check 24.11./29.11., audit contrast hints); tests/contrast.test.mjs
-- **Tarn's own touch minimum is 32 px (24 px with a mouse), written down.** Guideline rule 17 (docs/dashboard-guidelines.md), AGENTS.md principle 9, docs/design.md "Compact on purpose": below the 44/48 px recommendation on purpose, for density;
-  the kit's controls (segmented switch 34 px, sort/filter buttons 36 px on touch) stay as they are. verify `touch` (geometry) took 40 px: now `minTouch` 32 (hit area incl. touch extension, touch sizes); `touch48` of the comfortable density is unchanged.
-  With a mouse the small segmented switch (drawn 22 px high) got an invisible hit area of 24 px (`.tn-seg-sm .tn-seg-btn::before`, `not (pointer: coarse)`), so the 24 px rule holds without a visible change; the ui-probe audit (desktop) no longer reports the view tabs and range switches.
-  Mutant `touch-target-below-32` (gallery buttons, phone). found by: review (owner decision 29.11.); the 22 px switch by: board (ui-probe audit, desktop 24 px)
-
-## 0.25.0
-
-A phone row that opens a detail says so also beside its own toggle (Homelab Board, round 12b).
-
-### Changed
-- **A row with measurements and a toggle keeps its chevron.** In list mode a table with `mobile: 'metric'` columns hid the chevron (“the row is the
-  button”), so a phone row of host services with the watch eye did not show that a tap opens its detail. With `onRow` the row now shows the chevron
-  at the far right and the toggle (`mobile: 'action'`) left of it, in the title line; a row that leads into another view keeps its link symbol there
-  as before. On touch the chevron stands 8 px further from the toggle (gap `--tn-s5`): the toggle's 44 px target reaches 8 px past its edge, and the
-  strip right of it is 40 px for a tap on the row (measured at 360 px: toggle target 263–307, chevron strip 307–347, title 214 px). Guideline rule 15 (docs/dashboard-guidelines.md), docs/components.md. verify `go-symbol`: a list row with `data-go="detail"` and no
-  visible chevron is a finding; mutant `metric-row-no-chevron` (gallery table, phone). found by: board (UI check 24.11.: Dienste rows on the phone)
-
-### Fixed
-- **A mouse click on a row's icon toggle opened the row as well.** `iconButton({ iconPressed, onToggle })` swaps its icon on click, so the clicked svg
-  was out of the button before the click reached the row, `closest('button')` found nothing and the row opened its detail (desktop; a touch tap lands on
-  the button's 44 px target and was fine). The row now reads the event's `composedPath()` (`opensRow(target, row, path)`, tests/table.test.mjs). verify
-  scenario `row-toggle-click` (gallery, desktop), mutant `row-toggle-opens-row`. found by: board (UI validator 29.11., desktop Host-Dienste)
-
-## 0.24.1
-
-Tooling only (the kit's js/ and css/ are unchanged): two flaky spots of the check runner fixed, and the sleeps stage 3 (branch ci3) taken over.
-
-### Tooling
-- **verify overlay `image-zoom` (phone) no longer flakes.** Two causes, found by slowing the page's CPU (`Emulation.setCPUThrottlingRate` 25×: 4–6 of 10 runs red,
-  0 of 10 after the fix; the same runs unthrottled were green, which is why it showed up only under load). 1: the wait for the image "to come to rest" kept its
-  counter in the page between calls, so a call right after a release could return at once on the count of the call before, before the first frame of a
-  glide (a script-driven glide is not in `getAnimations`); it is now judged per animation frame, from a fresh start on each call, in three frames in a
-  row. 2: the fling gesture itself depended on the pauses this process sent between its touch events: past `FLING_IDLE` (40 ms) the release counted as a
-  resting finger and there was no glide ("stops where the finger lifts, no glide"). The fast drag and the double tap (touch) now carry exact CDP
-  timestamps. found by: verify (stage 2 follow-up, 1 of 5 single runs red under load, 24.11.2026)
-- **A script error inside an overlay scenario names the scenario.** "measurement aborted – Cannot read properties of null (reading 's')" came from
-  `image-zoom` reading the viewer's state after something had closed it (a late single tap after a double tap that missed its window): an unguarded
-  `(await st()).s`. In `image-zoom` the state is now read through `st()`, which reports a gone viewer as an `overlay-missing` finding; every other script
-  error in a scenario aborts as before, but with "overlay scenario <id> (<size>, open|assert): …" (`scenarioError`, tests/verify-overlay-errors.test.mjs).
-  found by: a full run on 0.17.1 (aborted once, green on the retry)
-- Branch ci3 merged: `segmented-swipe` and `form-submit` wait for conditions instead of fixed pauses (docs/ci-speed.md "Sleeps replaced").
-
-## 0.24.0
-
-Settings out of the toolbar (Homelab Board, round 12): theme, density and language are rarely changed, so they no longer take room in the toolbar on
-any screen.
-
-### Changed
-- **Settings live at the bottom right of the sidebar.** The one settings entry (theme, density, language in one sheet) moved from the phone toolbar
-  into the sidebar foot, on the right of the install entry; on the phone it is in the drawer (a tap closes the drawer and opens the sheet). From 600 px
-  the three toolbar buttons (theme cycle, density, language menu) are gone too: the same sheet on every width. The toolbar keeps the title, the
-  freshness text, the search icon and what the view brings; a board's own action still goes in with `toolbarExtra` (unchanged API). The phone title
-  gets the room of one more button. Catalog keys `shell.themeSystem|Light|Dark|Switch`, `shell.densityCompact|Comfortable|Switch` removed (no
-  longer shown). Guideline rule 16 (docs/dashboard-guidelines.md): the toolbar holds what the view needs now. verify scenario `settings` (was
-  `settings-phone`: phone and desktop, the entry in the sidebar foot at the bottom right, the drawer closed behind the sheet), mutant
-  `settings-in-toolbar`; mutant `toolbar-crowded` puts three buttons back into the phone toolbar itself; scenario `edge-scrollbar` adds a board's own
-  menu and hint button at the toolbar's right edge (the kit has none there now). found by: board (Max, 29.11.)
-
-### Added
-- Gallery: “Tabs in a view” (Shell · App frame) – a tab bar as a direct part of the view with a bleed list in its pane, so geometry checks it on every
-  size (the sideways bleed of 0.18.0 was found only by the Homelab Board check). Snapshots: new `gallery/viewtabs__phone|desktop`.
-
-## 0.23.0
-
-A board's watchlist in a swipe pane (Markt-Scout board, round 2): its page-level lists reach the screen edges also inside `segmented({ pane, swipe })`,
-and a list that is not a table gets the table head's sort.
-
-### Added
-- **`tableHead({ sort })`: sort a list without a table.** `sort: { options: [{ key, label, short?, align?, firstDir? }], value: { key, dir }, onChange }` gives a
-  head without `table` the same sort button and sheet as a table's (a tap sorts by the option in its first direction and closes the sheet, a tap on the
-  current one turns it); the board sorts its rows in `onChange` (`sortRows`). The button stays on every width. New method `getSort()`. Before this a board
-  with a list of `mediaRow`s (or several groups below one head) had no sort in the kit's pattern. Gallery: Table and filter, “A list with a sort”.
-  verify scenario `thead-list-sort` (phone), mutant `thead-list-sort-dead`.
-
-### Fixed
-- **A bleed card inside a swipe pane was cut off by the page edge.** `segmented({ pane, swipe: true })` clips its pane sideways (the neighbour slides in
-  beside it), so a `card({ bleed: true })` in it ended 12 px short of both screen edges on a phone. A swipe pane that holds a bleed card now reaches the
-  screen edges itself and keeps its content where it was (padding of the page edge); the geometry probe allows it the page edge like a bleed card.
-  verify scenario `segpane-bleed` (phone), mutants `segpane-clips-bleed` and `segpane-bleed-too-far`. found by: board (Markt-Scout, round 1: its own
-  workaround in board.css plus a verify exception)
-
-### Tooling
-- Mutant `thead-sort-no-flip` patches the head's shared `setSort` (table or list) instead of the table call.
-
-## 0.22.0
-
-The top of a detail answers the question first (Heimkino board, a torrent's detail, FUN-151 round 5): a download shows how long it still takes and when
-it is done, with the forecast in its chart; a seeding torrent its rate, ratio and the time its hold still runs – instead of a table where the time left
-stood in the middle and the tracker and area were written twice.
-
-### Added
-- **`keyFigures({ lead, items, label })`** (components): the answer at the top of a detail, without boxes or taps. `lead` = one value in large type over
-  the whole width with a quiet sub line (“14 h 50 min left” / “done tomorrow 12:18, at Ø 412 KB/s over the last hour”), `items` = up to four figures side
-  by side (label, value, sub, `tone` colours the value); in one row, also on a phone (no container query: the first draft had one, and in a box that sizes to its content – a gallery state – the block collapsed to one letter per line; found by: verify overflow/gallery cards/–). An item without a value is left out
-  (pure part `keyFigureItems`, `tests/tiles.test.mjs`); a value is never cut with “…”, it wraps. Gallery: Components → Cards and tiles “keyFigures()”, and
-  Overlays “A detail with chips and key figures” (key figures, progress, chart with a forecast from now to the end, facts).
-- **Sheet and detail `sub` as a node**: `openSheet({ sub: tags(statusDot('info', { label }), tag(…)) })` and a view's `detail()` → `{ sub }` (sheet and
-  inspector) take a node – the thing's chips under its title, the same as in its list row; a text works as before.
-- **`table` column `whenSorted: true`**: a column the list row does not show (`mobile: 'hide'`, or `hidden` with a `render`) appears labelled in the row
-  while the list is sorted by it – at the end of the chips line, right-aligned, so it costs no line while it fits (a list without chips: first in the sub
-  line). Pure part `sortedShown` (`tests/table.test.mjs`). Gallery: Table and filter, “sorted by size”.
-
-### Changed
-- Detail layout (AGENTS.md rule 3, docs/components.md): what matters now (`keyFigures()` with its chart) comes before the facts.
-
-## 0.21.0
-
-The row of a thing in a phone list reads at a glance (Heimkino board, torrent list, FUN-151 round 4): measurements first, then coloured chips side by side
-instead of one grey line with “·” between six facts; the filter sheet mixes chips and checkboxes in one group.
-
-### Added
-- **Chips line in list mode: table column `mobile: 'tags'`**: a column whose cell is a chip (`tag()`, `badge()`, several in a `tags()`) stands in a line of its
-  own between the measurements and the sub line – side by side, wrapping, **no separator**; a row without a chip has no line; a wide table keeps normal cells.
-  Before this the only place for chips was the sub line, which joins its parts with “·”.
-- **`tags(...chips)`** (core): chips of one thing side by side, small gap, wraps. **`tag(text, { progress })`**: a bar along the chip's lower edge (the
-  full hue up to the share over a faint track) – a download's “↓ 51 %” is its own bar; the surface stays the 15 % tint, so the text contrast of
-  `tests/palette.test.mjs` still holds (a stronger fill under the text broke it: 4.07:1 in light blue at 32 %, tried and replaced by the bar).
-  Gallery: Primitives (`tag()`) and Table and filter (“Chips line”). Test: `tests/palette.test.mjs` “tag progress”.
-- **Filter sheet: chips and checkboxes in one group**: `{ type: 'bool', into: 'tracker', check: '…' }` draws the checkbox inside the group of another filter (no
-  heading of its own, its “Clear” clears both); an `options` filter takes `checks: [{ label, values }]` – a checkbox that stands for exactly those values
-  (“Only active” = Seeding + Downloading): ticking chooses them, choosing anything else unticks it, so box and chips never disagree; it has no state of its
-  own. Pure part `presetOn` (`tests/filters.test.mjs`). Gallery: “Chips line” head. verify scenario `filter-sheet` is unchanged; the new box is
-  checked in `table-head`.
-- **`table` column `sortList: false`**: not offered in the phone's sort sheet / sort bar (for what a phone filters rather than sorts: state, area, source);
-  a wide table's header still sorts by it. With `hidden` the sheet offers exactly the sensible keys. **`short: ''`** on a metric: a measurement without a
-  label (“S 12 / L 3”). **`table({ statusWide: false })`**: the status dot only in list mode (a wide table with a state column of its own spent 28 px on it).
-
-### Changed
-- Gallery table demo: a list with chips (area in its colour, source, hold as a warning chip, progress chip), a hidden sort key and the new filter checks.
-
-## 0.20.0
-
-The head of a table in one line (Heimkino board, torrent list on a phone, FUN-151 round 3): count, sort, search and filter above the rows instead of a
-title, tiles, a search bar and a filter bar; sheets hold the page behind them also on iOS and inside an iframe.
-
-### Added
-- **`tableHead({ table, filters, count, info, onChange })`**: one line above its table – what the rows are and add up to (`count`, a quieter second line
-  `info`), the sort as one button (column + arrow), a search icon and a filter icon with the number of active filters; active filters as chips below. It
-  sticks on top while the list scrolls (the table's column headers stick under it). Search: the icon turns the line into a field with the focus in it
-  (the keyboard opens), the rows filter while typing, ✕/Escape clear and close. Sort: a sheet with every sortable column, a tap sorts by it (first
-  direction, then the sheet closes), a tap on the current one turns the direction; on a wide screen the column headers sort and the button hides. Filter:
-  the filter sheet of `filterBar` (shared as `filterSheet()`). Gallery: “Table head” (Table and filter). Before this a phone list had a title, tiles, a search
-  bar, a filter button, a count line and a sort bar with a column menu and a direction button above its first row (Max: “the head eats half the screen”).
-- **`rangeSlider({ min, max, step | steps, value, unit, format })`** (core): a range with two thumbs on one track; `steps` for skewed data (sizes); a thumb at

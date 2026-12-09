@@ -105,9 +105,9 @@ source.start();
 
 | Call | Does |
 |---|---|
-| `app.go(view, { open?, params?, replace? })` | navigates (`#/view?open=id`); another view is one entry more, Back returns (0.39); same view with other `params` replaces the entry; `replace: true` lets the new page take the place of the top one instead of stacking on it (0.38.1 for a [subpage](#subpages): another season of the same series; 0.39 for any view): Back skips the one it replaced |
+| `app.go(view, { open?, params?, replace? })` | navigates (`#/view?open=id`); another view is one entry more, Back returns (0.40); same view with other `params` replaces the entry; `replace: true` lets the new page take the place of the top one instead of stacking on it (0.38.1 for a [subpage](#subpages): another season of the same series; 0.40 for any view): Back skips the one it replaced |
 | `app.back()` | (0.38.1) what the toolbar's Back does: on a subpage the page below as it was left, elsewhere one step back – a form page after Save or Delete |
-| `app.open(id, { stack? })` | opens the detail of `id` in the current view; from inside the open detail it stacks on it (0.39, see [Back](#back)) |
+| `app.open(id, { stack? })` | opens the detail of `id` in the current view; from inside the open detail it stacks on it (0.40, see [Back](#back)) |
 | `app.closeDetail()` | closes the detail |
 | `app.refresh()` | redraws the current view and detail |
 | `app.setCount(view, n, tone?)` | sets a sidebar counter |
@@ -176,9 +176,9 @@ native app – one level per step, never through every tab and filter touched:
 | 1 | any other view |
 | 2 | an open layer: a detail (`?open=`), a sheet or panel (`openSheet`), a `confirm()` dialog, the image viewer (`openImageViewer`), the phone/tablet drawer |
 | +1 | a [subpage](#subpages) (0.32): one level above the page it was opened from, with its own detail and layers on top |
-| +1 | (0.39) a detail opened from inside the open detail (a job named in a report), a view a link or button in the content opened (“Open in …”) |
+| +1 | (0.40) a detail opened from inside the open detail (a job named in a report), a view a link or button in the content opened (“Open in …”) |
 
-The rules (0.39; `navStack` in `js/levels.js`):
+The rules (0.40; `navStack` in `js/levels.js`):
 
 | You do | History | Back |
 |---|---|---|
@@ -247,7 +247,7 @@ The rules (0.39; `navStack` in `js/levels.js`):
 
 The level logic is the pure module `js/levels.js` (unit tests in `tests/levels.test.mjs`); verify drives the real history in its overlay scenarios
 `back-views`, `back-detail`, `back-deeplink`, `back-sheet`, `back-confirm`, `back-viewer` (image viewer over a detail), `back-drawer` and `exit-hint`, for subpages and
-paths `back-sub`, `sub-back-button`, `sub-back-scroll`, `sub-deeplink`, `path-deeplink` and `back-unstamped`, for the way back (0.39) `back-stack`,
+paths `back-sub`, `sub-back-button`, `sub-back-scroll`, `sub-deeplink`, `path-deeplink` and `back-unstamped`, for the way back (0.40) `back-stack`,
 `detail-back-button`, `back-link`, `back-tab` and `back-depth` (see [checks](checks.md)).
 
 ## Layout behaviour
@@ -406,7 +406,7 @@ Use it on the device where a page scrolls although its content fits: `dvh` large
 
 A row that stands for a thing **another view owns** (an overview's problem list, failed runs, a timeline in the history) opens that thing's detail in
 the view the user is in. The overview stays where it is; Back and Esc close the detail and return to it. Moving to the owning view is an explicit step: a
-link inside the detail; Back from there returns to the overview with the detail open (0.39). Rows of the owning view (the jobs table) open the same detail as before.
+link inside the detail; Back from there returns to the overview with the detail open (0.40). Rows of the owning view (the jobs table) open the same detail as before.
 
 ```js
 views: [

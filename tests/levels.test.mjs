@@ -178,7 +178,7 @@ test('stackFor with paths: hashes through the board\'s paths', () => {
   assert.deepEqual(hashes(stackFor(r('jobs'), D, { hash: '#/overview?q=x' }, fns)), ['#/overview?q=x', '#/jobs']);
 });
 
-/* ---- the way the user went (0.39): navStack ---- */
+/* ---- the way the user went (0.40): navStack ---- */
 const isSub = (v) => v === 'host';
 const nav = (prev, route, o = {}) => navStack(prev, route, D, { ...fns, isSub, parent: 'hosts', ...o });
 const backs = (st, n) => { const out = []; for (let i = 0; i < n; i++) { st = backStep(st, 1).stack; out.push(st.at(-1).hash); } return out; };

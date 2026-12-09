@@ -772,13 +772,13 @@ openImageViewer(images, { index: 2, onClose: (reason, index) => … })   // caro
         // 0.34: three long buttons in the foot – on a phone they wrap onto two rows that fill the width
         button('Sheet with three long buttons', { onClick: () => { const sh = openSheet({ title: 'Cancel the job?', body: [kv([['Job', 'Replace release'], ['Torrents', '3, one still under H&R']])], footer: [button('Keep the job running', { onClick: () => sh.close() }), button('Cancel, keep the torrents', { onClick: () => sh.close() }), button('Cancel and remove everything', { variant: 'danger', onClick: () => sh.close() })] }); } }))),
     demo('A board\'s own layer: backLayer(close)', `const release = backLayer(() => hide());   // Back (browser, phone) closes it first\nclose button: release(); hide();          // closed another way: give the level back`, ownLayerDemo()),
-    demo('A detail on another detail: Back in its head', `ctx.app.open(id)                       // from inside the open detail: the new one stacks on it, its head shows Back (0.39)
+    demo('A detail on another detail: Back in its head', `ctx.app.open(id)                       // from inside the open detail: the new one stacks on it, its head shows Back (0.40)
 sheet.update({ title, body, onBack })   // the same arrow on a sheet of your own; onBack: null hides it`,
       stage(button('Open a run report', { onClick: stackedSheetDemo }))),
   ];
 }
 
-/* 0.39: a detail opened from inside a detail (a job named in a run report) lies on top of it; the arrow in its head returns one level */
+/* 0.40: a detail opened from inside a detail (a job named in a run report) lies on top of it; the arrow in its head returns one level */
 function stackedSheetDemo() {
   const report = () => ({ title: 'Run 09.12., 04:00', sub: null, onBack: null,
     body: [kv([['Duration', '4 min'], ['Actions', '2']]), card({ flush: true }, list([{ id: 308, what: 'Drop' }, { id: 309, what: 'Grab' }], (j) => metricRow({ key: String(j.id), title: `Job #${j.id}`, sub: j.what, onClick: () => sh.update(job(j)) })))] });

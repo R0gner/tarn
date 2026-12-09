@@ -41,7 +41,7 @@ const GS_STATE = `(() => { const i = document.querySelector('.tn-gs-field input'
 /* set the field's text as typing does (an input event) */
 const GS_TYPE = (v) => `(() => { const i = document.querySelector('dialog.tn-gs-full[open] input') || document.querySelector('.tn-gs-field input'); i.focus(); i.value = ${JSON.stringify(v)}; i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`;
 
-/* 0.39 Back scenarios: the shown detail (inspector or detail sheet), a link inside it, a tap where an element is after scrolling it into its box */
+/* 0.40 Back scenarios: the shown detail (inspector or detail sheet), a link inside it, a tap where an element is after scrolling it into its box */
 const DETAIL_OPEN = 'dialog.tn-sheet[open], .tn-inspector:not([hidden])';
 const DETAIL_SCOPE = ['dialog.tn-sheet[open][data-kind="detail"]', '.tn-inspector:not([hidden])'];
 const DETAIL_LINK = (id) => DETAIL_SCOPE.map((s) => `${s} a[href="#/jobs/${id}"]`).join(', ');
@@ -522,7 +522,7 @@ export const SCENARIOS = [
       if (!(await io.until(`location.hash === '#/overview'`, 1000))) left.push(`second Back shows ${await io.eval('location.hash')} instead of the default view`);
       return left;
     } },
-  // ---- 0.39: Back as in a native app (js/levels.js navStack) – a detail from a detail stacks, a link is one entry more, a tab replaces, the way is
+  // ---- 0.40: Back as in a native app (js/levels.js navStack) – a detail from a detail stacks, a link is one entry more, a tab replaces, the way is
   //      at most MAX_LEVELS long; the scroll positions of page and detail come back ----
   { id: 'back-stack', page: 'board', hash: 'jobs', overlay: DETAIL_OPEN, focus: false,
     // a job named in another job's report opens on top of it (as a job from an agent report): Back returns to the first detail where it was
@@ -2166,7 +2166,7 @@ export const SCENARIOS = [
     } },
   { id: 'global-search-phone', page: 'gallery', hash: 'foundations', overlay: 'dialog.tn-gs-full[open]', focus: 'modal', when: (sz) => sz.w < 600,
     // the phone: the toolbar's search icon opens the search over the whole screen, the keyboard focus in its field; Back closes it and changes nothing
-    // else; a pick closes it and opens the hit, leaving no entry of the search behind (0.39: the hit is one entry more, Back returns to where the search
+    // else; a pick closes it and opens the hit, leaving no entry of the search behind (0.40: the hit is one entry more, Back returns to where the search
     // began); on a view whose
     // main filter bar holds the toolbar's search the global icon steps aside (one search per view in the toolbar)
     open: (io) => io.press('.tn-gs-btn'),

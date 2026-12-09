@@ -611,7 +611,7 @@ export const MUTANTS = [
     // the old history: every view change adds an entry, so Back walks through everything the user visited instead of going to the default view
     id: 'view-change-pushes',
     check: 'overlay', scenarios: ['back-views'], sizes: ['desktop'], expect: ['overlay-behaviour'],
-    // (0.39: a tap on a navigation entry is a link like any other – it adds an entry instead of starting over at the top level)
+    // (0.40: a tap on a navigation entry is a link like any other – it adds an entry instead of starting over at the top level)
     patch: [{ file: 'js/shell.js', from: "{ how: navEl.contains(a) ? 'top' : 'link',", to: "{ how: 'link'," }],
   },
   {
@@ -884,38 +884,38 @@ export const MUTANTS = [
     patch: [{ file: 'js/shell.js', from: 'applyRoute(parseOwn(top.hash), { y: top.y, dy: top.dy });', to: 'applyRoute(parseOwn(top.hash));' }],
   },
   {
-    // 0.39: a detail opened from inside the open detail replaces it (one detail level, as before 0.39) – Back from the job a report names closes both
+    // 0.40: a detail opened from inside the open detail replaces it (one detail level, as before 0.40) – Back from the job a report names closes both
     id: 'detail-no-stack',
     check: 'overlay', scenarios: ['back-stack'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/shell.js', from: "stack: !!a.closest(DETAIL_AT) });", to: 'stack: false });' }],
   },
   {
-    // 0.39: Back onto a detail starts it at its top instead of where it was left
+    // 0.40: Back onto a detail starts it at its top instead of where it was left
     id: 'detail-scroll-lost',
     check: 'overlay', scenarios: ['back-stack'], sizes: ['phone'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/shell.js', from: 'open ? showDetail(open, { top: dy }) : hideDetail();', to: 'open ? showDetail(open) : hideDetail();' }],
   },
   {
-    // 0.39: the Back in a stacked detail's head does nothing
+    // 0.40: the Back in a stacked detail's head does nothing
     id: 'detail-back-dead',
     check: 'overlay', scenarios: ['detail-back-button'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/shell.js', from: "onClick: () => history.back(), className: 'tn-sheet-back'", to: "onClick: () => {}, className: 'tn-sheet-back'" },
       { file: 'js/sheet.js', from: 'onclick: () => onBack?.() }', to: 'onclick: () => {} }' }],
   },
   {
-    // 0.39: a link into another view starts over at the top level (as before 0.39) – Back from "Open in Jobs" goes to Jobs, the overview's detail is gone
+    // 0.40: a link into another view starts over at the top level (as before 0.40) – Back from "Open in Jobs" goes to Jobs, the overview's detail is gone
     id: 'link-replaces',
     check: 'overlay', scenarios: ['back-link'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/levels.js', from: 'out = [...pages.slice(0, low), { hash: build(route.view, open ? route.params : rest) }];', to: 'out = stackFor(route, defaultView, pages[0], fns);' }],
   },
   {
-    // 0.39: a tab adds an entry – Back walks through the tabs instead of leaving the view
+    // 0.40: a tab adds an entry – Back walks through the tabs instead of leaving the view
     id: 'tab-pushes',
     check: 'overlay', scenarios: ['back-tab'], sizes: ['desktop'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/levels.js', from: "if (open === shown) { /* the same detail (or none): parameters only */ }", to: 'if (open === shown) mine = [...run, ...mine.slice(-1)];' }],
   },
   {
-    // 0.39: no limit – the way back grows with every stacked detail
+    // 0.40: no limit – the way back grows with every stacked detail
     id: 'no-depth-limit',
     check: 'overlay', scenarios: ['back-depth'], sizes: ['desktop'], expect: ['overlay-behaviour'],
     patch: [{ file: 'js/levels.js', from: '  return capped(out, max);\n', to: '  return out;\n' }],
