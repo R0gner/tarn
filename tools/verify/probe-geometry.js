@@ -215,6 +215,9 @@
     const ps = S(p);
     if (ps.display === 'inline') continue;
     if (flagged.has(p)) continue;
+    /* a sticky cell (a table's head row under the toolbar) is moved by the scroll out of its row on purpose: its sticky box is the table, not the
+       row (a page opened scrolled to a section further down showed the head of a table above it as sticking out of its row) */
+    if (s.position === 'sticky' && /^table-/.test(ps.display)) continue;
     const r = el.getBoundingClientRect(), pr = p.getBoundingClientRect();
     if (!r.width && !r.height) continue;
     const right = r.right - pr.right, left = pr.left - r.left, bottom = r.bottom - pr.bottom;
