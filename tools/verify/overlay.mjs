@@ -1035,16 +1035,19 @@ export const SCENARIOS = [
       // a double tap: both taps carry exact event times (40 ms down, 60 ms between, DOUBLE_TAP_MS is 300) instead of pauses this process may
       // overshoot on a loaded host; two taps that miss the window are two single taps, and the second one closes the viewer. The mouse needs the
       // same: its clicks take their event.timeStamp from the engine as well, so two clicks sent 60 ms apart arrived more than 300 ms apart under
-      // load (a flaky "two single taps"); the clickCount makes the pair a real double click (1, then 2).
+      // load (a flaky "two single taps"); the clickCount makes the pair a real double click (1, then 2). All events of one pair go out at once
+      // (Promise.all) instead of one round trip after the other: the viewer starts a real setTimeout(DOUBLE_TAP_MS) for the first tap, so a loaded
+      // host's round trips between the events could let it fire before the second tap and turn one double tap into two single ones. CDP keeps the
+      // order of the commands sent together; the events reach the renderer's input queue before that timer.
       const dbl = async (x, y) => {
         if (io.mobile) {
           const t0 = Date.now() / 1000, ev = (type, ms) => io.page.send('Input.dispatchTouchEvent', { type, timestamp: t0 + ms / 1000, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(y), id: 0 }] });
-          await ev('touchStart', 0); await ev('touchEnd', 40); await ev('touchStart', 100); await ev('touchEnd', 140);
+          await Promise.all([ev('touchStart', 0), ev('touchEnd', 40), ev('touchStart', 100), ev('touchEnd', 140)]);
         } else {
           const t0 = Date.now() / 1000, px = Math.round(x), py = Math.round(y);
           const ev = (type, ms, clickCount) => io.page.send('Input.dispatchMouseEvent', { type, timestamp: t0 + ms / 1000, x: px, y: py, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount, pointerType: 'mouse' });
           await io.page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: px, y: py, button: 'none', clickCount: 0, pointerType: 'mouse' });
-          await ev('mousePressed', 0, 1); await ev('mouseReleased', 40, 1); await ev('mousePressed', 100, 2); await ev('mouseReleased', 140, 2);
+          await Promise.all([ev('mousePressed', 0, 1), ev('mouseReleased', 40, 1), ev('mousePressed', 100, 2), ev('mouseReleased', 140, 2)]);
         }
         await calm();
       };
