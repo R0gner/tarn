@@ -3,6 +3,30 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.51.0
+
+On a phone the table head fits one line again – one layout button instead of two icons, a quiet count – and a stuck tab bar covers the screen's width, so a bleed card or picture no longer shows beside it.
+
+### Changed
+- **tableHead, narrow line:** one layout button (`.tn-thead-layoutbtn`) instead of the two-icon switch. It shows the icon of the next layout and
+  names it (“Show as Table”, locale key `thead.layoutTo` in de/en/es/fr); a tap draws that layout (two layouts: the other one, more: the next in
+  the order). `head.setLayout(v)` updates it. The switch took about twice the room and cut the sort name short on a phone; the wide line keeps it.
+- **tableHead count:** a quiet caption in body size and `--tn-text-2` instead of bold text – it names the rows, the sort and the buttons are what a
+  reader works.
+- **Stuck tab bar and main filter bar on a phone:** a `segmented()` pane bar, `tabs()` or main filter bar that stands right in the content reaches the
+  screen edges below 600 px (margin and padding by `--tn-page-x`). A bleed card or a bleed hero below it is that wide, and with a band only as wide as
+  the content their rows and pictures showed beside the stuck bar while scrolling. Wider screens keep the content's width.
+
+### Fixed
+- **log():** the source shortens with “…” before a line gets wider than the log. With a long time (“yesterday 10:05 PM”) and a long source a narrow
+  log stuck out of its column.
+
+### Checks
+- verify scenario `thead-layout-narrow` (one button on the narrow line, its name and icon follow the layout, the wide line keeps the switch); scenario
+  `sticky-top` measures the tab bar's band (screen edges on a phone, content width wider); the `overflow` rule allows the tab bar the page edge on a
+  phone, like a bleed card. Mutants `thead-layout-switch-narrow`, `segbar-band-content-width`, `segbar-band-too-far`, `segbar-band-desktop`.
+- Snapshots gallery table, media, density and viewtabs rewritten (the new head and band).
+
 ## 0.50.0
 
 Every exported building block has a documentation entry, and lint keeps it that way; the kit's texts, demos and commit messages carry no board's vocabulary or ticket numbers.
