@@ -3,6 +3,42 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.53.1
+
+verify gives the same verdict on a loaded host: the checks that were now and then red under CPU load wait for states and carry exact event times
+instead of depending on how fast the host answers, verify leaves no temporary folders behind, and the selftest budget is re-based to the
+grown matrix.
+
+### Fixed
+- **verify, gestures with exact event times:** the kit reads a gesture's speed and a double tap from the events' own `timeStamp`; events sent over
+  CDP without one were stamped on arrival, so a loaded host made a swipe slow or split a double tap. `segmented-swipe` sends its touch events through
+  the new `finger()` helper with the times of a calm host (a held release keeps the real time) – on `tablet-s` the 160 px swipe is shorter than a
+  quarter of the pane and switches by speed alone (found by: verify overlay-behaviour/segmented-swipe/swipe-flick-ignored); `image-zoom` stamps the
+  desktop double click too and sends the four events of a double tap at once, so the viewer's real single-tap timer cannot fire between them
+  (found by: verify overlay-behaviour/image-zoom/–).
+- **verify, waits for states instead of fixed pauses:** `segmented-swipe` waits for the panes to rest with an upper bound of 2000 ms (was 350),
+  `segmented-swipe-empty-room` replaces its fixed 350/100 ms pauses with the same wait; `media-rail` and `rail-arrows-touch` scroll the row back until it
+  has rested for two frames inside the viewport (at most 5 s; were four fixed 200 ms tries, after which the row could still be pushed off screen by the
+  grids growing above it: found by: verify overlay-top/media-rail/–), and the flick in `media-rail` waits for the coast to rest per animation
+  frame (8 frames and 150 ms; was 150 ms of wall clock, which a renderer without frames passed mid-coast: found by: verify
+  overlay-behaviour/media-rail/–); `toggle-button` holds the demo's failing save until it has checked the tap during
+  the save (the demo's 0.4 s are wall-clock time; found by: verify overlay-behaviour/toggle-button/togglebtn-busy-tap). Upper bounds only: a fault still fails.
+- **verify snapshots settle images:** before the outline every image has loaded or failed (lazy images are switched to eager first). Before, whether a
+  lazy image had started, finished or failed (`is-broken`, the ratio of a column image) depended on Chrome's lazy-load threshold, its network estimate and
+  the moment (found by: verify snapshot/gallery-comfortable states/–). The baselines already showed the settled state; no snapshot changed.
+- **verify leaves no temporary folders:** a green `--selftest` without `--full` (`--mutants`, `--base-report`, `--changed`) returned before removing its
+  automatic output folder, and a run ended by a signal or exit 2 kept it; every way out now removes it unless a red report stays (`--out` is never
+  touched), and a green run no longer names a report path in a removed folder. The headless Chrome's `SingletonSocket` folder in `$TMPDIR`
+  (`com.google.Chrome.*`) goes with its throw-away profile (`chromeSocketDir()`; found by: review).
+
+### Checks
+- **Selftest budget 240 → 360 s** (at 4 or more workers, still a flag and never a failure): 240 s was set at 0.16 for 78 mutants and 148 overlay
+  scenarios (190 s then); the matrix has grown to 178 mutants and 270 scenarios (about 1.8 times the worker seconds), so every recent full selftest
+  was flagged (300–400 s). docs/ci-speed.md, stage 5.
+- New mutants `swipe-flick-ignored` (a short flick no longer switches, tablet-s) and `togglebtn-busy-tap` (a tap while saving flips again): both cases
+  depended on the host's speed before and had no mutant.
+- Unit tests `tests/verify-gesture.test.mjs` (planned event times of `finger()`) and `tests/verify-tmp.test.mjs` (no folders left in `TMPDIR`).
+
 ## 0.53.0
 
 One new icon: `book-plus`, a book with a plus, for adding an entry to a diary or a log.
