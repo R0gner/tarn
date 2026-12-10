@@ -387,7 +387,19 @@ export const MUTANTS = [
     // 0.28: the layout switch of the head changes its mark but the board is never told: the rows stay a table
     id: 'thead-layout-dead',
     check: 'overlay', scenarios: ['thead-wide'], sizes: ['desktop'], expect: ['overlay-behaviour'],
-    patch: [{ file: 'js/tablehead.js', from: 'onChange: (v) => { layoutValue = v; opts.layout?.onChange?.(v); paintSort(); },', to: 'onChange: (v) => { layoutValue = v; paintSort(); },' }],
+    patch: [{ file: 'js/tablehead.js', from: 'onChange: (v) => { layoutValue = v; paintLayout(); opts.layout?.onChange?.(v); paintSort(); },', to: 'onChange: (v) => { layoutValue = v; paintLayout(); paintSort(); },' }],
+  },
+  {
+    // 0.51: the narrow line of a head shows the switch of all layouts again (two icons) – on a phone it cut the sort name short
+    id: 'thead-layout-switch-narrow',
+    check: 'overlay', scenarios: ['thead-layout-narrow'], sizes: ['phone', 'desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/tablehead.js', from: 'const layoutBtn = layoutOpts.length > 1 ? iconButton(', to: 'const layoutBtn = layoutOpts.length > 99 ? iconButton(' }],
+  },
+  {
+    // 0.51: the stuck tab bar is only as wide as the content again – a bleed card's rows or a bleed hero's picture show at its sides
+    id: 'segbar-band-content-width',
+    check: 'overlay', scenarios: ['sticky-top'], sizes: ['phone'], expect: ['overlay-behaviour'],
+    css: '.tn-content > .tn-segset > .tn-segbar { margin-inline: 0 !important; padding-inline: 0 !important; }',
   },
   {
     // 0.31 density per view: overlays no longer take the density of what they open from – a menu from a comfortable view is compact (small targets)
@@ -890,6 +902,18 @@ export const MUTANTS = [
     id: 'rail-bleed-desktop',
     page: 'gallery', views: ['media'], sizes: ['desktop'], expect: ['overflow'],
     css: '.tn-mrail-bleed .tn-mrail-track { margin-inline: calc(-1 * var(--tn-page-x)); }',
+  },
+  {
+    // 0.51: the view's tab bar reaches the phone's screen edge by the page edge, not further
+    id: 'segbar-band-too-far',
+    page: 'gallery', views: ['viewtabs'], sizes: ['phone'], expect: ['overflow'],
+    css: '.tn-content > .tn-segset > .tn-segbar { margin-inline: calc(-2 * var(--tn-page-x)) !important; }',
+  },
+  {
+    // 0.51: only on a phone – on a desktop the tab bar's band sticks out of the content
+    id: 'segbar-band-desktop',
+    page: 'gallery', views: ['viewtabs'], sizes: ['desktop'], expect: ['overflow'],
+    css: '.tn-content > .tn-segset > .tn-segbar { margin-inline: calc(-1 * var(--tn-page-x)); }',
   },
   {
     // 0.42 hero({ bleed }): the picture reaches the phone's screen edge by the page edge, not further

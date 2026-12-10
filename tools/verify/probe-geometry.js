@@ -244,7 +244,8 @@
     /* and for the track of mediaRail({ bleed }) (0.30): the row of cards reaches the screen edges the same way (mutants rail-bleed-too-far, rail-bleed-desktop) */
     const bleeds = el.classList.contains('tn-card-bleed') || (el.classList.contains('tn-segpane-swipe') && !!el.querySelector('.tn-card-bleed, .tn-hero-bleed'))
       || (el.classList.contains('tn-mrail-track') && !!el.closest('.tn-mrail-bleed'))
-      || el.classList.contains('tn-hero-bleed');   /* and hero({ bleed }) (0.42): the picture reaches the screen edges (mutants hero-bleed-too-far, hero-bleed-desktop) */
+      || el.classList.contains('tn-hero-bleed')    /* and hero({ bleed }) (0.42): the picture reaches the screen edges (mutants hero-bleed-too-far, hero-bleed-desktop) */
+      || el.matches('.tn-content > .tn-segset > .tn-segbar, .tn-content > .tn-tabset > .tn-tabs');   /* and the view's tab bar (0.51): its band covers a bleed card or hero below it (mutants segbar-band-too-far, segbar-band-desktop) */
     const edge = bleeds && innerWidth < 600 ? (parseFloat(s.getPropertyValue('--tn-page-x')) || 0) : 0;
     const bleedOk = edge > 0 && Math.max(right, left) <= edge + o.tol && r.left >= -o.tol && r.right <= de.clientWidth + o.tol;
     const hx = !clips(ps.overflowX) && Math.max(right, left) > o.tol && !bleedOk;

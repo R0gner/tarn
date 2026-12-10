@@ -228,6 +228,7 @@ Built for the phone: no search field, no filter bar, no tiles above the list; th
 - **Sort:** one button names the column and shows the direction as an arrow. It opens a sheet with every sortable column; a tap sorts by that column in
   its first direction (`firstDir`) and closes the sheet, a tap on the current column turns the direction. While the table is a table (wide screens) its
   column headers sort and the button hides.
+- **The count** (0.51) is a quiet caption in body size (`--tn-text-2`), not a heading: the sort and the buttons beside it are what a reader works.
 - **A crowded line** (0.37): the count is what the line says – it keeps its width and the sort name shortens first (with “…”); with no room left even
   for one letter and “…” the sort button shows only its arrow (its name stays in its label). Only then does the count shorten, with “…”. Before, the
   count got what the sort left: “52” was drawn as “5” with no “…” (gallery, phone). verify's `clip` rule counts an ellipsis that has no room
@@ -260,12 +261,14 @@ wide screen (a library, a big list with five or more filters). Where the line ha
   value: “Shelf: Fiction”; several: their number). The chips line is left out (the buttons show the same), the filter icon too.
 - **Sort, layout and count on the right.** The count may shorten with “…” before anything else does.
 - **Where it has no room** (measured: the head's own width, not a breakpoint, so a head in a narrow card is narrow on a desktop) it is the phone line:
-  count, sort, layout, search icon, filter icon with the sheet of all filters, chips. The measurement leaves out the values of active filters (they shorten
+  count, sort, layout button, search icon, filter icon with the sheet of all filters, chips. The measurement leaves out the values of active filters (they shorten
   with “…” instead), so a choice in the head never flips it; only a width change does. The head fires `tn-thead-mode` (detail `{ wide }`) when it flips,
   `head.isWide()` reads it.
 - **Layout switch** (`layout: { value, options: [{ value, icon, label }], onChange(value) }`): two to five layouts of the same rows (a grid of covers and a
   table) as an icon switch (the label is its name for a screen reader and the hint). The board draws the rows in `onChange`; `head.getLayout()`,
-  `head.setLayout(v)` (no onChange). With a table and a layout switch, the sort button stays visible while the table is not on the page (another layout
+  `head.setLayout(v)` (no onChange). The narrow line (0.51) carries **one button** instead of the switch: it shows the icon of the next layout and
+  names it (“Show as Table”), a tap draws that layout (two layouts: the other one; more: the next in the order). The switch of two icons took about
+  twice the room and cut the sort name short on a phone; the wide line keeps the switch. verify scenario `thead-layout-narrow`. With a table and a layout switch, the sort button stays visible while the table is not on the page (another layout
   has no column headers): it sorts the table (`tn-table-sort`), and the board orders its grid by `tbl.getSort()`.
 - Without these options nothing changes: `filtersShown` defaults to `'sheet'` (only the filter icon), `search` to the icon.
 

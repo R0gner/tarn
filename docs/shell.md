@@ -281,7 +281,9 @@ paths `back-sub`, `sub-back-button`, `sub-back-scroll`, `sub-deeplink`, `path-de
   Do not add more toolbar buttons; verify rule `toolbar-title` fails when a toolbar crowds the title out.
 - **Fixed controls** (0.18.0): what operates the content stays reachable while the content scrolls – the view's tab bar (`segmented({ pane })` or
   `tabs()` as a direct part of the view) and its main filter bar stick under the toolbar; each covers the content's width, rows scroll behind them, the
-  sticky table head sits below them. Inside a card, a sheet or the detail nothing sticks. At the top of the content (0.41) they start where they
+  sticky table head sits below them. On a phone a tab bar (and a main filter bar) that stands right in the content reaches the screen edges (0.51),
+  like `card({ bleed })`: a bleed card or a bleed hero below it is that wide and showed beside the narrower band. verify scenario `sticky-top` measures
+  it, the `overflow` rule allows the page edge on a phone and nothing wider. Inside a card, a sheet or the detail nothing sticks. At the top of the content (0.41) they start where they
   stick: the tab bar and the main filter bar reach up to the toolbar, the first card's sticky table head is pulled up over the gap (docs/components.md
   “tableHead”); nothing slides a few px up before it sticks. verify scenarios `sticky-top`, `sticky-top-filter`.
 - **Main filter bar** (0.18.0): the first `filterBar()` of the view's content that is not in a card (and not `filterBar({ inline: true })`). On the

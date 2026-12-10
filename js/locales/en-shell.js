@@ -13,6 +13,7 @@ export default {
   "thead.label": "List head: search, sort, filter",
   "thead.search": "Search the list",
   "thead.layout": "Layout",
+  "thead.layoutTo": "Show as {name}",
   "thead.sortedBy": "Sorted by {col}, {dir} – change",
   "filter.showAll": {"one": "Show all {count}", "other": "Show all {count}"},
   "filter.showFewer": "Show fewer",

@@ -1298,6 +1298,13 @@ export const SCENARIOS = [
         });
       };
       await same('a tab bar first in the content', ['.tn-content > .tn-segset > .tn-segbar']);
+      // 0.51: on a phone the stuck tab bar reaches the screen edges (the content's side padding too) – a bleed card or hero below it is that
+      // wide, and with a band only as wide as the content its rows and pictures showed beside the bar; wider it keeps the content's width
+      const band = await io.eval(`(() => { const e = document.querySelector('.tn-content > .tn-segset > .tn-segbar'), b = e.getBoundingClientRect(), c = document.querySelector('.tn-content').getBoundingClientRect();
+        const cs = getComputedStyle(document.querySelector('.tn-content')), pl = innerWidth < 600 ? 0 : parseFloat(cs.paddingLeft), pr = innerWidth < 600 ? 0 : parseFloat(cs.paddingRight);
+        return { l: Math.round((b.left - c.left - pl) * 10) / 10, r: Math.round((c.right - pr - b.right) * 10) / 10, bg: getComputedStyle(e).backgroundColor }; })()`);
+      if (Math.abs(band.l) > 0.5 || Math.abs(band.r) > 0.5) left.push(`the stuck tab bar is ${band.l} px off on the left and ${band.r} px on the right (${io.mobile ? 'the screen edges' : 'the content width'} expected; rows and pictures show beside it)`);
+      if (/rgba\(0, 0, 0, 0\)|transparent/.test(band.bg)) left.push('the stuck tab bar has no background');
       // a list with tableHead first in the shown tab's pane (in a wrapper of the board's own), built with the kit
       const built = await io.eval(`(async () => { const k = await import('/js/tarn.js');
         const rows = Array.from({ length: 30 }, (_, i) => ({ id: 'r' + i, name: 'Host ' + (i + 1), cpu: i / 30 }));
@@ -2867,6 +2874,32 @@ export const SCENARIOS = [
       const st = await io.eval(`({ rows: ${C}.querySelectorAll('tbody tr[data-key]').length, chips: [...${C}.querySelectorAll('.tn-thead-chips .tn-chip')].map((c) => c.textContent.trim()).join('|') })`);
       if (st.rows >= n0) left.push('a choice in the sheet does not filter the rows');
       if (!/Error/.test(st.chips)) left.push('no chip for the choice in the phone line');
+      return left;
+    } },
+  { id: 'thead-layout-narrow', page: 'gallery', hash: 'table', overlay: '.g-whead-narrow .tn-thead', focus: false,
+    // 0.51: the narrow line holds one layout button instead of the switch of two icons (on a phone it cut the sort name short):
+    // the button shows the next layout and names it, a tap draws that layout and the button then offers the other one; the sort name is not cut
+    open: async (io) => { await io.eval(`document.querySelector('.g-whead-narrow').scrollIntoView({ block: 'center', behavior: 'instant' })`); await io.settle(); },
+    assert: async (io) => {
+      const left = [];
+      const C = `document.querySelector('.g-whead-narrow .tn-card')`;
+      const st = () => io.eval(`(() => { const c = ${C}, h = c.querySelector('.tn-thead'), b = h.querySelector('.tn-thead-row .tn-thead-layoutbtn'), s = h.querySelector('.tn-thead-sorttext');
+        return { wide: h.classList.contains('is-wide'), seg: !!h.querySelector('.tn-thead-row .tn-thead-layout'), btn: !!b && b.checkVisibility(), next: b ? b.dataset.value : null, label: b ? b.getAttribute('aria-label') || '' : '',
+          tiles: c.querySelectorAll('.tn-tiles > :not([data-tn-ruler])').length, rows: c.querySelectorAll('tbody tr[data-key]').length, cut: !!s && s.checkVisibility() && s.scrollWidth > s.clientWidth + 0.5 }; })()`);
+      const s0 = await st();
+      if (s0.wide) return ['the head in the narrow box is wide'];
+      if (s0.seg) left.push('the narrow line shows the switch of all layouts (one button expected)');
+      if (!s0.btn) return [...left, 'the narrow line has no layout button'];
+      if (s0.next !== 'grid' || !/Grid/.test(s0.label)) left.push(`the layout button of the table offers “${s0.next}” (“${s0.label}”), the grid expected`);
+      if (s0.cut) left.push('the sort name is cut in the narrow line');
+      const all = s0.rows;
+      await io.press('.g-whead-narrow .tn-thead-layoutbtn'); await sleep(150);
+      const s1 = await st();
+      if (s1.tiles !== all || s1.rows) left.push(`a tap on the layout button does not draw the grid (${s1.tiles} tiles, ${s1.rows} rows)`);
+      if (s1.next !== 'table' || !/Table/.test(s1.label)) left.push(`after the switch the button offers “${s1.next}” (“${s1.label}”), the table expected`);
+      await io.press('.g-whead-narrow .tn-thead-layoutbtn'); await sleep(150);
+      const s2 = await st();
+      if (s2.rows !== all || s2.next !== 'grid') left.push(`a second tap does not bring the table back (${s2.rows} rows, offers “${s2.next}”)`);
       return left;
     } },
   { id: 'filter-checks', page: 'gallery', hash: 'table', overlay: 'dialog.tn-sheet[open]', focus: false, when: (sz) => sz.w < 600,

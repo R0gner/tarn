@@ -140,12 +140,20 @@
 }
 /* Fixed controls: what operates the content – the view's tab bar (segmented() with a pane, tabs()) and its main filter bar – stays under the
    toolbar while the content scrolls. js/shell.js stacks them: --tn-stick-at is each one's offset, --tn-stick the total the table head sits under.
-   Each has the page background over the width of the content below it (rows are never wider), so rows scroll behind it; a small band above and
-   below (negative margin, same padding) keeps them off the toolbar. No sideways bleed: nested in a tab pane that would stick out (verify overflow). */
+   Each has the page background over the width of the content below it, so rows scroll behind it; a small band above and below (negative margin,
+   same padding) keeps them off the toolbar. 0.51: on a phone a bar that stands right in the content reaches the screen edges (over the page
+   edge, like card({ bleed })), because a bleed card or a bleed hero below it is that wide: with the band only as wide as the content, their rows
+   and pictures showed beside the stuck tab bar. Wider nothing bleeds, the content's width is enough. Nested in a tab pane the main filter bar keeps
+   the content's width (a pane clips sideways; verify overflow). */
 .tn-content > .tn-segset > .tn-segbar, .tn-content > .tn-tabset > .tn-tabs, .tn-content .tn-filterbar.is-main {
   position: sticky; top: calc(var(--tn-toolbar-h) + var(--tn-stick-at, 0px)); z-index: 2;
   background: var(--tn-bg);
   margin-block: calc(-1 * var(--tn-s2)); padding-block: var(--tn-s2);
+}
+@media (max-width: 599px) {
+  .tn-content > .tn-segset > .tn-segbar, .tn-content > .tn-tabset > .tn-tabs, .tn-content > .tn-filterbar.is-main {
+    margin-inline: calc(-1 * var(--tn-page-x)); padding-inline: var(--tn-page-x);
+  }
 }
 .tn-content > .tn-tabset > .tn-tabs { padding-bottom: 0; margin-bottom: 0; }   /* the tabs' separator line is their lower edge */
 /* At the top of the content a fixed control starts where it sticks: its band reaches up to the toolbar, so it does not slide a few px up before it
@@ -916,7 +924,8 @@ th.is-sorted { color: var(--tn-text); }
 .tn-thead:not(.is-wide) .tn-thead-sort { flex-shrink: 1000000; min-width: max(var(--tn-hit), var(--tn-target-min)); }
 .tn-thead-sort.is-short .tn-thead-sorttext { display: none; }   /* tablehead.js fitSort: no room for a letter and “…” – the arrow alone */
 .tn-thead-count, .tn-thead-info { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tn-thead-count { font-size: var(--tn-fs-body); font-weight: var(--tn-fw-strong); color: var(--tn-text); }
+/* the count names the rows, it is not a heading (0.51): body size, quiet colour – the sort and the buttons beside it are what a reader works */
+.tn-thead-count { font-size: var(--tn-fs-body); color: var(--tn-text-2); }
 .tn-thead-info { font-size: var(--tn-fs-label); color: var(--tn-text-2); }
 .tn-thead-info[hidden] { display: none; }
 .tn-thead-sort { flex: 0 1 auto; min-width: 0; max-width: 45%; gap: var(--tn-s1); color: var(--tn-text); }
@@ -961,7 +970,7 @@ th.is-sorted { color: var(--tn-text); }
 .tn-thead-fval[hidden], .tn-thead-fn[hidden] { display: none; }
 .tn-thead-tail { display: flex; align-items: center; gap: var(--tn-s1); flex: 0 1 auto; min-width: 0; margin-left: auto; }
 .tn-thead.is-wide .tn-thead-text { flex: 0 1 auto; min-width: var(--tn-sz-72); text-align: right; }
-.tn-thead-layout { flex: none; }
+.tn-thead-layout, .tn-thead-layoutbtn { flex: none; }
 .tn-thead.is-measure .tn-thead-fval, .tn-thead.is-measure .tn-thead-fn { display: none; }
 .tn-thead.is-measure :is(.tn-thead-filters, .tn-thead-fbtn, .tn-thead-tail, .tn-thead-sort) { flex-shrink: 0; }
 .tn-thead.is-measure .tn-thead-field { flex: 0 0 var(--tn-sz-180); }

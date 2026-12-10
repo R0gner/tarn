@@ -71,10 +71,27 @@ export function tableHead(opts) {
   const sheet = filterSheet(defs, state, () => emit());
   const fbtns = inline ? filterButtons(defs, state, () => emit()) : null;
   let layoutValue = opts.layout?.value ?? opts.layout?.options?.[0]?.value;
-  const layoutSeg = opts.layout?.options?.length ? segmented({
-    options: opts.layout.options.map((o) => ({ value: o.value, icon: o.icon, title: o.label })), value: layoutValue, small: true, label: t('thead.layout'), className: 'tn-thead-layout',
-    onChange: (v) => { layoutValue = v; opts.layout?.onChange?.(v); paintSort(); },
+  const layoutOpts = opts.layout?.options || [];
+  const layoutSeg = layoutOpts.length ? segmented({
+    options: layoutOpts.map((o) => ({ value: o.value, icon: o.icon, title: o.label })), value: layoutValue, small: true, label: t('thead.layout'), className: 'tn-thead-layout',
+    onChange: (v) => { layoutValue = v; paintLayout(); opts.layout?.onChange?.(v); paintSort(); },
   }) : null;
+  /* the narrow line (0.51): one button instead of the switch – it shows the next layout and switches to it (two layouts: the other one).
+     The switch of two icons took about twice the room and cut the sort name short on a phone. The wide line keeps the switch. */
+  const nextLayout = () => layoutOpts[(layoutOpts.findIndex((o) => o.value === layoutValue) + 1) % layoutOpts.length];
+  const layoutBtn = layoutOpts.length > 1 ? iconButton(nextLayout().icon, {
+    label: t('thead.layoutTo', { name: nextLayout().label }), className: 'tn-thead-layoutbtn',
+    onClick: () => { const v = nextLayout().value; layoutValue = v; layoutSeg?.setValue(v); paintLayout(); opts.layout?.onChange?.(v); paintSort(); },
+  }) : null;
+  function paintLayout() {
+    if (!layoutBtn) return;
+    const n = nextLayout(), name = t('thead.layoutTo', { name: n.label });
+    layoutBtn.replaceChildren(icon(n.icon));
+    layoutBtn.setAttribute('aria-label', name);
+    layoutBtn.dataset.tip = name;
+    layoutBtn.dataset.value = String(n.value);
+  }
+  paintLayout();
 
   const countEl = h('div', { class: 'tn-thead-count tn-num' });
   const infoEl = h('div', { class: 'tn-thead-info tn-num' });
@@ -87,7 +104,7 @@ export function tableHead(opts) {
   const filterBtn = defs.length ? iconButton('filter', { label: t('filter.title'), className: 'tn-thead-filterbtn', onClick: () => sheet.open() }) : null;
   if (filterBtn) { filterBtn.setAttribute('aria-haspopup', 'dialog'); filterBtn.append(filterN); }
   const sorts = !!(tbl || listSort);
-  const row = h('div', { class: 'tn-thead-row' }, text, sorts ? sortBtn : null, layoutSeg, searchBtn, filterBtn);
+  const row = h('div', { class: 'tn-thead-row' }, text, sorts ? sortBtn : null, layoutBtn || layoutSeg, searchBtn, filterBtn);
 
   const input = h('input', {
     class: 'tn-input', type: 'search', placeholder: opts.placeholder || t('thead.search'), 'aria-label': opts.placeholder || t('thead.search'),
@@ -126,7 +143,7 @@ export function tableHead(opts) {
       row.replaceChildren(...[field || searchBtn, fbtns || filterBtn, tail].filter((x) => x != null));
     } else {
       qlabel.append(input);
-      row.replaceChildren(...[text, sorts ? sortBtn : null, layoutSeg, searchBtn, filterBtn].filter((x) => x != null));
+      row.replaceChildren(...[text, sorts ? sortBtn : null, layoutBtn || layoutSeg, searchBtn, filterBtn].filter((x) => x != null));
     }
     el.classList.toggle('is-wide', on);
     if (had instanceof HTMLElement && had !== document.activeElement && el.contains(had)) had.focus({ preventScroll: true });
@@ -269,7 +286,7 @@ export function tableHead(opts) {
     getSort: () => { const x = sortState(); return x ? { ...x } : null; },
     getLayout: () => layoutValue,
     /** @param {any} v */
-    setLayout(v) { layoutValue = v; layoutSeg?.setValue(v); paintSort(); },
+    setLayout(v) { layoutValue = v; layoutSeg?.setValue(v); paintLayout(); paintSort(); },
     isWide: () => wide,
   });
 }
