@@ -1,6 +1,7 @@
 // tarn · verify check "snapshots": text outline of the DOM per page × view × size (dark) against
 // tests/snapshots/. Per line: element with role, important classes (tn-*, is-*), text or name and the box rounded to 4 px.
 // The clock is fixed (2026-11-09 10:00 Europe/Berlin) so that relative times stay stable.
+// Images are settled before the outline (settleImages): a snapshot records loaded or broken images, never a loading state.
 // Excluded: .tn-sidebar-foot (install button; appears only when the browser fires beforeinstallprompt – depends on
 // Chrome, not on the kit; the behaviour is checked by the overlay scenario "install").
 // --update rewrites the files (deliberately only, reason in the commit).
@@ -19,6 +20,28 @@ export const FIXED_TIME = Date.UTC(2026, 10, 9, 9, 0, 0);
 export const dateShim = (time) => `(() => { const T = ${time}, D = Date;
   class FixedDate extends D { constructor(...a) { if (a.length) super(...a); else super(T); } static now() { return T; } }
   globalThis.Date = FixedDate; })();`;
+
+/**
+ * Load every image before the outline is taken. Settle does not wait for images: whether a lazy image has started (Chrome's
+ * lazy-load threshold, the network estimate, the moment) decided whether the snapshot saw it loading, loaded or broken, and an image
+ * without width/height takes its aspect ratio only after load (boxes move). Lazy loading itself is checked by the overlay
+ * scenarios media-grid/media-rail, not here. Returns whether any image was incomplete before; the caller settles again then, because
+ * the load/error handlers (is-broken, image size) run after this.
+ */
+export async function settleImages(page, { max = 3000 } = {}) {
+  return evaluate(page, `(() => new Promise((res) => {
+    const imgs = () => [...document.images].filter((i) => i.getAttribute('src') || i.getAttribute('srcset'));
+    const wasIncomplete = imgs().some((i) => !i.complete);
+    // Switching to eager starts the loads Chrome had deferred.
+    for (const i of document.images) if (i.loading === 'lazy') i.loading = 'eager';
+    const t0 = performance.now();
+    const tick = () => {
+      if (imgs().every((i) => i.complete) || performance.now() - t0 > ${max}) res(wasIncomplete);
+      else requestAnimationFrame(tick);
+    };
+    tick();
+  }))()`, { timeout: max + 5000 });
+}
 
 const OUTLINE = `(() => {
   const IMPLICIT = { BUTTON: 'button', A: 'link', INPUT: 'textbox', SELECT: 'combobox', TEXTAREA: 'textbox', H1: 'heading', H2: 'heading', H3: 'heading', H4: 'heading',
@@ -104,6 +127,7 @@ export async function snapshotTask(w, task, { base, viewFilter, update, outDir, 
     for (const view of targets) {
       await goHash(page, view);
       await settle(page);
+      if (await settleImages(page)) await settle(page);
       // pause endless animations (indeterminate progress, skeleton) at their start: boxes must not depend on the phase
       await evaluate(page, `document.getAnimations().forEach((a) => { if (a.effect?.getComputedTiming().iterations === Infinity) { a.pause(); a.currentTime = 0; } })`);
       const text = `# ${pg.id} #/${view} · ${size.name} ${size.w}×${size.h} · dunkel\n${await evaluate(page, OUTLINE)}\n`;
