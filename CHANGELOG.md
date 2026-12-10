@@ -3,6 +3,18 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.53.0
+
+One new icon: `book-plus`, a book with a plus, for adding an entry to a diary or a log.
+
+### Added
+- **Icon `book-plus`** (Lucide 1.70.0, unmodified; `icons/book-plus.svg`, `js/icons-data.js`, `icons/SOURCES.md`, `package.json` `files`): for a button
+  that adds an entry to a thing's diary or log (`button(label, { icon: 'book-plus' })`). The gallery's icon section shows it.
+
+### Checks
+- Snapshots gallery foundations (normal, comfortable; phone and desktop) rewritten with verify --update – one more icon cell, the rows of the
+  phone's icon grid shift.
+
 ## 0.52.0
 
 A stat tile can carry a small chart under its value, and a usage bar can name its segments in a legend – a "free" tile shows how the space is split.
