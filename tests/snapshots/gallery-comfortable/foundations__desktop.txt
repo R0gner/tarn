@@ -151,7 +151,7 @@ div.tn-app @0,0 1424x2024
       section.tn-section @300,1528 1104x452
         header.tn-section-head @300,1528 1104x24
           h2.tn-section-title "Icons" @304,1532 1100x20
-            span.tn-section-count "68" @352,1532 20x20
+            span.tn-section-count "69" @352,1532 20x20
         section.tn-card @300,1564 1104x416
           div.tn-card-body @300,1568 1104x416
             svg.tn-icon @324,1596 20x20
@@ -222,3 +222,4 @@ div.tn-app @0,0 1424x2024
             svg.tn-icon @860,1932 20x20
             svg.tn-icon @968,1932 20x20
             svg.tn-icon @1076,1932 20x20
+            svg.tn-icon @1184,1932 20x20
