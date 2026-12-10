@@ -3,6 +3,28 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.52.0
+
+A stat tile can carry a small chart under its value, and a usage bar can name its segments in a legend – a "free" tile shows how the space is split.
+
+### Added
+- **statTile `chart`:** any node (a `usageBar({ head: false })`, a sparkline) drawn under value and sub over the whole width of the tile
+  (`.tn-stat-chart`). It never takes the status colour; without `chart` the tile is unchanged.
+- **usageBar `head`:** `head: false` leaves the head row away (label left, "x of y · pct" right) where the surrounding tile already shows both.
+  The label still names the bar for screen readers (`role="group"` with `aria-label`, or a hidden label when it is a node).
+- **usageBar `legend`:** with `segments`, `legend: true` lists swatch, label and value of each segment under the bar. Segments of 0 are left out
+  of the legend; colours stay with their position, so a segment keeps its colour when another one is empty.
+
+### Fixed
+- **usageBar in a narrow tile:** the grid of the bar has `minmax(0, 1fr)` as its column, so a long legend or sub line wraps instead of making the
+  bar wider than its tile.
+
+### Checks
+- `tests/usage.test.mjs`: legend (entries, format, empty segments, stable colours), `head: false` (no head row, group name) and the tile's chart
+  (position, no status colour, unchanged without it).
+- Gallery: a "Free" tile with a usage bar and legend under Stat tiles, a fifth usage bar with legend; snapshots gallery cards and feedback
+  (normal, comfortable; phone and desktop) rewritten with verify --update – only those two demos are new, the rest shifts.
+
 ## 0.51.0
 
 On a phone the table head fits one line again – one layout button instead of two icons, a quiet count – and a stuck tab bar covers the screen's width, so a bleed card or picture no longer shows beside it.
