@@ -7,11 +7,13 @@
   padding: var(--tn-s1) 0; max-height: var(--tn-sz-320); overflow: auto; /* no overscroll-behavior: inside a sheet or a page the swipe must reach what is around the log */
 }
 .tn-log-empty { padding: var(--tn-s3); color: var(--tn-text-3-tint); font-family: var(--tn-font); }
-.tn-log-line { display: grid; grid-template-columns: auto auto auto 1fr; column-gap: var(--tn-s2); padding: var(--tn-sp-1) var(--tn-s3); white-space: nowrap; }
+/* the source shortens with “…” before a line gets wider than the log (0.51): with a long time (“yesterday 10:05 PM”) and a long source the line's
+   minimum was wider than a narrow log, and the log stuck out of its column (gallery comfortable, feedback, after midnight) */
+.tn-log-line { display: grid; grid-template-columns: auto auto minmax(0, auto) 1fr; column-gap: var(--tn-s2); padding: var(--tn-sp-1) var(--tn-s3); white-space: nowrap; }
 .tn-log-line:nth-child(even) { background: light-dark(color-mix(in oklch, var(--tn-hover) 15%, transparent), var(--tn-hover)); } /* more subtle in light: level and time colours stay readable */
 .tn-log-t { color: var(--tn-text-3-tint); font-variant-numeric: tabular-nums; }
 .tn-log-lv { color: var(--tn-text-3-tint); min-width: var(--tn-sz-3ch); }
-.tn-log-src { color: var(--tn-text-2); }
+.tn-log-src { color: var(--tn-text-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .tn-log-src:empty { display: none; }
 .tn-log-msg { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .tn-log-wrap .tn-log-line { white-space: normal; }
