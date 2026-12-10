@@ -35,6 +35,27 @@ export const browserBack = async (io) => {
   await sleep(150);
 };
 
+/* A finger on a touch screen whose events carry the times they would have had on a calm host. The kit reads a gesture's speed from the events'
+   own `timeStamp` (a flick, a double tap), so events stamped with the moment this process happens to send them make a gesture slow just because
+   the host is loaded. Chrome takes the CDP `timestamp` as the event's `timeStamp`: `down` and `move` carry the planned times (the real pause
+   still runs between the sends, so the page sees them arrive in order), `up` the planned end – except `held`: a finger that rested until it was
+   lifted is slow, and only the real time says so. */
+export function finger(page, { id = 0, now = () => Date.now() / 1000 } = {}) {
+  const send = (type, x, y, at) => page.send('Input.dispatchTouchEvent', {
+    type, timestamp: at, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(y), id }],
+  });
+  let t0 = 0, planned = 0;   // when the touch went down (s), and how many ms the gesture has moved since
+  return {
+    async down(x, y) { t0 = now(); planned = 0; await send('touchStart', x, y, t0); },
+    async move(x, y, afterMs = 0) { if (afterMs) await sleep(afterMs); planned += afterMs; await send('touchMove', x, y, t0 + planned / 1000); },
+    async up(x, y, { held = false, afterMs = 0 } = {}) {
+      if (afterMs) await sleep(afterMs);
+      planned += afterMs;
+      await send('touchEnd', x, y, held ? now() : t0 + planned / 1000);
+    },
+  };
+}
+
 /* ratingField: the point a fraction f along the stars of the field `sel` (scrolled into view), in input coordinates, and the stars' width (0.33) */
 const RATING_AT = (sel, f) => `(() => { const s = document.querySelector('${sel} .tn-rating-stars'); s.scrollIntoView({ block: 'center', behavior: 'instant' });
   const r = s.getBoundingClientRect(), vv = window.visualViewport;
@@ -113,15 +134,16 @@ export const SCENARIOS = [
     // page and switches nothing; with reduced motion nothing moves with the finger and the swipe switches on release
     assert: async (io) => {
       const left = [];
-      const tp = (type, px, py) => io.page.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y: py, id: 0 }] });
+      const f = finger(io.page);
       const drag = async (x, y, dx, dy, { hold = false, lab = 'Runs' } = {}) => {
-        await tp('touchStart', x, y); await sleep(30);
-        for (let i = 1; i <= 10; i++) { await tp('touchMove', x + (dx * i) / 10, y + (dy * i) / 10); await sleep(16); }
-        if (!hold) { await tp('touchEnd', x + dx, y + dy); await rest(lab); }
+        await f.down(x, y);
+        for (let i = 1; i <= 10; i++) await f.move(x + (dx * i) / 10, y + (dy * i) / 10, i === 1 ? 30 : 16);
+        if (!hold) { await f.up(x + dx, y + dy, { afterMs: 16 }); await rest(lab); }
       };
       // after a release: the panes have come to rest on the expected part (label), no neighbour is left and nothing is animating; the state
-      // is the same on two polls in a row (a script-driven glide changes it every frame). At most the old pause, so a faulty swipe fails as before
-      const rest = (label, max = 350) => io.until(`(() => { const s = document.querySelector('.g-swipe'); if (!s) return true;
+      // is the same on two polls in a row (a script-driven glide changes it every frame). The upper bound only gives a loaded host the main
+      // thread for the glide and its end; a faulty swipe still fails, just later (the animation inventory checks how long motion takes)
+      const rest = (label, max = 2000) => io.until(`(() => { const s = document.querySelector('.g-swipe'); if (!s) return true;
         const tr = s.querySelector('.tn-segpane-track'), on = s.querySelector('.tn-seg-btn[aria-checked="true"]'), m = s.querySelector('.tn-seg-marker');
         const k = [on && on.textContent.trim(), tr ? tr.style.transform : '', !!s.querySelector('.tn-segpane-next'), m ? m.getBoundingClientRect().left : 0, scrollY].join('|');
         const c = window.__rest || (window.__rest = { k: '', n: 0 }); c.n = c.k === k ? c.n + 1 : 0; c.k = k;
@@ -146,7 +168,7 @@ export const SCENARIOS = [
       if (!s.next) left.push('while the finger pulls, no neighbour is drawn beside the content');
       if (!(s.dx < -pull / 2)) left.push(`the content does not follow the finger (offset ${s.dx} px for a ${pull} px pull)`);
       if (!s.marker) left.push('the marker does not glide while the finger pulls');
-      await tp('touchEnd', p.x - pull, p.y); await rest('Photos');
+      await f.up(p.x - pull, p.y, { held: true }); await rest('Photos');
       s = await st();
       if (!/^Photos/.test(s.on || '')) return [...left, `a swipe to the left on Runs shows ${s.on} instead of Photos`];
       if (s.next || s.track) left.push(`after the swipe the panes do not rest (neighbour ${s.next}, transform “${s.track}”)`);
@@ -173,7 +195,7 @@ export const SCENARIOS = [
       await drag(p.x, p.y, 200, 0, { hold: true });
       s = await st();
       if (!(s.dx > 0 && s.dx < 60)) left.push(`at the first part the content moves ${s.dx} px for a 200 px pull (rubber band expected)`);
-      await tp('touchEnd', p.x + 200, p.y); await rest('Runs');
+      await f.up(p.x + 200, p.y, { held: true }); await rest('Runs');
       s = await st();
       if (!/^Runs/.test(s.on || '')) left.push(`a swipe to the right on the first part shows ${s.on}`);
       // vertical drag: the page scrolls, nothing switches (room below: the gallery may end soon after the demo)
@@ -193,7 +215,7 @@ export const SCENARIOS = [
         await drag(p.x, p.y, -pull, 0, { hold: true });
         s = await st();
         if (s.track || s.next) left.push(`with reduced motion the content moves with the finger (transform “${s.track}”)`);
-        await tp('touchEnd', p.x - pull, p.y); await io.until(`document.querySelector('.g-swipe .tn-seg-btn[aria-checked="true"]')?.textContent.trim().startsWith('Photos')`, 120);
+        await f.up(p.x - pull, p.y, { held: true }); await io.until(`document.querySelector('.g-swipe .tn-seg-btn[aria-checked="true"]')?.textContent.trim().startsWith('Photos')`, 1000);
         s = await st();
         if (!/^Photos/.test(s.on || '')) left.push(`with reduced motion a swipe to the left shows ${s.on} instead of Photos`);
       } finally {
@@ -212,16 +234,24 @@ export const SCENARIOS = [
       document.querySelector('.g-swipe .tn-seg-btn[data-value="notes"]').click(); scrollTo(0, 0); return null; })()`),
     assert: async (io) => {
       const left = [];
-      const tp = (type, px, py) => io.page.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: px, y: py, id: 0 }] });
+      const f = finger(io.page);
       const drag = async (x, y, dx, { hold = false } = {}) => {
-        await tp('touchStart', x, y); await sleep(30);
-        for (let i = 1; i <= 10; i++) { await tp('touchMove', x + (dx * i) / 10, y); await sleep(16); }
-        if (!hold) { await tp('touchEnd', x + dx, y); await sleep(350); }
+        await f.down(x, y);
+        for (let i = 1; i <= 10; i++) await f.move(x + (dx * i) / 10, y, i === 1 ? 30 : 16);
+        if (!hold) { await f.up(x + dx, y, { afterMs: 16 }); await rest('Photos'); }
       };
       const st = () => io.eval(`(() => { const s = document.querySelector('.g-swipe'); const on = s.querySelector('.tn-seg-btn[aria-checked="true"]');
         const r = s.querySelector('.tn-segpane').getBoundingClientRect();
         return { on: on && on.textContent.trim(), sh: document.scrollingElement.scrollHeight, ih: innerHeight, bottom: Math.round(r.bottom),
           next: !!s.querySelector('.tn-segpane-next'), track: s.querySelector('.tn-segpane-track').style.transform }; })()`);
+      // after a release or a click: the demo has come to rest on the expected part (label), no neighbour and no transform are left and nothing
+      // animates; the same on two polls in a row (a script-driven glide changes it every frame). The upper bound only gives a loaded host the main
+      // thread for the glide and its end; a faulty gesture still fails, just later (the animation inventory checks how long motion takes)
+      const rest = (label, max = 2000) => io.until(`(() => { const s = document.querySelector('.g-swipe'); if (!s) return true;
+        const tr = s.querySelector('.tn-segpane-track'), on = s.querySelector('.tn-seg-btn[aria-checked="true"]');
+        const k = [on && on.textContent.trim(), tr ? tr.style.transform : '', !!s.querySelector('.tn-segpane-next'), scrollY].join('|');
+        const c = window.__rest || (window.__rest = { k: '', n: 0 }); c.n = c.k === k ? c.n + 1 : 0; c.k = k;
+        return c.n >= 2 && c.k.startsWith(${JSON.stringify(label)} + '|') && !(tr && tr.style.transform) && s.getAnimations({ subtree: true }).length === 0; })()`, max);
       let s = await st();
       if (!/^Notes/.test(s.on || '')) return [`the demo does not show Notes (${s.on})`];
       if (s.sh > s.ih + 1) return [`the view with only the demo is taller than the screen (${s.sh} > ${s.ih}): no empty room to test`];
@@ -233,8 +263,8 @@ export const SCENARIOS = [
       s = await st();
       if (!s.next) left.push('while the finger pulls on the short part, no neighbour is drawn');
       if (s.sh > h0 + 1) left.push(`the page grows while the long neighbour is pulled in (${h0} → ${s.sh} px)`);
-      await tp('touchEnd', 40 + pull, s.bottom - 20); await sleep(350);
-      await io.eval(`(() => { document.querySelector('.g-swipe .tn-seg-btn[data-value="notes"]').click(); scrollTo(0, 0); return null; })()`); await sleep(100);
+      await f.up(40 + pull, s.bottom - 20, { held: true }); await rest('Photos');
+      await io.eval(`(() => { document.querySelector('.g-swipe .tn-seg-btn[data-value="notes"]').click(); scrollTo(0, 0); return null; })()`); await rest('Notes');
       // a sideways swipe that starts in the empty room below the short part, near the lower edge of the screen
       await drag(40, y, 200);
       s = await st();

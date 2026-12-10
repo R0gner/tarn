@@ -805,6 +805,13 @@ export const MUTANTS = [
     patch: [{ file: 'js/swipe.js', from: "const still = () => tokenMs('--tn-t-close') <= 0;", to: 'const still = () => false;' }],
   },
   {
+    // a short flick no longer switches: the release speed is out of reach. Only on tablet-s the 160 px swipe is shorter than a quarter of the
+    // pane (about 650 px wide), so there it switches by speed alone – the case that used to depend on how loaded the host was
+    id: 'swipe-flick-ignored',
+    check: 'overlay', scenarios: ['segmented-swipe'], sizes: ['tablet-s'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/swipe-data.js', from: 'export const PANE_SPEED = 0.4;', to: 'export const PANE_SPEED = 40;' }],
+  },
+  {
     // 0.30 mediaGrid(): a grid that draws every card at once (no steps) – 1,000 covers in one go
     id: 'media-grid-draws-all',
     check: 'overlay', scenarios: ['media-grid'], sizes: ['phone'], expect: ['overlay-behaviour'],

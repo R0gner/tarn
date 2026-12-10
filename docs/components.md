@@ -428,7 +428,7 @@ With `swipe: true`, on touch a sideways swipe on the content switches to the nei
 - Mouse, pen, keyboard and clicks are unchanged. When the page is scrolled past the top of the content, the new part is shown from its start.
 
 Pure parts (axis, rubber band, release, marker, sideways scrollers) in `js/swipe-data.js`, unit tests `tests/swipe.test.mjs`; overlay scenario
-`segmented-swipe` (mutants `swipe-wraps`, `swipe-no-touch-action`, `swipe-ignores-reduced-motion`).
+`segmented-swipe` (mutants `swipe-wraps`, `swipe-no-touch-action`, `swipe-ignores-reduced-motion`, `swipe-flick-ignored`).
 
 ## Where a tap leads (`go`)
 
