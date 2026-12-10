@@ -397,11 +397,29 @@ export const SCENARIOS = [
       await press('Favourite');
       const fav = await st('Favourite');
       if (fav.pressed !== 'true' || !fav.filled) left.push(`a tap on Favourite reads pressed ${fav.pressed}, filled symbol ${fav.filled} (on with the filled heart expected)`);
+      // the demo's save fails after 0.4 s of wall-clock time; on a loaded host the second tap and the read after it arrive only after
+      // that, so the check would no longer look at a tap while the save runs. Hold the demo's failing timer – the one whose callback
+      // mentions “Saving failed” – until the tap during the save has been checked, then let it run.
+      await io.eval(`(() => {
+        window.__tarnSetTimeout = window.setTimeout;
+        window.__tarnHeldSave = null;
+        window.setTimeout = function (fn, ms, ...rest) {
+          if (typeof fn === 'function' && String(fn).includes('Saving failed')) { window.__tarnHeldSave = fn; return 0; }
+          return window.__tarnSetTimeout(fn, ms, ...rest);
+        };
+        return true; })()`);
       await press('Seen');
       const seen = await st('Seen');
       if (seen.pressed !== 'true' || seen.busy !== 'true') left.push(`a tap on the partly-on Seen reads pressed ${seen.pressed}, busy ${seen.busy} (on and busy while saving expected)`);
       await press('Seen');
       if ((await st('Seen')).pressed !== 'true') left.push('a tap while the save runs is not ignored');
+      const heldSave = await io.eval(`(() => {
+        window.setTimeout = window.__tarnSetTimeout;
+        const fn = window.__tarnHeldSave;
+        delete window.__tarnSetTimeout; delete window.__tarnHeldSave;
+        if (fn) window.setTimeout(fn, 0);
+        return !!fn; })()`);
+      if (!heldSave) left.push('the demo\'s failing save of Seen scheduled no timer (the demo changed)');
       if (!(await io.until(`document.querySelector('.g-togglebtns .tn-togglebtn[aria-pressed="mixed"]')?.textContent.trim() === 'Seen'`, 1500))) left.push('a failed save does not put Seen back to partly on');
       return left;
     } },
