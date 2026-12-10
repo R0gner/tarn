@@ -1014,13 +1014,20 @@ export const SCENARIOS = [
         };
         requestAnimationFrame(tick);
       })`);
-      // a double tap: on touch both taps carry exact timestamps (40 ms down, 60 ms between, DOUBLE_TAP_MS is 300) instead of pauses this process
-      // may overshoot on a loaded host; two taps that miss the window are two single taps, and the second one closes the viewer
+      // a double tap: both taps carry exact event times (40 ms down, 60 ms between, DOUBLE_TAP_MS is 300) instead of pauses this process may
+      // overshoot on a loaded host; two taps that miss the window are two single taps, and the second one closes the viewer. The mouse needs the
+      // same: its clicks take their event.timeStamp from the engine as well, so two clicks sent 60 ms apart arrived more than 300 ms apart under
+      // load (a flaky "two single taps"); the clickCount makes the pair a real double click (1, then 2).
       const dbl = async (x, y) => {
         if (io.mobile) {
           const t0 = Date.now() / 1000, ev = (type, ms) => io.page.send('Input.dispatchTouchEvent', { type, timestamp: t0 + ms / 1000, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(x), y: Math.round(y), id: 0 }] });
           await ev('touchStart', 0); await ev('touchEnd', 40); await ev('touchStart', 100); await ev('touchEnd', 140);
-        } else { await io.tapAt(x, y); await sleep(60); await io.tapAt(x, y); }
+        } else {
+          const t0 = Date.now() / 1000, px = Math.round(x), py = Math.round(y);
+          const ev = (type, ms, clickCount) => io.page.send('Input.dispatchMouseEvent', { type, timestamp: t0 + ms / 1000, x: px, y: py, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount, pointerType: 'mouse' });
+          await io.page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: px, y: py, button: 'none', clickCount: 0, pointerType: 'mouse' });
+          await ev('mousePressed', 0, 1); await ev('mouseReleased', 40, 1); await ev('mousePressed', 100, 2); await ev('mouseReleased', 140, 2);
+        }
         await calm();
       };
       const tp = (type, pts) => io.page.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map((p, id) => ({ x: Math.round(p.x), y: Math.round(p.y), id })) });
