@@ -213,9 +213,19 @@ async function main() {
     reportBase = { findings: rep.findings.filter((f) => f.check === 'geometry' || f.check === 'overlay'), states: rep.stats.geometryStates, scenarios: rep.stats.overlayScenarios };
   }
 
+  const autoOut = !o.out;
   const outDir = o.out ? path.resolve(o.out) : fs.mkdtempSync(path.join(os.tmpdir(), 'tn-verify-'));
   if (outDir === ROOT || outDir.startsWith(ROOT + path.sep)) fail(`--out is inside the repo (${ROOT})`);
   fs.mkdirSync(outDir, { recursive: true });
+  // the automatic folder goes on green: every way out removes it (finding-free end, exit 2, a signal), unless a report is kept for the user
+  let keepOutDir = false;
+  const dropOutDir = () => { if (!keepOutDir) { try { fs.rmSync(outDir, { recursive: true, force: true }); } catch {} } };
+  if (autoOut) {
+    process.on('exit', dropOutDir);
+    // a signal no page takes ends the run here (with a browser tools/lib/cdp.mjs has its own handler that closes Chrome and exits);
+    // either way the exit handler above removes the folder
+    for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { if (process.listenerCount(sig) === 1) process.exit(130); });
+  }
   const rules = loadKitRules();
   const lines = [], summary = [];
   let findings = [], warnings = [], envError = null;
@@ -320,7 +330,9 @@ async function main() {
         st.lines = tm ? [...st.lines.slice(0, -1), tm.line, lm.line, cm.line, bm.line, ...(bm.ok ? [] : [`  ${bm.detail}`.slice(0, 300)]), im.line, st.ok ? `selftest GREEN · ${took} · exit 0` : `selftest RED · ${took} · exit 1`] : [...st.lines.slice(0, -1), st.lines.at(-1).replace(' · exit', ` · ${took} · exit`)];
         fs.writeFileSync(path.join(outDir, 'selftest.json'), JSON.stringify(st.report, null, 1));
         if (selftestOnly) {
-          lines.push(...st.lines, `Report: ${path.join(outDir, 'selftest.json')}`);
+          // a green run keeps nothing: the report path is named only when the folder stays (a red run, or --out)
+          if (!st.ok || !autoOut) { keepOutDir = true; lines.push(...st.lines, `Report: ${path.join(outDir, 'selftest.json')}`); }
+          else lines.push(...st.lines);
           printOut(lines.slice(0, 10));
           return st.ok ? 0 : 1;
         }
@@ -399,17 +411,18 @@ async function main() {
   }
   lines.push(...tail);
   printOut(o.verbose ? lines : lines.slice(0, 10));
+  // the folder stays for a red run (report, images, diffs) and with --out; a green automatic folder goes at exit
+  keepOutDir = !!gs.length || !!o.out || !!(selftestResult && !selftestResult.ok);
   if (selftestResult) {
     lines.length = 0;
     printOut(selftestResult.lines);
-    printOut([`Report: ${path.join(outDir, 'selftest.json')}`]);
+    if (keepOutDir) printOut([`Report: ${path.join(outDir, 'selftest.json')}`]);
   }
   const code = gs.length || (selftestResult && !selftestResult.ok) ? 1 : 0;
   if (!code && stampId?.tree && stampId.tree === id.tree && selftestResult?.ok) {
     const file = writeStamp(ROOT, { tree: id.tree, commit: id.commit, at: new Date().toISOString(), jobs: jobsUsed, seconds: Math.round((Date.now() - t0) / 1000), node: process.version });
     if (file) console.log(`Stamp: green full selftest for tree ${id.tree.slice(0, 12)} (tools/release.mjs accepts it)`);
   } else if (!code && stampId && stampId.tree !== id.tree) console.log('Stamp: not written – the tree changed during the run');
-  if (!code && !o.out) fs.rmSync(outDir, { recursive: true, force: true });
   return code;
 }
 

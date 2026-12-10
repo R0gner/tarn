@@ -116,6 +116,19 @@ export function chromeEnv() {
   return env;
 }
 
+/**
+ * The folder Chrome makes for its SingletonSocket next to the profile: `<profile>/SingletonSocket` links into
+ * `$TMPDIR/com.google.Chrome.XXXXXX/`. Returns that folder, or null when there is no such link, it points somewhere else
+ * (another name than Chrome's, or into the profile itself).
+ */
+export function chromeSocketDir(profile) {
+  let target;
+  try { target = fs.readlinkSync(path.join(profile, 'SingletonSocket')); } catch { return null; }
+  const dir = path.resolve(path.dirname(target));
+  if (dir === path.resolve(profile)) return null;
+  return /^\.?(com\.google\.Chrome|org\.chromium\.Chromium)\.[A-Za-z0-9]+$/.test(path.basename(dir)) ? dir : null;
+}
+
 /** Start an own headless Chrome (throw-away profile, own port, own PID). → { port, proc, cleanup() } */
 async function launchHeadless({ chrome, port, tmp, log, noSandbox, scrollbars }) {
   const exe = findChrome(chrome);
@@ -135,7 +148,10 @@ async function launchHeadless({ chrome, port, tmp, log, noSandbox, scrollbars })
       await Promise.race([new Promise((r) => proc.once('exit', r)), sleep(3000)]);
       if (proc.exitCode == null && proc.signalCode == null) { try { process.kill(proc.pid, 'SIGKILL'); } catch {} }
     }
+    // Chrome's socket folder lies outside the profile and would stay behind: read the link before the profile (and with it the link) goes
+    const socketDir = chromeSocketDir(profile);
     fs.rmSync(profile, { recursive: true, force: true });
+    if (socketDir) fs.rmSync(socketDir, { recursive: true, force: true });
   };
   return { port: dport, proc, cleanup };
 }
