@@ -3,6 +3,27 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.54.0
+
+A compact stat tile: label and value on one line, so a tile with a usage bar and its legend needs about half the height; the legend of a usage bar can
+name the free track as well.
+
+### Added
+- **statTile `compact`:** `statTile({ compact: true, … })` puts label and value on one baseline (`.tn-stat-head`, the value in `--tn-fs-lg`) and
+  tightens the tile's padding; sub and chart follow below, the chart without its extra gap. As a button the legend below uses the full width, only the
+  head line leaves room for the way symbol. Without `compact` the tile is unchanged.
+- **usageBar `rest`:** with `legend: true` and `segments`, `rest: { label, value?, tone? }` ends the legend with the free track: swatch in the
+  track's colour (`.tn-usage-rest-sw`), label, value (default total minus the segments; a given `value` wins; a negative rest is shown with a true
+  minus sign). `tone` colours the value with a status token and adds the status text for screen readers. Inside a compact tile the bar, legend and
+  head sit closer together (line height 1.2).
+- Gallery: the statTile demo has a third storage tile (compact, free track in the legend); docs/components.md and the block table in AGENTS.md
+  name both options.
+
+### Checks
+- tests/usage.test.mjs: compact markup (head with label and value, none without `compact`), rest entry (sum, given value, minus sign, tone and status
+  text, absent without legend or rest).
+- Snapshots gallery cards (normal, comfortable; phone and desktop) rewritten with verify --update – the new demo tile, the cards after it shift.
+
 ## 0.53.1
 
 verify gives the same verdict on a loaded host: the checks that were now and then red under CPU load wait for states and carry exact event times
