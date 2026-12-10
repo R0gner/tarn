@@ -98,7 +98,7 @@ div.tn-app @0,0 392x844
           svg.tn-icon @356,16 16x16
     main.tn-content @0,48 392x632
       div.tn-segset @12,60 368x608
-        div.tn-segbar @12,48 368x60
+        div.tn-segbar @0,48 392x60
           div.tn-seg [radiogroup] "Hosts" @12,56 256x44
             button.tn-seg-btn [radio] {checked=true} @16,60 72x36
               span.tn-badge.tn-badge-neutral.tn-badge-count "12" @48,68 28x20

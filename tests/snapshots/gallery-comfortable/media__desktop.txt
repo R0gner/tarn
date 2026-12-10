@@ -447,9 +447,9 @@ div.tn-app @0,0 1424x10544
                   div.tn-thead-tail @1092,3120 280x60
                     button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Title, Ascending – change" @1092,3124 76x48
                       span.tn-thead-sorttext "Title" @1104,3140 32x20
-                      span.tn-thead-sortdir @1140,3144 16x16
-                        svg.tn-icon @1140,3144 16x16
-                    div.tn-seg.tn-seg-sm.tn-thead-layout [radiogroup] "Layout" @1172,3120 104x60
+                      span.tn-thead-sortdir @1144,3144 16x16
+                        svg.tn-icon @1144,3144 16x16
+                    div.tn-seg.tn-seg-sm.tn-thead-layout [radiogroup] "Layout" @1176,3120 104x60
                       button.tn-seg-btn [radio] {checked=true} "Covers" @1176,3124 48x48
                         svg.tn-icon @1192,3140 20x20
                       button.tn-seg-btn [radio] {checked=false} "Table" @1228,3124 48x48

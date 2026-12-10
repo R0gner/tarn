@@ -723,8 +723,8 @@ div.tn-app @0,0 1424x7864
           div.tn-card-body @224,3924 804x320
             div.tn-thead.is-sticky [group] "Jobs: sort" @224,3924 804x44
               div.tn-thead-row @224,3924 804x44
-                div.tn-thead-text @236,3936 40x20
-                  div.tn-thead-count.tn-num "6 jobs" @236,3936 40x20
+                div.tn-thead-text @236,3936 36x20
+                  div.tn-thead-count.tn-num "6 jobs" @236,3936 36x20
                 button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Name, Ascending – change" @956,3932 68x24
                   span.tn-thead-sorttext "Name" @964,3936 32x16
                   span.tn-thead-sortdir @1004,3940 16x16
@@ -799,15 +799,12 @@ div.tn-app @0,0 1424x7864
               div.tn-thead-row @224,4296 296x44
                 div.tn-thead-text @236,4312 16x20
                   div.tn-thead-count.tn-num "52" @236,4312 16x20
-                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Date added to the schedule, Descending – change" @256,4308 120x24
-                  span.tn-thead-sorttext "Date added to the schedule" @264,4312 88x16
-                  span.tn-thead-sortdir @356,4312 16x16
-                    svg.tn-icon @356,4312 16x16
-                div.tn-seg.tn-seg-sm.tn-thead-layout [radiogroup] "Layout" @384,4304 72x28
-                  button.tn-seg-btn [radio] {checked=false} "Grid" @384,4308 32x24
-                    svg.tn-icon @392,4312 16x16
-                  button.tn-seg-btn [radio] {checked=true} "List" @420,4308 32x24
-                    svg.tn-icon @428,4312 16x16
+                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Date added to the schedule, Descending – change" @296,4308 128x24
+                  span.tn-thead-sorttext "Date added to the schedule" @304,4312 92x16
+                  span.tn-thead-sortdir @400,4312 16x16
+                    svg.tn-icon @400,4312 16x16
+                button.tn-iconbtn.tn-thead-layoutbtn "Show as Grid" @428,4304 28x28
+                  svg.tn-icon @432,4312 16x16
                 button.tn-iconbtn.tn-thead-searchbtn "Search jobs" @460,4304 28x28
                   svg.tn-icon @464,4312 16x16
                 button.tn-iconbtn.tn-thead-filterbtn "Filter" @492,4304 28x28
@@ -846,11 +843,8 @@ div.tn-app @0,0 1424x7864
               div.tn-thead-row @224,4720 804x44
                 div.tn-thead-text @236,4732 48x20
                   div.tn-thead-count.tn-num "12 jobs" @236,4732 48x20
-                div.tn-seg.tn-seg-sm.tn-thead-layout [radiogroup] "Layout" @888,4728 72x28
-                  button.tn-seg-btn [radio] {checked=false} "Grid" @892,4732 32x24
-                    svg.tn-icon @900,4736 16x16
-                  button.tn-seg-btn [radio] {checked=true} "Table" @924,4732 32x24
-                    svg.tn-icon @932,4736 16x16
+                button.tn-iconbtn.tn-thead-layoutbtn "Show as Grid" @932,4728 28x28
+                  svg.tn-icon @940,4736 16x16
                 button.tn-iconbtn.tn-thead-searchbtn "Search jobs" @964,4728 28x28
                   svg.tn-icon @972,4736 16x16
                 button.tn-iconbtn.tn-thead-filterbtn "Filter" @996,4728 28x28
@@ -1071,15 +1065,12 @@ div.tn-app @0,0 1424x7864
                 div.tn-thead-row @224,5636 380x44
                   div.tn-thead-text @236,5648 48x20
                     div.tn-thead-count.tn-num "12 jobs" @236,5648 48x20
-                  button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Name, Ascending – change" @392,5648 68x24
-                    span.tn-thead-sorttext "Name" @400,5648 32x16
-                    span.tn-thead-sortdir @436,5652 16x16
-                      svg.tn-icon @436,5652 16x16
-                  div.tn-seg.tn-seg-sm.tn-thead-layout [radiogroup] "Layout" @464,5644 72x28
-                    button.tn-seg-btn [radio] {checked=false} "Grid" @468,5648 32x24
-                      svg.tn-icon @476,5652 16x16
-                    button.tn-seg-btn [radio] {checked=true} "Table" @500,5648 32x24
-                      svg.tn-icon @508,5652 16x16
+                  button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Name, Ascending – change" @436,5648 68x24
+                    span.tn-thead-sorttext "Name" @444,5648 32x16
+                    span.tn-thead-sortdir @480,5652 16x16
+                      svg.tn-icon @480,5652 16x16
+                  button.tn-iconbtn.tn-thead-layoutbtn "Show as Grid" @508,5644 28x28
+                    svg.tn-icon @512,5652 16x16
                   button.tn-iconbtn.tn-thead-searchbtn "Search jobs" @540,5644 28x28
                     svg.tn-icon @544,5652 16x16
                   button.tn-iconbtn.tn-thead-filterbtn "Filter" @572,5644 28x28
@@ -1214,8 +1205,8 @@ div.tn-app @0,0 1424x7864
           div.tn-card-body @224,6632 804x452
             div.tn-thead.is-sticky [group] "List head: search, sort, filter" @224,6632 804x44
               div.tn-thead-row @224,6632 804x44
-                div.tn-thead-text @236,6644 40x20
-                  div.tn-thead-count.tn-num "5 files" @236,6644 40x20
+                div.tn-thead-text @236,6644 36x20
+                  div.tn-thead-count.tn-num "5 files" @236,6644 36x20
                 button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by ↑ Rate, Descending – change" @888,6640 72x24
                   span.tn-thead-sorttext "↑ Rate" @896,6644 40x16
                   span.tn-thead-sortdir @940,6644 16x16

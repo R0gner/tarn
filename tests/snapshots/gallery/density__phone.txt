@@ -115,8 +115,8 @@ div.tn-app @0,0 392x3080
         div.tn-card-body @0,468 392x296
           div.tn-thead.is-sticky [group] "List head: search, sort, filter" @0,468 392x168
             div.tn-thead-row @0,468 392x52
-              div.tn-thead-text @16,480 100x24
-                div.tn-thead-count.tn-num "2 of 12 jobs" @16,480 100x24
+              div.tn-thead-text @16,480 96x24
+                div.tn-thead-count.tn-num "2 of 12 jobs" @16,480 96x24
               button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Name, Ascending – change" @188,468 88x48
                 span.tn-thead-sorttext "Name" @200,484 44x20
                 span.tn-thead-sortdir @252,484 16x16

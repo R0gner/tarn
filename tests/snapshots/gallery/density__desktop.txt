@@ -128,9 +128,9 @@ div.tn-app @0,0 1424x1628
                   svg.tn-icon @612,296 16x16
                 button.tn-pill.tn-thead-fbtn "Failures" @652,276 92x48
                   span.tn-thead-flabel "Failures" @668,292 56x20
-              div.tn-thead-tail @1288,288 100x24
-                div.tn-thead-text @1288,288 100x24
-                  div.tn-thead-count.tn-num "2 of 12 jobs" @1288,288 100x24
+              div.tn-thead-tail @1292,288 96x24
+                div.tn-thead-text @1292,288 96x24
+                  div.tn-thead-count.tn-num "2 of 12 jobs" @1292,288 96x24
           div.tn-table-wrap.tn-table-click @228,328 1176x160
             table.tn-table @228,328 1176x160
               caption.tn-sr "Jobs in a comfortable view" @228,376 0x0
