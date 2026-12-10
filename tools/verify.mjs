@@ -82,7 +82,10 @@ import { coverageMutant } from './verify/coverage.mjs';
 import { commitFindings } from './lib/commits.mjs';
 import { inventoryUnits, inventoryUnit, inventorySummary } from './tempo.mjs';
 
-const SELFTEST_BUDGET_S = 240;   // full selftest at --jobs 4 or more; flagged in the output and in report.json, never a failure
+// full selftest at --jobs 4 or more; flagged in the output and in report.json, never a failure. 240 s was set at 0.16 (78 mutants, 148 overlay
+// scenarios: 190 s); since 0.53 the matrix is about 1.8 times as large (178 mutants, 270 scenarios, ~1200 worker seconds) and a run takes 300–340 s
+// on this kind of host with other work on it – re-based to 360 s (docs/ci-speed.md, stage 5). Re-base it again when the matrix grows by a third.
+const SELFTEST_BUDGET_S = 360;
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const CHECKS = ['tests', 'lint', 'types', 'geometry', 'overlay', 'snapshots', 'tempo'];
@@ -383,7 +386,7 @@ async function main() {
   for (const t of poolTimings) { const k = t.label.split(' ')[0]; phaseMs[k] = (phaseMs[k] || 0) + t.ms; }
   report.timing.phaseSeconds = Object.fromEntries(Object.entries(phaseMs).map(([k, ms]) => [k, Math.round(ms / 1000)]));
   if (Object.keys(phaseMs).length) tail.push(`Worker seconds: ${Object.entries(report.timing.phaseSeconds).map(([k, n]) => `${k} ${n}`).join(' · ')} (sum over ${jobsUsed} workers)`);
-  // budget: a full selftest (verify + mutants + controls) should stay under 240 s with 4 or more workers (docs/ci-speed.md); a flag, not a failure
+  // budget: a full selftest (verify + mutants + controls) should stay under SELFTEST_BUDGET_S with 4 or more workers (docs/ci-speed.md); a flag, not a failure
   if (o.full && o.selftest && jobsUsed >= 4) {
     const total = Math.round((Date.now() - t0) / 1000);
     report.budget = { fullSelftestSeconds: total, limit: SELFTEST_BUDGET_S, jobs: jobsUsed, over: total > SELFTEST_BUDGET_S };

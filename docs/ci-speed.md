@@ -78,7 +78,7 @@ Same host as the baseline (load 13–16, I/O pressure "full" 55–70 %): noisy, 
 | `settle`: 3 calm checks, no settle after closing a detail | geometry 410 states: 29.7 → 22.4 s wall (state time 98 → 72 s worker, settle 73 → 60 s), 0 findings / 1815 warnings before and after |
 | full selftest, `--jobs 4` | 190 s (baseline) → 169 s |
 | `--selftest --changed` | gallery-inputs.js: 3 of 82 mutants, 3 s; js/table.js: 42 of 82, 31 s; tools/ or shared: all |
-| budget | `Worker seconds:` line; `BUDGET:` flag above 240 s at 4+ workers |
+| budget | `Worker seconds:` line; `BUDGET:` flag above 360 s at 4+ workers (240 s until 0.53.0, stage 5) |
 
 Open: the other fixed `sleep()` calls in `overlay.mjs` (130), one scenario per step; the image-zoom mutants may overlap (check pairwise before pruning); the
 found-by data starts with the first entry after this version.
@@ -111,3 +111,29 @@ through CDP (`Emulation.setCPUThrottlingRate`, a local test knob, not in the tre
 
 Left as it is: the `segmented-swipe` wait from stage 3 also keeps a counter in the page (`window.__rest`) but needs the expected label as well, so it cannot
 resolve on stale state; not changed here. The extreme throttle (40×) is not a load this host reaches; it is a way to find the next such spot.
+
+
+## Flaky under load (stage 5, 10.12.2026, 0.53.1)
+
+Two gallery checks were now and then red in a full selftest and green in the next run, and the full selftest took 338 s against a budget of 240 s.
+Reproduced with busy loops on the host (16 threads; 24 `sh -c 'while :; do :; done'` plus other agents' runs, load 25–57), each check in a loop:
+
+| Spot | Red before | Cause | Fix |
+|---|---|---|---|
+| `segmented-swipe` (tablet-s) | 1 of 10 single runs, 3 of 3 runs of `--only overlay,snapshots` | the kit switches a pane when the drag travelled a quarter of the width or was fast (`paneRelease`, speed from `event.timeStamp`); on tablet-s the 160 px swipe is less than a quarter, so only its speed switches. Touch events sent over CDP without `timestamp` are stamped on arrival: a loaded host stretched the 190 ms gesture past 400 ms | `finger()` stamps down, moves and up with the planned times (a held release keeps the real time); rest wait 350 → 2000 ms upper bound; mutant `swipe-flick-ignored` |
+| snapshots `gallery-comfortable/states` (phone) | found 4× in old reports (`img.tn-imgstrip-img.is-broken` present or missing) | `settle()` waited for fonts and animations, not for images: `is-broken` comes from the error handler, a column image takes its ratio on load, and lazy images load depending on Chrome's lazy-load threshold, its network estimate and the moment (one browser, same view five times: two of five loads had 4 deferred and 3 loading images, three had none) | `settleImages()`: lazy images to eager, every image complete, settle again; the baselines already were the settled state |
+| `image-zoom` desktop and tablet-s | 2 of 3 | desktop: two clicks without timestamps 60 ms apart arrived more than `DOUBLE_TAP_MS` apart; touch: the four stamped events were awaited one after the other, and the viewer's real single-tap timer could fire between them | the desktop double click carries times like the touch one; the four events of a double tap go out together (`Promise.all`, CDP keeps their order) |
+| `toggle-button` (tablet-s) | 1 of 3 | the demo's save fails after 0.4 s of wall clock; on a loaded host the second tap and the read came after it | the scenario holds the demo's failing timer until it has checked the tap during the save; mutant `togglebtn-busy-tap` (the rule had none) |
+| `media-rail` (tablet-s) | 2 of 3 (after the fixes above) | `open` tried four times 200 ms whether the row stood still; the grids above grow while drawing and pushed it off screen afterwards, the top check measured the grid | `RAIL_AT_REST`: per frame, two frames still and inside the viewport, at most 5 s (also `rail-arrows-touch`) |
+| `media-rail` flick (tablet-s) | 1 full selftest at --jobs 6 | the coast counted as over after 150 ms without a change; a renderer without frames for 150 ms passed that mid-coast | `SCROLL_AT_REST`: 8 frames and 150 ms without a change |
+
+Not changed, same pattern, no red run seen: the 120 ms rest checks after the arrow taps in `media-rail` (desktop) and `rail-arrows-touch`. One run in
+46 of `media-rail` alone showed no coast at all after the flick (120 px, the drag only) – a fling that Chrome did not start, not the wait; left open.
+
+**Time.** The 240 s budget was set at 0.16 (78 mutants, 148 overlay scenarios, 190 s at --jobs 4). At 0.53 a full selftest has 178 mutants, 270
+scenarios, 502 geometry states and about 1,200 worker seconds; the per-task times did not grow (mutant median 1.9 s), the matrix did. Recent stamps:
+300–400 s at --jobs 4 with other agents on the host. More workers do not help on a busy host: --jobs 6 under load took 642 s (3,100 worker seconds)
+against 787 s at --jobs 4 in the same hour. The budget is re-based to 360 s (`SELFTEST_BUDGET_S`); re-base it again when the matrix grows by a third.
+
+**Leftovers.** A green `--selftest` without `--full` returned before removing its automatic folder (one `tn-verify-*/selftest.json` per run), and every
+own Chrome left its `SingletonSocket` folder (`com.google.Chrome.*`) in `$TMPDIR`. Both are removed now (`tests/verify-tmp.test.mjs`).
