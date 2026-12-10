@@ -53,11 +53,15 @@
 }
 
 /* ============ Usage bar (progress itself: css/core.css) ============ */
-.tn-usage { display: grid; gap: var(--tn-sp-6); min-width: 0; }
+.tn-usage { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-sp-6); min-width: 0; }
 .tn-usage .tn-progress-head { flex-wrap: wrap; row-gap: 0; }
 .tn-usage-label { font-weight: var(--tn-fw-label); flex: 1 1 auto; min-width: var(--tn-sz-6em); }
 .tn-usage-val { color: var(--tn-text-2); min-width: 0; margin-left: auto; text-align: right; } /* may wrap when the row gets too narrow */
 .tn-usage-sub { font-size: var(--tn-fs-xs); color: var(--tn-text-3); }
+.tn-usage .tn-legend { margin-top: 0; }   /* the usage grid already spaces the parts */
+.tn-usage .tn-legend-item { max-width: 100%; min-width: 0; }
+.tn-usage .tn-legend-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tn-usage .tn-legend-val { flex: none; }
 .tn-usage-multi { display: flex; gap: var(--tn-sp-1); }
 .tn-usage-seg { height: 100%; background: var(--c); }
 

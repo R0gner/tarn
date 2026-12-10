@@ -419,6 +419,7 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-stat-value { font-size: var(--tn-fs-stat); font-weight: var(--tn-fw-strong); letter-spacing: var(--tn-ls-tight); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tn-stat-unit { font-size: var(--tn-fs-label); font-weight: var(--tn-fw-label); color: var(--tn-text-2); margin-left: var(--tn-sp-3); }
 .tn-stat-sub { font-size: var(--tn-fs-label); color: var(--tn-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tn-stat-chart { margin-top: var(--tn-s2); min-width: 0; }   /* under value and sub, over the whole width; never takes the status colour */
 
 /* ============ Key figures (0.22): the top of a detail – a lead in large type, up to four figures side by side, no boxes ============ */
 .tn-figs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s3); min-width: 0; }

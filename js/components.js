@@ -13,7 +13,7 @@ import { fitTiles, keyFigureItems } from './tiles-data.js';
 /** @import { Status, Go } from './primitives.js' */
 /** @typedef {{ title?: Child, sub?: Child, actions?: Child, flush?: boolean, bleed?: boolean, footer?: Child, info?: Child, className?: string, onClick?: (e: MouseEvent) => void, go?: Go, label?: string, key?: string, selected?: boolean }} CardOptions bleed: on a phone the card reaches the screen edges (a page-level list); footer: a quiet line under the content ("+13 frequent runs hidden"); info: an optional explanation behind a small "i" next to the title (closed by default, at most INFO_MAX characters). onClick (0.34): the whole card is one button (a tile of a thing: tap, Enter, Space, focus ring around the card; the symbol of `go` top right); label: its name (default: the title); key and selected as on metricRow (the shell marks the card whose detail is open). Controls inside keep their own taps. */
 /** @typedef {{ count?: number | string | null, actions?: Child, footer?: Child, info?: Child, className?: string, fold?: string | { id: string, open?: boolean }, onTitle?: (e: MouseEvent) => void, go?: Go }} SectionOptions footer: a quiet line under the content; info: an optional explanation behind a small "i" next to the title; fold: the title becomes a button that folds the content (id: stable name, the state survives redraws while the page lives; open: start open, default folded); onTitle: the title becomes a button to all of the section's things (a cast, all images, a whole catalog), go: 'view' when it leads into another view, 'sub' when it opens a subpage; with fold the title row already folds and onTitle is ignored. */
-/** @typedef {{ label?: Child, value?: Child, unit?: Child, sub?: Child, status?: Status, onClick?: (e: MouseEvent) => void, go?: Go, className?: string }} StatTileOptions go: 'view' – the tile stands for a view and opens it (link symbol instead of the chevron). */
+/** @typedef {{ label?: Child, value?: Child, unit?: Child, sub?: Child, status?: Status, onClick?: (e: MouseEvent) => void, go?: Go, className?: string, chart?: Child }} StatTileOptions go: 'view' – the tile stands for a view and opens it (link symbol instead of the chevron). chart: drawn under value and sub over the whole width (e.g. a sparkline or a usageBar({ head: false })), never coloured by status. */
 /** @typedef {{ label?: Child, value?: Child, sub?: Child, tone?: Status }} KeyFigure one key figure: label above, value, an optional quiet sub line (what it is based on, the total behind it); tone colours the value (the text says it too). */
 /** @typedef {{ lead?: KeyFigure | null, items?: Array<KeyFigure | null | undefined | false>, label?: string, className?: string }} KeyFiguresOptions lead: the one answer of the detail in large type over the whole width ("14 h 50 min left", sub "done tomorrow 12:18"); items: up to four figures side by side (in one row, also on a phone). Items without a value are left out. */
 /** @typedef {{ title?: Child, sub?: Child, value?: Child, valueSub?: Child, status?: Status, onClick?: (e: MouseEvent) => void, go?: Go, chevron?: boolean, mono?: boolean, label?: string, selected?: boolean, key?: string | number, wrapSub?: boolean, wrapTitle?: boolean, className?: string }} MetricRowOptions wrapSub: the sub line wraps instead of ending in "…" (a problem row's reason must be readable in full); wrapTitle: the title takes up to two lines. go: 'view' – the row leads into another view (link symbol instead of the chevron); default 'detail' with onClick. */
@@ -172,11 +172,12 @@ function foldSection(title, { count, actions, footer, info, className, fold }, k
  * @param {StatTileOptions} [o]
  * @returns {HTMLElement}
  */
-export function statTile({ label, value, unit, sub, status, onClick, go = 'detail', className } = {}) {
+export function statTile({ label, value, unit, sub, status, onClick, go = 'detail', className, chart } = {}) {
   const inner = [
     h('div', { class: 'tn-stat-label' }, status && statusDot(status), h('span', { class: 'tn-ellipsis' }, label)),
     h('div', { class: 'tn-stat-value tn-num' }, value ?? '–', unit && h('span', { class: 'tn-stat-unit' }, unit)),
     sub && h('div', { class: cls('tn-stat-sub', status && status !== 'ok' && `tn-t-${status}`) }, sub),
+    chart && h('div', { class: 'tn-stat-chart' }, chart),
   ];
   return onClick
     ? h('button', { class: cls('tn-stat tn-stat-btn', className), type: 'button', onclick: onClick, 'data-go': goOf(go) }, inner, goMark(goOf(go)))

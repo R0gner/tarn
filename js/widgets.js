@@ -18,7 +18,7 @@ import { t } from './i18n.js';
 /** @typedef {{ max?: number, wrap?: boolean, newestFirst?: boolean, empty?: string, time?: 'auto' | 'time' }} LogOptions */
 /** @typedef {{ tone?: Status, action?: { label: string, onClick?: () => void }, duration?: number }} ToastOptions duration 0 = stays until closed. */
 /** @typedef {{ value: number, label: string, color?: string }} UsageSegment */
-/** @typedef {{ used: number, total: number, label?: Child, format?: (n: number) => string, warnAt?: number, badAt?: number, sub?: Child, segments?: UsageSegment[] }} UsageBarOptions */
+/** @typedef {{ used: number, total: number, label?: Child, format?: (n: number) => string, warnAt?: number, badAt?: number, sub?: Child, segments?: UsageSegment[], head?: boolean, legend?: boolean }} UsageBarOptions head: false drops the head row (label left, “x of y · pct” right) where the surrounding tile already shows both – the label still names the bar for screen readers. legend: true (segments only) lists swatch, label and value under the bar. */
 /** @typedef {{ label: string, hint?: string, icon?: string, onClick?: () => void, danger?: boolean, disabled?: boolean, checked?: boolean }} MenuItem */
 /** @typedef {{ align?: 'start' | 'end', label?: string }} MenuOptions align: the preferred edge (start, the default: the anchor's left edge) */
 
@@ -70,25 +70,42 @@ export function toast(text, { tone = 'info', action, duration = 4000 } = {}) {
   return close;
 }
 
+/* ---- Usage bar ---- */
+/** Default segment colours when a segment brings none (same order as the bar). */
+const SEG_COLORS = ['blue', 'purple', 'orange', 'green', 'pink'];
+
 /**
  * Usage bar with thresholds. usageBar({ used, total, label, format = fmtBytes, warnAt = .8, badAt = .9, sub? })
  * Tone follows from the thresholds; text on the right “412 GB of 1 TB · 40 %”.
+ * head: false leaves that row away (the tile above already shows label and value); the label then names the bar for screen readers.
+ * legend: true (with segments) lists each segment's swatch, label and value under the bar.
  * @param {UsageBarOptions} o
  * @returns {HTMLElement}
  */
-export function usageBar({ used, total, label, format = fmtBytes, warnAt = 0.8, badAt = 0.9, sub, segments }) {
+export function usageBar({ used, total, label, format = fmtBytes, warnAt = 0.8, badAt = 0.9, sub, segments, head = true, legend = false }) {
   const r = total ? used / total : 0;
   const tone = r >= badAt ? 'bad' : r >= warnAt ? 'warn' : 'ok';
+  const segColor = (/** @type {UsageSegment} */ sg, /** @type {number} */ i) => sg.color || SEG_COLORS[i % SEG_COLORS.length];
   const fill = segments
     ? h('div', { class: 'tn-progress tn-usage-multi' }, segments.map((sg, i) => dataCard(
-      h('span', { class: `tn-usage-seg tn-c-${sg.color || ['blue', 'purple', 'orange', 'green', 'pink'][i % 5]}`, style: { width: `${Math.max(0, (sg.value / total) * 100).toFixed(2)}%` } }),
-      () => tipRow(sg.color || ['blue', 'purple', 'orange', 'green', 'pink'][i % 5], sg.label, format(sg.value), i))))
+      h('span', { class: `tn-usage-seg tn-c-${segColor(sg, i)}`, style: { width: `${Math.max(0, (sg.value / total) * 100).toFixed(2)}%` } }),
+      () => tipRow(segColor(sg, i), sg.label, format(sg.value), i))))
     : progress({ value: r, tone });
-  return h('div', { class: 'tn-usage' },
-    h('div', { class: 'tn-progress-head' },
+  const lg = legend && segments
+    ? h('div', { class: 'tn-legend' }, segments.map((sg, i) => sg.value > 0
+      ? h('span', { class: 'tn-legend-item' }, h('span', { class: `tn-tip-sw tn-c-${segColor(sg, i)}` }), h('span', { class: 'tn-legend-name' }, sg.label), h('span', { class: 'tn-legend-val tn-num' }, format(sg.value)))
+      : null))
+    : null;
+  const plain = typeof label === 'string' || typeof label === 'number' ? String(label) : null;
+  const srLabel = !head && label != null && !plain;
+  const labelId = srLabel ? nextId('tn-usage') : undefined;
+  const a11y = head || label == null ? {} : plain ? { role: 'group', 'aria-label': plain } : { role: 'group', 'aria-labelledby': labelId };
+  return h('div', { class: 'tn-usage', ...a11y },
+    head && h('div', { class: 'tn-progress-head' },
       h('span', { class: 'tn-usage-label tn-ellipsis' }, label),
       h('span', { class: 'tn-usage-val tn-num' }, t('usage.of', { used: format(used), total: format(total) }), h('span', { class: cls('tn-usage-pct', tone !== 'ok' && `tn-t-${tone}`) }, ` · ${fmtPct(r, 0)}`))),
-    fill, sub && h('div', { class: 'tn-usage-sub' }, sub));
+    srLabel && h('span', { class: 'tn-sr', id: labelId }, label),
+    fill, lg, sub && h('div', { class: 'tn-usage-sub' }, sub));
 }
 
 /* ---- Menu ---- */
