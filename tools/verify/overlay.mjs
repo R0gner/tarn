@@ -1431,11 +1431,25 @@ export const SCENARIOS = [
     // fine pointer (a phone) has none. With a mouse they stay invisible until the row is hovered or holds a keyboard focus. There a sideways swipe
     // scrolls the row and a vertical one the page (never the row). The pictures of a row load only near its visible part.
     open: async (io) => {
-      // the grids above grow when their end comes near (draw, load): scroll to the row until it stays where it is
-      const show = `(() => { document.querySelector('.g-rail-dev').scrollIntoView({ block: 'center', behavior: 'instant' }); return true; })()`;
-      const still = `(() => { const y = document.querySelector('.g-rail-dev').getBoundingClientRect().top; return new Promise((r) => setTimeout(() => r(Math.abs(document.querySelector('.g-rail-dev').getBoundingClientRect().top - y) < 1), 200)); })()`;
-      for (let i = 0; i < 4; i++) { await io.eval(show); if (await io.eval(still)) break; }
-      return io.eval(show);
+      // The grids above grow when their end comes near (draw, load) and push the row down. Scroll it back until its top has not moved for two
+      // animation frames (the row has come to rest) and its centre lies inside the viewport, for at most 5 s. Judged per frame instead of four
+      // fixed 200 ms tries: under load the row was still being pushed after the last try, ended up off screen, and the top check measured the
+      // grid above. When the time is up it goes on as before, so a real fault still shows as a finding.
+      return io.eval(`new Promise((resolve) => {
+        const t0 = performance.now(); let prev = null, same = 0;
+        const tick = () => {
+          const el = document.querySelector('.g-rail-dev'); if (!el) return resolve(false);
+          const b = el.getBoundingClientRect(), mid = b.top + b.height / 2;
+          const inView = mid >= 0 && mid <= innerHeight;
+          const still = prev != null && Math.abs(b.top - prev) < 1;
+          same = still ? same + 1 : 0; prev = b.top;
+          if (still && same >= 2 && inView) return resolve(true);
+          if (performance.now() - t0 >= 5000) return resolve(false);
+          if (!still || !inView) el.scrollIntoView({ block: 'center', behavior: 'instant' });
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      })`);
     },
     assert: async (io) => {
       const left = [];
