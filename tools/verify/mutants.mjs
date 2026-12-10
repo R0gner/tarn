@@ -255,6 +255,13 @@ export const MUTANTS = [
     css: '.tn-rating-stars { touch-action: none !important; }',
   },
   {
+    // toggleButton(): a tap while the last change is still being saved is not ignored (it flips again). The scenario holds the demo's failing
+    // save until it has checked that tap – before, the save's 0.4 s of wall-clock time could run out first on a loaded host
+    id: 'togglebtn-busy-tap',
+    check: 'overlay', scenarios: ['toggle-button'], sizes: ['desktop'], expect: ['overlay-behaviour'],
+    patch: [{ file: 'js/primitives.js', from: "const flip = onToggle ? (/** @type {MouseEvent} */ e) => {\n    if (b.getAttribute('aria-busy') === 'true') return;", to: "const flip = onToggle ? (/** @type {MouseEvent} */ e) => {" }],
+  },
+  {
     // 0.33 toggleButton(): a save that fails keeps the new state
     id: 'togglebtn-no-rollback',
     check: 'overlay', scenarios: ['toggle-button'], sizes: ['desktop'], expect: ['overlay-behaviour'],
