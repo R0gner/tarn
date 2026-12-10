@@ -1,5 +1,5 @@
 # gallery #/cards · desktop 1440×900 · dunkel
-div.tn-app @0,0 1424x4680
+div.tn-app @0,0 1424x4784
   aside.tn-sidebar @0,0 208x900
     div.tn-sidebar-head @8,0 176x44
       div.tn-brand @16,12 108x24
@@ -86,7 +86,7 @@ div.tn-app @0,0 1424x4680
         svg.tn-icon @16,812 16x16
         span.tn-ellipsis "Buy a switch" @40,812 80x20
   div.tn-scrim @0,0 1424x900
-  div.tn-main @208,0 1216x4680
+  div.tn-main @208,0 1216x4784
     header.tn-toolbar @208,0 1216x44
       button.tn-iconbtn.tn-sb-toggle {expanded=true} "Toggle sidebar" @216,8 28x28
         svg.tn-icon @224,12 16x16
@@ -99,7 +99,7 @@ div.tn-app @0,0 1424x4680
         label.tn-search.tn-gs-field @1152,8 260x28
           svg.tn-icon @1160,12 16x16
           input.tn-input [combobox] {expanded=false} "Search views, books and authors" @1152,8 260x28
-    main.tn-content @208,44 1216x4636
+    main.tn-content @208,44 1216x4740
       section.tn-card @224,60 1184x460
         header.tn-card-head @224,60 1184x40
           div.tn-card-heading @236,72 1160x20
@@ -142,524 +142,555 @@ div.tn-app @0,0 1424x4680
                 section.tn-card @236,400 1160x44
                   div.tn-card-body @240,400 1156x44
                     span.tn-muted "The heading above sits 16 px under the card." @252,412 276x16
-      section.tn-card @224,540 1184x396
+      section.tn-card @224,540 1184x500
         header.tn-card-head @224,540 1184x40
           div.tn-card-heading @236,552 1160x20
             h3.tn-card-title "statTile()" @236,552 1160x20
-        div.tn-card-body @224,580 1184x352
-          div.tn-tiles @236,592 1160x164
-            button.tn-stat.tn-stat-btn @236,592 160x164
-              div.tn-stat-label @252,600 120x16
+        div.tn-card-body @224,580 1184x456
+          div.tn-tiles @236,592 1160x236
+            button.tn-stat.tn-stat-btn @236,592 284x144
+              div.tn-stat-label @252,600 244x16
                 span.tn-dot.tn-s-bad [img] "Error" @252,608 8x8
                 span.tn-ellipsis "Jobs" @264,600 28x16
-              div.tn-stat-value.tn-num "12" @252,620 120x24
-              div.tn-stat-sub.tn-t-bad "1 error · 1 warning" @252,648 120x16
-              span.tn-go @372,600 16x16
-                svg.tn-icon @372,600 16x16
-            div.tn-stat @404,592 160x164
-              div.tn-stat-label @416,600 132x16
-                span.tn-dot.tn-s-ok [img] "OK" @416,608 8x8
-                span.tn-ellipsis "Storage used" @428,600 76x16
-              div.tn-stat-value.tn-num "7.3" @416,620 132x24
-                span.tn-stat-unit "TB" @452,628 16x16
-              div.tn-stat-sub "of 12 TB · 61%" @416,648 132x16
-            div.tn-stat @572,592 160x164
-              div.tn-stat-label @584,600 132x16
-                span.tn-ellipsis "Free" @584,600 24x16
-              div.tn-stat-value.tn-num "388 GB" @584,620 132x24
-              div.tn-stat-sub "of 1 TB" @584,648 132x16
-              div.tn-stat-chart @584,676 132x72
-                div.tn-usage [group] "Free" @584,676 132x72
-                  div.tn-progress.tn-usage-multi @584,676 132x8
-                    span.tn-usage-seg.tn-c-blue @584,676 44x8
-                    span.tn-usage-seg.tn-c-purple @628,676 12x8
-                    span.tn-usage-seg.tn-c-orange @640,676 28x8
-                  div.tn-legend @584,688 132x60
-                    span.tn-legend-item @584,688 104x16
-                      span.tn-tip-sw.tn-c-blue @584,692 8x8
-                      span.tn-legend-name "Photos" @596,688 40x16
-                      span.tn-legend-val.tn-num "298 GB" @644,688 44x16
-                    span.tn-legend-item @584,708 132x16
-                      span.tn-tip-sw.tn-c-purple @584,712 8x8
-                      span.tn-legend-name "Documents" @596,708 64x16
-                      span.tn-legend-val.tn-num "83.8 GB" @668,708 48x16
-                    span.tn-legend-item @584,728 100x16
-                      span.tn-tip-sw.tn-c-orange @584,732 8x8
-                      span.tn-legend-name "Media" @596,728 36x16
-                      span.tn-legend-val.tn-num "188 GB" @640,728 44x16
-            button.tn-stat.tn-stat-btn @736,592 160x164
-              div.tn-stat-label @752,600 120x16
-                span.tn-dot.tn-s-warn [img] "Warning" @752,608 8x8
-                span.tn-ellipsis "Media scan" @764,600 68x16
-              div.tn-stat-value.tn-num "49 min 10 s" @752,620 120x24
-              div.tn-stat-sub.tn-t-warn "above threshold" @752,648 120x16
-              span.tn-go @872,600 16x16
-                svg.tn-icon @872,600 16x16
-            div.tn-stat @904,592 160x164
-              div.tn-stat-label @916,600 132x16
-                span.tn-dot.tn-s-pending [img] "Pending" @916,608 8x8
-                span.tn-ellipsis "Next run" @928,600 48x16
-              div.tn-stat-value.tn-num "09:00" @916,620 132x24
-              div.tn-stat-sub.tn-t-pending "Update check" @916,648 132x16
-            div.tn-stat @1072,592 160x164
-              div.tn-stat-label @1084,600 132x16
-                span.tn-dot.tn-s-unknown [img] "Unknown" @1084,608 8x8
-                span.tn-ellipsis "A very long label of a tile that gets truncated" @1096,600 120x16
-              div.tn-stat-value.tn-num "123,456,789.12" @1084,620 132x24
-              div.tn-stat-sub.tn-t-unknown "equally long subtitle with overflow" @1084,648 132x16
-            button.tn-stat.tn-stat-btn.is-hover @1236,592 160x164
-              div.tn-stat-label @1252,600 120x16
-                span.tn-ellipsis "Hover" @1252,600 36x16
-              div.tn-stat-value.tn-num "42" @1252,620 120x24
-              div.tn-stat-sub "state forced" @1252,648 120x16
+              div.tn-stat-value.tn-num "12" @252,620 244x24
+              div.tn-stat-sub.tn-t-bad "1 error · 1 warning" @252,648 244x16
+              span.tn-go @496,600 16x16
+                svg.tn-icon @496,600 16x16
+            div.tn-stat @528,592 284x144
+              div.tn-stat-label @540,600 256x16
+                span.tn-dot.tn-s-ok [img] "OK" @540,608 8x8
+                span.tn-ellipsis "Storage used" @556,600 76x16
+              div.tn-stat-value.tn-num "7.3" @540,620 256x24
+                span.tn-stat-unit "TB" @576,628 16x16
+              div.tn-stat-sub "of 12 TB · 61%" @540,648 256x16
+            div.tn-stat @820,592 284x144
+              div.tn-stat-label @832,600 256x16
+                span.tn-ellipsis "Free" @832,600 24x16
+              div.tn-stat-value.tn-num "388 GB" @832,620 256x24
+              div.tn-stat-sub "of 1 TB" @832,648 256x16
+              div.tn-stat-chart @832,676 256x48
+                div.tn-usage [group] "Free" @832,676 256x48
+                  div.tn-progress.tn-usage-multi @832,676 256x8
+                    span.tn-usage-seg.tn-c-blue @832,676 84x8
+                    span.tn-usage-seg.tn-c-purple @916,676 24x8
+                    span.tn-usage-seg.tn-c-orange @940,676 52x8
+                  div.tn-legend @832,688 256x36
+                    span.tn-legend-item @832,688 104x16
+                      span.tn-tip-sw.tn-c-blue @832,692 8x8
+                      span.tn-legend-name "Photos" @848,688 40x16
+                      span.tn-legend-val.tn-num "298 GB" @892,688 44x16
+                    span.tn-legend-item @948,688 132x16
+                      span.tn-tip-sw.tn-c-purple @948,692 8x8
+                      span.tn-legend-name "Documents" @964,688 64x16
+                      span.tn-legend-val.tn-num "83.8 GB" @1032,688 48x16
+                    span.tn-legend-item @832,708 100x16
+                      span.tn-tip-sw.tn-c-orange @832,712 8x8
+                      span.tn-legend-name "Media" @848,708 36x16
+                      span.tn-legend-val.tn-num "188 GB" @888,708 44x16
+            button.tn-stat.tn-stat-btn.tn-stat-compact @1112,592 284x144
+              div.tn-stat-head @1124,600 256x20
+                div.tn-stat-label @1124,604 28x16
+                  span.tn-ellipsis "Total" @1124,604 28x16
+                div.tn-stat-value.tn-num "1 TB" @1160,600 32x20
+              div.tn-stat-chart @1124,620 256x44
+                div.tn-usage [group] "Disk" @1124,620 256x44
+                  div.tn-progress.tn-usage-multi @1124,620 256x8
+                    span.tn-usage-seg.tn-c-blue @1124,620 84x8
+                    span.tn-usage-seg.tn-c-purple @1208,620 24x8
+                    span.tn-usage-seg.tn-c-orange @1232,620 52x8
+                  div.tn-legend @1124,632 256x32
+                    span.tn-legend-item @1124,632 104x16
+                      span.tn-tip-sw.tn-c-blue @1124,636 8x8
+                      span.tn-legend-name "Photos" @1140,632 40x16
+                      span.tn-legend-val.tn-num "298 GB" @1184,632 44x16
+                    span.tn-legend-item @1240,632 132x16
+                      span.tn-tip-sw.tn-c-purple @1240,636 8x8
+                      span.tn-legend-name "Documents" @1252,632 64x16
+                      span.tn-legend-val.tn-num "83.8 GB" @1324,632 48x16
+                    span.tn-legend-item @1124,648 100x16
+                      span.tn-tip-sw.tn-c-orange @1124,652 8x8
+                      span.tn-legend-name "Media" @1140,648 36x16
+                      span.tn-legend-val.tn-num "188 GB" @1180,648 44x16
+                    span.tn-legend-item.tn-legend-rest @1236,648 88x16
+                      span.tn-tip-sw.tn-usage-rest-sw @1236,652 8x8
+                      span.tn-legend-name "Free" @1248,648 24x16
+                      span.tn-legend-val.tn-num.tn-t-warn "361 GB" @1280,648 44x16
+                      span.tn-sr "Warning" @1236,656 0x0
               span.tn-go @1372,600 16x16
                 svg.tn-icon @1372,600 16x16
-          div.tn-tiles "Loading …" @236,768 1160x72
-            div.tn-stat.tn-skel-tile @236,768 380x72
-              span.tn-skel.tn-skel-s @252,784 176x12
-              span.tn-skel.tn-skel-l @252,804 248x16
-            div.tn-stat.tn-skel-tile @628,768 380x72
-              span.tn-skel.tn-skel-s @640,784 176x12
-              span.tn-skel.tn-skel-l @640,804 248x16
-            div.tn-stat.tn-skel-tile @1016,768 380x72
-              span.tn-skel.tn-skel-s @1028,784 176x12
-              span.tn-skel.tn-skel-l @1028,804 248x16
-      section.tn-card @224,956 1184x268
-        header.tn-card-head @224,956 1184x40
-          div.tn-card-heading @236,964 1160x20
-            h3.tn-card-title "card({ onClick })" @236,964 1160x20
-        div.tn-card-body @224,996 1184x228
-          div.tn-cols @236,1008 1160x124
-            section.tn-card.tn-card-flush.tn-card-btn @236,1008 376x124
-              button.tn-card-hit "Offsite archive sync" @240,1008 372x124
-                span.tn-go @588,1016 16x16
-                  svg.tn-icon @588,1016 16x16
-              div.tn-card-body @240,1008 372x124
-                div.tn-row "Offsite archive sync" @240,1008 348x48
-                  span.tn-row-status @252,1028 8x8
-                    span.tn-dot.tn-s-bad [img] "Error" @252,1028 8x8
-                  span.tn-row-main @272,1012 260x36
-                    span.tn-row-title.tn-ellipsis @272,1012 260x20
-                      span.tn-tag.tn-tag-blue "Offsite archive sync" @272,1016 116x20
-                    span.tn-row-sub.tn-ellipsis "nas-b · weekly" @272,1032 260x16
-                  span.tn-row-value @544,1012 32x36
-                    span.tn-num "3 h" @556,1012 20x20
-                    span.tn-row-sub "of 2 h" @544,1032 32x16
-                div.tn-progress.tn-tone-bad [progressbar] @252,1056 324x8
-                  span.tn-progress-fill @252,1056 216x8
-                div.tn-chart.tn-spark [img] "Duration, last 8 runs" @252,1068 324x24
-                  div.tn-chart-plot @252,1068 324x24
-                    svg.tn-svg @252,1068 324x24
-                span.tn-tags @252,1100 324x20
-                  span.tn-badge.tn-badge-bad "2 failures" @252,1100 60x20
-                  span.tn-badge.tn-badge-warn "Slower than usual" @316,1100 104x20
-            section.tn-card.tn-card-btn @628,1008 376x120
-              button.tn-card-hit @628,1008 372x116
-                span.tn-go @980,1016 16x16
-                  svg.tn-icon @980,1016 16x16
-              header.tn-card-head @628,1008 372x52
-                div.tn-card-heading @640,1016 300x36
-                  h3.tn-card-title "Media scan" @640,1016 300x20
-                  div.tn-card-sub "every 2 h · a title names the card" @640,1036 300x16
-                div.tn-card-actions @952,1020 28x28
-                  button.tn-iconbtn {expanded=false} "Media scan actions" @952,1020 28x28
-                    svg.tn-icon @956,1024 16x16
-              div.tn-card-body @628,1060 372x64
-                dl.tn-kv @640,1072 336x40
-                  dt "Last run" @640,1072 96x20
-                  dd "45 min ago" @752,1072 224x20
-                  dt "Duration" @640,1096 96x20
-                  dd "49 min 10 s" @752,1096 224x20
-            section.tn-card.tn-card-flush.tn-card-btn @1020,1008 376x48
-              button.tn-card-hit.is-selected {current=true} "Selected card" @1020,1008 372x44
-                span.tn-go @1372,1016 16x16
-                  svg.tn-icon @1372,1016 16x16
-              div.tn-card-body @1020,1008 372x44
-                div.tn-row @1020,1008 348x44
-                  span.tn-row-status @1032,1028 8x8
-                    span.tn-dot.tn-s-ok [img] "OK" @1032,1028 8x8
-                  span.tn-row-main @1052,1012 284x36
-                    span.tn-row-title.tn-ellipsis "Selected (detail open)" @1052,1012 284x20
-                    span.tn-row-sub.tn-ellipsis "beside an inspector" @1052,1032 284x16
-                  span.tn-row-value @1352,1020 8x20
-                    span.tn-num "1" @1352,1020 8x20
-      section.tn-card @224,1244 1184x584
-        header.tn-card-head @224,1244 1184x40
-          div.tn-card-heading @236,1256 1160x20
-            h3.tn-card-title "keyFigures()" @236,1256 1160x20
-        div.tn-card-body @224,1284 1184x544
-          div.tn-figs [group] "Download" @236,1296 304x112
-            dl.tn-figs-lead @236,1296 304x44
-              dt.tn-figs-k.tn-sr "Download" @236,1296 0x0
-              dd.tn-figs-lead-v.tn-num "14 h 50 min left" @236,1296 304x24
-              dd.tn-figs-sub "done tomorrow 12:18, at Ø 412 KB/s over the last hour" @236,1324 304x16
-            dl.tn-figs-row @236,1352 304x56
-              div.tn-fig @236,1352 92x56
-                dt.tn-figs-k "↓ Rate" @236,1352 92x16
-                dd.tn-figs-v.tn-num "386 KB/s" @236,1372 92x20
-              div.tn-fig @344,1352 92x56
-                dt.tn-figs-k "↑ Rate" @344,1352 92x16
-                dd.tn-figs-v.tn-num.tn-t-ok "17.1 KB/s" @344,1372 92x20
-                dd.tn-figs-sub "2.15 GB in total" @344,1392 92x16
-              div.tn-fig @448,1352 92x56
-                dt.tn-figs-k "Ratio" @448,1352 92x16
-                dd.tn-figs-v.tn-num "0.02" @448,1372 92x20
-          div.tn-figs [group] "Seeding" @236,1444 344x56
-            dl.tn-figs-row @236,1444 344x56
-              div.tn-fig @236,1444 104x56
-                dt.tn-figs-k "↑ Rate" @236,1444 104x16
-                dd.tn-figs-v.tn-num.tn-t-ok "77 KB/s" @236,1460 104x20
-                dd.tn-figs-sub "2.94 GB in 24 h" @236,1484 104x16
-              div.tn-fig @356,1444 104x56
-                dt.tn-figs-k "Ratio" @356,1444 104x16
-                dd.tn-figs-v.tn-num "0.59" @356,1460 104x20
-                dd.tn-figs-sub "4.45 of 7.49 GB" @356,1484 104x16
-              div.tn-fig @476,1444 104x56
-                dt.tn-figs-k "Hold" @476,1444 104x16
-                dd.tn-figs-v.tn-num.tn-t-warn "1 day 23 h left" @476,1460 104x20
-                dd.tn-figs-sub "until 28.11. 21:36" @476,1484 104x16
-          div.tn-figs [group] "Download" @236,1532 216x96
-            dl.tn-figs-lead @236,1532 216x44
-              dt.tn-figs-k.tn-sr "Download" @236,1532 0x0
-              dd.tn-figs-lead-v.tn-num.tn-t-warn "Not loading" @236,1532 216x24
-              dd.tn-figs-sub "nothing in the last hour, 53.4 GB to go" @236,1560 216x16
-            dl.tn-figs-row @236,1588 216x40
-              div.tn-fig @236,1588 100x40
-                dt.tn-figs-k "↓ Rate" @236,1588 100x16
-                dd.tn-figs-v.tn-num "–" @236,1608 100x20
-              div.tn-fig @352,1588 100x40
-                dt.tn-figs-k "Ratio" @352,1588 100x16
-                dd.tn-figs-v.tn-num.tn-t-ok "1.20" @352,1608 100x20
-          div.tn-figs [group] "Backup" @236,1660 392x40
-            dl.tn-figs-row @236,1660 392x40
-              div.tn-fig @236,1660 84x40
-                dt.tn-figs-k "Last run" @236,1660 84x16
-                dd.tn-figs-v.tn-num "04:15" @236,1680 84x20
-              div.tn-fig @340,1660 84x40
-                dt.tn-figs-k "Duration" @340,1660 84x16
-                dd.tn-figs-v.tn-num "49 min 10 s" @340,1680 84x20
-              div.tn-fig @440,1660 84x40
-                dt.tn-figs-k "Size" @440,1660 84x16
-                dd.tn-figs-v.tn-num "680 GB" @440,1680 84x20
-              div.tn-fig @544,1660 84x40
-                dt.tn-figs-k "Errors" @544,1660 84x16
-                dd.tn-figs-v.tn-num.tn-t-ok "0" @544,1680 84x20
-      section.tn-card @224,1848 1184x252
-        header.tn-card-head @224,1852 1184x40
-          div.tn-card-heading @236,1860 1160x20
-            h3.tn-card-title "card() and section()" @236,1860 1160x20
-        div.tn-card-body @224,1892 1184x212
-          section.tn-section @236,1904 572x124
-            header.tn-section-head @236,1904 572x24
-              h2.tn-section-title "Problems" @240,1908 508x16
-                span.tn-section-count "2" @300,1908 8x16
-              div.tn-section-actions @752,1904 52x24
-                button.tn-btn.tn-btn-ghost.tn-btn-sm @752,1904 52x24
-                  svg.tn-icon @784,1908 16x16
-            section.tn-card.tn-card-flush @236,1936 572x92
-              div.tn-card-body @240,1936 568x92
-                div.tn-list [list] @240,1936 568x92
-                  button.tn-row.tn-row-btn @240,1936 568x44
-                    span.tn-row-status @252,1956 8x8
-                      span.tn-dot.tn-s-bad [img] "Error" @252,1956 8x8
-                    span.tn-row-main @272,1940 432x36
-                      span.tn-row-title.tn-ellipsis "Offsite archive sync" @272,1940 432x20
-                      span.tn-row-sub.tn-ellipsis "nas-b · daily 04:15" @272,1960 432x16
-                    span.tn-row-value @712,1940 56x36
-                      span.tn-num "3 hr. ago" @712,1940 56x20
-                      span.tn-row-sub "31 s" @744,1960 24x16
-                    span.tn-go @780,1952 16x16
-                      svg.tn-icon @780,1952 16x16
-                  button.tn-row.tn-row-btn @240,1980 568x44
-                    span.tn-row-status @252,2000 8x8
-                      span.tn-dot.tn-s-warn [img] "Warning" @252,2000 8x8
-                    span.tn-row-main @272,1988 412x36
-                      span.tn-row-title.tn-ellipsis "Media library scan" @272,1988 412x20
-                      span.tn-row-sub.tn-ellipsis "media-1 · every 2 h" @272,2004 412x16
-                    span.tn-row-value @696,1988 72x36
-                      span.tn-num "40 min. ago" @696,1988 72x20
-                      span.tn-row-sub "49 min 10 s" @700,2004 68x16
-                    span.tn-go @780,1996 16x16
-                      svg.tn-icon @780,1996 16x16
-          section.tn-card @824,1904 572x96
-            header.tn-card-head @824,1904 568x52
-              div.tn-card-heading @836,1912 476x36
-                h3.tn-card-title "Card title" @836,1912 476x20
-                div.tn-card-sub "Subtitle with context" @836,1928 476x16
-              div.tn-card-actions @1324,1916 60x28
-                button.tn-iconbtn "Reload" @1324,1916 28x28
-                  svg.tn-icon @1328,1920 16x16
-                button.tn-iconbtn "More" @1356,1916 28x28
-                  svg.tn-icon @1360,1920 16x16
-            div.tn-card-body @824,1956 568x44
-              p.tn-muted "The card is the only container with a hairline. No shadow, r" @836,1968 544x20
-      section.tn-card @224,2124 1184x344
-        header.tn-card-head @224,2124 1184x40
-          div.tn-card-heading @236,2136 1160x20
-            h3.tn-card-title "An explanation behind the "i": card({ info }), section(…, { " @236,2136 1160x20
-        div.tn-card-body @224,2164 1184x304
-          section.tn-card @236,2176 156x88
-            header.tn-card-head @240,2176 152x44
-              div.tn-card-heading @252,2184 128x28
-                div.tn-card-titlerow @252,2184 128x28
-                  h3.tn-card-title "Schedule today" @252,2192 96x20
-                  button.tn-iconbtn.tn-info-btn {expanded=false} "Explanation" @352,2184 28x28
-                    svg.tn-icon @356,2192 16x16
-            div.tn-card-body @240,2224 152x44
-              p.tn-muted "Content of the card." @252,2236 128x20
-          section.tn-section @628,2176 252x128
-            header.tn-section-head @628,2176 252x28
-              h2.tn-section-title "Recently failed" @632,2184 96x16
-                span.tn-section-count "2" @720,2184 8x16
-              button.tn-iconbtn.tn-info-btn {expanded=false} "Explanation" @732,2176 28x28
-                svg.tn-icon @740,2184 16x16
-            section.tn-card.tn-card-flush @628,2212 252x92
-              div.tn-card-body @628,2212 252x92
-                div.tn-list [list] @628,2212 252x92
-                  button.tn-row.tn-row-btn @628,2212 252x44
-                    span.tn-row-status @640,2232 8x8
-                      span.tn-dot.tn-s-ok [img] "OK" @644,2232 8x8
-                    span.tn-row-main @660,2220 112x36
-                      span.tn-row-title.tn-ellipsis "Photo backup" @660,2220 112x20
-                      span.tn-row-sub.tn-ellipsis "nas-a · daily 02:30" @660,2236 112x16
-                    span.tn-row-value @788,2220 56x36
-                      span.tn-num "4 hr. ago" @788,2220 56x20
-                      span.tn-row-sub "21 min" @800,2236 40x16
-                    span.tn-go @852,2228 16x16
-                      svg.tn-icon @852,2228 16x16
-                  button.tn-row.tn-row-btn @628,2260 252x44
-                    span.tn-row-status @640,2280 8x8
-                      span.tn-dot.tn-s-ok [img] "OK" @644,2280 8x8
-                    span.tn-row-main @660,2264 112x36
-                      span.tn-row-title.tn-ellipsis "Document backup" @660,2264 112x20
-                      span.tn-row-sub.tn-ellipsis "nas-a · daily 03:00" @660,2284 112x16
-                    span.tn-row-value @788,2264 56x36
-                      span.tn-num "4 hr. ago" @788,2264 56x20
-                      span.tn-row-sub "3 min 4 s" @788,2284 52x16
-                    span.tn-go @852,2276 16x16
-                      svg.tn-icon @852,2276 16x16
-          div.tn-toolrow @1020,2176 96x28
-            button.tn-iconbtn.tn-info-btn {expanded=false} "Explanation" @1088,2176 28x28
-              svg.tn-icon @1092,2184 16x16
-          button.tn-btn.tn-btn-default @236,2344 208x28
-      section.tn-card @224,2488 1184x420
-        header.tn-card-head @224,2488 1184x40
-          div.tn-card-heading @236,2500 1160x20
-            h3.tn-card-title "section({ onTitle, go })" @236,2500 1160x20
-        div.tn-card-body @224,2528 1184x376
-          section.tn-section @236,2540 196x80
-            header.tn-section-head @236,2540 196x28
-              h2.tn-section-title @240,2548 156x16
-                button.tn-mrail-more @240,2548 44x16
-                  span.tn-ellipsis "Cast" @240,2548 24x16
-                  span.tn-go @268,2548 16x16
-                    svg.tn-icon @268,2548 16x16
-                span.tn-section-count "6" @292,2548 8x16
-              div.tn-section-actions @404,2540 28x28
-                button.tn-iconbtn "Cast actions" @404,2540 28x28
-                  svg.tn-icon @408,2548 16x16
-            section.tn-card @236,2576 196x44
-              div.tn-card-body @240,2580 196x44
-                p.tn-muted "The people behind this title." @252,2592 172x20
-          section.tn-section @236,2656 180x76
-            header.tn-section-head @236,2656 180x24
-              h2.tn-section-title @240,2660 140x16
-                button.tn-mrail-more @240,2660 60x16
-                  span.tn-ellipsis "Photos" @240,2660 40x16
-                  span.tn-go @280,2660 16x16
-                    svg.tn-icon @280,2660 16x16
-                span.tn-section-count "12" @304,2660 16x16
-              div.tn-section-actions @384,2656 32x24
-                button.tn-btn.tn-btn-ghost.tn-btn-sm @384,2656 32x24
-            section.tn-card @236,2688 180x44
-              div.tn-card-body @240,2688 180x44
-                p.tn-muted "The photos of this listing." @252,2700 156x20
-          section.tn-section.tn-section-folding @236,2764 60x28
-            header.tn-section-head @236,2764 60x28
-              h2.tn-section-title @236,2764 60x28
-                button.tn-section-toggle {expanded=false} @236,2764 60x28
-                  svg.tn-icon @240,2772 16x16
-                  span.tn-ellipsis "Runs" @256,2772 28x16
-                  span.tn-section-count "3" @288,2772 8x16
-      section.tn-card @224,2928 1184x996
-        header.tn-card-head @224,2928 1184x40
-          div.tn-card-heading @236,2936 1160x20
-            h3.tn-card-title "tiles() with any number of tiles" @236,2936 1160x20
-        div.tn-card-body @224,2968 1184x956
-          div.tn-tiles @236,2980 224x164
-            div.tn-stat @236,2980 108x84
-              div.tn-stat-label @252,2988 80x16
-                span.tn-dot.tn-s-ok [img] "OK" @252,2992 8x8
-                span.tn-ellipsis "Tile 1" @264,2988 28x16
-              div.tn-stat-value.tn-num "10" @252,3008 80x24
-              div.tn-stat-sub "with a sub line" @252,3036 80x16
-            div.tn-stat @352,2980 108x84
-              div.tn-stat-label @364,2988 80x16
-                span.tn-dot.tn-s-warn [img] "Warning" @364,2992 8x8
-                span.tn-ellipsis "Tile 2" @380,2988 32x16
-              div.tn-stat-value.tn-num "20" @364,3008 80x24
-            div.tn-stat @236,3072 224x72
-              div.tn-stat-label @252,3080 196x16
-                span.tn-dot.tn-s-ok [img] "OK" @252,3088 8x8
-                span.tn-ellipsis "Tile 3" @264,3080 32x16
-              div.tn-stat-value.tn-num "30" @252,3100 196x24
-          div.tn-tiles @236,3180 224x256
-            div.tn-stat @236,3180 108x84
-              div.tn-stat-label @252,3192 80x16
-                span.tn-dot.tn-s-ok [img] "OK" @252,3196 8x8
-                span.tn-ellipsis "Tile 1" @264,3192 28x16
-              div.tn-stat-value.tn-num "10" @252,3208 80x24
-              div.tn-stat-sub "with a sub line" @252,3236 80x16
-            div.tn-stat @352,3180 108x84
-              div.tn-stat-label @364,3192 80x16
-                span.tn-dot.tn-s-warn [img] "Warning" @364,3196 8x8
-                span.tn-ellipsis "Tile 2" @380,3192 32x16
-              div.tn-stat-value.tn-num "20" @364,3208 80x24
-            div.tn-stat @236,3276 108x84
-              div.tn-stat-label @252,3284 80x16
-                span.tn-dot.tn-s-ok [img] "OK" @252,3288 8x8
-                span.tn-ellipsis "Tile 3" @264,3284 32x16
-              div.tn-stat-value.tn-num "30" @252,3300 80x24
-            div.tn-stat @352,3276 108x84
-              div.tn-stat-label @364,3284 80x16
-                span.tn-dot.tn-s-ok [img] "OK" @364,3288 8x8
-                span.tn-ellipsis "Tile 4" @380,3284 32x16
-              div.tn-stat-value.tn-num "40" @364,3300 80x24
-              div.tn-stat-sub "with a sub line" @364,3328 80x16
-            div.tn-stat @236,3368 224x72
-              div.tn-stat-label @252,3376 196x16
-                span.tn-dot.tn-s-ok [img] "OK" @252,3380 8x8
-                span.tn-ellipsis "Tile 5" @264,3376 32x16
-              div.tn-stat-value.tn-num "50" @252,3396 196x24
-          div.tn-tiles @236,3476 224x348
-            div.tn-stat @236,3476 108x84
-              div.tn-stat-label @252,3484 80x16
-                span.tn-dot.tn-s-ok [img] "OK" @252,3492 8x8
-                span.tn-ellipsis "Tile 1" @264,3484 28x16
-              div.tn-stat-value.tn-num "10" @252,3504 80x24
-              div.tn-stat-sub "with a sub line" @252,3532 80x16
-            div.tn-stat @352,3476 108x84
-              div.tn-stat-label @364,3484 80x16
-                span.tn-dot.tn-s-warn [img] "Warning" @364,3492 8x8
-                span.tn-ellipsis "Tile 2" @380,3484 32x16
-              div.tn-stat-value.tn-num "20" @364,3504 80x24
-            div.tn-stat @236,3568 108x84
-              div.tn-stat-label @252,3576 80x16
-                span.tn-dot.tn-s-ok [img] "OK" @252,3584 8x8
-                span.tn-ellipsis "Tile 3" @264,3576 32x16
-              div.tn-stat-value.tn-num "30" @252,3596 80x24
-            div.tn-stat @352,3568 108x84
-              div.tn-stat-label @364,3576 80x16
-                span.tn-dot.tn-s-ok [img] "OK" @364,3584 8x8
-                span.tn-ellipsis "Tile 4" @380,3576 32x16
-              div.tn-stat-value.tn-num "40" @364,3596 80x24
-              div.tn-stat-sub "with a sub line" @364,3624 80x16
-            div.tn-stat @236,3660 108x72
-              div.tn-stat-label @252,3672 80x16
-                span.tn-dot.tn-s-ok [img] "OK" @252,3676 8x8
-                span.tn-ellipsis "Tile 5" @264,3672 32x16
-              div.tn-stat-value.tn-num "50" @252,3688 80x24
-            div.tn-stat @352,3660 108x72
-              div.tn-stat-label @364,3672 80x16
-                span.tn-dot.tn-s-ok [img] "OK" @364,3676 8x8
-                span.tn-ellipsis "Tile 6" @380,3672 32x16
-              div.tn-stat-value.tn-num "60" @364,3688 80x24
-            div.tn-stat @236,3740 224x84
-              div.tn-stat-label @252,3752 196x16
-                span.tn-dot.tn-s-ok [img] "OK" @252,3756 8x8
-                span.tn-ellipsis "Tile 7" @264,3752 32x16
-              div.tn-stat-value.tn-num "70" @252,3768 196x24
-              div.tn-stat-sub "with a sub line" @252,3796 196x16
-      section.tn-card @224,3944 1184x436
-        header.tn-card-head @224,3944 1184x40
-          div.tn-card-heading @236,3956 1160x20
-            h3.tn-card-title "Quiet footer line: card({ footer }), section(…, { footer })" @236,3956 1160x20
-        div.tn-card-body @224,3984 1184x392
-          section.tn-card.tn-card-flush @236,3996 252x128
-            div.tn-card-body @240,3996 252x92
-              div.tn-list [list] @240,3996 252x92
-                button.tn-row.tn-row-btn @240,3996 252x44
-                  span.tn-row-status @252,4016 8x8
-                    span.tn-dot.tn-s-ok [img] "OK" @252,4016 8x8
-                  span.tn-row-main @272,4004 112x36
-                    span.tn-row-title.tn-ellipsis "Photo backup" @272,4004 112x20
-                    span.tn-row-sub.tn-ellipsis "nas-a · daily 02:30" @272,4020 112x16
-                  span.tn-row-value @396,4004 56x36
-                    span.tn-num "4 hr. ago" @396,4004 56x20
-                    span.tn-row-sub "21 min" @408,4020 40x16
-                  span.tn-go @460,4012 16x16
-                    svg.tn-icon @460,4012 16x16
-                button.tn-row.tn-row-btn @240,4044 252x44
-                  span.tn-row-status @252,4064 8x8
-                    span.tn-dot.tn-s-ok [img] "OK" @252,4064 8x8
-                  span.tn-row-main @272,4048 112x36
-                    span.tn-row-title.tn-ellipsis "Document backup" @272,4048 112x20
-                    span.tn-row-sub.tn-ellipsis "nas-a · daily 03:00" @272,4068 112x16
-                  span.tn-row-value @396,4048 56x36
-                    span.tn-num "4 hr. ago" @396,4048 56x20
-                    span.tn-row-sub "3 min 4 s" @396,4068 52x16
-                  span.tn-go @460,4056 16x16
-                    svg.tn-icon @460,4056 16x16
-            footer.tn-foot "+13 frequent runs hidden" @240,4088 252x32
-          section.tn-card.tn-card-flush @628,3996 376x96
-            div.tn-card-body @628,3996 372x44
-              div.tn-list [list] @628,3996 372x44
-                button.tn-row.tn-row-btn @628,3996 372x44
-                  span.tn-row-status @640,4016 8x8
-                    span.tn-dot.tn-s-ok [img] "OK" @644,4016 8x8
-                  span.tn-row-main @660,4004 236x36
-                    span.tn-row-title.tn-ellipsis "Photo backup" @660,4004 236x20
-                    span.tn-row-sub.tn-ellipsis "nas-a · daily 02:30" @660,4020 236x16
-                  span.tn-row-value @908,4004 56x36
-                    span.tn-num "4 hr. ago" @908,4004 56x20
-                    span.tn-row-sub "21 min" @924,4020 40x16
-                  span.tn-go @976,4012 16x16
-                    svg.tn-icon @976,4012 16x16
-            footer.tn-foot "+13 frequent runs hidden: they succeeded every time in the l" @628,4044 372x52
-          section.tn-card @1020,3996 252x84
-            div.tn-card-body @1020,3996 252x44
-              p.tn-muted "Content of the card." @1032,4008 228x20
-            footer.tn-foot "3 of 16 hosts are not shown." @1020,4040 252x40
-              button.tn-btn.tn-btn-ghost.tn-btn-sm @1196,4048 64x24
-          section.tn-section @236,4160 248x104
-            header.tn-section-head @236,4160 248x24
-              h2.tn-section-title "Problems" @240,4164 244x16
-                span.tn-section-count "1" @300,4164 8x16
-            section.tn-card.tn-card-flush @236,4192 248x48
-              div.tn-card-body @240,4192 244x44
-                div.tn-list [list] @240,4192 244x44
-                  button.tn-row.tn-row-btn @240,4192 244x44
-                    span.tn-row-status @252,4212 8x8
-                      span.tn-dot.tn-s-ok [img] "OK" @252,4212 8x8
-                    span.tn-row-main @272,4200 108x36
-                      span.tn-row-title.tn-ellipsis "Photo backup" @272,4200 108x20
-                      span.tn-row-sub.tn-ellipsis "nas-a · daily 02:30" @272,4216 108x16
-                    span.tn-row-value @388,4200 56x36
-                      span.tn-num "4 hr. ago" @388,4200 56x20
-                      span.tn-row-sub "21 min" @404,4216 40x16
-                    span.tn-go @456,4208 16x16
-                      svg.tn-icon @456,4208 16x16
-            div.tn-foot.tn-foot-plain "Only problems of the last 24 hours" @236,4248 248x16
-      section.tn-card @224,4400 1184x248
-        header.tn-card-head @224,4400 1184x40
-          div.tn-card-heading @236,4408 1160x20
-            h3.tn-card-title "cols() and stack()" @236,4408 1160x20
-        div.tn-card-body @224,4440 1184x208
-          div.tn-cols @236,4452 1160x104
-            div.tn-stack @236,4452 376x104
-              section.tn-card @236,4452 376x44
-                div.tn-card-body @240,4452 372x44
-                  span.tn-muted "stack: first" @252,4464 64x16
-              section.tn-card @236,4512 376x44
-                div.tn-card-body @240,4512 372x44
-                  span.tn-muted "stack: second" @252,4524 84x16
-            section.tn-card @628,4452 376x44
-              div.tn-card-body @628,4452 372x44
-                span.tn-muted "cols: second column" @640,4464 128x16
-            div.tn-cols @1020,4452 376x44
-              section.tn-card @1020,4452 180x44
-                div.tn-card-body @1020,4452 176x44
-                  span.tn-muted "small 1" @1032,4464 40x16
-              section.tn-card @1216,4452 180x44
-                div.tn-card-body @1216,4452 176x44
-                  span.tn-muted "small 2" @1228,4464 44x16
+            button.tn-stat.tn-stat-btn @236,744 284x84
+              div.tn-stat-label @252,752 244x16
+                span.tn-dot.tn-s-warn [img] "Warning" @252,760 8x8
+                span.tn-ellipsis "Media scan" @264,752 68x16
+              div.tn-stat-value.tn-num "49 min 10 s" @252,772 244x24
+              div.tn-stat-sub.tn-t-warn "above threshold" @252,800 244x16
+              span.tn-go @496,752 16x16
+                svg.tn-icon @496,752 16x16
+            div.tn-stat @528,744 284x84
+              div.tn-stat-label @540,752 256x16
+                span.tn-dot.tn-s-pending [img] "Pending" @540,760 8x8
+                span.tn-ellipsis "Next run" @556,752 48x16
+              div.tn-stat-value.tn-num "09:00" @540,772 256x24
+              div.tn-stat-sub.tn-t-pending "Update check" @540,800 256x16
+            div.tn-stat @820,744 284x84
+              div.tn-stat-label @832,752 256x16
+                span.tn-dot.tn-s-unknown [img] "Unknown" @832,760 8x8
+                span.tn-ellipsis "A very long label of a tile that gets truncated" @848,752 244x16
+              div.tn-stat-value.tn-num "123,456,789.12" @832,772 256x24
+              div.tn-stat-sub.tn-t-unknown "equally long subtitle with overflow" @832,800 256x16
+            button.tn-stat.tn-stat-btn.is-hover @1112,744 284x84
+              div.tn-stat-label @1124,752 244x16
+                span.tn-ellipsis "Hover" @1124,752 36x16
+              div.tn-stat-value.tn-num "42" @1124,772 244x24
+              div.tn-stat-sub "state forced" @1124,800 244x16
+              span.tn-go @1372,752 16x16
+                svg.tn-icon @1372,752 16x16
+          div.tn-tiles "Loading …" @236,840 1160x72
+            div.tn-stat.tn-skel-tile @236,840 380x72
+              span.tn-skel.tn-skel-s @252,856 176x12
+              span.tn-skel.tn-skel-l @252,876 248x16
+            div.tn-stat.tn-skel-tile @628,840 380x72
+              span.tn-skel.tn-skel-s @640,856 176x12
+              span.tn-skel.tn-skel-l @640,876 248x16
+            div.tn-stat.tn-skel-tile @1016,840 380x72
+              span.tn-skel.tn-skel-s @1028,856 176x12
+              span.tn-skel.tn-skel-l @1028,876 248x16
+      section.tn-card @224,1060 1184x268
+        header.tn-card-head @224,1060 1184x40
+          div.tn-card-heading @236,1072 1160x20
+            h3.tn-card-title "card({ onClick })" @236,1072 1160x20
+        div.tn-card-body @224,1100 1184x228
+          div.tn-cols @236,1112 1160x124
+            section.tn-card.tn-card-flush.tn-card-btn @236,1112 376x124
+              button.tn-card-hit "Offsite archive sync" @240,1112 372x124
+                span.tn-go @588,1120 16x16
+                  svg.tn-icon @588,1120 16x16
+              div.tn-card-body @240,1112 372x124
+                div.tn-row "Offsite archive sync" @240,1112 348x48
+                  span.tn-row-status @252,1132 8x8
+                    span.tn-dot.tn-s-bad [img] "Error" @252,1132 8x8
+                  span.tn-row-main @272,1116 260x36
+                    span.tn-row-title.tn-ellipsis @272,1116 260x20
+                      span.tn-tag.tn-tag-blue "Offsite archive sync" @272,1120 116x20
+                    span.tn-row-sub.tn-ellipsis "nas-b · weekly" @272,1136 260x16
+                  span.tn-row-value @544,1120 32x36
+                    span.tn-num "3 h" @556,1120 20x20
+                    span.tn-row-sub "of 2 h" @544,1136 32x16
+                div.tn-progress.tn-tone-bad [progressbar] @252,1160 324x8
+                  span.tn-progress-fill @252,1160 216x8
+                div.tn-chart.tn-spark [img] "Duration, last 8 runs" @252,1172 324x24
+                  div.tn-chart-plot @252,1172 324x24
+                    svg.tn-svg @252,1172 324x24
+                span.tn-tags @252,1204 324x20
+                  span.tn-badge.tn-badge-bad "2 failures" @252,1204 60x20
+                  span.tn-badge.tn-badge-warn "Slower than usual" @316,1204 104x20
+            section.tn-card.tn-card-btn @628,1112 376x120
+              button.tn-card-hit @628,1112 372x116
+                span.tn-go @980,1120 16x16
+                  svg.tn-icon @980,1120 16x16
+              header.tn-card-head @628,1112 372x52
+                div.tn-card-heading @640,1120 300x36
+                  h3.tn-card-title "Media scan" @640,1120 300x20
+                  div.tn-card-sub "every 2 h · a title names the card" @640,1140 300x16
+                div.tn-card-actions @952,1124 28x28
+                  button.tn-iconbtn {expanded=false} "Media scan actions" @952,1124 28x28
+                    svg.tn-icon @956,1132 16x16
+              div.tn-card-body @628,1164 372x64
+                dl.tn-kv @640,1176 336x40
+                  dt "Last run" @640,1176 96x20
+                  dd "45 min ago" @752,1176 224x20
+                  dt "Duration" @640,1200 96x20
+                  dd "49 min 10 s" @752,1200 224x20
+            section.tn-card.tn-card-flush.tn-card-btn @1020,1112 376x48
+              button.tn-card-hit.is-selected {current=true} "Selected card" @1020,1112 372x44
+                span.tn-go @1372,1120 16x16
+                  svg.tn-icon @1372,1120 16x16
+              div.tn-card-body @1020,1112 372x44
+                div.tn-row @1020,1112 348x44
+                  span.tn-row-status @1032,1132 8x8
+                    span.tn-dot.tn-s-ok [img] "OK" @1032,1132 8x8
+                  span.tn-row-main @1052,1116 284x36
+                    span.tn-row-title.tn-ellipsis "Selected (detail open)" @1052,1116 284x20
+                    span.tn-row-sub.tn-ellipsis "beside an inspector" @1052,1136 284x16
+                  span.tn-row-value @1352,1128 8x20
+                    span.tn-num "1" @1352,1128 8x20
+      section.tn-card @224,1348 1184x584
+        header.tn-card-head @224,1348 1184x40
+          div.tn-card-heading @236,1360 1160x20
+            h3.tn-card-title "keyFigures()" @236,1360 1160x20
+        div.tn-card-body @224,1388 1184x544
+          div.tn-figs [group] "Download" @236,1400 304x112
+            dl.tn-figs-lead @236,1400 304x44
+              dt.tn-figs-k.tn-sr "Download" @236,1400 0x0
+              dd.tn-figs-lead-v.tn-num "14 h 50 min left" @236,1400 304x24
+              dd.tn-figs-sub "done tomorrow 12:18, at Ø 412 KB/s over the last hour" @236,1428 304x16
+            dl.tn-figs-row @236,1456 304x56
+              div.tn-fig @236,1456 92x56
+                dt.tn-figs-k "↓ Rate" @236,1456 92x16
+                dd.tn-figs-v.tn-num "386 KB/s" @236,1476 92x20
+              div.tn-fig @344,1456 92x56
+                dt.tn-figs-k "↑ Rate" @344,1456 92x16
+                dd.tn-figs-v.tn-num.tn-t-ok "17.1 KB/s" @344,1476 92x20
+                dd.tn-figs-sub "2.15 GB in total" @344,1496 92x16
+              div.tn-fig @448,1456 92x56
+                dt.tn-figs-k "Ratio" @448,1456 92x16
+                dd.tn-figs-v.tn-num "0.02" @448,1476 92x20
+          div.tn-figs [group] "Seeding" @236,1548 344x56
+            dl.tn-figs-row @236,1548 344x56
+              div.tn-fig @236,1548 104x56
+                dt.tn-figs-k "↑ Rate" @236,1548 104x16
+                dd.tn-figs-v.tn-num.tn-t-ok "77 KB/s" @236,1568 104x20
+                dd.tn-figs-sub "2.94 GB in 24 h" @236,1588 104x16
+              div.tn-fig @356,1548 104x56
+                dt.tn-figs-k "Ratio" @356,1548 104x16
+                dd.tn-figs-v.tn-num "0.59" @356,1568 104x20
+                dd.tn-figs-sub "4.45 of 7.49 GB" @356,1588 104x16
+              div.tn-fig @476,1548 104x56
+                dt.tn-figs-k "Hold" @476,1548 104x16
+                dd.tn-figs-v.tn-num.tn-t-warn "1 day 23 h left" @476,1568 104x20
+                dd.tn-figs-sub "until 28.11. 21:36" @476,1588 104x16
+          div.tn-figs [group] "Download" @236,1640 216x96
+            dl.tn-figs-lead @236,1640 216x44
+              dt.tn-figs-k.tn-sr "Download" @236,1640 0x0
+              dd.tn-figs-lead-v.tn-num.tn-t-warn "Not loading" @236,1640 216x24
+              dd.tn-figs-sub "nothing in the last hour, 53.4 GB to go" @236,1664 216x16
+            dl.tn-figs-row @236,1696 216x40
+              div.tn-fig @236,1696 100x40
+                dt.tn-figs-k "↓ Rate" @236,1696 100x16
+                dd.tn-figs-v.tn-num "–" @236,1712 100x20
+              div.tn-fig @352,1696 100x40
+                dt.tn-figs-k "Ratio" @352,1696 100x16
+                dd.tn-figs-v.tn-num.tn-t-ok "1.20" @352,1712 100x20
+          div.tn-figs [group] "Backup" @236,1764 392x40
+            dl.tn-figs-row @236,1764 392x40
+              div.tn-fig @236,1764 84x40
+                dt.tn-figs-k "Last run" @236,1764 84x16
+                dd.tn-figs-v.tn-num "04:15" @236,1784 84x20
+              div.tn-fig @340,1764 84x40
+                dt.tn-figs-k "Duration" @340,1764 84x16
+                dd.tn-figs-v.tn-num "49 min 10 s" @340,1784 84x20
+              div.tn-fig @440,1764 84x40
+                dt.tn-figs-k "Size" @440,1764 84x16
+                dd.tn-figs-v.tn-num "680 GB" @440,1784 84x20
+              div.tn-fig @544,1764 84x40
+                dt.tn-figs-k "Errors" @544,1764 84x16
+                dd.tn-figs-v.tn-num.tn-t-ok "0" @544,1784 84x20
+      section.tn-card @224,1956 1184x252
+        header.tn-card-head @224,1956 1184x40
+          div.tn-card-heading @236,1964 1160x20
+            h3.tn-card-title "card() and section()" @236,1964 1160x20
+        div.tn-card-body @224,1996 1184x212
+          section.tn-section @236,2008 572x124
+            header.tn-section-head @236,2008 572x24
+              h2.tn-section-title "Problems" @240,2012 508x16
+                span.tn-section-count "2" @300,2012 8x16
+              div.tn-section-actions @752,2008 52x24
+                button.tn-btn.tn-btn-ghost.tn-btn-sm @752,2008 52x24
+                  svg.tn-icon @784,2012 16x16
+            section.tn-card.tn-card-flush @236,2040 572x92
+              div.tn-card-body @240,2040 568x92
+                div.tn-list [list] @240,2040 568x92
+                  button.tn-row.tn-row-btn @240,2040 568x44
+                    span.tn-row-status @252,2060 8x8
+                      span.tn-dot.tn-s-bad [img] "Error" @252,2060 8x8
+                    span.tn-row-main @272,2044 432x36
+                      span.tn-row-title.tn-ellipsis "Offsite archive sync" @272,2044 432x20
+                      span.tn-row-sub.tn-ellipsis "nas-b · daily 04:15" @272,2064 432x16
+                    span.tn-row-value @712,2044 56x36
+                      span.tn-num "3 hr. ago" @712,2044 56x20
+                      span.tn-row-sub "31 s" @744,2064 24x16
+                    span.tn-go @780,2056 16x16
+                      svg.tn-icon @780,2056 16x16
+                  button.tn-row.tn-row-btn @240,2084 568x44
+                    span.tn-row-status @252,2104 8x8
+                      span.tn-dot.tn-s-warn [img] "Warning" @252,2104 8x8
+                    span.tn-row-main @272,2092 412x36
+                      span.tn-row-title.tn-ellipsis "Media library scan" @272,2092 412x20
+                      span.tn-row-sub.tn-ellipsis "media-1 · every 2 h" @272,2108 412x16
+                    span.tn-row-value @696,2092 72x36
+                      span.tn-num "40 min. ago" @696,2092 72x20
+                      span.tn-row-sub "49 min 10 s" @700,2108 68x16
+                    span.tn-go @780,2100 16x16
+                      svg.tn-icon @780,2100 16x16
+          section.tn-card @824,2008 572x96
+            header.tn-card-head @824,2008 568x52
+              div.tn-card-heading @836,2016 476x36
+                h3.tn-card-title "Card title" @836,2016 476x20
+                div.tn-card-sub "Subtitle with context" @836,2036 476x16
+              div.tn-card-actions @1324,2020 60x28
+                button.tn-iconbtn "Reload" @1324,2020 28x28
+                  svg.tn-icon @1328,2028 16x16
+                button.tn-iconbtn "More" @1356,2020 28x28
+                  svg.tn-icon @1360,2028 16x16
+            div.tn-card-body @824,2060 568x44
+              p.tn-muted "The card is the only container with a hairline. No shadow, r" @836,2072 544x20
+      section.tn-card @224,2228 1184x344
+        header.tn-card-head @224,2228 1184x40
+          div.tn-card-heading @236,2240 1160x20
+            h3.tn-card-title "An explanation behind the "i": card({ info }), section(…, { " @236,2240 1160x20
+        div.tn-card-body @224,2268 1184x304
+          section.tn-card @236,2280 156x88
+            header.tn-card-head @240,2284 152x44
+              div.tn-card-heading @252,2292 128x28
+                div.tn-card-titlerow @252,2292 128x28
+                  h3.tn-card-title "Schedule today" @252,2296 96x20
+                  button.tn-iconbtn.tn-info-btn {expanded=false} "Explanation" @352,2292 28x28
+                    svg.tn-icon @356,2296 16x16
+            div.tn-card-body @240,2328 152x44
+              p.tn-muted "Content of the card." @252,2340 128x20
+          section.tn-section @628,2280 252x128
+            header.tn-section-head @628,2280 252x28
+              h2.tn-section-title "Recently failed" @632,2288 96x16
+                span.tn-section-count "2" @720,2288 8x16
+              button.tn-iconbtn.tn-info-btn {expanded=false} "Explanation" @732,2280 28x28
+                svg.tn-icon @740,2288 16x16
+            section.tn-card.tn-card-flush @628,2316 252x92
+              div.tn-card-body @628,2320 252x92
+                div.tn-list [list] @628,2320 252x92
+                  button.tn-row.tn-row-btn @628,2320 252x44
+                    span.tn-row-status @640,2336 8x8
+                      span.tn-dot.tn-s-ok [img] "OK" @644,2336 8x8
+                    span.tn-row-main @660,2324 112x36
+                      span.tn-row-title.tn-ellipsis "Photo backup" @660,2324 112x20
+                      span.tn-row-sub.tn-ellipsis "nas-a · daily 02:30" @660,2340 112x16
+                    span.tn-row-value @788,2324 56x36
+                      span.tn-num "4 hr. ago" @788,2324 56x20
+                      span.tn-row-sub "21 min" @800,2340 40x16
+                    span.tn-go @852,2332 16x16
+                      svg.tn-icon @852,2332 16x16
+                  button.tn-row.tn-row-btn @628,2364 252x44
+                    span.tn-row-status @640,2384 8x8
+                      span.tn-dot.tn-s-ok [img] "OK" @644,2384 8x8
+                    span.tn-row-main @660,2368 112x36
+                      span.tn-row-title.tn-ellipsis "Document backup" @660,2368 112x20
+                      span.tn-row-sub.tn-ellipsis "nas-a · daily 03:00" @660,2388 112x16
+                    span.tn-row-value @788,2368 56x36
+                      span.tn-num "4 hr. ago" @788,2368 56x20
+                      span.tn-row-sub "3 min 4 s" @788,2388 52x16
+                    span.tn-go @852,2380 16x16
+                      svg.tn-icon @852,2380 16x16
+          div.tn-toolrow @1020,2280 96x28
+            button.tn-iconbtn.tn-info-btn {expanded=false} "Explanation" @1088,2280 28x28
+              svg.tn-icon @1092,2288 16x16
+          button.tn-btn.tn-btn-default @236,2448 208x28
+      section.tn-card @224,2592 1184x420
+        header.tn-card-head @224,2596 1184x40
+          div.tn-card-heading @236,2604 1160x20
+            h3.tn-card-title "section({ onTitle, go })" @236,2604 1160x20
+        div.tn-card-body @224,2636 1184x376
+          section.tn-section @236,2648 196x80
+            header.tn-section-head @236,2648 196x28
+              h2.tn-section-title @240,2652 156x16
+                button.tn-mrail-more @240,2652 44x16
+                  span.tn-ellipsis "Cast" @240,2652 24x16
+                  span.tn-go @268,2652 16x16
+                    svg.tn-icon @268,2652 16x16
+                span.tn-section-count "6" @292,2652 8x16
+              div.tn-section-actions @404,2648 28x28
+                button.tn-iconbtn "Cast actions" @404,2648 28x28
+                  svg.tn-icon @408,2652 16x16
+            section.tn-card @236,2684 196x44
+              div.tn-card-body @240,2684 196x44
+                p.tn-muted "The people behind this title." @252,2696 172x20
+          section.tn-section @236,2760 180x76
+            header.tn-section-head @236,2760 180x24
+              h2.tn-section-title @240,2764 140x16
+                button.tn-mrail-more @240,2764 60x16
+                  span.tn-ellipsis "Photos" @240,2764 40x16
+                  span.tn-go @280,2764 16x16
+                    svg.tn-icon @280,2764 16x16
+                span.tn-section-count "12" @304,2764 16x16
+              div.tn-section-actions @384,2760 32x24
+                button.tn-btn.tn-btn-ghost.tn-btn-sm @384,2760 32x24
+            section.tn-card @236,2792 180x44
+              div.tn-card-body @240,2792 180x44
+                p.tn-muted "The photos of this listing." @252,2804 156x20
+          section.tn-section.tn-section-folding @236,2868 60x28
+            header.tn-section-head @236,2868 60x28
+              h2.tn-section-title @236,2868 60x28
+                button.tn-section-toggle {expanded=false} @236,2868 60x28
+                  svg.tn-icon @240,2876 16x16
+                  span.tn-ellipsis "Runs" @256,2876 28x16
+                  span.tn-section-count "3" @288,2876 8x16
+      section.tn-card @224,3032 1184x996
+        header.tn-card-head @224,3032 1184x40
+          div.tn-card-heading @236,3044 1160x20
+            h3.tn-card-title "tiles() with any number of tiles" @236,3044 1160x20
+        div.tn-card-body @224,3072 1184x956
+          div.tn-tiles @236,3084 224x164
+            div.tn-stat @236,3084 108x84
+              div.tn-stat-label @252,3092 80x16
+                span.tn-dot.tn-s-ok [img] "OK" @252,3100 8x8
+                span.tn-ellipsis "Tile 1" @264,3092 28x16
+              div.tn-stat-value.tn-num "10" @252,3112 80x24
+              div.tn-stat-sub "with a sub line" @252,3140 80x16
+            div.tn-stat @352,3084 108x84
+              div.tn-stat-label @364,3092 80x16
+                span.tn-dot.tn-s-warn [img] "Warning" @364,3100 8x8
+                span.tn-ellipsis "Tile 2" @380,3092 32x16
+              div.tn-stat-value.tn-num "20" @364,3112 80x24
+            div.tn-stat @236,3176 224x72
+              div.tn-stat-label @252,3184 196x16
+                span.tn-dot.tn-s-ok [img] "OK" @252,3192 8x8
+                span.tn-ellipsis "Tile 3" @264,3184 32x16
+              div.tn-stat-value.tn-num "30" @252,3204 196x24
+          div.tn-tiles @236,3288 224x256
+            div.tn-stat @236,3288 108x84
+              div.tn-stat-label @252,3296 80x16
+                span.tn-dot.tn-s-ok [img] "OK" @252,3300 8x8
+                span.tn-ellipsis "Tile 1" @264,3296 28x16
+              div.tn-stat-value.tn-num "10" @252,3316 80x24
+              div.tn-stat-sub "with a sub line" @252,3340 80x16
+            div.tn-stat @352,3288 108x84
+              div.tn-stat-label @364,3296 80x16
+                span.tn-dot.tn-s-warn [img] "Warning" @364,3300 8x8
+                span.tn-ellipsis "Tile 2" @380,3296 32x16
+              div.tn-stat-value.tn-num "20" @364,3316 80x24
+            div.tn-stat @236,3380 108x84
+              div.tn-stat-label @252,3388 80x16
+                span.tn-dot.tn-s-ok [img] "OK" @252,3392 8x8
+                span.tn-ellipsis "Tile 3" @264,3388 32x16
+              div.tn-stat-value.tn-num "30" @252,3408 80x24
+            div.tn-stat @352,3380 108x84
+              div.tn-stat-label @364,3388 80x16
+                span.tn-dot.tn-s-ok [img] "OK" @364,3392 8x8
+                span.tn-ellipsis "Tile 4" @380,3388 32x16
+              div.tn-stat-value.tn-num "40" @364,3408 80x24
+              div.tn-stat-sub "with a sub line" @364,3432 80x16
+            div.tn-stat @236,3472 224x72
+              div.tn-stat-label @252,3480 196x16
+                span.tn-dot.tn-s-ok [img] "OK" @252,3484 8x8
+                span.tn-ellipsis "Tile 5" @264,3480 32x16
+              div.tn-stat-value.tn-num "50" @252,3500 196x24
+          div.tn-tiles @236,3580 224x348
+            div.tn-stat @236,3580 108x84
+              div.tn-stat-label @252,3588 80x16
+                span.tn-dot.tn-s-ok [img] "OK" @252,3596 8x8
+                span.tn-ellipsis "Tile 1" @264,3588 28x16
+              div.tn-stat-value.tn-num "10" @252,3608 80x24
+              div.tn-stat-sub "with a sub line" @252,3636 80x16
+            div.tn-stat @352,3580 108x84
+              div.tn-stat-label @364,3588 80x16
+                span.tn-dot.tn-s-warn [img] "Warning" @364,3596 8x8
+                span.tn-ellipsis "Tile 2" @380,3588 32x16
+              div.tn-stat-value.tn-num "20" @364,3608 80x24
+            div.tn-stat @236,3672 108x84
+              div.tn-stat-label @252,3684 80x16
+                span.tn-dot.tn-s-ok [img] "OK" @252,3688 8x8
+                span.tn-ellipsis "Tile 3" @264,3684 32x16
+              div.tn-stat-value.tn-num "30" @252,3700 80x24
+            div.tn-stat @352,3672 108x84
+              div.tn-stat-label @364,3684 80x16
+                span.tn-dot.tn-s-ok [img] "OK" @364,3688 8x8
+                span.tn-ellipsis "Tile 4" @380,3684 32x16
+              div.tn-stat-value.tn-num "40" @364,3700 80x24
+              div.tn-stat-sub "with a sub line" @364,3728 80x16
+            div.tn-stat @236,3768 108x72
+              div.tn-stat-label @252,3776 80x16
+                span.tn-dot.tn-s-ok [img] "OK" @252,3780 8x8
+                span.tn-ellipsis "Tile 5" @264,3776 32x16
+              div.tn-stat-value.tn-num "50" @252,3792 80x24
+            div.tn-stat @352,3768 108x72
+              div.tn-stat-label @364,3776 80x16
+                span.tn-dot.tn-s-ok [img] "OK" @364,3780 8x8
+                span.tn-ellipsis "Tile 6" @380,3776 32x16
+              div.tn-stat-value.tn-num "60" @364,3792 80x24
+            div.tn-stat @236,3848 224x84
+              div.tn-stat-label @252,3856 196x16
+                span.tn-dot.tn-s-ok [img] "OK" @252,3860 8x8
+                span.tn-ellipsis "Tile 7" @264,3856 32x16
+              div.tn-stat-value.tn-num "70" @252,3872 196x24
+              div.tn-stat-sub "with a sub line" @252,3900 196x16
+      section.tn-card @224,4048 1184x436
+        header.tn-card-head @224,4048 1184x40
+          div.tn-card-heading @236,4060 1160x20
+            h3.tn-card-title "Quiet footer line: card({ footer }), section(…, { footer })" @236,4060 1160x20
+        div.tn-card-body @224,4088 1184x392
+          section.tn-card.tn-card-flush @236,4100 252x128
+            div.tn-card-body @240,4104 252x92
+              div.tn-list [list] @240,4104 252x92
+                button.tn-row.tn-row-btn @240,4104 252x44
+                  span.tn-row-status @252,4120 8x8
+                    span.tn-dot.tn-s-ok [img] "OK" @252,4120 8x8
+                  span.tn-row-main @272,4108 112x36
+                    span.tn-row-title.tn-ellipsis "Photo backup" @272,4108 112x20
+                    span.tn-row-sub.tn-ellipsis "nas-a · daily 02:30" @272,4124 112x16
+                  span.tn-row-value @396,4108 56x36
+                    span.tn-num "4 hr. ago" @396,4108 56x20
+                    span.tn-row-sub "21 min" @408,4124 40x16
+                  span.tn-go @460,4116 16x16
+                    svg.tn-icon @460,4116 16x16
+                button.tn-row.tn-row-btn @240,4148 252x44
+                  span.tn-row-status @252,4168 8x8
+                    span.tn-dot.tn-s-ok [img] "OK" @252,4168 8x8
+                  span.tn-row-main @272,4152 112x36
+                    span.tn-row-title.tn-ellipsis "Document backup" @272,4152 112x20
+                    span.tn-row-sub.tn-ellipsis "nas-a · daily 03:00" @272,4172 112x16
+                  span.tn-row-value @396,4152 56x36
+                    span.tn-num "4 hr. ago" @396,4152 56x20
+                    span.tn-row-sub "3 min 4 s" @396,4172 52x16
+                  span.tn-go @460,4164 16x16
+                    svg.tn-icon @460,4164 16x16
+            footer.tn-foot "+13 frequent runs hidden" @240,4192 252x32
+          section.tn-card.tn-card-flush @628,4100 376x96
+            div.tn-card-body @628,4104 372x44
+              div.tn-list [list] @628,4104 372x44
+                button.tn-row.tn-row-btn @628,4104 372x44
+                  span.tn-row-status @640,4120 8x8
+                    span.tn-dot.tn-s-ok [img] "OK" @644,4120 8x8
+                  span.tn-row-main @660,4108 236x36
+                    span.tn-row-title.tn-ellipsis "Photo backup" @660,4108 236x20
+                    span.tn-row-sub.tn-ellipsis "nas-a · daily 02:30" @660,4124 236x16
+                  span.tn-row-value @908,4108 56x36
+                    span.tn-num "4 hr. ago" @908,4108 56x20
+                    span.tn-row-sub "21 min" @924,4124 40x16
+                  span.tn-go @976,4116 16x16
+                    svg.tn-icon @976,4116 16x16
+            footer.tn-foot "+13 frequent runs hidden: they succeeded every time in the l" @628,4148 372x52
+          section.tn-card @1020,4100 252x84
+            div.tn-card-body @1020,4104 252x44
+              p.tn-muted "Content of the card." @1032,4116 228x20
+            footer.tn-foot "3 of 16 hosts are not shown." @1020,4144 252x40
+              button.tn-btn.tn-btn-ghost.tn-btn-sm @1196,4152 64x24
+          section.tn-section @236,4264 248x104
+            header.tn-section-head @236,4264 248x24
+              h2.tn-section-title "Problems" @240,4268 244x16
+                span.tn-section-count "1" @300,4268 8x16
+            section.tn-card.tn-card-flush @236,4296 248x48
+              div.tn-card-body @240,4300 244x44
+                div.tn-list [list] @240,4300 244x44
+                  button.tn-row.tn-row-btn @240,4300 244x44
+                    span.tn-row-status @252,4316 8x8
+                      span.tn-dot.tn-s-ok [img] "OK" @252,4316 8x8
+                    span.tn-row-main @272,4304 108x36
+                      span.tn-row-title.tn-ellipsis "Photo backup" @272,4304 108x20
+                      span.tn-row-sub.tn-ellipsis "nas-a · daily 02:30" @272,4320 108x16
+                    span.tn-row-value @388,4304 56x36
+                      span.tn-num "4 hr. ago" @388,4304 56x20
+                      span.tn-row-sub "21 min" @404,4320 40x16
+                    span.tn-go @456,4312 16x16
+                      svg.tn-icon @456,4312 16x16
+            div.tn-foot.tn-foot-plain "Only problems of the last 24 hours" @236,4352 248x16
+      section.tn-card @224,4504 1184x248
+        header.tn-card-head @224,4504 1184x40
+          div.tn-card-heading @236,4516 1160x20
+            h3.tn-card-title "cols() and stack()" @236,4516 1160x20
+        div.tn-card-body @224,4544 1184x208
+          div.tn-cols @236,4556 1160x104
+            div.tn-stack @236,4556 376x104
+              section.tn-card @236,4556 376x44
+                div.tn-card-body @240,4556 372x44
+                  span.tn-muted "stack: first" @252,4568 64x16
+              section.tn-card @236,4616 376x44
+                div.tn-card-body @240,4616 372x44
+                  span.tn-muted "stack: second" @252,4632 84x16
+            section.tn-card @628,4556 376x44
+              div.tn-card-body @628,4556 372x44
+                span.tn-muted "cols: second column" @640,4568 128x16
+            div.tn-cols @1020,4556 376x44
+              section.tn-card @1020,4556 180x44
+                div.tn-card-body @1020,4556 176x44
+                  span.tn-muted "small 1" @1032,4568 40x16
+              section.tn-card @1216,4556 180x44
+                div.tn-card-body @1216,4556 176x44
+                  span.tn-muted "small 2" @1228,4568 44x16
