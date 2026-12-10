@@ -25,7 +25,9 @@ On a phone the table head fits one line again – one layout button instead of t
 - verify scenario `thead-layout-narrow` (one button on the narrow line, its name and icon follow the layout, the wide line keeps the switch); scenario
   `sticky-top` measures the tab bar's band (screen edges on a phone, content width wider); the `overflow` rule allows the tab bar the page edge on a
   phone, like a bleed card. Mutants `thead-layout-switch-narrow`, `segbar-band-content-width`, `segbar-band-too-far`, `segbar-band-desktop`.
-- Snapshots gallery table, media, density and viewtabs rewritten (the new head and band).
+- Snapshots gallery table, media, density and viewtabs rewritten (the new head and band). The gallery's crowded head in a narrow card is 17em
+  wide instead of 23em: with one layout button the wider card had room for everything, and the mutant `thead-count-squeezed` (count squeezed by
+  the sort) was no longer seen.
 
 ## 0.50.0
 

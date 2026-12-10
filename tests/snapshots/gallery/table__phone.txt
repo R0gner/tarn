@@ -851,47 +851,46 @@ div.tn-app @0,0 392x10184
       section.tn-section @12,6004 368x216
         header.tn-section-head @12,6004 368x24
           h2.tn-section-title "A crowded head in a narrow card: the count keeps its width" @16,6008 364x16
-        section.tn-card.tn-card-flush @12,6036 300x184
-          div.tn-card-body @12,6036 296x180
-            div.tn-thead.is-sticky [group] "Jobs: search, filter, sort, layout" @12,6036 296x44
-              div.tn-thead-row @12,6036 296x44
+        section.tn-card.tn-card-flush @12,6036 220x184
+          div.tn-card-body @12,6036 220x180
+            div.tn-thead.is-sticky [group] "Jobs: search, filter, sort, layout" @12,6036 220x44
+              div.tn-thead-row @12,6036 220x44
                 div.tn-thead-text @24,6048 16x20
                   div.tn-thead-count.tn-num "52" @24,6048 16x20
-                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Date added to the schedule, Descending – change" @48,6040 128x36
-                  span.tn-thead-sorttext "Date added to the schedule" @56,6048 92x16
-                  span.tn-thead-sortdir @152,6052 16x16
-                    svg.tn-icon @152,6052 16x16
-                button.tn-iconbtn.tn-thead-layoutbtn "Show as Grid" @180,6036 40x40
-                  svg.tn-icon @192,6048 16x16
-                button.tn-iconbtn.tn-thead-searchbtn "Search jobs" @224,6036 40x40
-                  svg.tn-icon @236,6048 16x16
-                button.tn-iconbtn.tn-thead-filterbtn "Filter" @268,6036 40x40
-                  svg.tn-icon @280,6048 16x16
-            div.tn-list [list] @12,6080 296x136
-              button.tn-row.tn-row-btn @12,6080 296x44
+                button.tn-btn.tn-btn-ghost.tn-btn-sm "Sorted by Date added to the schedule, Descending – change" @56,6040 40x36
+                  span.tn-thead-sortdir @68,6052 16x16
+                    svg.tn-icon @68,6052 16x16
+                button.tn-iconbtn.tn-thead-layoutbtn "Show as Grid" @100,6036 40x40
+                  svg.tn-icon @112,6048 16x16
+                button.tn-iconbtn.tn-thead-searchbtn "Search jobs" @144,6036 40x40
+                  svg.tn-icon @156,6048 16x16
+                button.tn-iconbtn.tn-thead-filterbtn "Filter" @188,6036 40x40
+                  svg.tn-icon @200,6048 16x16
+            div.tn-list [list] @12,6080 220x136
+              button.tn-row.tn-row-btn @12,6080 220x44
                 span.tn-row-status @24,6100 8x8
                   span.tn-dot.tn-s-bad [img] "Error" @24,6100 8x8
-                span.tn-row-main @44,6084 224x36
-                  span.tn-row-title.tn-ellipsis "Offsite archive sync" @44,6084 224x20
-                  span.tn-row-sub.tn-ellipsis "nas-b" @44,6104 224x16
-                span.tn-go @284,6096 16x16
-                  svg.tn-icon @284,6096 16x16
-              button.tn-row.tn-row-btn @12,6124 296x44
+                span.tn-row-main @44,6084 148x36
+                  span.tn-row-title.tn-ellipsis "Offsite archive sync" @44,6084 148x20
+                  span.tn-row-sub.tn-ellipsis "nas-b" @44,6104 148x16
+                span.tn-go @204,6096 16x16
+                  svg.tn-icon @204,6096 16x16
+              button.tn-row.tn-row-btn @12,6124 220x44
                 span.tn-row-status @24,6144 8x8
                   span.tn-dot.tn-s-ok [img] "OK" @24,6144 8x8
-                span.tn-row-main @44,6132 224x36
-                  span.tn-row-title.tn-ellipsis "Document backup" @44,6132 224x20
-                  span.tn-row-sub.tn-ellipsis "nas-a" @44,6152 224x16
-                span.tn-go @284,6140 16x16
-                  svg.tn-icon @284,6140 16x16
-              button.tn-row.tn-row-btn @12,6172 296x44
+                span.tn-row-main @44,6132 148x36
+                  span.tn-row-title.tn-ellipsis "Document backup" @44,6132 148x20
+                  span.tn-row-sub.tn-ellipsis "nas-a" @44,6152 148x16
+                span.tn-go @204,6140 16x16
+                  svg.tn-icon @204,6140 16x16
+              button.tn-row.tn-row-btn @12,6172 220x44
                 span.tn-row-status @24,6192 8x8
                   span.tn-dot.tn-s-ok [img] "OK" @24,6192 8x8
-                span.tn-row-main @44,6176 224x36
-                  span.tn-row-title.tn-ellipsis "Photo backup" @44,6176 224x20
-                  span.tn-row-sub.tn-ellipsis "nas-a" @44,6196 224x16
-                span.tn-go @284,6188 16x16
-                  svg.tn-icon @284,6188 16x16
+                span.tn-row-main @44,6176 148x36
+                  span.tn-row-title.tn-ellipsis "Photo backup" @44,6176 148x20
+                  span.tn-row-sub.tn-ellipsis "nas-a" @44,6196 148x16
+                span.tn-go @204,6188 16x16
+                  svg.tn-icon @204,6188 16x16
       section.tn-section @12,6500 368x1680
         header.tn-section-head @12,6500 368x24
           h2.tn-section-title "Wide head: visible filters, layout switch" @16,6504 364x16

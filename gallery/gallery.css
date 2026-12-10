@@ -32,7 +32,7 @@
 .g-detail-list { border: 1px solid var(--tn-border); border-radius: var(--tn-r); }
 .g-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s4); min-width: 0; }
 .g-narrow-s { max-width: 300px; display: grid; grid-template-columns: minmax(0, 1fr); }
-.g-narrow-em { max-width: 23em; display: grid; grid-template-columns: minmax(0, 1fr); }   /* a narrow card in type units: as crowded in every density */
+.g-narrow-em { max-width: 17em; display: grid; grid-template-columns: minmax(0, 1fr); }   /* a narrow card in type units: as crowded in every density (0.51: 17em, the one layout button left 23em room for everything) */
 
 /* media cards (gallery-media.js): the states side by side at a cover's width; ratios wider */
 .g-mstage { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tn-media-w), 1fr)); gap: var(--tn-s4) var(--tn-s3); align-items: start; }
