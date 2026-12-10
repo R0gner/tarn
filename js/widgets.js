@@ -10,6 +10,7 @@ import { menuTitle } from './actions-data.js';
 import { dataCard } from './datacard.js';
 import { tipRow } from './charts/base.js';
 import { progress, hideTooltip } from './controls.js';
+import { STATUS_TEXT } from './primitives.js';
 import { t } from './i18n.js';
 
 /** @typedef {import('./dom.js').Child} Child */
@@ -18,7 +19,8 @@ import { t } from './i18n.js';
 /** @typedef {{ max?: number, wrap?: boolean, newestFirst?: boolean, empty?: string, time?: 'auto' | 'time' }} LogOptions */
 /** @typedef {{ tone?: Status, action?: { label: string, onClick?: () => void }, duration?: number }} ToastOptions duration 0 = stays until closed. */
 /** @typedef {{ value: number, label: string, color?: string }} UsageSegment */
-/** @typedef {{ used: number, total: number, label?: Child, format?: (n: number) => string, warnAt?: number, badAt?: number, sub?: Child, segments?: UsageSegment[], head?: boolean, legend?: boolean }} UsageBarOptions head: false drops the head row (label left, “x of y · pct” right) where the surrounding tile already shows both – the label still names the bar for screen readers. legend: true (segments only) lists swatch, label and value under the bar. */
+/** @typedef {{ label: Child, value?: number, tone?: Status }} UsageRest The free track of the bar as one more legend entry: value defaults to total − sum of the segments; a negative rest is shown with a true minus sign. tone colours the value and adds its status text for screen readers. */
+/** @typedef {{ used: number, total: number, label?: Child, format?: (n: number) => string, warnAt?: number, badAt?: number, sub?: Child, segments?: UsageSegment[], head?: boolean, legend?: boolean, rest?: UsageRest }} UsageBarOptions head: false drops the head row (label left, “x of y · pct” right) where the surrounding tile already shows both – the label still names the bar for screen readers. legend: true (segments only) lists swatch, label and value under the bar. rest: the free track as the last legend entry (legend and segments only). */
 /** @typedef {{ label: string, hint?: string, icon?: string, onClick?: () => void, danger?: boolean, disabled?: boolean, checked?: boolean }} MenuItem */
 /** @typedef {{ align?: 'start' | 'end', label?: string }} MenuOptions align: the preferred edge (start, the default: the anchor's left edge) */
 
@@ -74,15 +76,25 @@ export function toast(text, { tone = 'info', action, duration = 4000 } = {}) {
 /** Default segment colours when a segment brings none (same order as the bar). */
 const SEG_COLORS = ['blue', 'purple', 'orange', 'green', 'pink'];
 
+/** One legend entry for the free track: neutral swatch, label, value (true minus for a negative rest) and, with a tone, its status text. */
+function restEntry(/** @type {UsageRest} */ rest, /** @type {number} */ value, /** @type {(n: number) => string} */ format) {
+  const shown = value < 0 ? `\u2212${format(Math.abs(value))}` : format(value);
+  return h('span', { class: 'tn-legend-item tn-legend-rest' },
+    h('span', { class: 'tn-tip-sw tn-usage-rest-sw' }), h('span', { class: 'tn-legend-name' }, rest.label),
+    h('span', { class: cls('tn-legend-val tn-num', rest.tone && `tn-t-${rest.tone}`) }, shown),
+    rest.tone && h('span', { class: 'tn-sr' }, STATUS_TEXT[rest.tone]));
+}
+
 /**
  * Usage bar with thresholds. usageBar({ used, total, label, format = fmtBytes, warnAt = .8, badAt = .9, sub? })
  * Tone follows from the thresholds; text on the right “412 GB of 1 TB · 40 %”.
  * head: false leaves that row away (the tile above already shows label and value); the label then names the bar for screen readers.
  * legend: true (with segments) lists each segment's swatch, label and value under the bar.
+ * rest: { label, value?, tone? } adds the free track (total − segments, or the given value) as the last legend entry.
  * @param {UsageBarOptions} o
  * @returns {HTMLElement}
  */
-export function usageBar({ used, total, label, format = fmtBytes, warnAt = 0.8, badAt = 0.9, sub, segments, head = true, legend = false }) {
+export function usageBar({ used, total, label, format = fmtBytes, warnAt = 0.8, badAt = 0.9, sub, segments, head = true, legend = false, rest }) {
   const r = total ? used / total : 0;
   const tone = r >= badAt ? 'bad' : r >= warnAt ? 'warn' : 'ok';
   const segColor = (/** @type {UsageSegment} */ sg, /** @type {number} */ i) => sg.color || SEG_COLORS[i % SEG_COLORS.length];
@@ -91,10 +103,13 @@ export function usageBar({ used, total, label, format = fmtBytes, warnAt = 0.8, 
       h('span', { class: `tn-usage-seg tn-c-${segColor(sg, i)}`, style: { width: `${Math.max(0, (sg.value / total) * 100).toFixed(2)}%` } }),
       () => tipRow(segColor(sg, i), sg.label, format(sg.value), i))))
     : progress({ value: r, tone });
+  const restItem = rest && legend && segments
+    ? restEntry(rest, rest.value ?? total - segments.reduce((n, sg) => n + sg.value, 0), format)
+    : null;
   const lg = legend && segments
-    ? h('div', { class: 'tn-legend' }, segments.map((sg, i) => sg.value > 0
+    ? h('div', { class: 'tn-legend' }, [...segments.map((sg, i) => sg.value > 0
       ? h('span', { class: 'tn-legend-item' }, h('span', { class: `tn-tip-sw tn-c-${segColor(sg, i)}` }), h('span', { class: 'tn-legend-name' }, sg.label), h('span', { class: 'tn-legend-val tn-num' }, format(sg.value)))
-      : null))
+      : null), restItem])
     : null;
   const plain = typeof label === 'string' || typeof label === 'number' ? String(label) : null;
   const srLabel = !head && label != null && !plain;

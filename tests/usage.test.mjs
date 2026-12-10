@@ -103,3 +103,52 @@ test('statTile chart: under value and sub, over the whole width, never coloured 
   const plain = statTile({ label: 'Free', value: '388 GB', sub: 'of 1 TB', status: 'bad' });
   assert.equal(findAll(plain, 'tn-stat-chart').length, 0, 'without chart the tile is unchanged');
 });
+
+test('statTile compact: label and value share the head line, sub and chart follow below', () => {
+  const chart = usageBar({ used: 612e9, total: 1e12, label: 'Disk', head: false, legend: true, segments: [{ label: 'Photos', value: 320e9 }], rest: { label: 'Free' } });
+  const tile = statTile({ compact: true, label: 'Total', value: '1 TB', sub: 'of 2 TB', chart });
+  assert.equal(tile.attrs.class, 'tn-stat tn-stat-compact', 'the compact tile carries its modifier');
+  assert.deepEqual(tile.children.map((el) => el.attrs.class), ['tn-stat-head', 'tn-stat-sub', 'tn-stat-chart'], 'head, sub and chart, no label and value of their own');
+  const head = tile.children[0];
+  assert.deepEqual(head.children.map((el) => el.attrs.class), ['tn-stat-label', 'tn-stat-value tn-num'], 'label, then value with its unit');
+  assert.equal(text(head.children[0]), 'Total');
+  assert.equal(text(head.children[1]), '1 TB');
+  assert.equal(tile.children[2].children[0], chart, 'the chart sits below the head, as given');
+  assert.equal(findAll(tile, 'tn-stat-label').length, 1, 'the label appears once');
+
+  const plain = statTile({ label: 'Total', value: '1 TB' });
+  assert.equal(plain.attrs.class, 'tn-stat', 'without compact the class is unchanged');
+  assert.equal(findAll(plain, 'tn-stat-head').length, 0, 'without compact there is no head row');
+  assert.equal(plain.children[0].attrs.class, 'tn-stat-label', 'the label stays the first child');
+});
+
+test('usageBar rest: free track as the last legend entry, value override, true minus and tone', () => {
+  const fmt = (n) => `${n / 1e9} GB`;
+  const segments = [{ label: 'Photos', value: 320e9 }, { label: 'Documents', value: 90e9 }, { label: 'Media', value: 202e9 }];
+  const bar = usageBar({ used: 612e9, total: 1e12, label: 'Disk', legend: true, format: fmt, segments, rest: { label: 'Free' } });
+  const items = findAll(bar, 'tn-legend-item');
+  assert.equal(items.length, 4, 'the rest is one entry after the segments');
+  const last = items[3];
+  assert.equal(last.attrs.class, 'tn-legend-item tn-legend-rest');
+  assert.equal(last.children[0].attrs.class, 'tn-tip-sw tn-usage-rest-sw', 'the neutral swatch of the free track');
+  assert.equal(text(last.children[1]), 'Free');
+  assert.equal(text(last.children[2]), '388 GB', 'total minus the segment values');
+  assert.equal(last.children[2].attrs.class, 'tn-legend-val tn-num');
+  assert.equal(last.children[3], undefined, 'without tone no status text');
+
+  const given = findAll(usageBar({ used: 612e9, total: 1e12, label: 'Disk', legend: true, format: fmt, segments, rest: { label: 'Free', value: 5e9 } }), 'tn-legend-rest')[0];
+  assert.equal(text(given.children[2]), '5 GB', 'a given value wins over total minus segments');
+
+  const negative = findAll(usageBar({ used: 1e12, total: 1e12, label: 'Disk', legend: true, format: fmt, segments: [{ label: 'Photos', value: 1.2e12 }], rest: { label: 'Over' } }), 'tn-legend-rest')[0];
+  assert.equal(text(negative.children[2]), '\u2212200 GB', 'a negative rest keeps a true minus sign');
+
+  const toned = findAll(usageBar({ used: 612e9, total: 1e12, label: 'Disk', legend: true, format: fmt, segments, rest: { label: 'Free', tone: 'warn' } }), 'tn-legend-rest')[0];
+  assert.equal(toned.children[2].attrs.class, 'tn-legend-val tn-num tn-t-warn', 'the tone colours the value');
+  assert.equal(toned.children[3].attrs.class, 'tn-sr', 'and comes with its status text');
+  assert.equal(text(toned.children[3]), 'Warning', 'the status text is the kit source, not a new wording');
+
+  const noLegend = usageBar({ used: 612e9, total: 1e12, label: 'Disk', segments, rest: { label: 'Free' } });
+  assert.equal(findAll(noLegend, 'tn-legend-rest').length, 0, 'rest needs legend and segments');
+  assert.equal(findAll(usageBar({ used: 612e9, total: 1e12, label: 'Disk', legend: true, format: fmt, segments }), 'tn-legend-rest').length, 0, 'without rest the legend is unchanged');
+});
+

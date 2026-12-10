@@ -142,11 +142,12 @@ function viewCards(ctx) {
       section('Open', { count: 1, fold: { id: 'g-fold-open', open: true } }, box('Shown, folds on a tap on the title.')),
       // a card, then a folding section inside a section (gap 8 px): the nested heading still has the 16 px section gap above it
       section('Group', {}, card({}, box('Card above the nested section.')), section('Nested, folded', { count: 1, fold: { id: 'g-fold-nested', open: true } }, box('The heading above sits 16 px under the card.')))),
-    demo('statTile()', `statTile({ label: 'Jobs', value: 12, sub: '1 error', status: 'bad', onClick: () => app.go('table') })\nstatTile({ label: 'Free', value: '388 GB', sub: 'of 1 TB', chart: usageBar({ head: false, legend: true, segments }) })\ntiles(tile, tile, …)   // grid, two columns on phones`,
+    demo('statTile()', `statTile({ label: 'Jobs', value: 12, sub: '1 error', status: 'bad', onClick: () => app.go('table') })\nstatTile({ label: 'Free', value: '388 GB', sub: 'of 1 TB', chart: usageBar({ head: false, legend: true, segments }) })\nstatTile({ compact: true, label: 'Total', value: '1 TB', onClick: () => toast('Storage checked'), chart: usageBar({ head: false, legend: true, segments, rest: { label: 'Free', tone: 'warn' } }) })\ntiles(tile, tile, …)   // grid, two columns on phones`,
       tiles(
         statTile({ label: 'Jobs', value: jobs.length, sub: `${bad} ${bad === 1 ? 'error' : 'errors'} · ${warn} ${warn === 1 ? 'warning' : 'warnings'}`, status: bad ? 'bad' : 'ok', onClick: () => ctx.app.go('table') }),
         statTile({ label: 'Storage used', value: fmtNum(7.3, 1), unit: 'TB', sub: `of 12 TB · ${fmtPct(0.61, 0)}`, status: 'ok' }),
         statTile({ label: 'Free', value: '388 GB', sub: 'of 1 TB', chart: usageBar({ used: 612e9, total: 1e12, label: 'Free', head: false, legend: true, segments: [{ label: 'Photos', value: 320e9 }, { label: 'Documents', value: 90e9 }, { label: 'Media', value: 202e9 }] }) }),
+        statTile({ compact: true, label: 'Total', value: '1 TB', onClick: () => toast('Storage checked'), chart: usageBar({ used: 612e9, total: 1e12, label: 'Disk', head: false, legend: true, segments: [{ label: 'Photos', value: 320e9 }, { label: 'Documents', value: 90e9 }, { label: 'Media', value: 202e9 }], rest: { label: 'Free', tone: 'warn' } }) }),
         statTile({ label: 'Media scan', value: fmtDuration(2950), sub: 'above threshold', status: 'warn', onClick: () => ctx.app.go('table', { open: 'media-scan' }) }),
         statTile({ label: 'Next run', value: '09:00', sub: 'Update check', status: 'pending' }),
         statTile({ label: 'A very long label of a tile that gets truncated', value: fmtNum(123456789.12), sub: 'equally long subtitle with overflow', status: 'unknown' }),

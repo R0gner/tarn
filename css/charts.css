@@ -63,6 +63,7 @@
 .tn-usage .tn-legend-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tn-usage .tn-legend-val { flex: none; }
 .tn-usage-multi { display: flex; gap: var(--tn-sp-1); }
+.tn-usage-rest-sw { background: var(--tn-skeleton); border: 1px solid var(--tn-border); box-sizing: border-box; }   /* the free track */
 .tn-usage-seg { height: 100%; background: var(--c); }
 
 /* ============ Menu (tooltip: css/core.css) ============ */

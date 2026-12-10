@@ -420,6 +420,16 @@ dialog.tn-gs-full::backdrop { background: var(--tn-bg); }
 .tn-stat-unit { font-size: var(--tn-fs-label); font-weight: var(--tn-fw-label); color: var(--tn-text-2); margin-left: var(--tn-sp-3); }
 .tn-stat-sub { font-size: var(--tn-fs-label); color: var(--tn-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tn-stat-chart { margin-top: var(--tn-s2); min-width: 0; }   /* under value and sub, over the whole width; never takes the status colour */
+/* compact: label and value share the head line, sub and chart follow below */
+.tn-stat-compact { min-height: 0; padding: var(--tn-sp-6) var(--tn-s3); gap: var(--tn-s1); }
+.tn-stat-compact.tn-stat-btn { padding-right: var(--tn-s3); }              /* the legend below uses the full width */
+.tn-stat-compact.tn-stat-btn .tn-stat-head { padding-right: var(--tn-s4); } /* room for the way symbol top right */
+.tn-stat-head { display: flex; align-items: baseline; gap: var(--tn-sp-6); min-width: 0; line-height: 1.2; }
+.tn-stat-compact .tn-stat-label { flex: 0 1 auto; min-width: 0; }
+.tn-stat-compact .tn-stat-value { font-size: var(--tn-fs-lg); line-height: 1.2; flex: none; }
+.tn-stat-compact .tn-stat-chart { margin-top: 0; }
+.tn-stat-compact .tn-usage { gap: var(--tn-s1); }
+.tn-stat-compact .tn-legend { line-height: 1.2; }
 
 /* ============ Key figures (0.22): the top of a detail – a lead in large type, up to four figures side by side, no boxes ============ */
 .tn-figs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tn-s3); min-width: 0; }

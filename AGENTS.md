@@ -173,7 +173,7 @@ settings entry at the bottom of the sidebar (the phone's drawer); do not add too
 | a switch of 2–5 options | `segmented()`; sub-areas in the detail `tabs()` |
 | secondary actions | `menu(iconButton('more', { label }), items)` |
 | feedback after an action | `toast(text, { tone, action })` |
-| usage, progress | `usageBar({ used, total, label })`, `progress({ value })` |
+| usage, progress | `usageBar({ used, total, label })`, `progress({ value })`, the whole thing in one narrow tile: `statTile({ compact: true, chart: usageBar({ head: false, legend: true, rest }) })` |
 | a time series | `lineChart({ x, series })` (scrubbing built in), runs per day `barChart({ stacked: true })` |
 | metrics from Prometheus/VictoriaMetrics | `promSource({ base, queries: { cpu: { expr, range: true, legend } } })` → `lineChart(ctx.data.cpu)`, `promValue(ctx.data.load)`; one view's queries as that view's `source`; with JSON `combineSources()` (docs/data.md) |
 | a ranking with names | `barChart({ horizontal: true })` |
