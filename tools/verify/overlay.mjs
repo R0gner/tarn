@@ -100,6 +100,25 @@ const RAIL_AT_REST = (sel) => `new Promise((resolve) => {
   requestAnimationFrame(tick);
 })`;
 
+/* A scroller's position once it has come to rest, judged per animation frame instead of by the wall clock: a loaded renderer can go longer than
+   150 ms without a frame, so a fixed pause reads "unchanged" while the coast is still running. Resolves with the value of `expr` (a scroll
+   position) once it is > 0 and has not changed for at least 8 frames and 150 ms; without frames no rest passes. At most after `max` ms it
+   resolves with the value as it stands, so a real fault still shows as a finding. */
+const SCROLL_AT_REST = (expr, max) => `new Promise((resolve) => {
+  const t0 = performance.now(); let prev = null, same = 0, last = 0;
+  const tick = () => {
+    const x = ${expr}; const now = performance.now();
+    const still = prev != null && Math.abs(x - prev) < 1;
+    if (still) same += 1; else same = 0;
+    if (!still) last = now;
+    prev = x;
+    if (x > 0 && still && same >= 8 && now - last >= 150) return resolve(x);
+    if (now - t0 >= ${max}) return resolve(x);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})`;
+
 /* Scenarios: page, hash, open(io) opens the overlay, overlay = selector of the expected overlay, focus = check focus. */
 export const SCENARIOS = [
   { id: 'menu', page: 'gallery', hash: 'feedback', overlay: '.tn-menu', focus: true, locks: true, locksTouch: true, anchored: true,
@@ -1523,8 +1542,7 @@ export const SCENARIOS = [
       await io.settle();
       const f = await io.eval(`(() => { const t = ${rail}, b = t.getBoundingClientRect(); return { x: Math.round(b.left + b.width * 0.8), y: Math.round(b.top + b.height * 0.4), snap: getComputedStyle(t).scrollSnapType, max: t.scrollWidth - t.clientWidth }; })()`);
       await io.flick(f.x, f.y, -120, 60);
-      await io.until(`(() => { const t = ${rail}; const x = t.scrollLeft; return new Promise((r) => setTimeout(() => r(x > 0 && t.scrollLeft === x), 150)); })()`, 3000);
-      const coast = Math.round(await io.eval(`${rail}.scrollLeft`)) - 120;
+      const coast = Math.round(await io.eval(SCROLL_AT_REST(`${rail}.scrollLeft`, 5000))) - 120;
       if (f.snap !== 'none') left.push(`on touch the row snaps (scroll-snap-type ${f.snap}): a flick stops at the next card instead of coasting on`);
       if (f.max > 1000 && coast < 600) left.push(`a flick of 120 px coasts on only ${coast} px after the finger lifts (600 px expected, like the page vertically)`);
       // room below (the gallery may end soon after the demo): a vertical swipe on the row must scroll the page
