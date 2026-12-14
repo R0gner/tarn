@@ -437,7 +437,9 @@ views: [
 ```
 
 `app.detailOf(view, id, { link })` returns what that view's `detail(id, ctx)` returns (`null` when the view has no detail or does not know the id).
-`link: true` adds the button “Open in <view>” (`app.go(view, { open: id })`) under the detail. `app.go(view, { open })` stays for an explicit jump (a
+`link: true` adds the button “Open in <view>” (`app.go(view, { open: id })`) under the detail. The detail follows that view's data (0.55.1): its
+`detail(id, ctx)` sees the view's own source like its counter does, a source that never loaded loads now, and new data redraws the open detail –
+opened before the owning view's data was there, it shows the thing once it is. `app.go(view, { open })` stays for an explicit jump (a
 link, a command). The sample board's overview and history follow the pattern; overlay scenario `detail-in-place` checks it.
 
 ## Subpages

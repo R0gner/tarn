@@ -711,6 +711,7 @@ export function createApp(cfg0) {
         Object.assign(v, parts);
         loadedViews.add(id);
         watchCount(v);
+        watchDetail(v);
         if (started) tickCount(v);
         renderNav();
       }).catch((e) => { viewLoads.delete(id); throw e; });
@@ -770,6 +771,17 @@ export function createApp(cfg0) {
   /** The first background loads after the start; the navigation is aria-busy until they are done (its counters are being filled in). */
   /** @type {Promise<unknown>[]} */
   const firstLoads = [];
+  /** Views whose detail the open detail shows through detailOf() (0.55.1): new data of their source redraws that detail – a detail in place
+   * opened before the owning view's source had loaded (its first load waits for the start) shows the thing once it is there. */
+  /** @type {Set<string>} */
+  const detailFrom = new Set();
+  /** @param {ViewDef} v */
+  function watchDetail(v) {
+    const src = v.source;
+    if (!src) return;
+    let seen = src.state.data;
+    src.subscribe((s) => { if (s.data === seen) return; seen = s.data; if (cur.open && cur.view !== v.id && detailFrom.has(v.id)) showDetail(cur.open, { keepScroll: true }); });
+  }
   /** countEvery: the view's source in the background while it is not shown, first now (after the start), then every countEvery ms. @param {ViewDef} v */
   function tickCount(v) {
     const src = v.source;
@@ -996,6 +1008,7 @@ export function createApp(cfg0) {
   }
   /** @param {string} id @param {{ keepScroll?: boolean, top?: number }} [o] top: the scroll position to return to (Back onto a detail, 0.40) */
   function showDetail(id, { keepScroll = false, top } = {}) {
+    detailFrom.clear();
     const d = detailContent(id);
     const dens = views.get(/** @type {string} */ (cur.view))?.density === 'comfortable' ? 'comfortable' : 'compact';
     const onBack = stackedDetail() ? () => history.back() : null;
@@ -1257,6 +1270,10 @@ export function createApp(cfg0) {
       const v = views.get(viewId);
       /* 0.55: a view still to load: loading now, the detail itself once its parts are there */
       if (v && isPending(viewId)) { loadView(viewId).then(() => api.refresh(), (e) => console.warn('tarn view load:', e)); return { title: v.label, body: loading() }; }
+      /* 0.55.1: the detail follows that view's source (watchDetail); a source that never loaded (its view not shown yet) loads now */
+      if (v) detailFrom.add(viewId);
+      const vs = v?.source?.state;
+      if (vs && vs.data == null && !vs.loading && !vs.error) v?.source?.reload();
       const d = v?.detail?.(id, /** @type {ViewContext} */ (ctx(v)));
       if (!v || !d) return null;
       return link ? { ...d, body: [d.body, toolbarRow(button(t('shell.openInView', { view: v.label }), { variant: 'ghost', go: 'view', onClick: () => api.go(viewId, { open: id }) }))] } : d;
@@ -1295,7 +1312,7 @@ export function createApp(cfg0) {
      the navigation when that source brings new data (shown, the view's redraw does it); countEvery loads the source in the background while the
      view is not shown, so that its counter needs no second source and no setCount. 0.55: the first of those loads and the views with load()
      wait until the first view has its data (whenStarted) – the start view's requests and scripts come first */
-  for (const v of cfg.views) if (!isPending(v.id)) watchCount(v);
+  for (const v of cfg.views) if (!isPending(v.id)) { watchCount(v); watchDetail(v); }
   const startWork = cfg.views.some((v) => v.load || (v.source && v.countEvery));
   if (startWork) navEl.setAttribute('aria-busy', 'true');
   whenStarted(async () => {
