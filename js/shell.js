@@ -11,7 +11,7 @@ import { icon } from './icons.js';
 import { iconButton, button, badge } from './primitives.js';
 import { segmented, tooltip } from './controls.js';
 import { field, select } from './inputs.js';
-import { banner, empty, toolbarRow, kv, list, metricRow, card } from './components.js';
+import { banner, empty, errorState, loading, toolbarRow, kv, list, metricRow, card } from './components.js';
 import { VERSION } from './version.js';
 import { openSheet, lockScroll, setBackHook } from './sheet.js';
 import { parseHash, buildHash, resolveViews, viewParamsDiffer, viewParams, compilePaths } from './router.js';
@@ -45,7 +45,7 @@ import { globalSearch } from './search.js';
 /** @typedef {{ key: string, label: string, params?: Record<string, string>, icon?: string, count?: number | string | CountSpec | null, active?: boolean }} NavEntry One navigation entry of a view with `entries` (e.g. one per order): links to the view with `params`; active when the view is shown and every param matches, or when `active` says so. */
 /** @typedef {{ label?: string | (() => string), collapsible?: boolean, collapsed?: boolean }} NavGroupDef A navigation group (`createApp({ navGroups: { id: … } })`, views refer to it with `group: id`): heading text, and whether a tap on the heading folds the group (the choice is kept per browser). */
 /** @typedef {{ text?: string, version?: string, links?: { label: string, href: string, sub?: string }[] }} AboutSpec What the "About" sheet shows (0.29): text = the board's purpose in one or two sentences, version = the board's own version or build, links = rows that lead elsewhere (`#/view` stays in the board, http(s) opens a new tab). The kit adds its own version. */
-/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string, sub?: boolean, parent?: string | ((ctx: ViewContext) => string | null | undefined), density?: 'compact' | 'comfortable', countEvery?: number, search?: boolean | string }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). `sub` (0.32): a subpage – a page of one thing (too big for a detail) one level above the page it was opened from: not in the navigation, the navigation marks its origin, the toolbar shows Back, Back returns to the origin where it was left. `parent`: the view assumed as a subpage's origin when it is opened directly (deep link; default the default view), a function may ask the data. `countEvery` (0.34, ms): with its own `source`, the shell loads that source this often while the view is not shown (first right after the start), so that `count(ctx)`, `hidden(ctx)` and `entries(ctx)` – which see the view's own data like `render` – stay current without the view being open. `density` (0.31): 'comfortable' gives this view the comfortable density inside a compact page – its content, inspector, detail sheet and the overlays opened from it; the frame stays as it is, a comfortable page stays comfortable everywhere (docs/shell.md “Density per view”). `search` (0.35): the global search on this view – false hides it, a mode id of createApp({ search: { modes } }) makes the toolbar's field search in that mode here (docs/shell.md “Global search”). */
+/** @typedef {{ id: string, label: string | (() => string), group?: string | (() => string), icon?: string, hidden?: boolean | ((ctx: ViewContext) => boolean), count?: number | string | CountSpec | null | ((ctx: ViewContext) => number | string | CountSpec | null | undefined), render: (ctx: ViewContext) => Child, detail?: (id: string, ctx: ViewContext) => DetailContent | null | undefined, source?: DataSource, freshness?: 'view' | 'app', entries?: (ctx: ViewContext) => NavEntry[] | null | undefined, title?: (ctx: ViewContext) => string | null | undefined, info?: (ctx: ViewContext) => (() => void) | null | undefined, infoIcon?: string, sub?: boolean, parent?: string | ((ctx: ViewContext) => string | null | undefined), density?: 'compact' | 'comfortable', countEvery?: number, search?: boolean | string, load?: () => Promise<any> }} ViewDef One view of the app (a navigation entry). `source`: queries only this view needs – started when the view is shown, stopped when it is left, merged with the app's source (ctx.data, banners, source list). `freshness`: whose age the toolbar text shows – the view's own source (default when it has one) or the app's. `entries`: the view appears in the navigation as these entries (one per thing it shows, e.g. per order) instead of one entry. `title`: toolbar title from the data (default: label). `info`: returns what a tap on the ⓘ next to the toolbar title does (e.g. open a sheet with details); null hides the button. `infoIcon`: the button's icon when it opens a thing's details rather than an explanation (e.g. 'file-text'; default 'info', which stays for explanations). `sub` (0.32): a subpage – a page of one thing (too big for a detail) one level above the page it was opened from: not in the navigation, the navigation marks its origin, the toolbar shows Back, Back returns to the origin where it was left. `parent`: the view assumed as a subpage's origin when it is opened directly (deep link; default the default view), a function may ask the data. `countEvery` (0.34, ms): with its own `source`, the shell loads that source this often while the view is not shown (first right after the start), so that `count(ctx)`, `hidden(ctx)` and `entries(ctx)` – which see the view's own data like `render` – stay current without the view being open. `density` (0.31): 'comfortable' gives this view the comfortable density inside a compact page – its content, inspector, detail sheet and the overlays opened from it; the frame stays as it is, a comfortable page stays comfortable everywhere (docs/shell.md “Density per view”). `search` (0.35): the global search on this view – false hides it, a mode id of createApp({ search: { modes } }) makes the toolbar's field search in that mode here (docs/shell.md “Global search”). `load` (0.55): the rest of the view (render, detail, source, count, countEvery, title, parent …) comes from this function on first need – a promise of the parts, or of a module whose default export they are; label, group, icon, search and `sub` stay in the definition, so the navigation and the history are there at once. The shell loads the view before it shows it (loading state meanwhile, an error state with retry if it fails) and, after the start, every other such view one after another when the page is idle (docs/shell.md “Views loaded on demand”). */
 /**
  * @typedef {{
  *   views: ViewDef[],
@@ -81,12 +81,18 @@ import { globalSearch } from './search.js';
  *   search?: import('./search-data.js').SearchConfig,   // the search over everything in the toolbar (0.35): run(q, { signal, mode, update }) → groups of hits; docs/shell.md “Global search”
  * }} AppConfig Options of createApp(). title, boards, categories and view labels may be functions (evaluated after the locale is set).
  */
-/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string>, replace?: boolean }) => void, back: () => void, open: (id: string, o?: { stack?: boolean }) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null, back?: (() => void) | null }) => void, search: import('./search.js').SearchApi | null }} App Returned by createApp(). go({ replace }) (0.38.1): a subpage takes the place of the subpage on top instead of stacking. back() (0.38.1): what the toolbar's Back does (a subpage returns to the page below as it was left; elsewhere one step back in the history). search (0.35): open, close and refresh the global search (null without createApp({ search })). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent); back: what the toolbar's Back on that subpage does (0.36.1; default: set the origin's hash). */
+/** @typedef {{ el: HTMLElement, readonly view: string | null, readonly openId: string | null, go: (view: string, o?: { open?: string, params?: Record<string, string>, replace?: boolean }) => Promise<void>, back: () => void, open: (id: string, o?: { stack?: boolean }) => void, closeDetail: () => void, refresh: () => void, setCount: (id: string, n: number | string | null, tone?: Status) => void, readonly isDesktop: boolean, detailOf: (view: string, id: string, o?: { link?: boolean }) => DetailContent | null, readonly range: TimeRange, setRange: (id: string) => void, show: (view: string, o?: { params?: Record<string, string>, open?: string | null, origin?: string | null, back?: (() => void) | null }) => void, search: import('./search.js').SearchApi | null }} App Returned by createApp(). go({ replace }) (0.38.1): a subpage takes the place of the subpage on top instead of stacking. go() returns a promise (0.55) that is resolved once the view is shown – at once, or after the load() of a view still to load; code that acts on the new view (opens its search, a sheet) awaits it. back() (0.38.1): what the toolbar's Back does (a subpage returns to the page below as it was left; elsewhere one step back in the history). search (0.35): open, close and refresh the global search (null without createApp({ search })). show(): only with router 'board' – the view (and detail) the board's router chose; origin: for a subpage, the view the navigation marks (default its parent); back: what the toolbar's Back on that subpage does (0.36.1; default: set the origin's hash). */
 
 const DESKTOP = window.matchMedia('(min-width: 1000px)');
 const PHONE = window.matchMedia('(max-width: 599px)');
 /** Installed app: after the exit hint a second Back within this many ms leaves (the hint shows as long). */
 const EXIT_MS = 2500;
+/* The start (0.55): background work (countEvery's first loads, views with load()) waits for the first view's data, at least START_DELAY_MS
+   (a view that loads its data itself), at most START_MAX_MS, then for an idle moment (requestIdleCallback timeout START_IDLE_MS) */
+const START_DELAY_MS = 1500;
+const START_MAX_MS = 5000;
+const START_IDLE_MS = 1000;
+const NEXT_TASK_MS = 0;
 
 /* “Install as app”: only visible when the browser offers beforeinstallprompt; gone after installation and in
    standalone mode. The event often fires before createApp(), so it is captured here at module load. */
@@ -684,6 +690,95 @@ export function createApp(cfg0) {
     return changed;
   }
 
+  /* ---- Views loaded on demand (0.55): ViewDef.load ---- */
+  /** @type {Set<string>} */
+  const loadedViews = new Set();
+  /** @type {Map<string, Promise<void>>} */
+  const viewLoads = new Map();
+  /** A view whose parts are still to load. @param {string | null | undefined} id */
+  const isPending = (id) => { const v = id ? views.get(id) : undefined; return !!(v?.load && !loadedViews.has(v.id)); };
+  /** Load a view's parts once and add them to its definition; then its counter works like any other view's. A failed load can be tried again.
+   * @param {string} id @returns {Promise<void>} */
+  function loadView(id) {
+    const v = views.get(id);
+    if (!v?.load || loadedViews.has(id)) return Promise.resolve();
+    let p = viewLoads.get(id);
+    if (!p) {
+      const load = v.load;
+      p = Promise.resolve().then(() => load()).then((m) => {
+        const def = m && typeof m === 'object' && 'default' in m ? m.default : m;
+        const { id: _id, load: _load, ...parts } = def || {};
+        Object.assign(v, parts);
+        loadedViews.add(id);
+        watchCount(v);
+        if (started) tickCount(v);
+        renderNav();
+      }).catch((e) => { viewLoads.delete(id); throw e; });
+      viewLoads.set(id, p);
+    }
+    return p;
+  }
+  /* The history model follows every route at once, as always; only showing a view still to load waits for its parts (0.55). A later route
+     replaces a waiting one (routeSeq). A subpage still to load waits as a whole: its parent may come from load(). */
+  let routeSeq = 0;
+  /** Run again() once the view's parts are there, unless another route came meanwhile; loading state where nothing is shown yet, the error with
+   * retry if the load fails. @param {string} view @param {() => void} again */
+  function afterLoad(view, again) {
+    const seq = ++routeSeq;
+    if (!cur.view) mount(content, loading());
+    loadView(view).then(() => { if (seq === routeSeq) again(); }, (e) => {
+      console.warn('tarn view load:', e);
+      if (seq === routeSeq) mount(content, errorState({ onRetry: () => afterLoad(view, again) }));
+    });
+  }
+  /** What app.go() returns (0.55): resolved once the view is shown – at once for a loaded view, after its load() for one still to load.
+   * @param {string} view @returns {Promise<void>} */
+  const shown = (view) => (isPending(view) ? loadView(view).then(() => undefined, () => undefined) : Promise.resolve());
+
+  /* ---- The start (0.55): what the first view does not need waits until it has its data ---- */
+  let started = false;
+  /** @param {DataState | null | undefined} s */
+  const settledState = (s) => !s || (!s.loading && (s.data != null || s.error != null));
+  /** Run fn once the first view is up: its source settled – or, without a source (a view that loads its data itself), START_DELAY_MS passed –,
+   * at most START_MAX_MS; then at the next idle moment. @param {() => void} fn */
+  function whenStarted(fn) {
+    let done = false, waited = false, settled = false;
+    /** @type {(() => void) | null} */
+    let off = null;
+    const go = () => {
+      if (done || !(waited && settled)) return;
+      done = true; off?.(); clearTimeout(cap);
+      if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: START_IDLE_MS }); else setTimeout(fn, NEXT_TASK_MS);
+    };
+    const cap = setTimeout(() => { waited = settled = true; go(); }, START_MAX_MS);
+    const s0 = activeSrc;
+    if (s0) waited = true; else setTimeout(() => { waited = true; go(); }, START_DELAY_MS);
+    if (!s0 || settledState(s0.state)) settled = true;
+    else {
+      let sync = true;
+      off = s0.subscribe((s) => { if (settledState(s)) { settled = true; if (!sync) go(); } });
+      sync = false;
+    }
+  }
+  /** The navigation follows the data of a view that is not shown (0.34): new data of its source redraws it. @param {ViewDef} v */
+  function watchCount(v) {
+    const src = v.source;
+    if (!src || ![v.count, v.hidden, v.entries].some((f) => typeof f === 'function')) return;
+    let seen = src.state.data;
+    src.subscribe((s) => { if (s.data === seen) return; seen = s.data; if (cur.view !== v.id) renderNav(); });
+  }
+  /** The first background loads after the start; the navigation is aria-busy until they are done (its counters are being filled in). */
+  /** @type {Promise<unknown>[]} */
+  const firstLoads = [];
+  /** countEvery: the view's source in the background while it is not shown, first now (after the start), then every countEvery ms. @param {ViewDef} v */
+  function tickCount(v) {
+    const src = v.source;
+    if (!src || !(v.countEvery && v.countEvery > 0) || ![v.count, v.hidden, v.entries].some((f) => typeof f === 'function')) return;
+    const tick = () => (viewRunning !== src && !document.hidden ? src.reload() : undefined);
+    firstLoads.push(Promise.resolve(tick()));
+    setInterval(tick, v.countEvery);
+  }
+
   /* ---- Views ---- */
   /** @param {{ id: string } | undefined} [v] */
   function ctx(v = views.get(/** @type {string} */ (cur.view))) {
@@ -962,6 +1057,8 @@ export function createApp(cfg0) {
    * subpage, from a page a link opened), else the top; `dy` the same for the detail it opens (0.40). @param {import('./levels.js').Route} route
    * @param {{ y?: number, dy?: number }} [o] */
   function applyRoute({ view, params }, { y, dy } = {}) {
+    if (isPending(view)) { afterLoad(view, () => applyRoute({ view, params }, { y, dy })); return; }   // 0.55: shown once loaded
+    routeSeq++;
     const open = params.open || null;
     const key = pageKey(view, params);
     const viewChanged = key !== curKey;
@@ -1008,6 +1105,8 @@ export function createApp(cfg0) {
    * 'replace' app.go({ replace }); stack: a detail opened from inside the open detail stacks on it (js/levels.js navStack) */
   function navigate(route, { how = 'link', stack = false } = {}) {
     if (!views.has(route.view)) route = { view: defaultView, params: {} };
+    /* 0.55: a subpage still to load is loaded first – its parent may come from load() and decides the history stack */
+    if (isPending(route.view) && isSub(route.view)) { const r = route; afterLoad(r.view, () => navigate(r, { how, stack })); return; }
     const dropped = model.filter((e) => e.layer != null);   // a route change closes sheets, dialogs and the drawer
     /* the entry shown keeps where it was scrolled to, the page and its open detail (0.40): Back onto it returns there */
     const here = model.filter((e) => e.layer == null).at(-1);
@@ -1077,6 +1176,9 @@ export function createApp(cfg0) {
     const ours = typeof st?.tnp === 'number';
     if (expected && ours) { expected--; phys = st.tnp; if (!expected) sync(); return; }   // our own history.go()
     if (!ours || st.tnp > phys) {
+      /* 0.55: a subpage still to load is loaded first, then this entry is folded in as below (the model and the position change together) */
+      const want0 = readHash(location.hash).view;
+      if (isPending(want0) && isSub(want0)) { afterLoad(want0, onPop); return; }
       /* an entry the browser added (typed URL, location.hash, a link we did not catch) or Forward: folded into the model without a traversal (a
          history.go() here races with the next fragment navigation); entries below it that the model does not need stay as they are */
       phys = ours ? st.tnp : location.hash === model[model.length - 1]?.hash ? phys : phys + 1;   // the same URL again replaces the entry, it adds none
@@ -1133,11 +1235,12 @@ export function createApp(cfg0) {
       // a detail opens only through `open`; an `open` inside params (a copy of an older route) is dropped
       if (params) params = viewParams(params);
       // back 'levels': the history follows the levels (js/levels.js); same view with other params replaces; replace: a subpage takes the top one's place
-      if (levels) { if (!open && view === cur.view && !params) return; navigate({ view, params: { ...params, ...(open ? { open } : {}) } }, { how: replace ? 'replace' : 'link', stack: inDetail }); return; }
+      if (levels) { if (!open && view === cur.view && !params) return shown(view); navigate({ view, params: { ...params, ...(open ? { open } : {}) } }, { how: replace ? 'replace' : 'link', stack: inDetail }); return shown(view); }
       // back 'history': one history entry per call; with open, “Back” only closes the detail and does not stay in the new view
       if (open) { location.hash = hashOf(view, { ...params, open }); pushedOpen = view === cur.view; }
       else if (view !== cur.view) location.hash = hashOf(view, params);
       else if (params) { history.replaceState(history.state, '', hashOf(view, params)); onRoute(); }   // same view, other params: replace
+      return shown(view);
     },
     open(id, { stack } = {}) {
       if (levels) { navigate({ view: /** @type {string} */ (cur.view), params: { ...cur.params, open: id } }, { stack: stack ?? inDetail }); return; }
@@ -1152,6 +1255,8 @@ export function createApp(cfg0) {
     /** The detail another view defines, for a view that shows things it does not own: `detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true })`. link: add "Open in <view>" (the only way to move to the other view). */
     detailOf(viewId, id, { link = false } = {}) {
       const v = views.get(viewId);
+      /* 0.55: a view still to load: loading now, the detail itself once its parts are there */
+      if (v && isPending(viewId)) { loadView(viewId).then(() => api.refresh(), (e) => console.warn('tarn view load:', e)); return { title: v.label, body: loading() }; }
       const d = v?.detail?.(id, /** @type {ViewContext} */ (ctx(v)));
       if (!v || !d) return null;
       return link ? { ...d, body: [d.body, toolbarRow(button(t('shell.openInView', { view: v.label }), { variant: 'ghost', go: 'view', onClick: () => api.go(viewId, { open: id }) }))] } : d;
@@ -1185,20 +1290,24 @@ export function createApp(cfg0) {
     navigate(readHash(location.hash));
   } else if (own) renderNav();   // the board shows the first view with app.show()
   else onRoute();
-  if (cfg.source || cfg.views.some((v) => v.source)) setInterval(() => { if (!activeSrc) return; srcState = activeSrc.state; renderFresh(); renderBanners(); }, 15_000);
+  if (cfg.source || cfg.views.some((v) => v.source || v.load)) setInterval(() => { if (!activeSrc) return; srcState = activeSrc.state; renderFresh(); renderBanners(); }, 15_000);
   /* The navigation from the data of views that are not shown (0.34): a view with its own source and a count, hidden or entries function redraws
      the navigation when that source brings new data (shown, the view's redraw does it); countEvery loads the source in the background while the
-     view is not shown – first right after the start – so that its counter needs no second source and no setCount */
-  for (const v of cfg.views) {
-    const src = v.source;
-    if (!src || ![v.count, v.hidden, v.entries].some((f) => typeof f === 'function')) continue;
-    let seen = src.state.data;
-    src.subscribe((s) => { if (s.data === seen) return; seen = s.data; if (cur.view !== v.id) renderNav(); });
-    if (v.countEvery && v.countEvery > 0) {
-      const tick = () => { if (viewRunning !== src && !document.hidden) src.reload(); };
-      queueMicrotask(tick);
-      setInterval(tick, v.countEvery);
+     view is not shown, so that its counter needs no second source and no setCount. 0.55: the first of those loads and the views with load()
+     wait until the first view has its data (whenStarted) – the start view's requests and scripts come first */
+  for (const v of cfg.views) if (!isPending(v.id)) watchCount(v);
+  const startWork = cfg.views.some((v) => v.load || (v.source && v.countEvery));
+  if (startWork) navEl.setAttribute('aria-busy', 'true');
+  whenStarted(async () => {
+    started = true;
+    for (const v of cfg.views) if (!isPending(v.id)) tickCount(v);
+    for (const v of cfg.views) {
+      if (!isPending(v.id)) continue;
+      try { await loadView(v.id); } catch (e) { console.warn('tarn view load:', e); }
+      await new Promise((res) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(() => res(null), { timeout: START_IDLE_MS }) : setTimeout(res, NEXT_TASK_MS)));
     }
-  }
+    await Promise.allSettled(firstLoads);
+    navEl.removeAttribute('aria-busy');
+  });
   return api;
 }

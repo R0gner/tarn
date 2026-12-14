@@ -340,7 +340,8 @@ const app = createApp({
     { id: 'overview', label: () => t('board.overview'), icon: 'home', render: viewOverview, detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) },
     { id: 'jobs', label: () => t('board.jobs'), icon: 'list', render: viewJobs, detail: jobDetail, count: (ctx) => ({ n: ctx.data?.jobs.filter((j) => j.status === 'bad').length || null, tone: 'bad' }) },
     { id: 'hosts', label: () => t('board.hosts'), icon: 'server', render: viewHosts, count: (ctx) => ({ n: ctx.data?.hosts.filter((x) => x.status === 'bad').length || null, tone: 'bad' }) },
-    { id: 'history', label: () => t('board.history'), icon: 'chart', render: viewHistory, detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) },
+    // loaded on demand (0.55): label and icon are here, the rest comes from load() – in a real board `load: () => import('./views/history.js')`
+    { id: 'history', label: () => t('board.history'), icon: 'chart', load: async () => ({ render: viewHistory, detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) }) },
     { id: 'deploy', label: () => t('board.deploy'), icon: 'rocket', render: viewDeploy },
     // a subpage: not in the navigation; the entry it was opened from stays marked, the toolbar shows Back; a deep link stands on Hosts
     { id: 'host', sub: true, parent: 'hosts', label: () => t('board.host'), title: (ctx) => hostOf(ctx)?.name, render: viewHost, detail: (id, ctx) => ctx.app.detailOf('jobs', id, { link: true }) },

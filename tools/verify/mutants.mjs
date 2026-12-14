@@ -156,7 +156,7 @@ export const MUTANTS = [
     // 0.34 (K7): countEvery does not load the source after the start – the counter waits until the view is opened once
     id: 'count-every-late',
     check: 'overlay', scenarios: ['count-view-source'], sizes: ['desktop'], expect: ['overlay-behaviour', 'overlay-missing'],
-    patch: [{ file: 'js/shell.js', from: '      queueMicrotask(tick);\n', to: '' }],
+    patch: [{ file: 'js/shell.js', from: '    firstLoads.push(Promise.resolve(tick()));\n', to: '' }],
   },
   {
     // 0.34 (K7): the content of a tappable card takes the taps itself – a tap on its chart does nothing

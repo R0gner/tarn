@@ -55,7 +55,7 @@ source.start();
 ```js
 { id, label, group?, icon?, hidden?, count?(ctx), render(ctx) → Node, detail?(id, ctx) → { title, sub?, body? } | null, source?,
   entries?(ctx) → [{ key, label, params?, icon?, count?, active? }], title?(ctx) → string, info?(ctx) → (() => void) | null,
-  sub?: true, parent?: viewId | (ctx) → viewId, search?: false | modeId }
+  sub?: true, parent?: viewId | (ctx) → viewId, search?: false | modeId, load?() → Promise<parts | module> }
 ```
 
 - `sub: true` (0.32) makes the view a [subpage](#subpages): the page of one thing, one level above the page it was opened from; `parent` is the view
@@ -88,8 +88,21 @@ source.start();
   a side effect of `render()`. `app.setCount(id, n, tone)` is only for counters that cannot be derived from data (live events).
 - **A counter from the view's own data** (0.34): `count(ctx)`, `hidden(ctx)` and `entries(ctx)` see the same `ctx.data` as the view's `render` – its own
   `source` merged with the app's – also while another view is shown. `countEvery: 30 * 60_000` loads that source in the background while the view is
-  not shown (first right after the start), so the counter is there before the view was ever opened and stays current; no second source, no
+  not shown (first after the start, see below), so the counter is there before the view was ever opened and stays current; no second source, no
   `setCount`. Without `countEvery` the counter shows what the source last loaded (nothing before the view was shown once).
+- **Views loaded on demand** (0.55): `load: () => import('./views/jobs.js')` (a module whose default export is the rest of the view) or any function
+  returning a promise of those parts. The definition keeps what the navigation and the history need (`id`, `label`, `group`, `icon`, `search`, `sub`; `paths`
+  stay in `createApp`), everything else – `render`, `detail`, `source`, `count`, `countEvery`, `hidden`, `title`, `parent` – may come from `load`.
+  The history follows a route at once as always; the shell shows such a view once its parts are there (`loading()` where nothing is shown yet, an
+  error state with retry if the load fails; a later route replaces a waiting one), a subpage still to load is loaded before the route (its
+  `parent` may come from `load`); `app.detailOf()` of a view still to load shows `loading()` and the detail once it is there. After the start (below) the shell loads
+  every other such view one after another when the page is idle, so its counter comes and a tap on it shows it at once. A board with many views
+  starts with the scripts of the first view only. A view whose entry hides itself (`hidden(ctx)`) can start with `hidden: true` in the definition
+  until its parts are there.
+- **The start** (0.55): what the first view does not need waits until it is up – its source has data or an error; a view without a source (it
+  loads its data itself) 1.5 s; at most 5 s – then an idle moment: the first load of every `countEvery`, then the views with `load`. The first
+  view's requests and scripts are not slowed down by the counters of the others. Until those first loads are done the navigation carries
+  `aria-busy="true"` (its counters are being filled in; verify waits for it before a snapshot).
 - `ctx = { app, view, params, open, data, src }`: `data` is the parsed data of the source, `src` its full [state](data.md#state), `params` the query part of
   the hash, `open` the id of the open detail.
 - `source` is a source only this view needs (its queries do not run while another view is shown). The shell starts it when the view is shown and
@@ -105,7 +118,7 @@ source.start();
 
 | Call | Does |
 |---|---|
-| `app.go(view, { open?, params?, replace? })` | navigates (`#/view?open=id`); another view is one entry more, Back returns (0.40); same view with other `params` replaces the entry; `replace: true` lets the new page take the place of the top one instead of stacking on it (0.38.1 for a [subpage](#subpages): another season of the same series; 0.40 for any view): Back skips the one it replaced |
+| `app.go(view, { open?, params?, replace? })` | navigates (`#/view?open=id`); another view is one entry more, Back returns (0.40); same view with other `params` replaces the entry; `replace: true` lets the new page take the place of the top one instead of stacking on it (0.38.1 for a [subpage](#subpages): another season of the same series; 0.40 for any view): Back skips the one it replaced. Returns a promise (0.55) resolved once the view is shown – after its `load()` for a [view loaded on demand](#views): `await app.go('search-view'); app.search.open()` |
 | `app.back()` | (0.38.1) what the toolbar's Back does: on a subpage the page below as it was left, elsewhere one step back – a form page after Save or Delete |
 | `app.open(id, { stack? })` | opens the detail of `id` in the current view; from inside the open detail it stacks on it (0.40, see [Back](#back)) |
 | `app.closeDetail()` | closes the detail |
