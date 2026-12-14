@@ -3,6 +3,30 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.55.0
+
+Faster start of a board with many views: a view can be loaded on demand, and what the first view does not need waits until it has its data.
+
+### Added
+- **ViewDef `load`:** `load: () => import('./views/x.js')` (or a promise of the view's parts): the definition keeps label, group, icon, search and
+  `sub`, the rest (render, detail, source, count, countEvery, hidden, title, parent) comes from `load` on first need. The history model follows every
+  route at once as before; the shell shows such a view once its parts are there (`loading()` meanwhile where nothing is shown yet,
+  `errorState({ onRetry })` if the load fails, a later route replaces a waiting one; a subpage still to load is loaded before its route),
+  `app.detailOf()` of a view still to load answers with `loading()` and redraws once it is there, and after the start the shell loads every
+  other such view one after another at idle moments. A board measured with 15 views: the start needs the scripts of one view instead of all of them.
+- **`app.go()` returns a promise** resolved once the view is shown (at once for a loaded view, after `load()` otherwise): code that acts on the new
+  view – opens its search, a sheet – awaits it.
+- Example board: the view History is loaded on demand (`load`), so verify walks that path on every run.
+
+### Changed
+- **The start:** the first background load of `countEvery` (before: right after createApp) and the loading of views with `load` wait until the
+  first view is up – its source has data or an error, a view without a source 1.5 s, at most 5 s – and then for an idle moment
+  (`requestIdleCallback`); the navigation is `aria-busy` until those first loads are done. Up to now a board with many counters sent all their requests at once with the first view's, and a slow server answered the
+  first view last. docs/shell.md “Views”.
+
+### Checks
+- Mutant count-every-late follows the code (the first background load is now in `tickCount`).
+
 ## 0.54.0
 
 A compact stat tile: label and value on one line, so a tile with a usage bar and its legend needs about half the height; the legend of a usage bar can
