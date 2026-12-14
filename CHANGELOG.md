@@ -3,6 +3,25 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.56.0
+
+Faster tables on phones, and the free part of a usage bar has a colour of its own.
+
+### Changed
+- **Tables on narrow screens:** a table starts directly as a list instead of laying out the wide table first; a row holds only the cells of the
+  active mode (no hidden wide cells, no duplicated tags, metrics or sub lines). Metric widths and the wide/narrow decision of the table head are
+  measured on a hidden probe instead of restyling every row; on narrow containers after the first paint, widths from the `ResizeObserver` entry.
+  Focus survives a mode change. About a third fewer DOM nodes and roughly 35–50 % less time to a painted table with 70–90 rows on a throttled phone.
+- **Shell:** the pull-to-refresh head waits for the first table fit; the full timestamp label is set after the first paint.
+- **Tile grid:** reads its width from the `ResizeObserver` entry instead of forcing a layout before writing the spans.
+- **Formatting:** numbers, bytes, relative times and the collator no longer resolve the time zone; date formatters take the browser zone without
+  resolving its name unless `setTimeZone()` set one (new `timeZoneSetting()`). `fmtAgo` says “now” from the catalog (`common.now`, en/de/es/fr).
+
+### Added
+- **`--tn-usage-rest`:** a distinct colour for the free rest of a usage bar (light and dark), outside the segment palette. The legend swatch uses it
+  in full, the empty track as a light tint. Contrast checked in `tests/contrast.test.mjs` (≥ 6:1 on cards, clear distance to `graphite`).
+  found by: board
+
 ## 0.55.1
 
 A detail in place follows the data of the view that owns it.

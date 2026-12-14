@@ -2,7 +2,7 @@
 // tarn · pure formatting and sorting functions (no DOM, testable with node --test).
 // Everything runs through Intl with the active locale and time zone from i18n.js (setLocale / setTimeZone);
 // without a call the locale is English and the time zone the browser's.
-import { getLocale, getTimeZone, baseLang, t } from './i18n.js';
+import { getLocale, timeZoneSetting, baseLang, t } from './i18n.js';
 
 const cache = new Map();
 /**
@@ -14,13 +14,19 @@ const cache = new Map();
  * @returns {T}
  */
 function fmt(kind, make, opts) {
-  const k = `${kind}|${getLocale()}|${getTimeZone()}|${opts}`;
+  /* Only date formatters depend on the time zone; numbers, bytes, relative times and the collator do not ask for it (resolving the browser's
+     zone builds an Intl.DateTimeFormat – a visible cost on the first formatted cell of a table). */
+  const zone = kind === 'tn' || kind.startsWith('d') ? (timeZoneSetting() || '') : '';
+  const k = `${kind}|${getLocale()}|${zone}|${opts}`;
   let f = cache.get(k);
   if (!f) { f = make(); cache.set(k, f); }
   return f;
 }
 const numFmt = (digits, min = 0) => fmt('n', () => new Intl.NumberFormat(getLocale(), { minimumFractionDigits: Math.min(min, digits), maximumFractionDigits: digits }), `${digits}/${min}`);
-const dtf = (kind, o) => fmt(`d${kind}`, () => new Intl.DateTimeFormat(getLocale(), { timeZone: getTimeZone(), ...o }), kind);
+/** Explicit time zone option only when setTimeZone() set one: a formatter without it takes the browser zone without resolving its name (the
+ *  resolvedOptions() call builds a throwaway DateTimeFormat, which is costly on the first formatted date). */
+const zoneOption = () => { const z = timeZoneSetting(); return z ? { timeZone: z } : {}; };
+const dtf = (kind, o) => fmt(`d${kind}`, () => new Intl.DateTimeFormat(getLocale(), { ...zoneOption(), ...o }), kind);
 
 /**
  * 12345.678 → "12,345.68" (en) / "12.345,68" (de); at most `digits` decimals, at least `min` (amounts: fmtNum(9.9, 2, 2) → "9.90"). null → "–"
@@ -114,16 +120,17 @@ export function fmtDuration(sec) {
  */
 export function fmtAgo(sec) {
   if (sec == null || Number.isNaN(sec)) return '–';
-  const rtf = fmt('r', () => new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto', style: 'short' }), '');
   const a = Math.abs(sec), sign = sec < 0 ? 1 : -1;
-  if (a < 45) return rtf.format(0, 'second');
+  /* freshly loaded data says “now”: the catalog word avoids building an Intl.RelativeTimeFormat for it (it cost more than the first table cell) */
+  if (a < 45) return t('common.now');
+  const rtf = fmt('r', () => new Intl.RelativeTimeFormat(getLocale(), { numeric: 'auto', style: 'short' }), '');
   if (a < 3600) return rtf.format(sign * Math.max(1, Math.round(a / 60)), 'minute');
   if (a < 86400) return rtf.format(sign * Math.floor(a / 3600), 'hour');
   return rtf.format(sign * Math.floor(a / 86400), 'day');
 }
 
 const toDate = (t) => (t instanceof Date ? t : new Date(t));
-const dayKey = (v) => fmt('tn', () => new Intl.DateTimeFormat('en-CA', { timeZone: getTimeZone(), year: 'numeric', month: '2-digit', day: '2-digit' }), '').format(toDate(v));
+const dayKey = (v) => fmt('tn', () => new Intl.DateTimeFormat('en-CA', { ...zoneOption(), year: 'numeric', month: '2-digit', day: '2-digit' }), '').format(toDate(v));
 /**
  * Time of day: "07:15" (de) / "7:15 AM" (en)
  * @param {number | Date | null | undefined} t epoch milliseconds or Date

@@ -23,7 +23,7 @@ follows `prefers-color-scheme`; manual: `<html data-theme="light|dark">`).
 
 | Group | Tokens |
 |---|---|
-| Surfaces | `--tn-bg`, `--tn-bg-sunken`, `--tn-card`, `--tn-card-2` (zebra, input fields), `--tn-popover`, `--tn-border`, `--tn-sep`, `--tn-hover`, `--tn-press`, `--tn-selected`, `--tn-indicator`, `--tn-scrim`, `--tn-skeleton`; over photos `--tn-media-veil`, `--tn-media-veil-hover`, `--tn-text-on-media` (a fixed dark veil; the image viewer itself uses its own background since 0.9.0) |
+| Surfaces | `--tn-bg`, `--tn-bg-sunken`, `--tn-card`, `--tn-card-2` (zebra, input fields), `--tn-popover`, `--tn-border`, `--tn-sep`, `--tn-hover`, `--tn-press`, `--tn-selected`, `--tn-indicator`, `--tn-scrim`, `--tn-skeleton`, `--tn-usage-rest` (the free track of a usage bar: its own stronger colour, ≥ 3:1 on the card in both themes); over photos `--tn-media-veil`, `--tn-media-veil-hover`, `--tn-text-on-media` (a fixed dark veil; the image viewer itself uses its own background since 0.9.0) |
 | Text | `--tn-text`, `--tn-text-2`, `--tn-text-3`, `--tn-text-3-tint` (on tinted surfaces), `--tn-placeholder`, `--tn-text-on-accent` |
 | Accents (chart and tile colours) | `--tn-blue`, `--tn-purple`, `--tn-pink`, `--tn-orange`, `--tn-green`, `--tn-graphite`; `--tn-accent` (blue) |
 | Category colours (0.19) | twelve hues in the order of `CATEGORY_COLORS`: `blue orange purple green red teal pink yellow cyan lime brown magenta` – the five accents plus `--tn-red`, `--tn-teal`, `--tn-yellow`, `--tn-cyan`, `--tn-lime`, `--tn-brown`, `--tn-magenta`; each also as text `--tn-<name>-text` (≥ 4.5:1 on its 15 % surface) |

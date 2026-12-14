@@ -1,6 +1,6 @@
 // @ts-check
 // tarn · chart math without DOM (testable with node --test): scales, ticks, stacks, conflicts.
-import { getTimeZone } from '../i18n.js';
+import { timeZoneSetting } from '../i18n.js';
 import { fmtTime, fmtDay } from '../format.js';
 
 /** @typedef {number[]} Pair Two numbers [from, to]. */
@@ -81,7 +81,15 @@ const AXIS_STEPS = [60e3, 2 * 60e3, ...TIME_STEPS, 14 * D, 28 * D];
 
 /** Offset of the active time zone (ms) at a point in time – for ticks on local full hours/days. */
 const offFmts = new Map();
-const offFmt = () => { const z = getTimeZone(); let f = offFmts.get(z); if (!f) { f = new Intl.DateTimeFormat('en-US', { timeZone: z, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' }); offFmts.set(z, f); } return f; };
+const offFmt = () => {
+  const z = timeZoneSetting() || '';
+  let f = offFmts.get(z);
+  if (!f) {
+    f = new Intl.DateTimeFormat('en-US', { ...(z ? { timeZone: z } : {}), hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+    offFmts.set(z, f);
+  }
+  return f;
+};
 /**
  * @param {number} ms
  * @returns {number}

@@ -77,30 +77,62 @@ export function table(opts) {
   let order = null;
   let resort = true;
 
-  const wrap = h('div', { class: cls('tn-table-wrap', opts.onRow && 'tn-table-click', opts.onRow && opts.go === 'view' && 'is-go-view', opts.status && opts.statusWide === false && 'tn-status-list', metrics.length && 'has-metrics', tagCols.length && 'has-tags', hasAction && 'has-action') });
   const LIST_BELOW = 600; // container width (px) below which the list always appears
-  let list = false, natural = 0;
+  /* Start as a list (the narrow default): the first layout then costs a phone no wide table pass before the measured fit turns it into one. */
+  let list = true, natural = 0;
+  const wrap = h('div', { class: cls('tn-table-wrap', opts.onRow && 'tn-table-click', opts.onRow && opts.go === 'view' && 'is-go-view', opts.status && opts.statusWide === false && 'tn-status-list', metrics.length && 'has-metrics', tagCols.length && 'has-tags', hasAction && 'has-action') });
+  /** The shell can skip measuring the sticky head while the first fit has not run yet (no layout before the table has its mode and metric tracks). */
+  /** @type {any} */ (wrap).tnFitPending = true;
   /** @param {boolean} on */
-  function setList(on) { list = on; wrap.classList.toggle('is-list', on); }
-  /** @type {boolean | null} */ let announced = null;
+  function setList(on) {
+    if (list === on) return;
+    list = on; wrap.classList.toggle('is-list', on);
+    /* Only the cells of the active mode are in the row (a phone list no longer carries hidden wide cells and duplicate chips, metrics and sub lines):
+       switching between table and list draws the drawn rows for the other shape. */
+    if (tbody && rows.length) {
+      const focused = document.activeElement instanceof HTMLElement && tbody.contains(document.activeElement) ? document.activeElement.dataset.key ?? null : null;
+      metW = new WeakMap(); labelW = metrics.map(() => 0); inner = 0;
+      tbody.replaceChildren(); drawn = 0; drawMore();
+      const again = focused != null ? [...tbody.children].find((tr) => tr instanceof HTMLElement && tr.dataset.key === focused) : null;
+      if (again instanceof HTMLElement) again.focus({ preventScroll: true });
+    }
+  }
+  /** @type {boolean | null} */ let announced = list;
+  /** @type {number} */ let firstFitRaf = 0;
   /** Tell a tableHead (or the board) when the table turned into a list or back – once per change, not for the measuring in between. */
   function announce() {
     if (announced === list) return;
     announced = list;
     wrap.dispatchEvent(new CustomEvent('tn-table-mode', { bubbles: true, detail: { list } }));
   }
-  /** Table or list depending on width. Measure before painting (ResizeObserver runs before paint). */
-  function fit() {
-    const w = wrap.clientWidth;
+  /** Table or list depending on width. Measure before painting (ResizeObserver runs before paint).
+   * @param {number} [width] the container width from the ResizeObserver (no layout read before the fit) */
+  function fit(width) {
+    const w = width ?? wrap.clientWidth;
     const t = /** @type {HTMLElement | null} */ (wrap.querySelector(':scope > table'));
     if (!w || !t) return;
+    /** First fit done: tell the shell that the table no longer waits for its layout before measuring the sticky head. */
+    const fitted = () => {
+      if (!/** @type {any} */ (wrap).tnFitPending) return;
+      /** @type {any} */ (wrap).tnFitPending = false;
+      wrap.dispatchEvent(new CustomEvent('tn-table-fit', { bubbles: true }));
+    };
     if (list) {
-      if (w < LIST_BELOW || w < natural) { fitMetrics(); return; }   // still a list, but its width changed (e.g. an inspector opened): the grid again
+      if (w < LIST_BELOW || w < natural) {
+        /* First phone fit: let the rows paint with the default grid and measure the metric tracks right after that paint (out of the render
+           path). The shell's sticky-head measurement waits for the fitted event, so neither forces a layout in this frame. */
+        if (/** @type {any} */ (wrap).tnFitPending && metrics.length) {
+          if (!firstFitRaf) firstFitRaf = requestAnimationFrame(() => { firstFitRaf = 0; fitMetrics(); fitted(); });
+          return;
+        }
+        fitMetrics(); fitted(); return;   // still a list, but its width changed (e.g. an inspector opened): the grid again
+      }
       setList(false);
     }
     if (w < LIST_BELOW || t.offsetWidth > w + 0.5) { natural = t.offsetWidth; setList(true); }
     fitMetrics();
     announce();
+    fitted();
   }
   /** Measured widths per metrics cell (0.35): a live update that replaces a few rows measures only those, the kept rows keep their figures.
    * Cleared when the width changes (fit from the ResizeObserver: density, font, an inspector) – a full draw makes new cells anyway. */
@@ -110,28 +142,38 @@ export function table(opts) {
   let inner = 0;
   /** One column template for the measurement grid of the whole list (--tn-met-tracks on the wrap): the same measurement at the same x in every row. */
   function fitMetrics() {
-    if (!list || !metrics.length) return;
+    if (!list || !metrics.length || !wrap.isConnected) return;
     const cells = /** @type {HTMLElement[]} */ ([...wrap.querySelectorAll('td.tn-td-metrics')]);
     if (!cells.length) return;
     const todo = cells.filter((td) => !metW.has(td));
     if (todo.length) {
-      /** @param {HTMLElement} td @param {(i: number, k: HTMLElement | undefined, v: HTMLElement | undefined, lv: HTMLElement) => void} fn */
-      const each = (td, fn) => [...td.children].forEach((lv, i) => {
-        const [k, v] = /** @type {HTMLElement[]} */ ([...lv.children]);
-        if (i < metrics.length) fn(i, k, v, /** @type {HTMLElement} */ (lv));
-      });
       const got = todo.map(() => ({ values: metrics.map(() => /** @type {number | null} */ (null)), blanks: metrics.map(() => 0), pieces: metrics.map(() => 0) }));
-      /* the measuring classes go on the cells being measured only: on the wrap they made every row lay out again (0.35) */
-      todo.forEach((td) => td.classList.add('tn-met-measure'));
-      todo.forEach((td, j) => each(td, (i, k, v, lv) => {
-        labelW[i] = Math.max(labelW[i], k?.scrollWidth || 0);
-        if (isBlankValue(v?.textContent)) got[j].blanks[i] = v?.scrollWidth || 0;   // “–”: not the width of a real value
-        else got[j].values[i] = v?.scrollWidth || 0;
-        inner ||= parseFloat(getComputedStyle(lv).columnGap) || 0;
+      /* Measure clones in one hidden probe (two small layout passes) instead of changing classes on every metric cell of the whole list
+         (three layouts of every row). The probe carries the same metric line, label and value classes. */
+      const probe = h('div', { class: 'tn-met-probe tn-met-measure', 'aria-hidden': 'true' });
+      /** @type {{ j: number, i: number, k: HTMLElement, v: HTMLElement, lv: HTMLElement, text: string | null }[]} */
+      const items = [];
+      todo.forEach((td, j) => [...td.children].forEach((lv, i) => {
+        if (i >= metrics.length) return;
+        const [k, v] = /** @type {HTMLElement[]} */ ([...lv.children]);
+        const ck = /** @type {HTMLElement} */ (k.cloneNode(true)), cv = /** @type {HTMLElement} */ (v.cloneNode(true));
+        const row = /** @type {HTMLElement} */ (h('span', { class: 'tn-lv' }, ck, cv));
+        probe.append(row);
+        items.push({ j, i, k: ck, v: cv, lv: row, text: v.textContent });
       }));
-      todo.forEach((td) => td.classList.replace('tn-met-measure', 'tn-met-measure-min'));
-      todo.forEach((td, j) => each(td, (i, _k, v) => { got[j].pieces[i] = v?.offsetWidth || 0; }));
-      todo.forEach((td) => td.classList.remove('tn-met-measure-min'));
+      if (items.length) {
+        wrap.append(probe);
+        for (const it of items) {
+          labelW[it.i] = Math.max(labelW[it.i], it.k.scrollWidth || 0);
+          const w = it.v.scrollWidth || 0;
+          if (isBlankValue(it.text)) got[it.j].blanks[it.i] = w;   // “–”: not the width of a real value
+          else got[it.j].values[it.i] = w;
+        }
+        inner ||= parseFloat(getComputedStyle(items[0].lv).columnGap) || 0;
+        probe.className = 'tn-met-probe tn-met-measure-min';
+        for (const it of items) got[it.j].pieces[it.i] = it.v.offsetWidth || 0;
+        probe.remove();
+      }
       todo.forEach((td, j) => metW.set(td, got[j]));
     }
     const all = cells.map((td) => /** @type {{ values: (number | null)[], blanks: number[], pieces: number[] }} */ (metW.get(td)));
@@ -142,8 +184,9 @@ export function table(opts) {
     if (wrap.style.getPropertyValue('--tn-met-tracks') !== tpl) wrap.style.setProperty('--tn-met-tracks', tpl);
     if (wrap.dataset.metCols !== String(n)) wrap.dataset.metCols = String(n);
   }
-  /** A width change: measure every cell again (density, font or the room may have changed). */
-  function refit() { metW = new WeakMap(); labelW = metrics.map(() => 0); inner = 0; fit(); }
+  /** A width change: measure every cell again (density, font or the room may have changed).
+   * @param {ResizeObserverEntry[]} [entries] */
+  function refit(entries) { metW = new WeakMap(); labelW = metrics.map(() => 0); inner = 0; fit(entries && entries[0] ? entries[0].contentRect.width : undefined); }
   /* the observer watches a ruler, not the wrap: turning into a list changes the wrap's height inside the callback – on a phone at the
      first draw of a table that already has rows – and that was a ResizeObserver loop (dom.js widthRuler) */
   const ruler = widthRuler();
@@ -216,33 +259,47 @@ export function table(opts) {
     const st0 = opts.status?.(r);
     /* a state with the board's own name (0.37): the dot says “Running”, not the kit's general “OK” */
     const st = st0 && typeof st0 === 'object' ? st0.tone : st0, stName = st0 && typeof st0 === 'object' ? st0.label : undefined;
-    const subs = cols.filter((c) => c.mobile === 'sub').map((c) => [c, cell(c, r)]).filter(([, x]) => x != null && x !== '')
-      .map(([c, x]) => (listLabelled(c, 'sub') ? labelled(c, r, x) : x));
-    const tagCells = tagCols.map((c) => cell(c, r)).filter((x) => x != null && x !== '');
-    /* whenSorted (0.22): the sorted value the row would not show otherwise – at the end of the chips line (right-aligned, no extra line while it fits),
-       without a chips line first in the sub line */
-    const by = sortedShown(all, sort);
-    if (by) { const v = labelled(by, r, cell(by, r)); v.classList.add('tn-lv-sorted'); if (tagCols.length) tagCells.push(v); else subs.unshift(v); }
     const onRow = opts.onRow;
     /* the row a tap opens: looked up when tapped, so a live update that keeps this element (same content, 0.35) hands over the fresh row */
     const cur = (/** @type {EventTarget | null} */ el) => (el && rowOf.get(/** @type {Element} */ (el))) ?? r;
+    /** @type {HTMLElement[]} */
+    const cells = [];
+    if (opts.status) cells.push(h('td', { class: 'tn-td-status', 'data-m': 'status' }, statusDot(st || 'unknown', stName ? { title: stName } : undefined)));
+    if (list) {
+      for (const c of cols) {
+        if (c.mobile !== 'title' && c.mobile !== 'value' && c.mobile !== 'action') continue;
+        const content = c.mobile === 'title' && suffixCols.length ? [cell(c, r), ...suffixCols.map((x) => suffixOf(x, r))] : cell(c, r);
+        cells.push(h('td', {
+          class: cls(c.align === 'right' && 'tn-right', c.mono && 'tn-mono', c.wrap && 'tn-wrap', c.mobile === 'title' && 'tn-td-title'), 'data-m': c.mobile,
+        }, c.mobile === 'value' && listLabelled(c, 'value') ? [h('span', { class: 'tn-lv-k tn-list-only' }, listName(c), ' '), content] : content));
+      }
+      const subs = cols.filter((c) => c.mobile === 'sub').map((c) => [c, cell(c, r)]).filter(([, x]) => x != null && x !== '')
+        .map(([c, x]) => (listLabelled(c, 'sub') ? labelled(c, r, x) : x));
+      const tagCells = tagCols.map((c) => cell(c, r)).filter((x) => x != null && x !== '');
+      /* whenSorted (0.22): the sorted value the row would not show otherwise – at the end of the chips line (right-aligned, no extra line while it fits),
+         without a chips line first in the sub line */
+      const by = sortedShown(all, sort);
+      if (by) { const v = labelled(by, r, cell(by, r)); v.classList.add('tn-lv-sorted'); if (tagCols.length) tagCells.push(v); else subs.unshift(v); }
+      if (metrics.length) cells.push(h('td', { class: 'tn-td-metrics', 'data-m': 'metrics', 'aria-hidden': 'true' }, metrics.map((c) => metricCell(c, r))));
+      if (tagCols.length) cells.push(h('td', { class: 'tn-td-tags', 'data-m': 'tagline', 'aria-hidden': 'true' }, tagCells));
+      const subline = subs.flatMap((x, i) => (i ? [h('span', { class: 'tn-sep-dot' }, ' · '), x] : [x]));
+      if (subline.length) cells.push(h('td', { class: 'tn-td-m', 'data-m': 'subline', 'aria-hidden': 'true' }, subline));
+      if (onRow) cells.push(h('td', { class: 'tn-td-go', 'aria-hidden': 'true' }, icon(GO_ICONS[goOf(opts.go)])));
+    } else {
+      for (const c of wideCols) {
+        const content = c.mobile === 'title' && suffixCols.length ? [cell(c, r), ...suffixCols.map((x) => suffixOf(x, r))] : cell(c, r);
+        cells.push(h('td', {
+          class: cls(c.align === 'right' && 'tn-right', c.mono && 'tn-mono', c.wrap && 'tn-wrap', c.mobile === 'title' && 'tn-td-title'), 'data-m': c.mobile,
+        }, content));
+      }
+      if (onRow) cells.push(h('td', { class: 'tn-td-go', 'aria-hidden': 'true' }, icon(GO_ICONS[goOf(opts.go)])));
+    }
     const tr = h('tr', {
       class: cls(k != null && k === selected && 'is-selected'),
       tabindex: opts.onRow ? '0' : null, 'data-key': k ?? null, 'data-go': opts.onRow ? goOf(opts.go) : null,
       onclick: onRow ? (/** @type {MouseEvent} */ e) => { if (opensRow(/** @type {any} */ (e.target), e.currentTarget, /** @type {any[]} */ (e.composedPath()))) onRow(cur(e.currentTarget)); } : null,
       onkeydown: onRow ? (/** @type {KeyboardEvent} */ e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onRow(cur(e.currentTarget)); } } : null,
-    },
-    opts.status && h('td', { class: 'tn-td-status', 'data-m': 'status' }, statusDot(st || 'unknown', stName ? { title: stName } : undefined)),
-    wideCols.map((c) => {
-      const content = c.mobile === 'title' && suffixCols.length ? [cell(c, r), ...suffixCols.map((x) => suffixOf(x, r))] : cell(c, r);
-      return h('td', {
-        class: cls(c.align === 'right' && 'tn-right', c.mono && 'tn-mono', c.wrap && 'tn-wrap', c.mobile === 'title' && 'tn-td-title'), 'data-m': c.mobile,
-      }, c.mobile === 'value' && listLabelled(c, 'value') ? [h('span', { class: 'tn-lv-k tn-list-only' }, listName(c), ' '), content] : content);
-    }),
-    metrics.length ? h('td', { class: 'tn-td-metrics', 'data-m': 'metrics', 'aria-hidden': 'true' }, metrics.map((c) => metricCell(c, r))) : null,
-    tagCols.length ? h('td', { class: 'tn-td-tags', 'data-m': 'tagline', 'aria-hidden': 'true' }, tagCells) : null,
-    h('td', { class: 'tn-td-m', 'data-m': 'subline', 'aria-hidden': 'true' }, subs.flatMap((x, i) => (i ? [h('span', { class: 'tn-sep-dot' }, ' · '), x] : [x]))),
-    opts.onRow && h('td', { class: 'tn-td-go', 'aria-hidden': 'true' }, icon(GO_ICONS[goOf(opts.go)])));
+    }, cells);
     rowOf.set(tr, r);
     return tr;
   }
@@ -299,7 +356,13 @@ export function table(opts) {
     resort = false;
     order = shown.map(key);
     drawn = 0;
-    if (!shown.length) { io?.disconnect(); io = null; wrap.replaceChildren(ruler, empty({ title: opts.empty || t('common.noEntries'), compact: true })); return; }
+    if (!shown.length) {
+      io?.disconnect(); io = null; wrap.classList.remove('is-list');
+      wrap.replaceChildren(ruler, empty({ title: opts.empty || t('common.noEntries'), compact: true }));
+      if (wrap.isConnected && /** @type {any} */ (wrap).tnFitPending) { /** @type {any} */ (wrap).tnFitPending = false; wrap.dispatchEvent(new CustomEvent('tn-table-fit', { bubbles: true })); }
+      return;
+    }
+    if (list) wrap.classList.add('is-list'); else wrap.classList.remove('is-list');
     tbody = h('tbody');
     more = h('div', { class: 'tn-table-more', hidden: true },
       h('span', { class: 'tn-table-more-n' }),
@@ -310,7 +373,7 @@ export function table(opts) {
       tbody), more);
     drawMore();
     watchMore();
-    natural = 0; setList(false); fit();
+    natural = 0; fit();
   }
   const tableEl = Object.assign(wrap, {
     /** @param {{ rows?: any[], selected?: string | number | null, resort?: boolean }} [o] */

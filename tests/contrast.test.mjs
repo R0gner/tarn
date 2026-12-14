@@ -111,6 +111,21 @@ test('sidebar counters: every status tone has an opaque surface in the nav item 
   }
 });
 
+test('usageBar rest: the free track colour is ≥ 3:1 on the card and page in light and dark and distinct from the graphite series', () => {
+  const rest = pair('usage-rest');
+  const graph = pair('graphite');
+  for (const th of ['light', 'dark']) {
+    assert.ok(ratio(rgb(rest[th]), SURF[th].card) >= 3, 'usage-rest on card ' + th + ' ' + ratio(rgb(rest[th]), SURF[th].card).toFixed(2));
+    assert.ok(ratio(rgb(rest[th]), SURF[th].page) >= 3, 'usage-rest on page ' + th + ' ' + ratio(rgb(rest[th]), SURF[th].page).toFixed(2));
+    const a = rest[th], b = graph[th];
+    const d = Math.hypot(a[0] - b[0], a[1] * Math.cos(a[2] * Math.PI / 180) - b[1] * Math.cos(b[2] * Math.PI / 180), a[1] * Math.sin(a[2] * Math.PI / 180) - b[1] * Math.sin(b[2] * Math.PI / 180));
+    assert.ok(d >= 0.06, 'usage-rest differs from graphite ' + th + ' ' + d.toFixed(3));
+  }
+  const css = fs.readFileSync(new URL('../css/charts.css', import.meta.url), 'utf8');
+  assert.match(css, /\.tn-tip-sw\.tn-usage-rest-sw \{ background: var\(--tn-usage-rest\); \}/, 'legend swatch takes the free track token');
+  assert.match(css, /\.tn-usage-multi \{[^}]*background: color-mix\(in oklch, var\(--tn-usage-rest\) 16%, transparent\)/, 'empty track carries a faint tint of the same colour');
+});
+
 test('mouse: every segmented button (normal and small) has an invisible hit area of 24 px (guideline rule 17)', () => {
   const css = fs.readFileSync(new URL('../css/core.css', import.meta.url), 'utf8');
   const m = /@media not \(pointer: coarse\) \{\s*\.tn-seg-btn::before \{[^}]*height: max\(100%, var\(--tn-sz-24\)\)/.exec(css);

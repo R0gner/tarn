@@ -62,8 +62,8 @@
 .tn-usage .tn-legend-item { max-width: 100%; min-width: 0; }
 .tn-usage .tn-legend-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tn-usage .tn-legend-val { flex: none; }
-.tn-usage-multi { display: flex; gap: var(--tn-sp-1); }
-.tn-usage-rest-sw { background: var(--tn-skeleton); border: 1px solid var(--tn-border); box-sizing: border-box; }   /* the free track */
+.tn-usage-multi { display: flex; gap: var(--tn-sp-1); background: color-mix(in oklch, var(--tn-usage-rest) 16%, transparent); }
+.tn-tip-sw.tn-usage-rest-sw { background: var(--tn-usage-rest); }   /* the free track: its own stronger colour, matching the faint tint of the empty track */
 .tn-usage-seg { height: 100%; background: var(--c); }
 
 /* ============ Menu (tooltip: css/core.css) ============ */

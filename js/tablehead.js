@@ -129,8 +129,24 @@ export function tableHead(opts) {
      or type size change (the ruler), the wide line, the search line, the chips – not from an observer of the head itself (see the ruler) */
   let headH = -1;
   const setHeight = () => { const p = el.parentElement, hh = el.offsetHeight; if (p && hh !== headH) { headH = hh; p.style.setProperty('--tn-thead-h', `${hh}px`); } };
-  if (typeof ResizeObserver === 'function') new ResizeObserver(() => { fit(); fitSort(); setHeight(); }).observe(ruler);
-  if (wantWide) document.fonts?.ready.then(() => fit(true));
+  /* In a narrow container (the phone list; same boundary as table.js) the first wide/narrow decision waits one frame: its measurement needs a
+     full layout, and the content below should get its first paint first. The narrow line is already the default there, so nothing visibly moves;
+     a wide container measures before the first paint as before. */
+  const NARROW_BELOW = 600;
+  let measured = false, pendingW = 0, firstRaf = 0;
+  if (typeof ResizeObserver === 'function') {
+    new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width || 0;
+      if (!measured && w < NARROW_BELOW) {
+        pendingW = w;
+        if (!firstRaf) firstRaf = requestAnimationFrame(() => { firstRaf = 0; measured = true; fit(false, pendingW); fitSort(); setHeight(); });
+        return;
+      }
+      measured = true;
+      fit(false, w); fitSort(); setHeight();
+    }).observe(ruler);
+  } else measured = true;
+  if (wantWide) document.fonts?.ready.then(() => { if (measured) fit(true); });
 
   let wide = false, lastW = -1;
   /** Put the parts of the line in the order of the wide or the narrow head (the reading and tab order follow it). The focus stays where it is.
@@ -148,26 +164,26 @@ export function tableHead(opts) {
     el.classList.toggle('is-wide', on);
     if (had instanceof HTMLElement && had !== document.activeElement && el.contains(had)) had.focus({ preventScroll: true });
   }
-  /** The width the wide line needs at least: its parts without the values of active filters, the count at its smallest. */
-  function need() {
-    const was = wide;
-    if (!was) arrange(true);
-    el.classList.add('is-measure');
-    const cs = getComputedStyle(row);
-    const parts = [...row.children].filter((k) => k instanceof HTMLElement && !k.hidden && getComputedStyle(k).display !== 'none');
-    const n = headNeed(parts.map((k) => k.getBoundingClientRect().width), parseFloat(cs.columnGap) || 0, (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0));
-    el.classList.remove('is-measure');
-    if (!was) arrange(false);
-    return n;
-  }
   /** Wide or narrow, by the measured width; only a width change (or the fonts) can change it, never a choice in the head.
-   * @param {boolean} [force] */
-  function fit(force) {
+   * @param {boolean} [force] @param {number} [width] from the ResizeObserver (no layout read before the measurement) */
+  function fit(force, width) {
     if (!wantWide) { paintSort(); return; }
-    const w = el.clientWidth;
+    const w = width ?? el.clientWidth;
     if (!w || (w === lastW && !force)) return;
     lastW = w;
-    const on = w >= need();
+    /* Measure the wide line in a hidden probe (same structure, classes and density, taken out of the flow): the real head keeps its current
+       arrangement, so a narrow phone does not lay out the page in the wide shape and back just to decide. */
+    const tail = h('div', { class: 'tn-thead-tail' }, ...[sorts ? sortBtn : null, layoutSeg, text].filter((x) => x != null).map((x) => /** @type {HTMLElement} */ (x).cloneNode(true)));
+    const parts = [field ? field.cloneNode(true) : searchBtn?.cloneNode(true), fbtns ? fbtns.cloneNode(true) : filterBtn?.cloneNode(true), tail].filter((x) => x != null);
+    const probe = h('div', { class: 'tn-thead is-wide is-measure tn-thead-probe', 'aria-hidden': 'true' }, h('div', { class: 'tn-thead-row' }, parts));
+    const host = el.parentElement || document.body;
+    host.append(probe);
+    const prow = /** @type {HTMLElement} */ (probe.firstElementChild);
+    const cs = getComputedStyle(prow);
+    const kids = [...prow.children].filter((k) => k instanceof HTMLElement && !k.hidden && getComputedStyle(k).display !== 'none');
+    const n = headNeed(kids.map((k) => k.getBoundingClientRect().width), parseFloat(cs.columnGap) || 0, (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0));
+    probe.remove();
+    const on = w >= n;
     if (on !== wide) {
       wide = on;
       fbtns?.close();

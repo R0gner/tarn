@@ -76,7 +76,7 @@ export function toast(text, { tone = 'info', action, duration = 4000 } = {}) {
 /** Default segment colours when a segment brings none (same order as the bar). */
 const SEG_COLORS = ['blue', 'purple', 'orange', 'green', 'pink'];
 
-/** One legend entry for the free track: neutral swatch, label, value (true minus for a negative rest) and, with a tone, its status text. */
+/** One legend entry for the free track: swatch in the free colour, label, value (true minus for a negative rest) and, with a tone, its status text. */
 function restEntry(/** @type {UsageRest} */ rest, /** @type {number} */ value, /** @type {(n: number) => string} */ format) {
   const shown = value < 0 ? `\u2212${format(Math.abs(value))}` : format(value);
   return h('span', { class: 'tn-legend-item tn-legend-rest' },

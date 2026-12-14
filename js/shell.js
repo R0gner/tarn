@@ -489,6 +489,7 @@ export function createApp(cfg0) {
   }
 
   /* ---- Data status ---- */
+  let freshAriaId = 0;
   function renderFresh() {
     renderPop();
     if (!activeSrc) { content.removeAttribute('aria-busy'); return; }
@@ -501,7 +502,12 @@ export function createApp(cfg0) {
     /* phone: the age alone (“2 min ago”) – the toolbar keeps room for the view title and the search icon; the label and the source list say it
        in full, stale data is red here and has its banner */
     fresh.textContent = s.data && PHONE.matches ? fmtAgo(s.age) : full;
-    fresh.setAttribute('aria-label', s.fetchedAt ? t('shell.freshAriaAt', { text: full, time: fmtFull(s.fetchedAt) }) : t('shell.freshAria', { text: full }));
+    const label = () => fresh.setAttribute('aria-label', s.fetchedAt ? t('shell.freshAriaAt', { text: full, time: fmtFull(s.fetchedAt) }) : t('shell.freshAria', { text: full }));
+    if (!s.fetchedAt) { label(); return; }
+    /* The full fetched time in the label builds a DateTimeFormat; after the data arrives it runs after this frame's paint (the visible text is
+       already “Updated now”), so the first view content does not wait for it. */
+    const id = ++freshAriaId;
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (id === freshAriaId) label(); }));
   }
   function renderBanners() {
     const s = srcState, items = [];
@@ -871,8 +877,12 @@ export function createApp(cfg0) {
    */
   function pullHead(acc) {
     const card = /** @type {HTMLElement | null} */ (content.querySelector('.tn-card'));
+    if (card && [...card.querySelectorAll('.tn-table-wrap')].some((w) => !!(/** @type {any} */ (w).tnFitPending))) {
+      if (pulled === card) { pulled.classList.remove('is-pulled'); pulled.style.removeProperty('--tn-pull'); pulled = null; }
+      return;
+    }
     const first = card?.firstElementChild?.classList.contains('tn-card-body') ? card.firstElementChild.firstElementChild : null;
-    const head = first?.matches('.tn-thead.is-sticky') ? first : first?.matches('.tn-table-wrap') ? first.querySelector(':scope > .tn-table > thead th') : null;
+    const head = first?.matches('.tn-thead.is-sticky') ? first : first?.matches('.tn-table-wrap:not(.is-list)') ? first.querySelector(':scope > .tn-table > thead th') : null;
     const ok = !!card && head instanceof HTMLElement && head.offsetHeight > 0 && getComputedStyle(head).position === 'sticky' && atTop(card);
     if (pulled && (pulled !== card || !ok)) { pulled.classList.remove('is-pulled'); pulled.style.removeProperty('--tn-pull'); pulled = null; }
     if (!ok || !card) return;
@@ -948,6 +958,8 @@ export function createApp(cfg0) {
   new MutationObserver(scheduleControls).observe(content, { childList: true, subtree: true });
   content.addEventListener('tn-filterbar', scheduleControls);
   content.addEventListener('tn-hero', scheduleControls);   // a hero's picture failed: the page head falls back to the normal toolbar
+  content.addEventListener('tn-table-mode', scheduleControls);   // a table turned into a table or a list: its sticky head may be pulled
+  content.addEventListener('tn-table-fit', scheduleControls);   // the first fit ran (mode and metric tracks set): measure the sticky head after the paint
   window.addEventListener('resize', scheduleControls);
   PHONE.addEventListener('change', () => renderFresh());
 

@@ -71,6 +71,8 @@ export const onLocaleChange = (fn) => { listeners.add(fn); return () => listener
 /** @type {string | null} */
 let browserZone = null;   // resolved once: Intl.DateTimeFormat() per call costs ~0.1 ms, and format.js asks for every cell
 export function getTimeZone() { return timeZone || (browserZone ??= Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'); }
+/** The time zone set explicitly by setTimeZone(), or null: formatters can then omit the option and take the browser's own, without resolving its name. */
+export function timeZoneSetting() { return timeZone; }
 /**
  * @param {string | null | undefined} zone
  */

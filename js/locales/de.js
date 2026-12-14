@@ -3,6 +3,7 @@
 export default {
   "common.done": "Fertig",
   "common.reset": "Zurücksetzen",
+  "common.now": "jetzt",
   "status.ok": "In Ordnung",
   "status.warn": "Warnung",
   "status.bad": "Fehler",

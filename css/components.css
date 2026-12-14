@@ -783,6 +783,8 @@ th.is-sorted { color: var(--tn-text); }
 .tn-met-measure .tn-lv { flex-wrap: nowrap; }
 .tn-met-measure .tn-lv-v { flex: none; white-space: nowrap; }
 .tn-met-measure-min .tn-lv-v { flex: none; width: min-content; }
+/* hidden probe holding clones of the metric lines while fitMetrics measures them (no style changes on the visible rows). text context as in a table cell (base.css), which the metric cells inherit from td */
+.tn-met-probe { position: fixed; inset: 0 auto auto 0; width: max-content; visibility: hidden; pointer-events: none; font-size: var(--tn-fs-body); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tn-td-metrics .tn-lv-v { color: var(--tn-text); }
 .tn-list-only { display: none; }
 .tn-table-wrap.is-list .tn-list-only { display: inline; }
@@ -986,6 +988,8 @@ th.is-sorted { color: var(--tn-text); }
 .tn-thead.is-measure :is(.tn-thead-filters, .tn-thead-fbtn, .tn-thead-tail, .tn-thead-sort) { flex-shrink: 0; }
 .tn-thead.is-measure .tn-thead-field { flex: 0 0 var(--tn-sz-180); }
 .tn-thead.is-measure .tn-thead-text { flex: 0 0 var(--tn-sz-120); }
+/* hidden probe of the wide line while tablehead.js measures whether the head has room for it */
+.tn-thead-probe { position: fixed; inset: 0 auto auto 0; width: max-content; visibility: hidden; pointer-events: none; z-index: auto; }
 /* the popover of a filter button: a floating layer like the menu; options as a list with ticks, the other types with the sheet's control */
 .tn-fpop {
   position: fixed; inset: 0 auto auto 0; z-index: var(--tn-z-toast); margin: 0; width: max-content; height: auto; overflow: visible;

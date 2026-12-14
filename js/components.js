@@ -373,10 +373,12 @@ function tileGrid(kids, className) {
      in a grid the ruler lies on top (position: absolute), a cell of its own would move the tiles */
   const ruler = widthRuler();
   el.append(ruler);
-  const fit = () => {
+  /** @param {ResizeObserverEntry[]} [entries] the width comes with the observer (no layout read before writing the tile spans) */
+  const fit = (entries) => {
+    const width = entries && entries[0] ? entries[0].contentRect.width : undefined;
     const cs = getComputedStyle(el), items = /** @type {HTMLElement[]} */ ([...el.children].filter((c) => c instanceof HTMLElement && c !== ruler));
     const gap = parseFloat(cs.columnGap) || 8, min = parseFloat(cs.getPropertyValue('--tn-sz-150')) || 150;
-    const r = fitTiles(items.length, el.clientWidth, { min, gap });
+    const r = fitTiles(items.length, width ?? el.clientWidth, { min, gap });
     const key = `${items.length}/${r.grid}/${r.spans.join('')}`;
     if (key === last) return;
     last = key;
