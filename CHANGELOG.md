@@ -3,6 +3,16 @@
 Format after [Keep a Changelog](https://keepachangelog.com/); versions follow [SemVer](https://semver.org/).
 While the major version is 0, minor versions may change the API; every change is listed here.
 
+## 0.55.1
+
+A detail in place follows the data of the view that owns it.
+
+### Fixed
+- **`app.detailOf()` with data still to come:** a detail opened in place from another view (`detailOf('jobs', id)`) used the owning view's data as it
+  was at that moment. Since 0.55 that view's source loads after the start (or only with the view), so a detail opened early stayed in its loading
+  state. Now `detailOf()` loads a source that never loaded, and new data of that source redraws the open detail.
+  found by: board
+
 ## 0.55.0
 
 Faster start of a board with many views: a view can be loaded on demand, and what the first view does not need waits until it has its data.
