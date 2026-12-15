@@ -1662,6 +1662,27 @@ export const SCENARIOS = [
       if (r.changed.join() !== '1') left.push(`selecting the second row replaced rows ${r.changed.join(', ') || 'none'} (only row 1 expected)`);
       return left;
     } },
+  { id: 'table-mode-switch', page: 'gallery', hash: 'table', overlay: '.tn-toolbar-title', focus: false, when: (sz) => sz.w >= 1000, console: true,
+    // 0.56: a width change across the list threshold switches the mode. The table observes a ruler, not its wrap: the wrap changes height inside
+    // the observer's callback when the rows take the other shape, a ResizeObserver loop (reported as a console error). Focus stays on its row.
+    open: (io) => io.until(`!!document.querySelector('.g-services .tn-table-wrap:not(.is-list) tbody tr')`, 3000),
+    assert: async (io) => {
+      const left = [];
+      const st = () => io.eval(`(() => { const sec = document.querySelector('.g-services'), w = sec.querySelector('.tn-table-wrap'), tr = w.querySelector('tbody tr');
+        return { w: w.isList(), focus: document.activeElement === tr || w.contains(document.activeElement) ? document.activeElement?.dataset.key : null }; })()`);
+      const before = await io.eval(`(() => { const tr = document.querySelector('.g-services .tn-table-wrap tbody tr'); tr.focus(); return tr.dataset.key; })()`);
+      await io.eval(`document.querySelector('.g-services').style.width = '480px'; true`);
+      if (!(await io.until(`document.querySelector('.g-services .tn-table-wrap').isList()`, 1000))) left.push('a narrow container does not turn the table into a list');
+      await sleep(80);
+      const narrow = await st();
+      if (narrow.focus !== before) left.push(`switching to the list loses the focus (on ${narrow.focus || 'nothing'}, row ${before} expected)`);
+      await io.eval(`document.querySelector('.g-services').style.width = ''; true`);
+      if (!(await io.until(`!document.querySelector('.g-services .tn-table-wrap').isList()`, 1000))) left.push('a wide container does not turn the list into a table');
+      await sleep(80);
+      const wide = await st();
+      if (wide.focus !== before) left.push(`switching back to the table loses the focus (on ${wide.focus || 'nothing'}, row ${before} expected)`);
+      return left;
+    } },
   { id: 'table-status-name', page: 'gallery', hash: 'table', overlay: '.tn-toolbar-title', focus: false,
     // a row's state with the board's own name (0.37: a board's list said “OK” on the phone where its column says “Running”):
     // table({ status: (r) => ({ tone, label }) }) – the list row's dot is named by the label, a plain tone keeps the kit's name
@@ -3411,6 +3432,8 @@ export async function overlayTask(w, task, opts = {}) {
     if (st.inert) add('overlay-inert', `inert${st.modal ? ` – outside ${st.modal}` : ''}`);
     if (!st.focus) add('overlay-focus', `focus stays on ${st.active}`);
   }
+  const errors = con.take();
+  if (sc.console) for (const e of errors) add('console', e);
   if (outDir && findings.length) {
     const file = path.join(outDir, `overlay-${sc.id}-${size.name}.png`);
     await evaluate(page, `(() => { const el = document.querySelector('[data-verify-hit="overlay"]'); if (el) { el.style.outline = '2px solid magenta'; } return true; })()`).catch(() => {});
@@ -3418,7 +3441,6 @@ export async function overlayTask(w, task, opts = {}) {
     fs.writeFileSync(file, Buffer.from(data, 'base64'));
     findings[findings.length - 1].shot = file;
   }
-  con.take();
   return { findings, scenarios: 1 };
 }
 

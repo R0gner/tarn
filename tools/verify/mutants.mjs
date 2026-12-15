@@ -33,11 +33,12 @@ export const MUTANTS = [
     patch: [{ file: 'js/notifications-data.js', from: 'await backend.events(sub.endpoint, chosen(model.events) || []);', to: '' }],
   },
   {
-    // 0.37: the table watches its wrap again – turning into a list at the first draw on a phone changes the wrap's height inside the
+    // 0.37: the table watches its wrap again – a width change that switches between table and list changes the wrap's height inside the
     // observer's callback, a ResizeObserver loop (only an error event on window; verify reports it as a console error since 0.37)
     id: 'table-resize-loop',
-    // 0.56: a table starts as a list, so a phone no longer switches modes in the first callback; a wide page still does (list → table)
-    page: 'gallery', views: ['table'], sizes: ['desktop'], expect: ['console'],
+    // 0.56: the first fit no longer switches on a phone (the table starts as a list), so the first draw is quiet in every size; a later width
+    // change across the list threshold still switches the mode (overlay scenario table-mode-switch, desktop)
+    check: 'overlay', scenarios: ['table-mode-switch'], sizes: ['desktop'], expect: ['console'],
     patch: [{ file: 'js/table.js', from: 'new ResizeObserver(refit).observe(ruler);', to: 'new ResizeObserver(refit).observe(wrap);' }],
   },
   {
